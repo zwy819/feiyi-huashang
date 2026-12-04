@@ -346,8 +346,9 @@ function startCameraFlight(
     controls.enabled = true
     camera.position.copy(endPosition)
     controls.target.copy(endTarget)
-    controls.autoRotate = autoRotateAfter
+    controls.autoRotate = autoRotateAfter && !prefersReducedMotion()
     controls.update()
+    syncRendering()
     return
   }
 
@@ -362,6 +363,7 @@ function startCameraFlight(
     duration,
     autoRotateAfter,
   }
+  syncRendering()
 }
 
 function updateCameraFlight(now: number): void {
@@ -457,12 +459,13 @@ function initScene(): void {
   controls.enablePan = true
   controls.enableZoom = true
   controls.enableRotate = true
-  controls.autoRotate = props.autoRotate
+  controls.autoRotate = props.autoRotate && !prefersReducedMotion()
   controls.autoRotateSpeed = 1.5
   controls.minDistance = 1.2
   controls.maxDistance = 8
   controls.maxPolarAngle = Math.PI / 1.5
   controls.update()
+  controls.addEventListener("change", syncRendering)
 
   // 应用初始背景
   applyBackground(currentBg.value)
@@ -532,6 +535,7 @@ function initScene(): void {
         camera.aspect = w / h
         camera.updateProjectionMatrix()
       }
+      syncRendering()
     }
   })
   resizeObserver.observe(container)
@@ -546,11 +550,12 @@ function initScene(): void {
 }
 
 function animate(now: number): void {
-  animationId = requestAnimationFrame(animate);
   updateCameraFlight(now);
-  controls?.update();
-  updateHotspots();
+  if (controls?.autoRotate) controls.update();
   if (renderer && scene && camera) renderer.render(scene, camera);
+  updateHotspots();
+  animationId = null;
+  if (cameraFlight || controls?.autoRotate) syncRendering();
 }
 
 function syncRendering(): void {
@@ -625,6 +630,7 @@ function loadModelIntoScene(url: string): void {
       }
 
       loading.value = false
+      syncRendering()
       emit('model-ready')
     },
     // onProgress (not used for now)
@@ -654,6 +660,7 @@ function retryLoad(): void {
 }
 
 watch(webglLost, syncRendering);
+watch([showAnnotations, () => props.annotations], syncRendering);
 
 // ============================================
 // 背景纹理生成（Canvas2D 程序化渐变）
@@ -721,6 +728,7 @@ function applyBackground(theme: string): void {
 // 监听背景切换
 watch(currentBg, (newBg: string) => {
   applyBackground(newBg)
+  syncRendering()
 })
 
 // 放置模式下光标用十字，提示可点选
@@ -765,6 +773,7 @@ function disposeScene(): void {
 
   // 清理控制器
   if (controls) {
+    controls.removeEventListener("change", syncRendering)
     controls.dispose()
     controls = null
   }
@@ -873,7 +882,10 @@ function resetView(enableAutoRotate = true): boolean {
 }
 
 function setAutoRotate(enabled: boolean): void {
-  if (controls) controls.autoRotate = enabled
+  if (controls) {
+    controls.autoRotate = enabled && !prefersReducedMotion()
+    syncRendering()
+  }
 }
 
 function isReady(): boolean {
