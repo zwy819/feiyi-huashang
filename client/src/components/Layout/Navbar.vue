@@ -8,7 +8,7 @@
           class="flex items-center gap-2 font-serif text-xl font-bold text-mogao-cinnabar hover:text-mogao-cinnabar-600 transition-colors"
         >
           <img
-            src="/logo.png"
+            src="/logo.webp"
             alt="非遗华裳"
             class="h-10 w-auto object-contain"
           />
