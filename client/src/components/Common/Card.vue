@@ -10,7 +10,8 @@
     @click="$emit('click')"
   >
     <!-- 图片区域 -->
-    <div v-if="image" class="aspect-[4/3] overflow-hidden bg-mogao-ochre-100">
+    <slot v-if="$slots.cover" name="cover" />
+    <div v-else-if="image" class="aspect-[4/3] overflow-hidden bg-mogao-ochre-100">
       <img
         :src="image"
         :alt="title"

@@ -8,15 +8,15 @@
         <div class="absolute bottom-10 right-10 w-96 h-96 rounded-full bg-mogao-cinnabar blur-3xl" />
       </div>
 
-      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
-        <div class="text-center">
-          <h1 class="font-serif text-4xl md:text-6xl font-bold tracking-wide mb-4">
+      <div class="relative mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:px-8 lg:py-16">
+        <div>
+          <h1 class="mb-4 font-serif text-4xl font-bold tracking-wide md:text-6xl">
             非遗华裳
           </h1>
           <p class="text-lg md:text-xl text-mogao-leadwhite-300 mb-8 max-w-2xl mx-auto leading-relaxed">
             以数字技术重现千年织造智慧，探索中国非物质文化遗产服饰的纹样之美、工艺之精、文化之魂
           </p>
-          <div class="flex flex-wrap justify-center gap-4">
+          <div class="flex flex-wrap gap-4">
             <router-link to="/explore" class="btn-mogao-primary !bg-mogao-gold !text-mogao-lapis-900 hover:!bg-mogao-gold-400">
               浏览服饰库
             </router-link>
@@ -26,7 +26,7 @@
           </div>
 
           <!-- AI 导览提问框 -->
-          <form class="mt-9 max-w-2xl mx-auto" @submit.prevent="askAi">
+          <form class="mt-7 max-w-2xl" @submit.prevent="askAi">
             <div class="flex items-center gap-2 rounded-full border border-white/20 bg-white/10 p-1.5 pl-4 backdrop-blur-sm focus-within:border-mogao-gold-400">
               <span class="font-serif text-mogao-gold-300">织</span>
               <input
@@ -44,7 +44,7 @@
                 问织语
               </button>
             </div>
-            <div class="mt-3 flex flex-wrap justify-center gap-2">
+            <div class="mt-3 flex flex-wrap gap-2">
               <button
                 v-for="example in aiExamples"
                 :key="example"
@@ -56,6 +56,26 @@
               </button>
             </div>
           </form>
+        </div>
+        <div class="overflow-hidden rounded-2xl border border-white/20 bg-mogao-lapis-900/60">
+          <div class="relative aspect-[4/3] overflow-hidden bg-mogao-ochre-100">
+            <ModelViewer
+              v-if="showModel && modelPath"
+              :model-path="modelPath"
+              :auto-rotate="true"
+              class="absolute inset-0 !h-full"
+            />
+            <GarmentCover v-else name="苗族百褶裙" priority class="absolute inset-0" />
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 p-4">
+            <div>
+              <h2 class="font-serif text-xl font-semibold">苗族百褶裙</h2>
+              <p class="text-xs text-mogao-leadwhite-300">贵州 · 蜡染与刺绣</p>
+            </div>
+            <button type="button" class="btn-mogao-primary !bg-mogao-gold !text-mogao-lapis-900" @click="showModel = !showModel">
+              {{ showModel ? "查看封面" : "查看 3D" }}
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -82,20 +102,7 @@
 
       <!-- 每日一服卡片 -->
       <div v-else-if="dailyGarment" class="max-w-2xl mx-auto card-mogao overflow-hidden">
-        <!-- 3D 视口 -->
-        <ModelViewer
-          v-if="modelPath"
-          :model-path="modelPath"
-          :auto-rotate="true"
-          :height="400"
-        />
-        <div v-else class="aspect-video bg-gradient-to-br from-mogao-lapis-50 to-mogao-ochre-50 flex items-center justify-center">
-          <div class="text-center">
-            <span class="text-6xl block mb-3">&#x1f457;</span>
-            <p class="text-sm text-mogao-ochre-500">3D 服饰模型预览区</p>
-            <p class="text-xs text-mogao-ochre-400 mt-1">暂无 3D 模型</p>
-          </div>
-        </div>
+        <GarmentCover :name="dailyGarment.name" :image="dailyGarment.image_url" class="aspect-video" />
 
         <div class="p-6">
           <div class="flex items-start justify-between mb-4">
@@ -168,9 +175,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, type Ref } from 'vue'
+import { defineAsyncComponent, ref, onMounted, type Ref } from "vue";
 import { garmentAPI } from '@/services/api'
-import ModelViewer from '@/components/3D/ModelViewer.vue'
+import GarmentCover from "@/components/Common/GarmentCover.vue";
 import UserContributions from '@/components/UserContributions/UserContributions.vue'
 import { useAiChat } from '@/composables/useAiChat'
 import { formatDate } from '@/utils'
@@ -189,6 +196,9 @@ const dailyGarment: Ref<Garment | null> = ref(null)
 const loading: Ref<boolean> = ref(true)
 const aiQuestion: Ref<string> = ref('')
 const ai = useAiChat()
+const ModelViewer = defineAsyncComponent(() => import("@/components/3D/ModelViewer.vue"));
+const showModel = ref(false);
+const modelPath = `/models/${encodeURIComponent("苗族百褶裙")}.glb`;
 const aiExamples: string[] = [
   '秋天婚礼，想要刺绣元素',
   '苗族百褶裙为什么有这么多褶？',
@@ -207,13 +217,6 @@ function askExample(example: string): void {
   aiQuestion.value = example
   askAi()
 }
-
-const modelPath = computed(() => {
-  if (!dailyGarment.value) return ''
-  if (dailyGarment.value.model_id) return `/api/models/${dailyGarment.value.model_id}/file`
-  if (dailyGarment.value.model_url) return dailyGarment.value.model_url
-  return ''
-})
 
 const exploreModules: ExploreModule[] = [
   { icon: '☷', title: '服饰浏览', desc: '按朝代、民族、工艺筛选', to: '/explore', color: 'cinnabar' },

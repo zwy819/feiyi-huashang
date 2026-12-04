@@ -23,6 +23,7 @@ export interface GarmentListItem {
   ethnic: string
   craft: string
   province: string
+  image_url: string;
   model_id: number | null
 }
 

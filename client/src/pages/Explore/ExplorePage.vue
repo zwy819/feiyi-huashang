@@ -59,6 +59,9 @@
             {{ opt || '全部工艺' }}
           </option>
         </select>
+        <button type="button" class="btn-mogao-secondary text-xs disabled:opacity-40" aria-label="清除全部筛选条件" :disabled="!search && !dynasty && !ethnic && !craft" @click="clearFilters">
+          清除筛选
+        </button>
       </div>
     </div>
 
@@ -96,6 +99,9 @@
               :title="g.name"
               :subtitle="`${g.dynasty}代 · ${g.ethnic} · ${g.craft}`"
             >
+              <template #cover>
+                <GarmentCover :name="g.name" :image="g.image_url" class="aspect-[4/3]" />
+              </template>
               <div class="flex flex-wrap gap-1.5">
                 <span class="px-2 py-0.5 text-xs rounded-full bg-mogao-cinnabar-50 text-mogao-cinnabar-700">
                   {{ g.ethnic }}
@@ -299,6 +305,7 @@ import { useDebounce } from '@/composables'
 import Card from '@/components/Common/Card.vue'
 import Skeleton from '@/components/Common/Skeleton.vue'
 import EmptyState from '@/components/Common/EmptyState.vue'
+import GarmentCover from "@/components/Common/GarmentCover.vue";
 import type { GarmentListItem } from '@/types/garment'
 import type { ApiResponse, PaginatedData } from '@/types/api'
 import type { AiVisionResult } from '@/types/ai'
