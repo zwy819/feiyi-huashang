@@ -2,7 +2,7 @@
   <div class="page-container">
     <div class="mb-8">
       <h1 class="font-serif text-3xl font-bold text-mogao-lapis-800">地理分布与工艺流向</h1>
-      <p class="mt-2 text-sm text-mogao-ochre-500">非遗服饰的空间分布格局与工艺传承脉络</p>
+      <p class="mt-2 text-sm text-mogao-ochre-700">统计范围为本站登记的馆藏服饰，按馆藏档案的省份与工艺字段汇总。</p>
     </div>
 
     <!-- 加载中 -->
@@ -36,24 +36,24 @@
       <!-- 图表区域：地图 + 工艺饼图 -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <!-- 地理分布地图 -->
-        <div class="card-mogao p-6">
+        <div class="card-mogao min-w-0 p-4 sm:p-6">
           <h3 class="font-serif text-lg font-semibold text-mogao-lapis-800 mb-4">
-            全国非遗服饰地理分布
+            站内馆藏地理分布
           </h3>
-          <div ref="geoChartRef" style="height: 500px" />
+          <div ref="geoChartRef" class="h-72 md:h-[500px]" />
         </div>
 
         <!-- 工艺柱状图 -->
-        <div class="card-mogao p-6">
+        <div class="card-mogao min-w-0 p-4 sm:p-6">
           <h3 class="font-serif text-lg font-semibold text-mogao-lapis-800 mb-4">
             工艺类型分布
           </h3>
-          <div ref="craftChartRef" style="height: 600px" />
+          <div ref="craftChartRef" class="h-80 md:h-[600px]" />
         </div>
       </div>
 
       <!-- 工艺流向旭日图 -->
-      <div class="card-mogao mt-8 p-6">
+      <div class="card-mogao mt-8 p-4 sm:p-6">
         <h3 class="font-serif text-lg font-semibold text-mogao-lapis-800 mb-4">
           朝代 → 民族 → 工艺 流向图
         </h3>
@@ -70,8 +70,26 @@
             <p class="text-xs text-mogao-ochre-400 mt-1">扩充种子数据后将自动展示</p>
           </div>
         </div>
-        <div v-else ref="sunburstChartRef" style="height: 600px" />
+        <div v-else ref="sunburstChartRef" class="h-80 md:h-[600px]" />
       </div>
+
+      <section class="mt-8 grid gap-4 md:grid-cols-2" aria-label="馆藏统计数据">
+        <div v-for="table in tables" :key="table.label" class="card-mogao p-4">
+          <table class="w-full text-left text-sm">
+            <caption class="mb-3 text-left font-serif text-lg font-semibold text-mogao-lapis-800">按{{ table.label }}统计</caption>
+            <thead class="bg-mogao-ochre-50 text-mogao-lapis-800">
+              <tr><th scope="col" class="px-2 py-2">{{ table.label }}</th><th scope="col" class="px-2 py-2 text-right">馆藏件数</th></tr>
+            </thead>
+            <tbody>
+              <tr v-for="row in table.rows" :key="row.name" class="border-b border-mogao-ochre-100">
+                <th scope="row" class="px-2 py-2 font-normal">{{ row.name }}</th>
+                <td class="px-2 py-2 text-right tabular-nums">{{ row.count }}</td>
+              </tr>
+              <tr v-if="!table.rows.length"><td colspan="2" class="px-2 py-2 text-mogao-ochre-700">暂无数据</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
     </template>
   </div>
 </template>
@@ -132,6 +150,10 @@ const geoData: Ref<GeoDataItem[] | null> = ref(null)
 const craftFlow: Ref<CraftFlowItem[] | null> = ref(null)
 const overview: Ref<OverviewStats | null> = ref(null)
 const sankeyData: Ref<SankeyData | null> = ref(null)
+const tables = computed(() => [
+  { label: "省份", rows: (geoData.value ?? []).map(({ province, count }) => ({ name: province, count })) },
+  { label: "工艺", rows: (craftFlow.value ?? []).map(({ craft, count }) => ({ name: craft, count })) },
+]);
 
 /** 是否有注册好的 GeoJSON（用于 MapChart） */
 const chinaGeoRegistered: Ref<boolean> = ref(false)
