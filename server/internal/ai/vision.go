@@ -42,7 +42,7 @@ type VisualSearchResult struct {
 	LatencyMS  int64             `json:"latency_ms"`
 }
 
-const visionPrompt = `你是中国非物质文化遗产服饰的图像识别助手。visible 最多列出四条可在图中直接观察到的廓形、色彩、纹样形状或装饰位置。民族、工艺、纹样类别和年代是推测，依据不足时留空。图中没有可辨认的传统服饰时，将推测和 keywords 都留空。只输出严格 JSON：
+const visionPrompt = `你是中国非物质文化遗产服饰的图像识别助手。visible 最多列出四条可在图中直接观察到的廓形、色彩、纹样形状或装饰位置。民族、工艺、纹样类别和年代是推测，依据不足时留空。有可辨认的传统服饰时，keywords 填 2 到 5 个用于馆藏搜索的简短中文名词，每个词单独放入数组，如「百褶裙」「菱形纹」，避免把颜色和形状拼在一个长词里。图中没有可辨认的传统服饰时，将推测和 keywords 都留空。只输出严格 JSON：
 {"visible":[],"ethnic":"","craft":"","pattern":"","dynasty":"","keywords":[],"description":""}`
 
 func (s *Service) VisualSearch(ctx context.Context, ip, imageDataURL string) (*VisualSearchResult, error) {
@@ -175,6 +175,18 @@ func visualScore(attrs VisualAttributes, item VisualCandidate, material, pattern
 			score += 0.5
 			if len(reasons) < 3 {
 				reasons = append(reasons, "关键词「"+keyword+"」")
+			}
+		}
+	}
+	if score == 0 && len(attrs.Keywords) != 0 {
+		for _, term := range []string{"百褶裙", "短袄", "长袍", "对襟", "马面裙", "披肩", "围腰", "头帕"} {
+			if !strings.Contains(item.Name, term) {
+				continue
+			}
+			for _, observation := range attrs.Visible {
+				if strings.Contains(observation, term) {
+					return 0.5, []string{"服饰形制「" + term + "」"}
+				}
 			}
 		}
 	}
