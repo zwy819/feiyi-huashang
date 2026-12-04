@@ -21,6 +21,10 @@
     min-height: 100vh;
   }
 
+  #app {
+    position: relative;
+  }
+
   h1, h2, h3, h4, h5, h6 {
     font-family: theme('fontFamily.serif');
   }
@@ -54,9 +58,18 @@
   to { opacity: 1; }
 }
 
-/* 替换内容直接入场，避免先退场留下空白；页面不位移以保持 fixed 控件定位。 */
 .page-enter-active {
-  animation: page-in 160ms ease-out;
+  animation: page-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.page-leave-active {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  max-height: 100%;
+  overflow: clip;
+  pointer-events: none;
+  animation: page-out 160ms ease-in both;
 }
 
 .content-enter-active,
@@ -64,7 +77,6 @@
   animation: content-in 160ms ease-out;
 }
 
-.page-leave-active,
 .content-leave-active,
 .list-leave-active {
   display: none;
@@ -75,8 +87,13 @@
 }
 
 @keyframes page-in {
-  from { opacity: 0.72; }
+  from { opacity: 0.8; }
   to { opacity: 1; }
+}
+
+@keyframes page-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
 }
 
 @keyframes content-in {

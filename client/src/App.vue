@@ -1,6 +1,6 @@
 <template>
   <router-view v-slot="{ Component }">
-    <transition name="page">
+    <transition name="page" @before-leave="element => element.setAttribute('inert', '')">
       <component :is="Component" />
     </transition>
   </router-view>
