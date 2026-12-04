@@ -23,7 +23,8 @@
       <div v-else :key="garment.id" :aria-busy="loading" :inert="loading" class="grid grid-cols-1 items-start gap-8 transition-opacity duration-150 lg:grid-cols-5" :class="{ 'opacity-70 pointer-events-none': loading }">
         <!-- 左侧：3D 预览 -->
         <div class="min-w-0 lg:col-span-3">
-          <div class="card-mogao overflow-hidden relative">
+          <div class="card-mogao overflow-hidden">
+            <div class="relative">
             <ModelViewer
               v-if="modelPath"
               ref="viewerRef"
@@ -168,12 +169,14 @@
               </div>
             </Transition>
 
+            <GarmentCover v-if="!modelPath" :name="garment.name" :image="garment.image_url" class="aspect-video" />
+            </div>
+
             <!-- 一句话路线执行条 -->
             <Transition name="tour-fade">
               <div
                 v-if="routeActive && routeStop && !tourActive"
-                class="absolute inset-x-3 bottom-3 z-40 rounded-xl px-3 py-3 text-white shadow-2xl"
-                style="background: rgba(42, 33, 26, 0.92); backdrop-filter: blur(16px); border: 1px solid rgba(201,162,39,0.35);"
+                class="border-t border-mogao-gold/40 bg-mogao-lapis-900 px-3 py-3 text-white"
                 aria-live="polite"
               >
                 <div class="flex items-center justify-between gap-3">
@@ -208,7 +211,6 @@
               </div>
             </Transition>
 
-            <GarmentCover v-if="!modelPath" :name="garment.name" :image="garment.image_url" class="aspect-video" />
           </div>
           <section v-if="annotations.length" class="mt-3 rounded-xl border border-mogao-ochre-200 bg-white p-4">
             <h2 class="text-sm font-semibold text-mogao-lapis-800">馆藏讲解点</h2>
