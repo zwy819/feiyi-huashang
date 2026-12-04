@@ -65,6 +65,7 @@ type Usage struct {
 type Status struct {
 	Enabled        bool   `json:"enabled"`
 	AgentEnabled   bool   `json:"agent_enabled"`
+	ASREnabled     bool   `json:"asr_enabled"`
 	Configured     bool   `json:"configured"`
 	MockMode       bool   `json:"mock_mode"`
 	Model          string `json:"model"`

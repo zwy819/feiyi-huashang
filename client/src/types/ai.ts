@@ -36,6 +36,7 @@ export interface AiStatus {
   configured: boolean
   mock_mode: boolean
   agent_enabled?: boolean;
+  asr_enabled?: boolean;
   model: string
   embedding_model?: string
   chunks: number

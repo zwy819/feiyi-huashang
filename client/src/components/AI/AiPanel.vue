@@ -82,6 +82,16 @@
           </div>
 
           <footer class="border-t border-mogao-ochre-200 bg-white/80 px-4 pt-3 pb-4">
+            <div v-if="status?.asr_enabled" class="mb-2 flex flex-wrap items-center gap-2 text-xs text-mogao-ochre-700">
+              <button v-if="audioSupported && audioState === 'idle'" type="button" class="btn-mogao-secondary text-xs" :disabled="isStreaming" @click="startRecording">录音提问</button>
+              <button v-if="audioState === 'recording'" type="button" class="btn-mogao-primary text-xs" @click="stopRecording">停止并转写</button>
+              <button v-if="audioState !== 'idle'" type="button" class="btn-mogao-secondary text-xs" @click="cancelRecording">取消录音</button>
+              <span v-if="audioState === 'permission'" role="status">等待麦克风权限</span>
+              <span v-if="audioState === 'transcribing'" role="status">正在转写</span>
+              <span v-if="audioSupported && audioState === 'idle'">录音最长 30 秒，提交后由百炼转写</span>
+              <span v-if="!audioSupported">当前浏览器无法录音，可以继续输入文字。</span>
+            </div>
+            <p v-if="audioError" role="alert" class="mb-2 text-xs text-mogao-cinnabar-700">{{ audioError }}</p>
             <form class="relative" @submit.prevent="submit">
               <textarea
                 ref="inputRef"
@@ -131,6 +141,7 @@ import MessageBubble from './MessageBubble.vue'
 import SourceDrawer from './SourceDrawer.vue'
 import AppSheet from "@/components/Common/AppSheet.vue";
 import { useAiChat } from '@/composables/useAiChat'
+import { useQuestionRecording } from "@/composables/useQuestionRecording";
 import { readTourProgress, tourProgressKey, visitTourStop } from "@/services/tour";
 import type { AiAction, AiMessage, AiSource } from '@/types/ai'
 
@@ -155,6 +166,10 @@ const {
 const route = useRoute()
 const router = useRouter()
 const draft = ref('')
+const {
+  audioSupported, audioState, audioError,
+  start: startRecording, stop: stopRecording, cancel: cancelRecording,
+} = useQuestionRecording(draft, isOpen);
 watch(prefilledQuestion, value => {
   if (!value) return;
   draft.value = value;
@@ -208,6 +223,7 @@ function onEnter(event: KeyboardEvent): void {
 function submit(): void {
   const value = draft.value.trim()
   if (!value || isStreaming.value) return
+  if (audioState.value !== "idle") cancelRecording();
   draft.value = ''
   void ask(value).finally(() => {
     if (isOpen.value && !drawerOpen.value) void nextTick(() => inputRef.value?.focus({ preventScroll: true }));
@@ -216,6 +232,7 @@ function submit(): void {
 
 function submitSuggestion(value: string): void {
   if (isStreaming.value) return
+  if (audioState.value !== "idle") cancelRecording();
   void ask(value)
 }
 

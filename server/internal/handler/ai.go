@@ -3,6 +3,7 @@ package handler
 import (
 	"encoding/json"
 	"fmt"
+	"io"
 	"log"
 	"net/http"
 
@@ -21,7 +22,36 @@ func NewAIHandler(service *ai.Service) *AIHandler {
 }
 
 func (h *AIHandler) Status(c *gin.Context) {
-	c.JSON(http.StatusOK, model.Response{Code: 0, Data: h.service.Status(c.Request.Context())})
+	status := h.service.Status(c.Request.Context())
+	status.ASREnabled = h.service.TranscriptionAvailable()
+	c.JSON(http.StatusOK, model.Response{Code: 0, Data: status})
+}
+
+func (h *AIHandler) Transcribe(c *gin.Context) {
+	if !h.service.TranscriptionAvailable() {
+		c.JSON(http.StatusServiceUnavailable, model.ErrorResponse(50301, "语音转写暂未配置"))
+		return
+	}
+	c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, ai.MaxRecordingBytes)
+	audio, err := io.ReadAll(c.Request.Body)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, model.ErrorResponse(40002, "录音最长 30 秒，请重新录制"))
+		return
+	}
+	text, err := h.service.Transcribe(c.Request.Context(), c.ClientIP(), c.ContentType(), audio)
+	if chatErr, ok := err.(*ai.ChatError); ok {
+		status := http.StatusBadRequest
+		if chatErr.Code == 42901 || chatErr.Code == 42902 {
+			status = http.StatusTooManyRequests
+		}
+		c.JSON(status, model.ErrorResponse(chatErr.Code, chatErr.Message))
+		return
+	}
+	if err != nil {
+		c.JSON(http.StatusBadGateway, model.ErrorResponse(50203, "语音转写暂时失败，请重试或直接输入文字"))
+		return
+	}
+	c.JSON(http.StatusOK, model.Response{Code: 0, Data: gin.H{"text": text}})
 }
 
 type aiFeedbackRequest struct {

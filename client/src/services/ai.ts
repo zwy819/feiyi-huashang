@@ -113,6 +113,18 @@ export const aiAPI = {
     const payload = await response.json()
     return payload.data as AiVisionResult
   },
+
+  async transcribe(audio: Blob, signal: AbortSignal): Promise<string> {
+    const response = await fetch("/api/ai/transcribe", {
+      method: "POST",
+      headers: { "Content-Type": "audio/wav" },
+      body: audio,
+      signal,
+    });
+    if (!response.ok) throw await parseError(response);
+    const payload = await response.json();
+    return payload.data.text;
+  },
 }
 
 export class AiStreamInterruptedError extends Error {
