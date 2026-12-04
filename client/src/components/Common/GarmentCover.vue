@@ -26,12 +26,6 @@ import { computed, ref } from "vue";
 
 const props = defineProps<{ name: string; image?: string; priority?: boolean }>();
 const failedUrl = ref("");
-const renders: Record<string, string> = {
-  "苗族百褶裙": "/covers/miao-pleated-skirt.webp",
-  "苗族银衣": "/covers/miao-silver-garment.webp",
-  "布依族蜡染裙": "/covers/buyi-batik-skirt.webp",
-  "苏绣旗袍": "/covers/suzhou-embroidered-qipao.webp",
-};
-const src = computed(() => props.image || renders[props.name] || "");
+const src = computed(() => props.image?.trim() || "");
 const reconstruction = computed(() => src.value.startsWith("/covers/"));
 </script>

@@ -65,11 +65,17 @@
               :auto-rotate="true"
               class="absolute inset-0 !h-full"
             />
-            <GarmentCover v-else name="苗族百褶裙" priority class="absolute inset-0" />
+            <GarmentCover
+              v-else
+              :name="featuredGarmentName"
+              :image="featuredGarment?.image_url"
+              priority
+              class="absolute inset-0"
+            />
           </div>
           <div class="flex flex-wrap items-center justify-between gap-3 p-4">
             <div>
-              <h2 class="font-serif text-xl font-semibold">苗族百褶裙</h2>
+              <h2 class="font-serif text-xl font-semibold">{{ featuredGarmentName }}</h2>
               <p class="text-xs text-mogao-leadwhite-300">贵州 · 蜡染与刺绣</p>
             </div>
             <button type="button" class="btn-mogao-primary !bg-mogao-gold !text-mogao-lapis-900" @click="showModel = !showModel">
@@ -215,7 +221,9 @@ const aiQuestion: Ref<string> = ref('')
 const ai = useAiChat()
 const ModelViewer = defineAsyncComponent(() => import("@/components/3D/ModelViewer.vue"));
 const showModel = ref(false);
-const modelPath = `/models/${encodeURIComponent("苗族百褶裙")}.glb`;
+const featuredGarmentName = "苗族百褶裙";
+const featuredGarment = ref<Garment | null>(null);
+const modelPath = `/models/${encodeURIComponent(featuredGarmentName)}.glb`;
 const dailyModelPath = computed(() => {
   const garment = dailyGarment.value;
   return garment?.model_id ? `/api/models/${garment.model_id}/file` : garment?.model_url?.trim();
@@ -246,6 +254,15 @@ const exploreModules: ExploreModule[] = [
   { icon: '♡', title: '我的收藏', desc: '收藏喜欢的服饰', to: '/favorites', color: 'lapis' },
 ]
 
+onMounted(() => {
+  void garmentAPI.list({ search: featuredGarmentName }).then(
+    ({ data }) => {
+      featuredGarment.value = data?.items?.find(item => item.name === featuredGarmentName) ?? null;
+    },
+    () => {},
+  );
+});
+
 onMounted(async () => {
   try {
     const res = await garmentAPI.getDaily()
@@ -254,7 +271,7 @@ onMounted(async () => {
   } catch {
     dailyGarment.value = {
       id: 1,
-      name: '苗族百褶裙',
+      name: featuredGarmentName,
       dynasty: '清',
       ethnic: '苗族',
       craft: '蜡染 + 刺绣',

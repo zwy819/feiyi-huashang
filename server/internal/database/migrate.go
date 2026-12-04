@@ -271,6 +271,7 @@ func RunMigrations(db *sql.DB) error {
 		)`,
 		`CREATE INDEX IF NOT EXISTS idx_ai_feedback_message_id ON ai_feedback(message_id)`,
 		`CREATE INDEX IF NOT EXISTS idx_ai_feedback_created_at ON ai_feedback(created_at)`,
+		`CREATE TABLE IF NOT EXISTS data_migrations (name TEXT PRIMARY KEY)`,
 	}
 
 	for i, m := range migrations {
@@ -278,6 +279,10 @@ func RunMigrations(db *sql.DB) error {
 			return err
 		}
 		log.Printf("[Migrate] 迁移 %d/%d 完成", i+1, len(migrations))
+	}
+
+	if err := backfillGarmentCovers(db); err != nil {
+		return err
 	}
 
 	log.Println("[Migrate] 所有迁移执行完毕")

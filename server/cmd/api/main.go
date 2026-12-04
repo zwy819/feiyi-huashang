@@ -17,6 +17,7 @@ import (
 	"nonlegacy-garment-3d/server/internal/model"
 	"nonlegacy-garment-3d/server/internal/router"
 	"nonlegacy-garment-3d/server/internal/tts"
+	"nonlegacy-garment-3d/server/seed"
 
 	"golang.org/x/crypto/bcrypt"
 )
@@ -94,6 +95,16 @@ func seedData(
 	cfg *config.Config,
 ) {
 	log.Println("[Seed] 开始插入种子数据...")
+
+	covers, err := seed.GarmentCovers()
+	if err != nil {
+		log.Printf("[Seed] 读取馆藏图失败: %v", err)
+		return
+	}
+	imageURLs := make(map[string]string, len(covers))
+	for _, cover := range covers {
+		imageURLs[cover.Name] = cover.ImageURL
+	}
 
 	// 清理已有数据，支持重复运行 -seed（保留 users 表）
 	db.Exec("DELETE FROM daily_picks")
@@ -398,6 +409,7 @@ func seedData(
 			CulturalMeaning: g.CulturalMeaning,
 			Province:        g.Province,
 			Description:     g.Description,
+			ImageURL:        imageURLs[g.Name],
 		}
 		id, err := garmentStore.Create(garment)
 		if err != nil {
