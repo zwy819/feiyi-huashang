@@ -55,11 +55,20 @@
 }
 
 .page-enter-active {
-  animation: page-in 220ms ease-out both;
+  --page-enter-timing: 240ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  animation: page-in var(--page-enter-timing) both;
 }
 
 .page-leave-active {
   animation: page-out 70ms ease-in both;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 保持页面内的 fixed 弹层相对于视口定位。 */
+  main > .page-enter-active {
+    position: relative;
+    animation: page-in var(--page-enter-timing) both, page-rise var(--page-enter-timing) both;
+  }
 }
 
 .content-enter-active,
@@ -84,6 +93,11 @@
 @keyframes page-out {
   from { opacity: 1; }
   to { opacity: 0.86; }
+}
+
+@keyframes page-rise {
+  from { top: 6px; }
+  to { top: 0; }
 }
 
 @keyframes content-in {
