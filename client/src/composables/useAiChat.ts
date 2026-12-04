@@ -12,6 +12,7 @@ import type {
 
 const messages = ref<AiMessage[]>([])
 const isOpen = ref(false)
+const prefilledQuestion = ref("");
 const isStreaming = ref(false)
 const status = ref<AiStatus | null>(null)
 const context = ref<AiChatContext>({ page: 'home' })
@@ -250,6 +251,7 @@ export function useAiChat() {
   return {
     messages,
     isOpen,
+    prefilledQuestion,
     isStreaming,
     status,
     context,

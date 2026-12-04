@@ -56,6 +56,7 @@ export interface AiVisionAttributes {
   keywords: string[]
   confidence: number
   description: string
+  visible?: string[];
 }
 
 export interface AiVisionCandidate {
@@ -65,6 +66,8 @@ export interface AiVisionCandidate {
   ethnic: string
   craft: string
   province: string
+  pattern?: string;
+  image_url?: string;
   model_id?: number
   score: number
   reason: string

@@ -18,6 +18,7 @@ type VisualAttributes struct {
 	Keywords    []string `json:"keywords"`
 	Confidence  float64  `json:"confidence"`
 	Description string   `json:"description"`
+	Visible     []string `json:"visible,omitempty"`
 }
 
 type VisualCandidate struct {
@@ -27,6 +28,8 @@ type VisualCandidate struct {
 	Ethnic    string  `json:"ethnic"`
 	Craft     string  `json:"craft"`
 	Province  string  `json:"province"`
+	Pattern   string  `json:"pattern"`
+	ImageURL  string  `json:"image_url"`
 	ModelID   *int64  `json:"model_id,omitempty"`
 	Score     float64 `json:"score"`
 	Reason    string  `json:"reason"`
@@ -39,10 +42,8 @@ type VisualSearchResult struct {
 	LatencyMS  int64             `json:"latency_ms"`
 }
 
-const visionPrompt = `你是中国非物质文化遗产服饰的图像识别助手。请观察用户上传的照片，只提取你能从画面中合理判断的信息：
-民族（如苗族/藏族/朝鲜族）、主要工艺（如刺绣/蜡染/织锦/银饰）、纹样（如花卉纹/几何纹/龙凤纹）、朝代或时代（如清/现代）。
-无法判断的字段返回空字符串，不要猜测；confidence 为 0 到 1 的小数。只输出严格 JSON，不要 markdown：
-{"ethnic":"","craft":"","pattern":"","dynasty":"","keywords":[""],"confidence":0,"description":"一句话描述"}`
+const visionPrompt = `你是中国非物质文化遗产服饰的图像识别助手。visible 最多列出四条可在图中直接观察到的廓形、色彩、纹样形状或装饰位置。民族、工艺、纹样类别和年代是推测，依据不足时留空。图中没有可辨认的传统服饰时，将推测和 keywords 都留空。只输出严格 JSON：
+{"visible":[],"ethnic":"","craft":"","pattern":"","dynasty":"","keywords":[],"description":""}`
 
 func (s *Service) VisualSearch(ctx context.Context, ip, imageDataURL string) (*VisualSearchResult, error) {
 	if s == nil || !s.Available() || s.provider == nil {
@@ -102,25 +103,29 @@ func parseVisualAttributes(raw string) (VisualAttributes, error) {
 
 func (s *Service) rankVisualCandidates(ctx context.Context, attrs VisualAttributes) ([]VisualCandidate, error) {
 	rows, err := s.db.QueryContext(ctx,
-		`SELECT id, name, dynasty, ethnic, craft, material, pattern, province, description, model_id FROM garments`)
+		`SELECT id, name, dynasty, ethnic, craft, material, pattern, province, description, image_url, model_id FROM garments`)
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
 
 	out := make([]VisualCandidate, 0)
+	minimumEvidence := attrs.Ethnic != "" || attrs.Craft != "" || attrs.Pattern != ""
+	if !minimumEvidence && len(attrs.Keywords) == 0 {
+		return out, nil
+	}
 	for rows.Next() {
 		var item VisualCandidate
-		var material, pattern, description string
+		var material, description string
 		var modelID sql.NullInt64
 		if err := rows.Scan(&item.GarmentID, &item.Name, &item.Dynasty, &item.Ethnic, &item.Craft,
-			&material, &pattern, &item.Province, &description, &modelID); err != nil {
+			&material, &item.Pattern, &item.Province, &description, &item.ImageURL, &modelID); err != nil {
 			return nil, err
 		}
 		if modelID.Valid {
 			item.ModelID = &modelID.Int64
 		}
-		score, reasons := visualScore(attrs, item, material, pattern, description)
+		score, reasons := visualScore(attrs, item, material, item.Pattern, description)
 		if score == 0 {
 			continue
 		}

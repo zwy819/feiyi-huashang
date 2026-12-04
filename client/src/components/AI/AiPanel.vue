@@ -137,6 +137,7 @@ import type { AiAction, AiMessage, AiSource } from '@/types/ai'
 const props = defineProps<{ dockTarget?: HTMLElement | null }>();
 const {
   isOpen,
+  prefilledQuestion,
   messages,
   isStreaming,
   status,
@@ -154,6 +155,11 @@ const {
 const route = useRoute()
 const router = useRouter()
 const draft = ref('')
+watch(prefilledQuestion, value => {
+  if (!value) return;
+  draft.value = value;
+  prefilledQuestion.value = "";
+}, { immediate: true });
 const inputRef = ref<HTMLTextAreaElement | null>(null)
 const scrollEl = ref<HTMLElement | null>(null)
 const endRef = ref<HTMLElement | null>(null)

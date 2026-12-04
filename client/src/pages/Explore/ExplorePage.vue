@@ -140,82 +140,79 @@
       </Transition>
     </div>
 
-    <Teleport to="body">
-      <Transition name="overlay">
-        <div
-          v-if="photoOpen"
-          class="fixed inset-0 z-[70] flex items-center justify-center bg-mogao-lapis-900/40 px-4 py-6 backdrop-blur-[2px]"
-          @click.self="closePhoto"
-        >
-          <section class="max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-mogao-leadwhite-50 p-5 shadow-2xl">
-            <div class="flex items-start justify-between gap-3">
-              <div>
-                <p class="text-[10px] tracking-[0.2em] text-mogao-gold-600">PHOTO TO COLLECTION</p>
-                <h2 class="mt-1 font-serif text-2xl font-bold text-mogao-lapis-800">拍照识衣</h2>
-                <p class="mt-1 text-xs text-mogao-ochre-500">上传服饰照片，先识别民族/工艺/纹样，再从馆藏中匹配 Top 5。</p>
-              </div>
-              <button class="rounded-full p-2 text-mogao-ochre-500 hover:bg-mogao-ochre-100" aria-label="关闭拍照识衣" @click="closePhoto">✕</button>
-            </div>
+    <AppSheet
+      :open="photoOpen"
+      title="拍照识衣"
+      :z-index="70"
+      content-class="absolute left-1/2 top-1/2 max-h-[88dvh] w-[calc(100%-2rem)] max-w-4xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl bg-mogao-leadwhite-50 p-4 shadow-2xl sm:p-5"
+      @close="closePhoto"
+      @focus-close="restorePhotoFocus"
+    >
+      <header class="flex items-start justify-between gap-3">
+        <h2 class="font-serif text-2xl font-bold text-mogao-lapis-800">拍照识衣</h2>
+        <button type="button" class="rounded-full p-2 hover:bg-mogao-ochre-100" aria-label="关闭拍照识衣" @click="closePhoto">✕</button>
+      </header>
 
-            <div class="mt-4 grid gap-4 md:grid-cols-[240px_1fr]">
-              <figure class="overflow-hidden rounded-xl border border-mogao-ochre-200 bg-white">
-                <img v-if="photoPreview" :src="photoPreview" alt="待识别服饰照片" class="h-64 w-full object-contain" />
-                <figcaption class="border-t border-mogao-ochre-100 px-3 py-2 text-[11px] text-mogao-ochre-500">
-                  {{ photoLoading ? '正在识别，请稍候…' : '已上传图片' }}
-                </figcaption>
-              </figure>
-
-              <div class="min-h-48 rounded-xl border border-mogao-ochre-200 bg-white p-4">
-                <div v-if="photoLoading" class="flex h-full items-center justify-center text-sm text-mogao-ochre-500">
-                  正在调用视觉模型识别…
-                </div>
-                <div v-else-if="photoError" class="text-sm leading-relaxed text-mogao-cinnabar-700">{{ photoError }}</div>
-                <template v-else-if="visionResult">
-                  <div class="flex flex-wrap gap-1.5">
-                    <span v-for="item in visionAttributes" :key="item.label" class="rounded-full bg-mogao-cinnabar-50 px-2.5 py-1 text-xs text-mogao-cinnabar-700">
-                      {{ item.label }}：{{ item.value }}
-                    </span>
-                    <span class="rounded-full bg-mogao-gold-50 px-2.5 py-1 text-xs text-mogao-gold-700">
-                      置信度 {{ Math.round((visionResult.attributes?.confidence || 0) * 100) }}%
-                    </span>
-                  </div>
-                  <p class="mt-3 text-xs leading-relaxed text-mogao-lapis-600">
-                    {{ visionResult.attributes?.description || '视觉模型未给出描述。' }}
-                  </p>
-                  <p class="mt-2 text-[11px] text-mogao-ochre-500">
-                    识别用时 {{ visionResult.latency_ms }}ms · 候选来自馆藏库，不是直接由模型生成
-                  </p>
-                </template>
-                <p v-else class="text-sm text-mogao-ochre-500">选择图片后开始识别。</p>
-              </div>
-            </div>
-
-            <div v-if="visionResult && visionResult.candidates?.length" class="mt-5">
-              <h3 class="text-sm font-semibold text-mogao-lapis-800">馆藏候选 Top {{ visionResult.candidates.length }}</h3>
-              <div class="mt-3 grid gap-2 sm:grid-cols-2">
-                <button
-                  v-for="item in visionResult.candidates"
-                  :key="item.garment_id"
-                  type="button"
-                  class="rounded-xl border border-mogao-ochre-200 bg-white p-3 text-left transition-colors hover:border-mogao-gold-400 hover:bg-mogao-gold-50/40"
-                  @click="openCandidate(item.garment_id)"
-                >
-                  <div class="flex items-start justify-between gap-2">
-                    <span class="font-serif text-sm font-semibold text-mogao-lapis-800">{{ item.name }}</span>
-                    <span class="text-[11px] text-mogao-gold-700">{{ Math.round(item.score * 10) / 10 }} 分</span>
-                  </div>
-                  <p class="mt-1 text-[11px] text-mogao-ochre-500">{{ item.dynasty }}代 · {{ item.ethnic }} · {{ item.craft }} · {{ item.province }}</p>
-                  <p v-if="item.reason" class="mt-1 line-clamp-2 text-[11px] text-mogao-lapis-500">{{ item.reason }}</p>
-                </button>
-              </div>
-            </div>
-            <p v-else-if="visionResult" class="mt-4 rounded-lg bg-mogao-ochre-50 px-3 py-2 text-xs text-mogao-ochre-600">
-              没有找到足够接近的馆藏，请换一张更清晰的正面照片，或尝试“服饰浏览”里的关键词搜索。
-            </p>
-          </section>
+      <div class="mt-4 grid gap-4 sm:grid-cols-[minmax(0,220px)_1fr]">
+        <img v-if="photoPreview" :src="photoPreview" alt="本地预览的服饰照片" class="h-40 w-full rounded-xl bg-mogao-ochre-100 object-contain sm:h-48" />
+        <div class="min-w-0 space-y-3 rounded-xl border border-mogao-ochre-200 bg-white p-4 text-sm">
+          <p v-if="photoError" role="alert" class="text-mogao-cinnabar-700">{{ photoError }}</p>
+          <p v-if="photoLoading" role="status" class="text-mogao-ochre-700">正在识别图片并匹配馆藏…</p>
+          <template v-else-if="visionResult">
+            <section>
+              <h3 class="font-semibold text-mogao-lapis-800">图中可见特征</h3>
+              <ul v-if="visionResult.attributes.visible?.length" class="mt-1 list-disc pl-5">
+                <li v-for="feature in visionResult.attributes.visible" :key="feature">{{ feature }}</li>
+              </ul>
+              <p v-else class="mt-1">{{ visionResult.attributes.description || "未提取到足够清晰的特征。" }}</p>
+            </section>
+            <section v-if="visionAttributes.length">
+              <h3 class="font-semibold text-mogao-lapis-800">模型推测</h3>
+              <p class="mt-1">{{ visionAttributes.join(" · ") }}</p>
+            </section>
+            <p class="text-xs text-mogao-ochre-700">识别用时 {{ visionResult.latency_ms }} 毫秒</p>
+          </template>
+          <p v-else-if="!photoError" class="text-mogao-lapis-700">确认后将图片发送给百炼识别。</p>
+          <div class="flex flex-wrap gap-2">
+            <button v-if="photoPreview && !photoLoading && !visionResult" type="button" class="btn-mogao-primary text-xs" @click="identifyPhoto">确认识别</button>
+            <button type="button" class="btn-mogao-secondary text-xs" @click="pickPhoto">重拍或换图</button>
+            <button v-if="visionResult && !visionCandidates.length" type="button" class="btn-mogao-secondary text-xs" @click="filterManually">手动筛选</button>
+          </div>
         </div>
-      </Transition>
-    </Teleport>
+      </div>
+
+      <section v-if="visionCandidates.length" class="mt-5">
+        <h3 class="text-sm font-semibold text-mogao-lapis-800">馆藏候选</h3>
+        <div class="mt-3 grid gap-3 sm:grid-cols-3">
+          <article v-for="item in visionCandidates" :key="item.garment_id" class="min-w-0 overflow-hidden rounded-xl border border-mogao-ochre-200 bg-white">
+            <GarmentCover :name="item.name" :image="item.image_url" class="aspect-[4/3]" />
+            <div class="space-y-2 p-3 text-xs">
+              <h4 class="font-serif text-sm font-semibold text-mogao-lapis-800">{{ item.name }}</h4>
+              <p class="text-mogao-ochre-700">{{ item.ethnic }} · {{ item.craft }} · {{ item.province }}</p>
+              <p class="text-mogao-lapis-700">{{ item.reason }}</p>
+              <button type="button" class="btn-mogao-secondary text-xs" @click="openCandidate(item.garment_id, item.name)">查看详情并追问</button>
+              <label class="flex items-center gap-2">
+                <input v-model="compareIds" type="checkbox" :value="item.garment_id" :disabled="compareIds.length === 2 && !compareIds.includes(item.garment_id)" />
+                加入对照
+              </label>
+            </div>
+          </article>
+        </div>
+        <div v-if="compared.length === 2" class="mt-4 overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <caption class="mb-2 text-left font-semibold text-mogao-lapis-800">馆藏档案对照</caption>
+            <thead><tr><th scope="col">属性</th><th v-for="item in compared" :key="item.garment_id" scope="col">{{ item.name }}</th></tr></thead>
+            <tbody>
+              <tr v-for="[key, label] in comparisonFields" :key="key" class="border-t border-mogao-ochre-200">
+                <th scope="row" class="py-2 pr-1 font-medium">{{ label }}</th>
+                <td v-for="item in compared" :key="item.garment_id" class="p-2">{{ item[key] || "未记录" }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <p v-else-if="visionResult" class="mt-4 rounded-lg bg-mogao-ochre-50 px-3 py-2 text-sm">没有找到足够接近的馆藏。可以换一张清晰照片，或按民族与工艺筛选。</p>
+    </AppSheet>
 
     <Teleport to="body">
       <Transition name="overlay">
@@ -302,10 +299,12 @@ import { garmentAPI } from '@/services/api'
 import { aiAPI } from '@/services/ai'
 import { tourAPI, visitTourStop, type TourPlan } from "@/services/tour";
 import { useDebounce } from '@/composables'
+import { useAiChat } from "@/composables/useAiChat";
 import Card from '@/components/Common/Card.vue'
 import Skeleton from '@/components/Common/Skeleton.vue'
 import EmptyState from '@/components/Common/EmptyState.vue'
 import GarmentCover from "@/components/Common/GarmentCover.vue";
+import AppSheet from "@/components/Common/AppSheet.vue";
 import type { GarmentListItem } from '@/types/garment'
 import type { ApiResponse, PaginatedData } from '@/types/api'
 import type { AiVisionResult } from '@/types/ai'
@@ -332,12 +331,20 @@ const debouncedSearch: Ref<string> = useDebounce(search, 400)
 const totalPages: ComputedRef<number> = computed(() => Math.ceil(total.value / 12))
 
 const router = useRouter()
+const ai = useAiChat();
 const photoInput = ref<HTMLInputElement | null>(null)
 const photoOpen = ref(false)
 const photoLoading = ref(false)
 const photoError = ref('')
 const photoPreview = ref('')
 const visionResult = ref<AiVisionResult | null>(null)
+const compareIds = ref<number[]>([]);
+const visionCandidates = computed(() => visionResult.value?.candidates?.slice(0, 3) ?? []);
+const compared = computed(() => visionCandidates.value.filter(item => compareIds.value.includes(item.garment_id)));
+const comparisonFields = [["ethnic", "民族"], ["craft", "工艺"], ["pattern", "纹样"], ["dynasty", "朝代"], ["province", "地域"]] as const;
+let photoRequest: AbortController | null = null;
+let photoSelection = 0;
+let photoTrigger: HTMLElement | null = null;
 const routeOpen = ref(false)
 const routeLoading = ref(false)
 const routeError = ref('')
@@ -352,10 +359,11 @@ const visionAttributes = computed(() => {
     { label: '工艺', value: attrs.craft },
     { label: '纹样', value: attrs.pattern },
     { label: '朝代', value: attrs.dynasty },
-  ].filter((item) => item.value)
+  ].filter(item => item.value).map(item => `${item.label}：${item.value}`);
 })
 
 function pickPhoto(): void {
+  if (!photoOpen.value) photoTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   photoInput.value?.click()
 }
 
@@ -373,38 +381,78 @@ async function onPhotoChange(event: Event): Promise<void> {
   const file = input.files?.[0]
   input.value = ''
   if (!file) return
-  if (!file.type.startsWith('image/')) {
-    photoOpen.value = true
+  photoRequest?.abort();
+  photoRequest = null;
+  const selection = ++photoSelection;
+  photoOpen.value = true;
+  photoLoading.value = false;
+  photoPreview.value = "";
+  photoError.value = "";
+  visionResult.value = null;
+  compareIds.value = [];
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
     photoError.value = '请选择图片文件（JPG/PNG/WebP）。'
     return
   }
   if (file.size > 8 * 1024 * 1024) {
-    photoOpen.value = true
     photoError.value = '图片不能超过 8MB，请压缩后再试。'
     return
   }
 
-  photoOpen.value = true
-  photoLoading.value = true
-  photoError.value = ''
-  visionResult.value = null
   try {
-    photoPreview.value = await readAsDataURL(file)
-    visionResult.value = await aiAPI.visionSearch(photoPreview.value)
+    const preview = await readAsDataURL(file);
+    if (selection === photoSelection) photoPreview.value = preview;
+  } catch {
+    if (selection === photoSelection) photoError.value = "无法读取图片，请换图重试。";
+  }
+}
+
+async function identifyPhoto(): Promise<void> {
+  if (!photoPreview.value || photoRequest) return;
+  const request = new AbortController();
+  photoRequest = request;
+  photoLoading.value = true;
+  photoError.value = "";
+  try {
+    const result = await aiAPI.visionSearch(photoPreview.value, request.signal);
+    if (photoRequest === request) visionResult.value = result;
   } catch (error) {
-    photoError.value = error instanceof Error ? error.message : '图片识别失败，请换一张清晰照片。'
+    if (photoRequest === request) photoError.value = error instanceof Error ? error.message : "图片识别失败，请重试。";
   } finally {
-    photoLoading.value = false
+    if (photoRequest === request) {
+      photoRequest = null;
+      photoLoading.value = false;
+    }
   }
 }
 
 function closePhoto(): void {
-  photoOpen.value = false
+  photoSelection++;
+  photoRequest?.abort();
+  photoRequest = null;
+  photoOpen.value = false;
+  photoLoading.value = false;
+  photoPreview.value = "";
+  visionResult.value = null;
 }
 
-function openCandidate(garmentID: number): void {
-  closePhoto()
-  void router.push(`/detail/${garmentID}`)
+function restorePhotoFocus(event: Event): void {
+  event.preventDefault();
+  photoTrigger?.focus({ preventScroll: true });
+}
+
+function filterManually(): void {
+  photoTrigger = document.querySelector<HTMLElement>('[aria-label="搜索服饰名称"]');
+  closePhoto();
+}
+
+async function openCandidate(garmentID: number, name: string): Promise<void> {
+  const observed = visionResult.value?.attributes.visible?.slice(0, 4).join("、")
+    || visionResult.value?.attributes.description || "";
+  closePhoto();
+  await router.push(`/detail/${garmentID}`);
+  ai.prefilledQuestion.value = `${observed ? `照片中可见${observed}。` : ""}图中服饰为什么像「${name}」？馆藏资料证实了哪些工艺，3D 模型上应重点看哪处纹样？`.slice(0, 500);
+  ai.open();
 }
 
 function openRoute(): void {
