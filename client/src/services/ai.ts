@@ -69,20 +69,26 @@ export const aiAPI = {
     const decoder = new TextDecoder('utf-8')
     let buffer = ''
 
-    while (true) {
-      const { done, value } = await reader.read()
-      if (done) break
-      buffer += decoder.decode(value, { stream: true }).replace(/\r\n/g, '\n')
-      let separator = buffer.indexOf('\n\n')
-      while (separator >= 0) {
-        const block = buffer.slice(0, separator)
-        buffer = buffer.slice(separator + 2)
-        dispatchEventBlock(block, handlers)
-        separator = buffer.indexOf('\n\n')
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        let separator = /\r?\n\r?\n/.exec(buffer);
+        while (separator) {
+          const block = buffer.slice(0, separator.index);
+          buffer = buffer.slice(separator.index + separator[0].length);
+          if (dispatchEventBlock(block, handlers)) return;
+          separator = /\r?\n\r?\n/.exec(buffer);
+        }
       }
+      buffer += decoder.decode();
+      if (buffer.trim() && dispatchEventBlock(buffer, handlers)) return;
+      throw new AiStreamInterruptedError();
+    } finally {
+      void reader.cancel().catch(() => {});
+      reader.releaseLock();
     }
-    buffer += decoder.decode()
-    if (buffer.trim()) dispatchEventBlock(buffer, handlers)
   },
 
   async feedback(messageID: string, rating: 1 | -1, reason = ''): Promise<void> {
@@ -106,20 +112,26 @@ export const aiAPI = {
   },
 }
 
-function dispatchEventBlock(block: string, handlers: AiStreamHandlers): void {
+export class AiStreamInterruptedError extends Error {
+  constructor() {
+    super("AI 导览连接中断，请重试");
+  }
+}
+
+function dispatchEventBlock(block: string, handlers: AiStreamHandlers): boolean {
   let event = 'message'
   const dataLines: string[] = []
-  for (const line of block.split('\n')) {
+  for (const line of block.split(/\r?\n/)) {
     if (line.startsWith('event:')) event = line.slice(6).trim()
     else if (line.startsWith('data:')) dataLines.push(line.slice(5).trimStart())
   }
-  if (dataLines.length === 0) return
+  if (dataLines.length === 0) return false;
   const raw = dataLines.join('\n')
   let data: unknown
   try {
     data = JSON.parse(raw)
   } catch {
-    return
+    return false;
   }
 
   switch (event) {
@@ -140,9 +152,10 @@ function dispatchEventBlock(block: string, handlers: AiStreamHandlers): void {
       break
     case 'done':
       handlers.onDone?.(data as AiDoneEvent)
-      break
+      return true;
     case 'error':
       handlers.onError?.(data as AiErrorEvent)
-      break
+      return true;
   }
+  return false;
 }

@@ -11,18 +11,18 @@
       <div class="flex items-center gap-2 mb-2">
         <span class="w-6 h-6 rounded-full bg-mogao-cinnabar text-white text-[11px] flex items-center justify-center font-serif">织</span>
         <span class="text-xs font-semibold text-mogao-lapis-700">织语</span>
-        <span v-if="message.streaming" class="text-[11px] text-mogao-gold-600 animate-pulse">正在讲解…</span>
-        <span v-else-if="message.stopped" class="text-[11px] text-mogao-ochre-500">已停止</span>
+        <span v-if="message.phase" class="text-[11px] text-mogao-ochre-600">
+          {{ phaseLabels[message.phase] }}
+        </span>
       </div>
 
       <div class="rounded-2xl rounded-tl-sm border border-mogao-ochre-200 bg-white px-4 py-3 shadow-sm">
-        <div v-if="!message.content && message.streaming" class="flex items-center gap-2 py-1 text-xs text-mogao-ochre-500">
+        <div v-if="!message.content && pending" aria-hidden="true" class="flex items-center gap-2 py-1">
           <span class="flex gap-1">
             <i class="w-1.5 h-1.5 rounded-full bg-mogao-gold-500 animate-bounce [animation-delay:-0.2s]" />
             <i class="w-1.5 h-1.5 rounded-full bg-mogao-gold-500 animate-bounce [animation-delay:-0.1s]" />
             <i class="w-1.5 h-1.5 rounded-full bg-mogao-gold-500 animate-bounce" />
           </span>
-          正在查馆藏、翻资料…
         </div>
 
         <div
@@ -31,13 +31,18 @@
           @click="onContentClick"
           v-html="rendered"
         />
-        <span v-if="message.streaming && message.content" class="inline-block w-1.5 h-4 ml-1 align-text-bottom bg-mogao-cinnabar animate-pulse" />
+        <span v-if="pending && message.content" aria-hidden="true" class="inline-block w-1.5 h-4 ml-1 align-text-bottom bg-mogao-cinnabar animate-pulse" />
 
         <ToolTrace :tools="message.tools" />
 
-        <div v-if="message.error" class="mt-3 rounded-md border border-mogao-cinnabar-200 bg-mogao-cinnabar-50 px-3 py-2 text-xs text-mogao-cinnabar-700">
+        <div v-if="message.error || message.phase === 'stopped'" class="mt-3 rounded-md border border-mogao-cinnabar-200 bg-mogao-cinnabar-50 px-3 py-2 text-xs text-mogao-cinnabar-700">
           {{ message.error }}
-          <button class="ml-2 underline font-medium" @click="$emit('retry')">重试</button>
+          <button
+            v-if="message.retryable || message.phase === 'stopped'"
+            class="underline font-medium"
+            :class="{ 'ml-2': message.error }"
+            @click="$emit('retry', message.id)"
+          >重试</button>
         </div>
 
         <div v-if="message.action" class="mt-3">
@@ -86,25 +91,39 @@
 import { computed } from 'vue'
 import ToolTrace from './ToolTrace.vue'
 import { renderAiMarkdown } from '@/utils/markdown'
-import type { AiMessage } from '@/types/ai'
+import type { AiChatPhase, AiMessage } from "@/types/ai";
 
 const props = defineProps<{ message: AiMessage }>()
 
 const emit = defineEmits<{
-  (e: 'cite', id: string): void
+  (e: 'cite', messageId: string, sourceId: string): void
   (e: 'sources', message: AiMessage): void
-  (e: 'retry'): void
+  (e: 'retry', messageId: string): void
   (e: 'feedback', message: AiMessage, rating: 1 | -1): void
   (e: 'action', action: NonNullable<AiMessage['action']>): void
 }>()
 
 const rendered = computed(() => renderAiMarkdown(props.message.content))
+const phaseLabels: Record<AiChatPhase, string> = {
+  connecting: "正在连接",
+  connected: "已连接",
+  retrieving: "正在检索",
+  "tool-complete": "已查阅馆藏和资料",
+  generating: "正在生成",
+  completed: "已完成",
+  failed: "请求失败",
+  interrupted: "连接中断",
+  stopped: "已停止",
+};
+const pending = computed(() =>
+  ["connecting", "connected", "retrieving", "tool-complete", "generating"].some(phase => phase === props.message.phase),
+);
 
 function onContentClick(event: MouseEvent): void {
   const target = event.target as HTMLElement | null
   const cite = target?.closest<HTMLElement>('[data-cite]')
   if (cite?.dataset.cite) {
-    emit('cite', cite.dataset.cite)
+    emit("cite", props.message.id, cite.dataset.cite);
   }
 }
 </script>

@@ -80,15 +80,11 @@
               :message="message"
               @cite="openCitation"
               @sources="openSources"
-              @retry="retryLast"
+              @retry="retry"
               @feedback="feedback"
               @action="handleAction"
             />
             <div ref="endRef" />
-          </div>
-
-          <div v-if="error && !isStreaming" class="mx-4 mb-2 rounded-lg border border-mogao-cinnabar-200 bg-mogao-cinnabar-50 px-3 py-2 text-xs text-mogao-cinnabar-700">
-            {{ error }}
           </div>
 
           <footer class="border-t border-mogao-ochre-200 bg-white/80 px-4 pt-3 pb-4">
@@ -148,14 +144,13 @@ const {
   messages,
   isStreaming,
   status,
-  error,
   context,
   suggestions,
   close,
   ask,
   stop,
   clear,
-  retryLast,
+  retry,
   feedback,
   focusAction,
 } = useAiChat()
@@ -235,12 +230,12 @@ function openSources(message: AiMessage): void {
   drawerOpen.value = true
 }
 
-function openCitation(id: string): void {
-  const message = [...messages.value].reverse().find((item) => item.sources.some((source) => source.id === id))
-  if (!message) return
-  drawerSources.value = message.sources
-  drawerHighlight.value = id
-  drawerOpen.value = true
+function openCitation(messageId: string, sourceId: string): void {
+  const message = messages.value.find(item => item.id === messageId);
+  if (!message?.sources.some(source => source.id === sourceId)) return;
+  drawerSources.value = message.sources;
+  drawerHighlight.value = sourceId;
+  drawerOpen.value = true;
 }
 
 function handleAction(action: AiAction): void {

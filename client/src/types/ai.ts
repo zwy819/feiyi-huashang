@@ -94,6 +94,17 @@ export interface AiChatRequest {
 
 export type AiMessageRole = 'user' | 'assistant'
 
+export type AiChatPhase =
+  | "connecting"
+  | "connected"
+  | "retrieving"
+  | "tool-complete"
+  | "generating"
+  | "completed"
+  | "failed"
+  | "interrupted"
+  | "stopped";
+
 export interface AiMessage {
   id: string
   serverMessageId?: string
@@ -102,9 +113,9 @@ export interface AiMessage {
   sources: AiSource[]
   tools: AiToolEvent[]
   action?: AiAction
-  streaming?: boolean
-  stopped?: boolean
+  phase?: AiChatPhase
   error?: string
+  retryable?: boolean
   feedback?: 1 | -1
   usage?: AiUsage
 }
