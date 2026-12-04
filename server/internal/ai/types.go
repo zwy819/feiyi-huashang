@@ -71,6 +71,7 @@ type Status struct {
 	Model          string `json:"model"`
 	EmbeddingModel string `json:"embedding_model,omitempty"`
 	Chunks         int    `json:"chunks"`
+	RetrievalMode  string `json:"retrieval_mode"`
 	Message        string `json:"message"`
 }
 

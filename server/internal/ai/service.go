@@ -58,7 +58,7 @@ func NewService(cfg *config.Config, db *sql.DB, garmentStore *model.GarmentStore
 		provider = NewOpenAIProvider(cfg.AIBaseURL, cfg.AIAPIKey, cfg.AIChatModel, cfg.AIEmbeddingModel, cfg.AIRequestTimeout)
 	}
 	var embedder Embedder
-	if provider != nil {
+	if provider != nil && cfg.AIRetrievalMode != "off" && cfg.AIRetrievalMode != "bm25" {
 		embedder = provider
 	}
 
@@ -123,6 +123,7 @@ func (s *Service) Status(ctx context.Context) Status {
 		Model:          s.cfg.AIChatModel,
 		EmbeddingModel: s.cfg.AIEmbeddingModel,
 		Chunks:         chunks,
+		RetrievalMode:  s.retrievalMode(),
 	}
 	switch {
 	case !s.cfg.AIEnabled:
@@ -135,6 +136,17 @@ func (s *Service) Status(ctx context.Context) Status {
 		status.Message = "已连接 " + s.cfg.AIChatModel
 	}
 	return status
+}
+
+func (s *Service) retrievalMode() string {
+	switch s.cfg.AIRetrievalMode {
+	case "off":
+		return "off"
+	case "bm25":
+		return "bm25"
+	default:
+		return "hybrid"
+	}
 }
 
 func (s *Service) Chat(ctx context.Context, req ChatRequest, clientKey string, emit EmitFunc) error {
@@ -399,7 +411,7 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 	if !filters.Empty() {
 		query += " " + filters.Summary()
 	}
-	if statsIntent == "" {
+	if statsIntent == "" && s.retrievalMode() != "off" {
 		for _, chunk := range s.retriever.Search(ctx, query, 10) {
 			meta := chunkMeta(chunk)
 			// A named/context garment should not get another garment's 3D
@@ -441,7 +453,7 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 		return err
 	}
 
-	if len(evidence) == 0 {
+	if len(evidence) == 0 && s.retrievalMode() != "off" {
 		answer := "馆藏资料中未找到直接依据。你可以换一个更具体的问法，例如指定服饰名称、民族、省份或工艺，我再从馆藏档案里帮你查。"
 		if err := streamText(emit, answer); err != nil {
 			return err

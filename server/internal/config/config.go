@@ -31,6 +31,7 @@ type Config struct {
 	AIASRModel         string
 	AIEmbeddingModel   string
 	AIEmbeddingDim     int
+	AIRetrievalMode    string
 	AIDailyTokenBudget int64
 	AIRateLimitPerMin  int
 	AIMaxHistoryTurns  int
@@ -68,6 +69,7 @@ func Load() *Config {
 		AIASRModel:         getEnv("AI_ASR_MODEL", "qwen3-asr-flash"),
 		AIEmbeddingModel:   getEnv("AI_EMBEDDING_MODEL", "text-embedding-v3"),
 		AIEmbeddingDim:     getEnvInt("AI_EMBEDDING_DIM", 1024),
+		AIRetrievalMode:    getEnv("AI_RETRIEVAL_MODE", "hybrid"),
 		AIDailyTokenBudget: getEnvInt64("AI_DAILY_TOKEN_BUDGET", 2000000),
 		AIRateLimitPerMin:  getEnvInt("AI_RATE_LIMIT_PER_MIN", 10),
 		AIMaxHistoryTurns:  getEnvInt("AI_MAX_HISTORY_TURNS", 8),
