@@ -3,6 +3,7 @@ package tour
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"fmt"
 	"regexp"
 	"sort"
@@ -29,6 +30,29 @@ type Plan struct {
 	TotalMinutes int    `json:"total_minutes"`
 	Stops        []Stop `json:"stops"`
 }
+
+type Visit struct {
+	GarmentID    int64 `json:"garment_id"`
+	AnnotationID int64 `json:"annotation_id"`
+}
+
+type ActiveRoute struct {
+	Stops            []Visit `json:"stops"`
+	Completed        int     `json:"completed"`
+	RemainingMinutes int     `json:"remaining_minutes"`
+}
+
+const (
+	maxStops       = 5
+	minStopMinutes = 4
+)
+
+var (
+	ErrTime          = errors.New("剩余时间不足以安排下一站（每站至少 4 分钟）")
+	ErrNoMatch       = errors.New("没有符合偏好的可用馆藏热点，请调整工艺偏好或时间")
+	ErrRouteChanged  = errors.New("当前路线信息已变化，请从当前路线重新发起调整")
+	ErrInvalidBudget = errors.New("请提供 4 至 120 分钟的参观时间")
+)
 
 type Service struct {
 	db *sql.DB
@@ -62,9 +86,57 @@ func (s *Service) Plan(ctx context.Context, query string) (Plan, error) {
 			interests = append(interests, word)
 		}
 	}
+	return s.plan(ctx, minutes, interests, nil, nil, maxStops, false, strings.Contains(query, "代表性"))
+}
 
+// PlanVisit uses explicit preferences and only returns stations the visitor can still take.
+func (s *Service) PlanVisit(ctx context.Context, minutes int, interests, exclusions []string, active *ActiveRoute) (Plan, error) {
+	if minutes < 0 || minutes > 120 {
+		return Plan{}, ErrInvalidBudget
+	}
+	excludeGarments := make(map[int64]bool)
+	limit := maxStops
+	if active != nil {
+		if len(active.Stops) == 0 || len(active.Stops) > maxStops ||
+			active.Completed < 0 || active.Completed >= len(active.Stops) ||
+			active.RemainingMinutes < 0 || active.RemainingMinutes > 120 {
+			return Plan{}, ErrRouteChanged
+		}
+		for i, stop := range active.Stops {
+			var present int
+			err := s.db.QueryRowContext(ctx, `SELECT 1 FROM annotations a
+				JOIN garments g ON g.id = a.garment_id
+				WHERE a.id = ? AND g.id = ?`, stop.AnnotationID, stop.GarmentID).Scan(&present)
+			if errors.Is(err, sql.ErrNoRows) {
+				return Plan{}, ErrRouteChanged
+			}
+			if err != nil {
+				return Plan{}, err
+			}
+			if i < active.Completed {
+				excludeGarments[stop.GarmentID] = true
+			}
+		}
+		limit -= active.Completed
+		if minutes == 0 || minutes > active.RemainingMinutes {
+			minutes = active.RemainingMinutes
+		}
+	} else if minutes == 0 {
+		minutes = 40
+	}
+	if minutes < minStopMinutes {
+		return Plan{}, ErrTime
+	}
+	return s.plan(ctx, minutes, interests, exclusions, excludeGarments, limit, true, len(interests) == 0)
+}
+
+func (s *Service) plan(ctx context.Context, minutes int, interests, exclusions []string, excludeGarments map[int64]bool, limit int, strict, representative bool) (Plan, error) {
 	rows, err := s.db.QueryContext(ctx,
-		`SELECT id, name, ethnic, craft, province, description, model_id FROM garments ORDER BY id`)
+		`SELECT g.id, g.name, g.ethnic, g.craft, g.province, g.description, g.model_id, a.id, a.title
+		FROM garments g JOIN annotations a ON a.id = (
+			SELECT id FROM annotations WHERE garment_id = g.id ORDER BY sort_order, id LIMIT 1
+		)
+		ORDER BY g.id`)
 	if err != nil {
 		return Plan{}, err
 	}
@@ -78,23 +150,39 @@ func (s *Service) Plan(ctx context.Context, query string) (Plan, error) {
 		province    string
 		description string
 		modelID     sql.NullInt64
+		annotation  int64
+		title       string
+		match       string
 		score       int
 	}
 	var candidates []candidate
 	for rows.Next() {
 		var c candidate
-		if err := rows.Scan(&c.id, &c.name, &c.ethnic, &c.craft, &c.province, &c.description, &c.modelID); err != nil {
+		if err := rows.Scan(&c.id, &c.name, &c.ethnic, &c.craft, &c.province, &c.description, &c.modelID, &c.annotation, &c.title); err != nil {
 			return Plan{}, err
 		}
+		if excludeGarments[c.id] {
+			continue
+		}
+		searchText := strings.Join([]string{c.name, c.ethnic, c.craft, c.province, c.description}, " ")
+		if containsInterest(searchText, exclusions) {
+			continue
+		}
 		for _, interest := range interests {
-			if strings.Contains(c.name+c.craft+c.description, interest) {
+			if strings.Contains(searchText, interest) {
 				c.score += 5
+				if c.match == "" {
+					c.match = interest
+				}
 			}
+		}
+		if strict && len(interests) > 0 && c.match == "" {
+			continue
 		}
 		if c.modelID.Valid {
 			c.score += 1
 		}
-		if c.score == 0 && strings.Contains(query, "代表性") {
+		if c.score == 0 && representative {
 			c.score = 1
 		}
 		candidates = append(candidates, c)
@@ -109,10 +197,11 @@ func (s *Service) Plan(ctx context.Context, query string) (Plan, error) {
 		return candidates[i].score > candidates[j].score
 	})
 
-	selected := make([]candidate, 0, 5)
+	limit = min(limit, minutes/minStopMinutes)
+	selected := make([]candidate, 0, limit)
 	usedEthnic := make(map[string]bool)
 	for _, c := range candidates {
-		if len(selected) >= 5 {
+		if len(selected) >= limit {
 			break
 		}
 		if c.score > 0 && !usedEthnic[c.ethnic] {
@@ -121,7 +210,7 @@ func (s *Service) Plan(ctx context.Context, query string) (Plan, error) {
 		}
 	}
 	for _, c := range candidates {
-		if len(selected) >= 5 {
+		if len(selected) >= limit {
 			break
 		}
 		already := false
@@ -136,26 +225,12 @@ func (s *Service) Plan(ctx context.Context, query string) (Plan, error) {
 		}
 	}
 
-	perStop := minutes / 5
-	if perStop < 4 {
-		perStop = 4
-	}
+	perStop := max(minutes/maxStops, minStopMinutes)
 	stops := make([]Stop, 0, len(selected))
 	for _, c := range selected {
-		var annotationID int64
-		var annotationTitle string
-		err := s.db.QueryRowContext(ctx,
-			`SELECT id, title FROM annotations WHERE garment_id = ? ORDER BY sort_order ASC, id ASC LIMIT 1`,
-			c.id).Scan(&annotationID, &annotationTitle)
-		if err != nil {
-			continue
-		}
 		reason := "馆藏代表服饰"
-		for _, interest := range interests {
-			if strings.Contains(c.name+c.craft+c.description, interest) {
-				reason = "匹配「" + interest + "」"
-				break
-			}
+		if c.match != "" {
+			reason = "匹配「" + c.match + "」"
 		}
 		if c.modelID.Valid {
 			reason += " · 可 3D 观看"
@@ -167,14 +242,14 @@ func (s *Service) Plan(ctx context.Context, query string) (Plan, error) {
 			Ethnic:          c.ethnic,
 			Craft:           c.craft,
 			Province:        c.province,
-			AnnotationID:    annotationID,
-			AnnotationTitle: annotationTitle,
+			AnnotationID:    c.annotation,
+			AnnotationTitle: c.title,
 			DurationMin:     perStop,
 			Reason:          reason,
 		})
 	}
 	if len(stops) == 0 {
-		return Plan{}, fmt.Errorf("no garment annotations available")
+		return Plan{}, ErrNoMatch
 	}
 
 	title := fmt.Sprintf("%d 分钟 · 非遗服饰参观路线", minutes)
@@ -187,4 +262,13 @@ func (s *Service) Plan(ctx context.Context, query string) (Plan, error) {
 		TotalMinutes: perStop * len(stops),
 		Stops:        stops,
 	}, nil
+}
+
+func containsInterest(text string, interests []string) bool {
+	for _, interest := range interests {
+		if strings.Contains(text, interest) {
+			return true
+		}
+	}
+	return false
 }
