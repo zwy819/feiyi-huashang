@@ -92,7 +92,7 @@ func buildMessages(system, user string, history []ChatTurn) []Message {
 
 var (
 	citationPattern   = regexp.MustCompile(`\[S(\d+)\]`)
-	fullWidthCitation = regexp.MustCompile(`【S(\d+)】`)
+	citationSpacing   = regexp.MustCompile(`\[[ \t]*S([0-9]+)[ \t]*\]|【[ \t]*S([0-9]+)[ \t]*】`)
 	highlightPattern  = regexp.MustCompile(`\[\[HIGHLIGHT:[^\]]*\]\]`)
 )
 
@@ -100,7 +100,7 @@ var (
 // set of sources actually used. The frontend receives this final text in the
 // done event, so streamed text can never leave a fabricated citation visible.
 func sanitizeCitations(text string, sources []Source) (string, []string) {
-	text = fullWidthCitation.ReplaceAllString(text, "[S$1]")
+	text = citationSpacing.ReplaceAllString(text, "[S${1}${2}]")
 	allowed := make(map[string]bool, len(sources))
 	for _, source := range sources {
 		allowed[source.ID] = true
