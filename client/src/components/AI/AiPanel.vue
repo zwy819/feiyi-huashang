@@ -32,6 +32,7 @@
                     <span class="w-1.5 h-1.5 rounded-full" :class="statusDotClass" />
                     {{ statusText }}
                   </span>
+                  <span v-if="status?.agent_enabled && !status.mock_mode">Agent 已启用</span>
                   <span class="rounded-full bg-white/10 px-2.5 py-1">{{ contextLabel }}</span>
                 </div>
               </div>
@@ -78,11 +79,13 @@
               v-for="message in messages"
               :key="message.id"
               :message="message"
+              :tour-notice="tourNotices[message.id]"
               @cite="openCitation"
               @sources="openSources"
               @retry="retry"
               @feedback="feedback"
               @action="handleAction"
+              @apply-tour="applyTour"
             />
             <div ref="endRef" />
           </div>
@@ -137,6 +140,7 @@ import { useRoute, useRouter } from 'vue-router'
 import MessageBubble from './MessageBubble.vue'
 import SourceDrawer from './SourceDrawer.vue'
 import { useAiChat } from '@/composables/useAiChat'
+import { readTourProgress, tourProgressKey, visitTourStop } from "@/services/tour";
 import type { AiAction, AiMessage, AiSource } from '@/types/ai'
 
 const {
@@ -168,6 +172,7 @@ const follow = ref(true)
 const drawerOpen = ref(false)
 const drawerSources = ref<AiSource[]>([])
 const drawerHighlight = ref('')
+const tourNotices = ref<Record<string, string>>({});
 
 const statusText = computed(() => {
   if (!status.value) return '连接中…'
@@ -255,6 +260,33 @@ function handleAction(action: AiAction): void {
   }
   void router.push(`/detail/${action.garment_id}`)
   close()
+}
+
+function applyTour(message: AiMessage): void {
+  const preview = message.tourPreview;
+  if (!preview?.plan?.stops.length) return;
+  const progress = readTourProgress();
+  if ((progress ? tourProgressKey(progress) : undefined) !== message.tourProgressKey) {
+    tourNotices.value[message.id] = "当前路线已变化，请发起新的规划。";
+    return;
+  }
+  let plan = preview.plan;
+  let index = 0;
+  if (preview.mode === "adjust" && progress) {
+    index = progress.index;
+    const completed = progress.plan.stops.slice(0, index);
+    const spent = completed.reduce((sum, stop) => sum + stop.duration_min, 0);
+    plan = {
+      ...plan,
+      minutes: spent + plan.minutes,
+      total_minutes: spent + plan.total_minutes,
+      stops: [...completed, ...plan.stops.map((stop, i) => ({ ...stop, order: index + i + 1 }))],
+    };
+  }
+  const destination = visitTourStop(plan, index);
+  tourNotices.value[message.id] = preview.mode === "adjust" ? "已应用调整" : "已开始参观";
+  close();
+  void router.push(destination);
 }
 
 function onKeydown(event: KeyboardEvent): void {

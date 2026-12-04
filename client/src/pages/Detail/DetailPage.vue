@@ -563,12 +563,13 @@ function nextRouteStop(): void {
   }
   const stop = plan.stops[nextIndex]
   routeIndex.value = nextIndex
-  sessionStorage.setItem('feiyi-route', JSON.stringify({ plan, index: nextIndex }))
+  const revision = typeof route.query.tour_revision === "string" ? route.query.tour_revision : undefined;
+  sessionStorage.setItem("feiyi-route", JSON.stringify({ plan, index: nextIndex, revision }));
   stopSpeech()
   if (stop.garment_id !== garment.value?.id) {
     void router.push({
       path: `/detail/${stop.garment_id}`,
-      query: { annotation: String(stop.annotation_id), route: '1' },
+      query: { annotation: String(stop.annotation_id), route: "1", tour_revision: revision },
     })
     return
   }
@@ -633,6 +634,10 @@ watch(
     if (Number.isFinite(id) && id > 0) focusAnnotationID(id)
   },
 )
+
+watch(() => route.query.tour_revision, () => {
+  if (garment.value?.id === Number(route.params.id)) restoreRoute();
+});
 
 const attributes: ComputedRef<[string, string][]> = computed(() => {
   if (!garment.value) return []

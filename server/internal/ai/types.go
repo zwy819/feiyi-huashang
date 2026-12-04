@@ -1,5 +1,7 @@
 package ai
 
+import "nonlegacy-garment-3d/server/internal/tour"
+
 // Source is a citation exposed to the frontend. IDs are assigned by the
 // server (S1, S2, ...) and are the only citation handles the model may use.
 type Source struct {
@@ -34,10 +36,11 @@ type CameraState struct {
 // ChatContext is the page context supplied by the client. IDs are optional and
 // always re-checked against the database before they are used.
 type ChatContext struct {
-	Page         string       `json:"page,omitempty"`
-	GarmentID    int64        `json:"garment_id,omitempty"`
-	AnnotationID int64        `json:"annotation_id,omitempty"`
-	Camera       *CameraState `json:"camera,omitempty"`
+	Page         string            `json:"page,omitempty"`
+	GarmentID    int64             `json:"garment_id,omitempty"`
+	AnnotationID int64             `json:"annotation_id,omitempty"`
+	Camera       *CameraState      `json:"camera,omitempty"`
+	Tour         *tour.ActiveRoute `json:"tour,omitempty"`
 }
 
 type ChatTurn struct {

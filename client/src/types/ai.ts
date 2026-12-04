@@ -1,3 +1,5 @@
+import type { TourContext, TourPreview } from "@/services/tour";
+
 export interface AiSource {
   id: string
   type: string
@@ -33,6 +35,7 @@ export interface AiStatus {
   enabled: boolean
   configured: boolean
   mock_mode: boolean
+  agent_enabled?: boolean;
   model: string
   embedding_model?: string
   chunks: number
@@ -79,6 +82,7 @@ export interface AiChatContext {
   garment_id?: number
   annotation_id?: number
   camera?: AiCameraState
+  tour?: TourContext;
 }
 
 export interface AiChatTurn {
@@ -113,6 +117,8 @@ export interface AiMessage {
   sources: AiSource[]
   tools: AiToolEvent[]
   action?: AiAction
+  tourPreview?: TourPreview;
+  tourProgressKey?: string;
   phase?: AiChatPhase
   error?: string
   retryable?: boolean

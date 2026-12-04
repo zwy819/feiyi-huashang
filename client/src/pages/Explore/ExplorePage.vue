@@ -294,7 +294,7 @@ import { computed, ref, watch, onMounted, type Ref, type ComputedRef } from 'vue
 import { useRouter } from 'vue-router'
 import { garmentAPI } from '@/services/api'
 import { aiAPI } from '@/services/ai'
-import { tourAPI, type TourPlan } from '@/services/tour'
+import { tourAPI, visitTourStop, type TourPlan } from "@/services/tour";
 import { useDebounce } from '@/composables'
 import Card from '@/components/Common/Card.vue'
 import Skeleton from '@/components/Common/Skeleton.vue'
@@ -421,13 +421,8 @@ async function generateRoute(): Promise<void> {
 function startRoute(): void {
   const plan = routePlan.value
   if (!plan || !plan.stops.length) return
-  const first = plan.stops[0]
-  sessionStorage.setItem('feiyi-route', JSON.stringify({ plan, index: 0 }))
   routeOpen.value = false
-  void router.push({
-    path: `/detail/${first.garment_id}`,
-    query: { annotation: String(first.annotation_id), route: '1' },
-  })
+  void router.push(visitTourStop(plan));
 }
 
 function clearFilters(): void {

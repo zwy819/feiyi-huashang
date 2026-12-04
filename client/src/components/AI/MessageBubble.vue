@@ -56,6 +56,13 @@
           </button>
         </div>
 
+        <TourPreviewCard
+          v-if="message.tourPreview"
+          :preview="message.tourPreview"
+          :notice="tourNotice"
+          @apply="$emit('apply-tour', message)"
+        />
+
         <div class="mt-3 flex flex-wrap items-center gap-2 border-t border-mogao-ochre-100 pt-2.5">
           <button
             v-if="message.sources.length"
@@ -90,10 +97,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import ToolTrace from './ToolTrace.vue'
+import TourPreviewCard from "./TourPreviewCard.vue";
 import { renderAiMarkdown } from '@/utils/markdown'
 import type { AiChatPhase, AiMessage } from "@/types/ai";
 
-const props = defineProps<{ message: AiMessage }>()
+const props = defineProps<{ message: AiMessage; tourNotice?: string }>();
 
 const emit = defineEmits<{
   (e: 'cite', messageId: string, sourceId: string): void
@@ -101,6 +109,7 @@ const emit = defineEmits<{
   (e: 'retry', messageId: string): void
   (e: 'feedback', message: AiMessage, rating: 1 | -1): void
   (e: 'action', action: NonNullable<AiMessage['action']>): void
+  (e: "apply-tour", message: AiMessage): void;
 }>()
 
 const rendered = computed(() => renderAiMarkdown(props.message.content))

@@ -1,5 +1,6 @@
 import { computed, ref } from 'vue'
 import { aiAPI, AiRequestError } from "@/services/ai";
+import { readTourProgress, tourContext, tourProgressKey } from "@/services/tour";
 import type {
   AiAction,
   AiChatContext,
@@ -18,7 +19,7 @@ const activeAction = ref<AiAction | null>(null)
 const actionTick = ref(0)
 
 let activeRequest: { id: string; abort: AbortController } | null = null;
-const requests = new Map<string, AiChatRequest>();
+const requests = new Map<string, { request: AiChatRequest; routeKey?: string }>();
 let statusPromise: Promise<void> | null = null
 
 function ensureStatus(): Promise<void> {
@@ -80,20 +81,24 @@ function historyForRequest(): AiChatTurn[] {
 async function ask(text: string): Promise<void> {
   const question = text.trim();
   if (!question || activeRequest) return;
+  const progress = readTourProgress();
   const request = {
     message: question,
     history: historyForRequest(),
-    context: JSON.parse(JSON.stringify(context.value)) as AiChatContext,
+    context: JSON.parse(JSON.stringify({
+      ...context.value,
+      ...(progress ? { tour: tourContext(progress) } : {}),
+    })) as AiChatContext,
   };
   messages.value.push(makeMessage("user", question), makeMessage("assistant", ""));
-  await runRequest(request, messages.value[messages.value.length - 1]);
+  await runRequest(request, messages.value[messages.value.length - 1], progress ? tourProgressKey(progress) : undefined);
 }
 
-async function runRequest(request: AiChatRequest, current: AiMessage): Promise<void> {
+async function runRequest(request: AiChatRequest, current: AiMessage, routeKey?: string): Promise<void> {
   const id = current.id;
   const abort = new AbortController();
   activeRequest = { id, abort };
-  requests.set(id, request);
+  requests.set(id, { request, routeKey });
   isStreaming.value = true;
   isOpen.value = true;
   const isCurrent = () => activeRequest?.id === id;
@@ -132,6 +137,11 @@ async function runRequest(request: AiChatRequest, current: AiMessage): Promise<v
           if (!isCurrent()) return;
           const action = raw as unknown as AiAction;
           if (action && typeof action.label === "string") current.action = action;
+        },
+        onTourPlan: preview => {
+          if (!isCurrent()) return;
+          current.tourPreview = preview;
+          current.tourProgressKey = routeKey;
         },
         onDone: done => {
           if (!isCurrent()) return;
@@ -190,12 +200,12 @@ function clear(): void {
 
 async function retry(messageId: string): Promise<void> {
   if (activeRequest) return;
-  const request = requests.get(messageId);
+  const previous = requests.get(messageId);
   const index = messages.value.findIndex(message => message.id === messageId);
-  if (!request || index < 0) return;
+  if (!previous || index < 0) return;
   requests.delete(messageId);
   messages.value[index] = makeMessage("assistant", "");
-  await runRequest(request, messages.value[index]);
+  await runRequest(previous.request, messages.value[index], previous.routeKey);
 }
 
 async function feedback(message: AiMessage, rating: 1 | -1): Promise<void> {
@@ -216,7 +226,9 @@ function focusAction(action: AiAction): void {
 
 const suggestions = computed<string[]>(() => {
   if (context.value.page === 'detail') {
+    const adjusting = context.value.page === "detail" && context.value.garment_id && readTourProgress();
     return [
+      ...(adjusting ? ["还剩 10 分钟，剩下想优先看蜡染，请调整路线。"] : []),
       '这件服饰最特别的工艺是什么？',
       '它在 3D 模型中有哪些讲解点？',
       '推荐几件相似馆藏',
@@ -226,6 +238,7 @@ const suggestions = computed<string[]>(() => {
     return ['哪个省的馆藏最多？', '哪个民族的服饰最多？', '这些分布数据说明了什么？']
   }
   return [
+    "我有 30 分钟，想看蜡染和银饰，请规划参观路线。",
     '想找一件适合秋天婚礼、有刺绣元素的传统服饰',
     '苗族百褶裙的裙褶为什么要压这么多道？',
     '哪个省的馆藏最多？',

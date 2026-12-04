@@ -7,6 +7,7 @@ import type {
   AiToolEvent,
   AiVisionResult,
 } from '@/types/ai'
+import type { TourPreview } from "@/services/tour";
 
 export class AiRequestError extends Error {
   code: number
@@ -26,6 +27,7 @@ export interface AiStreamHandlers {
   onTool?: (tool: AiToolEvent) => void
   onDelta?: (text: string) => void
   onAction?: (action: Record<string, unknown>) => void
+  onTourPlan?: (preview: TourPreview) => void;
   onDone?: (data: AiDoneEvent) => void
   onError?: (data: AiErrorEvent) => void
 }
@@ -150,6 +152,9 @@ function dispatchEventBlock(block: string, handlers: AiStreamHandlers): boolean 
     case 'action':
       handlers.onAction?.(data as Record<string, unknown>)
       break
+    case "tour_plan":
+      handlers.onTourPlan?.(data as TourPreview);
+      break;
     case 'done':
       handlers.onDone?.(data as AiDoneEvent)
       return true;
