@@ -43,7 +43,9 @@ async function chat(label, trigger) {
     trigger(),
   ]);
   assert.ok(response.ok(), `${label} returned HTTP ${response.status()}`);
-  const events = parseEvents((await response.body()).toString("utf8"));
+  const index = report.chat_requests - 1;
+  await page.waitForFunction(turn => window.__tourVerification?.[turn] !== undefined, index, { timeout: 90000 });
+  const events = parseEvents(await page.evaluate(turn => window.__tourVerification[turn], index));
   const names = events.map(({ event }) => event);
   const done = events.find(({ event }) => event === "done")?.data;
   const sources = events.find(({ event }) => event === "sources")?.data;
@@ -120,6 +122,24 @@ try {
   }
   report.model = data.model;
   report.agent_enabled = data.agent_enabled;
+  await page.addInitScript(() => {
+    if ("speechSynthesis" in window) window.speechSynthesis.speak = () => {};
+    const fetchOriginal = window.fetch.bind(window);
+    window.__tourVerification = [];
+    window.fetch = async (input, options) => {
+      const response = await fetchOriginal(input, options);
+      if (new URL(response.url, location.href).pathname === "/api/ai/chat" && response.ok) {
+        const index = window.__tourVerification.length;
+        window.__tourVerification.push(undefined);
+        // The app cancels its reader after done. This reader preserves the full SSE.
+        void response.clone().text().then(
+          text => { window.__tourVerification[index] = text; },
+          () => { window.__tourVerification[index] = ""; },
+        );
+      }
+      return response;
+    };
+  });
   await page.route("**/api/tts/**", route => route.fulfill({ status: 204 }));
   await page.route("**/api/ai/**", async route => {
     const request = route.request();
