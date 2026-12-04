@@ -117,6 +117,7 @@ func (s *Service) Status(ctx context.Context) Status {
 	chunks, _ := s.store.CountChunks(ctx)
 	status := Status{
 		Enabled:        s.cfg.AIEnabled,
+		AgentEnabled:   s.cfg.AIAgentEnabled,
 		Configured:     s.Configured() || s.cfg.AIMockMode,
 		MockMode:       s.cfg.AIMockMode,
 		Model:          s.cfg.AIChatModel,
@@ -264,13 +265,30 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 		})
 	}
 
+	var planningUsage Usage
+	if s.provider != nil && s.cfg.AIAgentEnabled {
+		items, used, calls, err := s.collectAgentEvidence(ctx, req, history, emit)
+		if err != nil {
+			if errors.Is(ctx.Err(), context.DeadlineExceeded) {
+				return &ChatError{Code: 50401, Message: "AI 工具规划超时，请重试", Retryable: true}
+			}
+			if ctx.Err() != nil {
+				return ctx.Err()
+			}
+			log.Printf("[AI][Agent] provider error: %v", err)
+			return &ChatError{Code: 50201, Message: "AI 工具规划暂时不可用，请确认模型支持 Function Calling 后重试", Retryable: true}
+		}
+		evidence = append(evidence, items...)
+		planningUsage = used
+		toolCalls += calls
+	}
+
 	// Statistics questions are answered from SQL aggregates, not model guesses.
 	statsIntent := statsDimension(message)
 	if statsIntent != "" {
 		toolStart := time.Now()
-		items, err := s.toolbox.GetStatistics(ctx, statsIntent)
+		summary, err := s.toolbox.StatisticsSummary(ctx, statsIntent, statsMode(message), filters)
 		if err == nil {
-			summary := statsSummary(statsIntent, items)
 			evidence = append(evidence, evidenceItem{
 				Source: Source{
 					Type: "统计", Title: "馆藏统计 · " + dimensionLabel(statsIntent),
@@ -279,7 +297,7 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 				Content: summary,
 			})
 			toolCalls++
-			if err := s.emitTool(emit, "get_statistics", fmt.Sprintf("按%s统计，返回 %d 组", dimensionLabel(statsIntent), len(items)), toolStart); err != nil {
+			if err := s.emitTool(emit, "get_statistics", summary, toolStart); err != nil {
 				return err
 			}
 		}
@@ -476,6 +494,8 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 	if usage.CompletionTokens == 0 {
 		usage.CompletionTokens = estimateTokens(finalText)
 	}
+	usage.PromptTokens += planningUsage.PromptTokens
+	usage.CompletionTokens += planningUsage.CompletionTokens
 	usage.TotalTokens = usage.PromptTokens + usage.CompletionTokens
 	action := s.resolveAction(ctx, highlightID, contextAnnotation, contextGarment, evidence, finalText)
 	if action != nil {
@@ -620,10 +640,12 @@ func streamText(emit EmitFunc, text string) error {
 }
 
 func statsDimension(q string) string {
-	if !containsAny(q, []string{"统计", "分布", "最多", "数量", "排名", "多少个", "哪几个", "哪个省", "哪个民族", "哪些民族", "哪些工艺"}) {
+	if !containsAny(q, []string{"统计", "分布", "最多", "最常见", "数量", "排名", "多少", "几种", "几件", "哪几个", "哪个省", "哪个民族", "哪些民族", "哪些工艺"}) {
 		return ""
 	}
 	switch {
+	case containsAny(q, []string{"多少件", "几件", "馆藏数量", "服饰数量", "藏品数量"}) && !containsAny(q, []string{"最多", "排名", "前"}):
+		return "garment"
 	case containsAny(q, []string{"省", "地区", "地域", "分布"}):
 		return "province"
 	case containsAny(q, []string{"民族"}):
@@ -632,9 +654,21 @@ func statsDimension(q string) string {
 		return "craft"
 	case containsAny(q, []string{"朝代", "年代"}):
 		return "dynasty"
+	case containsAny(q, []string{"馆藏", "服饰", "藏品"}):
+		return "garment"
 	default:
 		return ""
 	}
+}
+
+func statsMode(q string) string {
+	if containsAny(q, []string{"最多", "最常见", "排名", "前", "分布", "哪些", "哪几个"}) {
+		return "ranking"
+	}
+	if containsAny(q, []string{"多少", "总数", "总共", "一共", "几种", "几件"}) {
+		return "total"
+	}
+	return "ranking"
 }
 
 func statsSummary(dim string, items []StatsItem) string {
@@ -660,6 +694,8 @@ func dimensionLabel(dim string) string {
 		return "工艺"
 	case "dynasty":
 		return "朝代"
+	case "garment":
+		return "服饰"
 	default:
 		return dim
 	}
