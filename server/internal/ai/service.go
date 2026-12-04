@@ -279,6 +279,7 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 	}
 
 	var planningUsage Usage
+	var routeReply string
 	if s.provider != nil && s.cfg.AIAgentEnabled {
 		items, used, calls, err := s.collectAgentEvidence(ctx, req, history, emit)
 		if err != nil {
@@ -291,9 +292,44 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 			log.Printf("[AI][Agent] provider error: %v", err)
 			return &ChatError{Code: 50201, Message: "AI 工具规划暂时不可用，请确认模型支持 Function Calling 后重试", Retryable: true}
 		}
+		for _, item := range items {
+			if item.Source.Type == "参观路线" {
+				routeReply = item.Source.Snippet
+			}
+		}
 		evidence = append(evidence, items...)
 		planningUsage = used
 		toolCalls += calls
+	}
+
+	if routeReply != "" {
+		sources := make([]Source, 0, 1)
+		for _, item := range evidence {
+			if item.Source.Type == "参观路线" {
+				item.Source.ID = "S1"
+				sources = append(sources, item.Source)
+				break
+			}
+		}
+		if err := emit("sources", sources); err != nil {
+			return err
+		}
+		routeReply += "[S1]"
+		if err := streamText(emit, routeReply); err != nil {
+			return err
+		}
+		if err := emit("done", map[string]any{
+			"conversation_id": conversationID, "message_id": messageID, "content": routeReply,
+			"usage": planningUsage, "latency_ms": time.Since(start).Milliseconds(), "sources_used": []string{"S1"},
+		}); err != nil {
+			return err
+		}
+		_ = s.usage.Record(context.Background(), UsageRecord{
+			SessionHash: sessionHash, Endpoint: "chat", Model: s.cfg.AIChatModel,
+			PromptTokens: planningUsage.PromptTokens, CompletionTokens: planningUsage.CompletionTokens,
+			LatencyMS: time.Since(start).Milliseconds(), ToolCalls: toolCalls, Status: "ok",
+		})
+		return nil
 	}
 
 	// Statistics questions are answered from SQL aggregates, not model guesses.

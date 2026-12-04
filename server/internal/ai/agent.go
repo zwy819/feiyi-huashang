@@ -133,7 +133,6 @@ func (s *Service) collectAgentEvidence(ctx context.Context, req ChatRequest, his
 	var evidence []evidenceItem
 	var usage Usage
 	calls := 0
-	tourPlanned := false
 	for round := 0; round < 2 && calls < 4; round++ {
 		message, used, err := s.provider.planTools(ctx, messages)
 		usage.PromptTokens += used.PromptTokens
@@ -157,8 +156,6 @@ func (s *Service) collectAgentEvidence(ctx context.Context, req ChatRequest, his
 			var callErr error
 			if calls >= 4 {
 				callErr = fmt.Errorf("tool call limit reached")
-			} else if toolName == "plan_tour" && tourPlanned {
-				callErr = fmt.Errorf("a route preview already exists for this turn")
 			} else {
 				calls++
 				items, result, callErr = s.executeAgentTool(ctx, call, req.Context.Tour)
@@ -170,8 +167,8 @@ func (s *Service) collectAgentEvidence(ctx context.Context, req ChatRequest, his
 			} else {
 				evidence = append(evidence, items...)
 			}
-			if preview, ok := result.(tourPreview); ok {
-				tourPlanned = true
+			preview, finishRoute := result.(tourPreview)
+			if finishRoute {
 				if preview.Message != "" {
 					status, summary = "error", preview.Message
 				} else {
@@ -183,6 +180,9 @@ func (s *Service) collectAgentEvidence(ctx context.Context, req ChatRequest, his
 			}
 			if err := emit("tool", ToolEvent{Name: toolName, Status: status, Summary: summary, Elapsed: time.Since(started).Milliseconds()}); err != nil {
 				return evidence, usage, calls, err
+			}
+			if finishRoute {
+				return evidence, usage, calls, nil
 			}
 			raw, err := json.Marshal(result)
 			if err != nil {
@@ -339,10 +339,12 @@ func (s *Service) planTour(ctx context.Context, raw string, active *tour.ActiveR
 	content := preview.Message
 	if preview.Plan != nil {
 		var text strings.Builder
-		fmt.Fprintf(&text, "%s。预计 %d 分钟，已生成预览，等待用户确认。站点：", preview.Plan.Title, preview.Plan.TotalMinutes)
-		for _, stop := range preview.Plan.Stops {
-			fmt.Fprintf(&text, "%s / %s（%s）；", stop.Name, stop.AnnotationTitle, stop.Reason)
+		confirmation := "开始参观"
+		if preview.Mode == "adjust" {
+			confirmation = "应用调整"
 		}
+		fmt.Fprintf(&text, "已生成「%s」，共 %d 站，预计 %d 分钟。请核对下方路线，点击「%s」确认。",
+			preview.Plan.Title, len(preview.Plan.Stops), preview.Plan.TotalMinutes, confirmation)
 		content = text.String()
 	}
 	evidence := evidenceItem{Source: Source{Type: "参观路线", Title: "路线规划结果", Publisher: "非遗华裳馆藏", URL: "/explore", Snippet: content}, Content: content}
