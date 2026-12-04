@@ -254,15 +254,23 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 
 	evidence := make([]evidenceItem, 0, 10)
 
-	if contextGarment != nil {
+	evidenceGarments := []*model.Garment{contextGarment}
+	if namedGarment != nil && queryGarment != nil && (contextGarment == nil || queryGarment.ID != contextGarment.ID) {
+		evidenceGarments = append([]*model.Garment{queryGarment}, evidenceGarments...)
+	}
+	for _, garment := range evidenceGarments {
+		if garment == nil {
+			continue
+		}
+		document := garmentDocument(*garment)
 		evidence = append(evidence, evidenceItem{
 			Source: Source{
-				Type: "馆藏", Title: "馆藏档案 · " + contextGarment.Name,
-				Publisher: "非遗华裳馆藏", URL: fmt.Sprintf("/detail/%d", contextGarment.ID),
-				Snippet:   firstSentence(garmentDocument(*contextGarment), 160),
-				GarmentID: contextGarment.ID,
+				Type: "馆藏", Title: "馆藏档案 · " + garment.Name,
+				Publisher: "非遗华裳馆藏", URL: fmt.Sprintf("/detail/%d", garment.ID),
+				Snippet:   firstSentence(document, 160),
+				GarmentID: garment.ID,
 			},
-			Content: garmentDocument(*contextGarment),
+			Content: document,
 		})
 	}
 	if contextAnnotation != nil {
