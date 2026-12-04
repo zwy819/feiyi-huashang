@@ -31,3 +31,5 @@ pnpm eval:ai --allow-live --retrieval hybrid --delay 6500 --out eval-hybrid.json
 ```
 
 `evidence_hits` 和 `evidence_cases` 统计带来源标准的题在最终来源列表中命中的数量。`by_category` 提供分题型的证据命中、自动检查、首段等待与总耗时 P95。判断重排价值时，先检查漏掉的证据是否已在融合检索候选中出现。
+
+本地评测时设 `AI_EVIDENCE_TRACE=true`，并给评测命令添加 `--evidence-trace`。每题保留检索返回的候选 `recalled`、合并去重后截断前的候选 `before_cutoff`，以及最终来源。`evidence_cutoff_losses` 列出在截断前命中但未进入最终来源的标准组。候选只记录标题及对应馆藏、热点 ID，诊断开关默认关闭。

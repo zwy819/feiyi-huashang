@@ -72,7 +72,19 @@ type Status struct {
 	EmbeddingModel string `json:"embedding_model,omitempty"`
 	Chunks         int    `json:"chunks"`
 	RetrievalMode  string `json:"retrieval_mode"`
+	EvidenceTrace  bool   `json:"evidence_trace"`
 	Message        string `json:"message"`
+}
+
+type evidenceTraceSource struct {
+	Title        string `json:"title"`
+	GarmentID    int64  `json:"garment_id,omitempty"`
+	AnnotationID int64  `json:"annotation_id,omitempty"`
+}
+
+type evidenceTrace struct {
+	Recalled     []evidenceTraceSource `json:"recalled"`
+	BeforeCutoff []evidenceTraceSource `json:"before_cutoff"`
 }
 
 type KnowledgeDocument struct {

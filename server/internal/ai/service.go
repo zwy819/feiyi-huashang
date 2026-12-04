@@ -124,6 +124,7 @@ func (s *Service) Status(ctx context.Context) Status {
 		EmbeddingModel: s.cfg.AIEmbeddingModel,
 		Chunks:         chunks,
 		RetrievalMode:  s.retrievalMode(),
+		EvidenceTrace:  s.cfg.AIEvidenceTrace,
 	}
 	switch {
 	case !s.cfg.AIEnabled:
@@ -411,9 +412,13 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 	if !filters.Empty() {
 		query += " " + filters.Summary()
 	}
+	var recalled []evidenceTraceSource
 	if statsIntent == "" && s.retrievalMode() != "off" {
 		for _, chunk := range s.retriever.Search(ctx, query, 10) {
 			meta := chunkMeta(chunk)
+			if s.cfg.AIEvidenceTrace {
+				recalled = append(recalled, evidenceTraceSource{Title: chunk.Title, GarmentID: meta.GarmentID, AnnotationID: meta.AnnotationID})
+			}
 			// A named/context garment should not get another garment's 3D
 			// annotations injected into the answer.
 			if meta.SourceType == "annotation" && queryGarment != nil && meta.GarmentID != 0 && meta.GarmentID != queryGarment.ID {
@@ -443,7 +448,12 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 		}
 	}
 
-	evidence = dedupeEvidence(evidence, 8)
+	const evidenceLimit = 8
+	evidence = dedupeEvidence(evidence, 0)
+	if err := s.emitEvidenceTrace(emit, recalled, evidence); err != nil {
+		return err
+	}
+	evidence = evidence[:min(len(evidence), evidenceLimit)]
 	sources := make([]Source, 0, len(evidence))
 	for i := range evidence {
 		evidence[i].Source.ID = fmt.Sprintf("S%d", i+1)
@@ -609,6 +619,22 @@ func dedupeEvidence(items []evidenceItem, limit int) []evidenceItem {
 		out = out[:limit]
 	}
 	return out
+}
+
+func (s *Service) emitEvidenceTrace(emit EmitFunc, recalled []evidenceTraceSource, evidence []evidenceItem) error {
+	if !s.cfg.AIEvidenceTrace {
+		return nil
+	}
+	if recalled == nil {
+		recalled = []evidenceTraceSource{}
+	}
+	trace := evidenceTrace{Recalled: recalled, BeforeCutoff: make([]evidenceTraceSource, 0, len(evidence))}
+	for _, item := range evidence {
+		trace.BeforeCutoff = append(trace.BeforeCutoff, evidenceTraceSource{
+			Title: item.Source.Title, GarmentID: item.Source.GarmentID, AnnotationID: item.Source.AnnotationID,
+		})
+	}
+	return emit("evidence_trace", trace)
 }
 
 func sanitizeHistory(history []ChatTurn, max int) []ChatTurn {

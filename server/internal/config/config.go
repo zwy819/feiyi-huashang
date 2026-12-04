@@ -32,6 +32,7 @@ type Config struct {
 	AIEmbeddingModel   string
 	AIEmbeddingDim     int
 	AIRetrievalMode    string
+	AIEvidenceTrace    bool
 	AIDailyTokenBudget int64
 	AIRateLimitPerMin  int
 	AIMaxHistoryTurns  int
@@ -70,6 +71,7 @@ func Load() *Config {
 		AIEmbeddingModel:   getEnv("AI_EMBEDDING_MODEL", "text-embedding-v3"),
 		AIEmbeddingDim:     getEnvInt("AI_EMBEDDING_DIM", 1024),
 		AIRetrievalMode:    getEnv("AI_RETRIEVAL_MODE", "hybrid"),
+		AIEvidenceTrace:    getEnvBool("AI_EVIDENCE_TRACE", false),
 		AIDailyTokenBudget: getEnvInt64("AI_DAILY_TOKEN_BUDGET", 2000000),
 		AIRateLimitPerMin:  getEnvInt("AI_RATE_LIMIT_PER_MIN", 10),
 		AIMaxHistoryTurns:  getEnvInt("AI_MAX_HISTORY_TURNS", 8),

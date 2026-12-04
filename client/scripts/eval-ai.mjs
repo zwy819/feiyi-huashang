@@ -31,12 +31,16 @@ const limit = Number(arg("limit", "0"));
 const offset = Number(arg("offset", "0"));
 const allowLive = args.includes("--allow-live");
 const expectedMode = arg("retrieval", null);
+const requireTrace = args.includes("--evidence-trace");
 const modelStatus = await fetch(`${baseURL}/api/ai/status`, { signal: AbortSignal.timeout(10000) });
 const { data: service } = await modelStatus.json();
 if (!modelStatus.ok || !service?.configured) throw new Error("AI 导览当前不可用");
 if (!service.mock_mode && !allowLive) throw new Error("真实评测需要 --allow-live");
 if (expectedMode && service.retrieval_mode !== expectedMode) {
   throw new Error(`检索配置为 ${service.retrieval_mode}，预期 ${expectedMode}`);
+}
+if (requireTrace && !service.evidence_trace) {
+  throw new Error("证据诊断需要服务端设置 AI_EVIDENCE_TRACE=true");
 }
 const dataset = JSON.parse(await readFile(new URL("../../server/knowledge/eval/questions.json", import.meta.url), "utf8"));
 const questions = limit > 0 ? dataset.questions.slice(offset, offset + limit) : dataset.questions.slice(offset);
@@ -55,6 +59,7 @@ function parseSSE(text) {
     try { payload = JSON.parse(data.join("\n")); } catch { continue; }
     if (event === "meta") { result.model = payload.model; result.mock_mode = payload.mock_mode; }
     else if (event === "sources") result.sources = payload;
+    else if (event === "evidence_trace") result.evidence_trace = payload;
     else if (event === "tool") result.tools.push(payload);
     else if (event === "delta") result.content += payload.text || "";
     else if (event === "action") result.action = payload;
@@ -71,6 +76,7 @@ const report = {
   base_url: baseURL,
   configured_model: service.model,
   retrieval_mode: service.retrieval_mode,
+  evidence_trace_enabled: service.evidence_trace ?? false,
   mock_mode: service.mock_mode,
   total: questions.length,
   review_instructions: "逐条核对参考答案、完整回答和所引来源；填写 review.fact_correct 与 review.citation_supported，并记录 reviewer。automatic_ok 表示自动检查通过。",
@@ -110,9 +116,13 @@ for (const item of questions) {
   }
   const checks = checkAnswer(item, parsed, status);
   const groups = [...(item.expected_sources ?? []).map(title => [title]), ...(item.expected_source_groups ?? [])];
-  const evidenceHit = groups.length
-    ? groups.every(group => parsed.sources.some(source => group.some(title => source.title?.includes(title))))
-    : null;
+  const findGroups = sources => groups.map(group =>
+    sources.some(source => group.some(title => source.title?.includes(title))),
+  );
+  const finalHits = findGroups(parsed.sources);
+  const recalledHits = parsed.evidence_trace ? findGroups(parsed.evidence_trace.recalled) : null;
+  const preCutoffHits = parsed.evidence_trace ? findGroups(parsed.evidence_trace.before_cutoff) : null;
+  const lostGroups = hits => hits ? groups.filter((_, i) => hits[i] && !finalHits[i]) : [];
   report.items.push({
     id: item.id,
     category: item.category,
@@ -134,7 +144,10 @@ for (const item of questions) {
     errors: parsed.errors,
     latency_ms: Date.now() - started,
     first_delta_ms: parsed.first_delta_ms ?? null,
-    evidence_hit: evidenceHit,
+    evidence_hit: groups.length ? finalHits.every(Boolean) : null,
+    evidence_trace: parsed.evidence_trace ?? null,
+    evidence_recalled_then_missing: lostGroups(recalledHits),
+    evidence_cutoff_losses: lostGroups(preCutoffHits),
     review: { reviewer: "", fact_correct: null, citation_supported: null, notes: "" },
   });
   console.log(`${checks.automatic_ok ? "AUTO_PASS" : "AUTO_FAIL"} ${item.id} ${item.category} (${Date.now() - started}ms)`);
@@ -147,6 +160,10 @@ report.automatic_rate = report.total ? report.automatic_passed / report.total : 
 const evidenceCases = report.items.filter(item => item.evidence_hit !== null);
 report.evidence_hits = evidenceCases.filter(item => item.evidence_hit).length;
 report.evidence_cases = evidenceCases.length;
+const tracedCases = evidenceCases.filter(item => item.evidence_trace);
+report.evidence_traced_cases = tracedCases.length;
+report.evidence_recalled_then_missing_cases = tracedCases.filter(item => item.evidence_recalled_then_missing.length).length;
+report.evidence_cutoff_loss_cases = tracedCases.filter(item => item.evidence_cutoff_losses.length).length;
 report.by_category = Object.fromEntries([...new Set(report.items.map(item => item.category))].map(category => {
   const items = report.items.filter(item => item.category === category);
   const hits = items.filter(item => item.evidence_hit !== null);
