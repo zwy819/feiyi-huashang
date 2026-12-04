@@ -446,7 +446,7 @@ func seedData(
 	// 创建一条每日推荐
 	garment, err := garmentStore.GetByID(1)
 	if err == nil {
-		dailyPickStore.Create(garment.ID, "2026-07-06")
+		dailyPickStore.Save(garment.ID, "2026-07-06", nil)
 		log.Printf("[Seed] 每日推荐已设置: %s", garment.Name)
 	}
 

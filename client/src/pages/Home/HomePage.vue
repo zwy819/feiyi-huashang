@@ -102,7 +102,19 @@
 
       <!-- 每日一服卡片 -->
       <div v-else-if="dailyGarment" class="max-w-2xl mx-auto card-mogao overflow-hidden">
-        <GarmentCover :name="dailyGarment.name" :image="dailyGarment.image_url" class="aspect-video" />
+        <div class="relative aspect-video">
+          <ModelViewer
+            v-if="dailyModelPath"
+            :model-path="dailyModelPath"
+            :show-background-picker="false"
+            class="!absolute inset-0 !h-full !rounded-none"
+          >
+            <template #fallback>
+              <GarmentCover :name="dailyGarment.name" :image="dailyGarment.image_url" class="h-full" />
+            </template>
+          </ModelViewer>
+          <GarmentCover v-else :name="dailyGarment.name" :image="dailyGarment.image_url" class="h-full" />
+        </div>
 
         <div class="p-6">
           <div class="flex items-start justify-between mb-4">
@@ -175,7 +187,7 @@
 </template>
 
 <script setup lang="ts">
-import { defineAsyncComponent, ref, onMounted, type Ref } from "vue";
+import { computed, defineAsyncComponent, ref, onMounted, type Ref } from "vue";
 import { garmentAPI } from '@/services/api'
 import GarmentCover from "@/components/Common/GarmentCover.vue";
 import UserContributions from '@/components/UserContributions/UserContributions.vue'
@@ -199,6 +211,10 @@ const ai = useAiChat()
 const ModelViewer = defineAsyncComponent(() => import("@/components/3D/ModelViewer.vue"));
 const showModel = ref(false);
 const modelPath = `/models/${encodeURIComponent("苗族百褶裙")}.glb`;
+const dailyModelPath = computed(() => {
+  const garment = dailyGarment.value;
+  return garment?.model_id ? `/api/models/${garment.model_id}/file` : garment?.model_url?.trim();
+});
 const aiExamples: string[] = [
   '秋天婚礼，想要刺绣元素',
   '苗族百褶裙为什么有这么多褶？',
@@ -243,7 +259,7 @@ onMounted(async () => {
       province: '贵州',
       description: '',
       image_url: '',
-      model_url: '',
+      model_url: modelPath,
       model_id: null,
       created_at: '',
       updated_at: '',

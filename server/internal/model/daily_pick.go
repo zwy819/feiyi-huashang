@@ -32,10 +32,12 @@ func (s *DailyPickStore) GetByDate(date string) (*DailyPick, error) {
 	return dp, nil
 }
 
-func (s *DailyPickStore) Create(garmentID int64, date string) error {
+func (s *DailyPickStore) Save(garmentID int64, date string, previousGarmentID *int64) error {
 	_, err := s.db.Exec(
-		"INSERT INTO daily_picks (garment_id, pick_date) VALUES (?, ?)",
-		garmentID, date,
+		`INSERT INTO daily_picks (garment_id, pick_date) VALUES (?, ?)
+		ON CONFLICT(pick_date) DO UPDATE SET garment_id = excluded.garment_id
+		WHERE daily_picks.garment_id = ?`,
+		garmentID, date, previousGarmentID,
 	)
 	return err
 }

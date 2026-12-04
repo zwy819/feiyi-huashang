@@ -169,10 +169,13 @@ func (s *GarmentStore) GetByEthnicAndCraft(ethnic, craft string, excludeID int64
 	return garments, nil
 }
 
-func (s *GarmentStore) GetRandom() (*Garment, error) {
+func (s *GarmentStore) GetRandomForDaily() (*Garment, error) {
 	g := &Garment{}
 	err := s.db.QueryRow(
-		`SELECT id, name, dynasty, ethnic, craft, material, pattern, cultural_meaning, province, description, image_url, model_url, model_id, created_at, updated_at FROM garments ORDER BY RANDOM() LIMIT 1`,
+		`SELECT id, name, dynasty, ethnic, craft, material, pattern, cultural_meaning, province, description, image_url, model_url, model_id, created_at, updated_at
+		FROM garments
+		ORDER BY CASE WHEN model_id > 0 OR TRIM(model_url) <> '' THEN 0 ELSE 1 END, RANDOM()
+		LIMIT 1`,
 	).Scan(&g.ID, &g.Name, &g.Dynasty, &g.Ethnic, &g.Craft, &g.Material, &g.Pattern, &g.CulturalMeaning, &g.Province, &g.Description, &g.ImageURL, &g.ModelURL, &g.ModelID, &g.CreatedAt, &g.UpdatedAt)
 	if err != nil {
 		return nil, err
