@@ -1,9 +1,9 @@
 <template>
   <ConfigProvider :scroll-body="!hasStableScrollbarGutter">
     <router-view v-slot="{ Component }">
-      <transition name="page" @leave="(_, done) => done()">
+      <PageTransition>
         <component :is="Component" />
-      </transition>
+      </PageTransition>
     </router-view>
   </ConfigProvider>
 </template>
@@ -11,6 +11,7 @@
 <script setup lang="ts">
 import { onErrorCaptured, ref, type Ref } from 'vue'
 import { ConfigProvider } from "reka-ui";
+import PageTransition from "@/components/Layout/PageTransition.vue";
 
 // 支持 scrollbar-gutter 时，CSS 负责保留滚动条宽度。
 const hasStableScrollbarGutter = CSS.supports("scrollbar-gutter", "stable");

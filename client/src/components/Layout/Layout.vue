@@ -3,9 +3,9 @@
     <Navbar />
     <main class="flex-1">
       <router-view v-slot="{ Component }">
-        <Transition name="page" @leave="(_, done) => done()">
+        <PageTransition>
           <component :is="Component" />
-        </Transition>
+        </PageTransition>
       </router-view>
     </main>
     <Footer />
@@ -17,6 +17,7 @@
 <script setup lang="ts">
 import Navbar from './Navbar.vue'
 import Footer from './Footer.vue'
+import PageTransition from "./PageTransition.vue";
 import ToastContainer from '@/components/Common/Toast.vue'
 import AiDock from '@/components/AI/AiDock.vue'
 </script>

@@ -125,6 +125,8 @@ const router = createRouter({
   history: createWebHistory(),
   routes,
   scrollBehavior() {
+    // 切页动效过后由新页面归位，同页导航直接归位。
+    if (document.querySelector(".page-leave-active")) return false;
     return { top: 0, behavior: "instant" };
   },
 })

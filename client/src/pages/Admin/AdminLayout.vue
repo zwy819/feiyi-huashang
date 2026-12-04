@@ -29,9 +29,9 @@
 
       <main class="mx-auto min-w-0 max-w-screen-2xl px-4 py-5 sm:px-6 sm:py-7 lg:px-8" aria-label="后台内容">
         <RouterView v-slot="{ Component, route: sectionRoute }">
-          <Transition name="page" @leave="(_, done) => done()">
+          <PageTransition>
             <component :is="Component" :key="sectionRoute.name" />
-          </Transition>
+          </PageTransition>
         </RouterView>
       </main>
     </div>
@@ -60,6 +60,7 @@
 import { computed, ref, watch } from "vue";
 import { RouterLink, RouterView, useRoute } from "vue-router";
 import AppSheet from "@/components/Common/AppSheet.vue";
+import PageTransition from "@/components/Layout/PageTransition.vue";
 import AdminNav from "./AdminNav.vue";
 import { adminSections, isAdminSection } from "./adminSections";
 

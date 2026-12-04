@@ -55,7 +55,11 @@
 }
 
 .page-enter-active {
-  animation: page-in 140ms ease-out both;
+  animation: page-in 220ms ease-out both;
+}
+
+.page-leave-active {
+  animation: page-out 70ms ease-in both;
 }
 
 .content-enter-active,
@@ -73,8 +77,13 @@
 }
 
 @keyframes page-in {
-  from { opacity: 0.9; }
+  from { opacity: 0.86; }
   to { opacity: 1; }
+}
+
+@keyframes page-out {
+  from { opacity: 1; }
+  to { opacity: 0.86; }
 }
 
 @keyframes content-in {
@@ -116,6 +125,11 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .page-enter-active,
+  .page-leave-active {
+    animation-name: none;
   }
 
   *,
