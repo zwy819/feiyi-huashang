@@ -89,7 +89,8 @@
       </div>
 
       <!-- Table -->
-      <table v-else class="w-full text-sm">
+      <AdminTableRegion v-else label="模型列表">
+      <table class="w-full min-w-[42rem] text-sm">
         <thead>
           <tr class="bg-mogao-ochre-50 text-left text-mogao-lapis-700">
             <th class="px-4 py-3 font-medium">ID</th>
@@ -127,6 +128,7 @@
           </tr>
         </tbody>
       </table>
+      </AdminTableRegion>
 
       <!-- Pagination -->
       <div
@@ -187,6 +189,7 @@
 </template>
 
 <script setup lang="ts">
+import AdminTableRegion from "./AdminTableRegion.vue";
 import { ref, onMounted } from 'vue'
 import { adminModelAPI, garmentAPI } from '@/services/api'
 import { formatFileSize } from '@/utils'

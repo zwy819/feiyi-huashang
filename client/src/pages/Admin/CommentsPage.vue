@@ -29,7 +29,7 @@
         暂无评论记录
       </div>
 
-      <div v-if="comments.length" class="overflow-x-auto focus-visible:outline focus-visible:outline-mogao-gold-500" tabindex="0" role="region" aria-label="评论列表">
+      <AdminTableRegion v-if="comments.length" label="评论列表">
       <table class="w-full min-w-[53rem] text-sm" :inert="loading">
         <thead>
           <tr class="bg-mogao-ochre-50 text-left text-mogao-lapis-700">
@@ -127,7 +127,7 @@
           </tr>
         </tbody>
       </table>
-      </div>
+      </AdminTableRegion>
 
       <!-- Pagination -->
       <div
@@ -240,6 +240,7 @@
 import { onMounted, ref } from "vue";
 import { TabsContent, TabsList, TabsRoot, TabsTrigger } from "reka-ui";
 import AppSheet from "@/components/Common/AppSheet.vue";
+import AdminTableRegion from "./AdminTableRegion.vue";
 import { adminCommentAPI } from '@/services/api'
 import {
   CommentStatusLabels,

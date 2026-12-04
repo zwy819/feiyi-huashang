@@ -36,7 +36,8 @@
       <div v-if="loading" class="p-10 text-center text-sm text-mogao-ochre-500">加载中…</div>
 
       <template v-else-if="selectedGarmentId">
-        <table v-if="annotations.length > 0" class="w-full text-sm">
+        <AdminTableRegion v-if="annotations.length > 0" label="热点列表">
+        <table class="w-full min-w-[42rem] text-sm">
           <thead>
             <tr class="bg-mogao-leadwhite-200 text-left text-mogao-lapis-700">
               <th class="px-4 py-3 font-medium">标题</th>
@@ -67,6 +68,7 @@
             </tr>
           </tbody>
         </table>
+        </AdminTableRegion>
 
         <div v-else class="py-12 text-center">
           <span class="text-4xl block mb-2">&#x1f3f7;</span>
@@ -180,6 +182,7 @@
 </template>
 
 <script setup lang="ts">
+import AdminTableRegion from "./AdminTableRegion.vue";
 import { ref, computed, watch, onMounted, type Ref } from 'vue'
 import { garmentAPI, annotationAPI, adminAnnotationAPI } from '@/services/api'
 import ModelViewer from '@/components/3D/ModelViewer.vue'

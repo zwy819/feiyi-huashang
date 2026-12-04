@@ -5,7 +5,7 @@
     </div>
 
     <!-- 状态筛选 -->
-    <div class="flex gap-2 mb-6">
+    <div class="mb-6 flex flex-wrap gap-2">
       <button
         v-for="tab in tabs"
         :key="tab.key"
@@ -30,7 +30,8 @@
           暂无投稿记录
         </div>
 
-        <table v-else class="w-full text-sm transition-opacity duration-150" :class="{ 'opacity-70 pointer-events-none': loading }" :inert="loading">
+        <AdminTableRegion v-else label="投稿列表">
+        <table class="w-full min-w-[49rem] text-sm transition-opacity duration-150" :class="{ 'opacity-70 pointer-events-none': loading }" :inert="loading">
           <thead>
             <tr class="bg-mogao-ochre-50 text-left text-mogao-lapis-700">
               <th class="px-4 py-3 font-medium">ID</th>
@@ -148,6 +149,7 @@
             </tr>
           </TransitionGroup>
         </table>
+        </AdminTableRegion>
       </Transition>
 
       <!-- Pagination -->
@@ -418,6 +420,7 @@
 </template>
 
 <script setup lang="ts">
+import AdminTableRegion from "./AdminTableRegion.vue";
 import { ref, onMounted, type Ref } from 'vue'
 import { adminSubmissionAPI, adminModelAPI } from '@/services/api'
 import { formatFileSize } from '@/utils'
