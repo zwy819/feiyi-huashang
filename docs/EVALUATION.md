@@ -18,6 +18,8 @@ pnpm eval:ai --review ../docs/evaluation-current.json
 
 `fact_reviewed` 是事实正确率分母，`citation_reviewed` 是引用支持率分母。没有核验时正确率为 `null`。
 
+2026 年 11 月 16 日 Qwen Plus 输出的逐题证据复核见 [2026 年 12 月 4 日复核记录](EVALUATION-REVIEW-2026-12-04.md)。
+
 需要分段验证时使用 `--offset 3 --limit 10`。浏览器交互验收入口为 `pnpm verify:ai`，它从当前馆藏中寻找有模型与热点的服饰，不依赖固定 ID。
 
 ## 检索对照
