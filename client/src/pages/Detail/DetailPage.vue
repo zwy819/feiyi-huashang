@@ -20,9 +20,9 @@
       </div>
 
       <!-- 详情内容 -->
-      <div v-else :key="garment.id" :aria-busy="loading" :inert="loading" class="grid grid-cols-1 lg:grid-cols-5 gap-8 transition-opacity duration-150" :class="{ 'opacity-70 pointer-events-none': loading }">
+      <div v-else :key="garment.id" :aria-busy="loading" :inert="loading" class="grid grid-cols-1 items-start gap-8 transition-opacity duration-150 lg:grid-cols-5" :class="{ 'opacity-70 pointer-events-none': loading }">
         <!-- 左侧：3D 预览 -->
-        <div class="lg:col-span-3">
+        <div class="min-w-0 lg:col-span-3">
           <div class="card-mogao overflow-hidden relative">
             <ModelViewer
               v-if="modelPath"
@@ -34,8 +34,13 @@
               :tour-mode="tourActive"
               :show-background-picker="!tourActive"
               @hotspot-click="onHotspotClick"
-              @model-ready="modelReady = true"
-            />
+              @model-ready="onModelReady"
+              @model-unavailable="modelReady = false"
+            >
+              <template #fallback>
+                <GarmentCover :name="garment.name" :image="garment.image_url" class="h-full" />
+              </template>
+            </ModelViewer>
 
             <!-- 3D 导览入口 -->
             <button
@@ -64,7 +69,8 @@
             <Transition name="annotation-fade">
               <div
                 v-if="activeAnnotation"
-                class="absolute top-4 right-4 z-30 w-64 bg-mogao-leadwhite-50/95 backdrop-blur border border-mogao-ochre-200 rounded-lg shadow-mogao-lg p-4"
+                class="z-30 bg-mogao-leadwhite-50/95 p-4 backdrop-blur sm:rounded-lg sm:border sm:border-mogao-ochre-200 sm:shadow-mogao-lg"
+                :class="modelReady ? 'absolute left-3 right-3 top-12 sm:left-auto sm:right-4 sm:top-4 sm:w-64' : 'relative'"
               >
                 <div class="flex items-start justify-between gap-2">
                   <h4 class="font-serif font-semibold text-mogao-lapis-800 text-sm leading-snug">
@@ -202,18 +208,27 @@
               </div>
             </Transition>
 
-            <div v-if="!modelPath" class="aspect-video bg-gradient-to-br from-mogao-lapis-50 to-mogao-ochre-50 flex items-center justify-center">
-              <div class="text-center">
-                <span class="text-6xl block mb-3">&#x1f457;</span>
-                <p class="text-sm text-mogao-ochre-500">3D 服饰展示</p>
-                <p class="text-xs text-mogao-ochre-400 mt-1">暂无 3D 模型</p>
-              </div>
-            </div>
+            <GarmentCover v-if="!modelPath" :name="garment.name" :image="garment.image_url" class="aspect-video" />
           </div>
+          <section v-if="annotations.length" class="mt-3 rounded-xl border border-mogao-ochre-200 bg-white p-4">
+            <h2 class="text-sm font-semibold text-mogao-lapis-800">馆藏讲解点</h2>
+            <div class="mt-2 flex flex-wrap gap-2">
+              <button
+                v-for="annotation in annotations"
+                :key="annotation.id"
+                type="button"
+                class="btn-mogao-secondary max-w-full text-left text-xs"
+                :aria-pressed="activeAnnotation?.id === annotation.id"
+                @click="focusAnnotationID(annotation.id)"
+              >{{ annotation.title }}</button>
+            </div>
+          </section>
         </div>
 
         <!-- 右侧：信息卡片 -->
-        <div class="lg:col-span-2 space-y-5">
+        <div class="min-w-0 lg:col-span-2">
+          <div ref="detailPanel" id="detail-ai-panel" class="hidden lg:block" />
+          <div class="space-y-5" :class="{ 'lg:hidden': ai.isOpen.value }">
           <!-- 标题 + 收藏 -->
           <div class="card-mogao p-6">
             <div class="flex items-start justify-between mb-4">
@@ -288,6 +303,7 @@
               {{ garment.cultural_meaning || '暂无文化寓意信息' }}
             </p>
           </div>
+          </div>
         </div>
       </div>
 
@@ -330,12 +346,13 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, watch, nextTick, type Ref, type ComputedRef } from 'vue'
+import { ref, computed, onMounted, watch, nextTick, type Ref, type ComputedRef } from "vue";
 import { useRoute, useRouter, type RouteLocationNormalizedLoaded, type Router } from 'vue-router'
 import { garmentAPI, favoriteAPI, annotationAPI } from '@/services/api'
 import ModelViewer from '@/components/3D/ModelViewer.vue'
 import ShareCardModal from '@/components/3D/ShareCardModal.vue'
 import Skeleton from '@/components/Common/Skeleton.vue'
+import GarmentCover from "@/components/Common/GarmentCover.vue";
 import CommentSection from '@/components/Comments/CommentSection.vue'
 import { useAiChat } from '@/composables/useAiChat'
 import { useNarration } from '@/composables/useNarration'
@@ -348,6 +365,7 @@ import type { TourPlan, TourStop } from '@/services/tour'
 const route: RouteLocationNormalizedLoaded = useRoute()
 const router: Router = useRouter()
 const ai = useAiChat()
+const { detailPanel } = ai;
 const {
   supported: speechSupported,
   loading: speechLoading,
@@ -587,13 +605,28 @@ function exitRoute(): void {
 function openAi(): void {
   if (!garment.value) return
   stopSpeech()
-  const camera = viewerRef.value?.getCameraState?.()
-  ai.open({
-    page: 'detail',
+  syncAiContext();
+  ai.open();
+}
+
+function syncAiContext(): void {
+  if (!garment.value || Number(route.params.id) !== garment.value.id) return;
+  const camera = viewerRef.value?.getCameraState?.();
+  ai.setContext({
+    page: "detail",
     garment_id: garment.value.id,
-    ...(activeAnnotation.value ? { annotation_id: activeAnnotation.value.id } : {}),
+    garment_name: garment.value.name,
+    ...(activeAnnotation.value ? {
+      annotation_id: activeAnnotation.value.id,
+      annotation_title: activeAnnotation.value.title,
+    } : {}),
     ...(camera ? { camera } : {}),
-  })
+  });
+}
+
+function onModelReady(): void {
+  modelReady.value = true;
+  if (activeAnnotation.value) viewerRef.value?.focusAnnotation(activeAnnotation.value.id);
 }
 
 function askHere(): void {
@@ -757,7 +790,10 @@ async function loadDetail(id: string | number): Promise<void> {
   }
 }
 
-onMounted(() => loadDetail(route.params.id as string))
+watch([garment, activeAnnotation, ai.isOpen], syncAiContext, { flush: "post" });
+onMounted(() => {
+  void loadDetail(route.params.id as string);
+});
 watch(
   () => route.params.id,
   (id) => loadDetail(id as string),

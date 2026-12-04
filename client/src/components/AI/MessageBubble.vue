@@ -50,7 +50,7 @@
             class="inline-flex items-center gap-2 rounded-lg border border-mogao-gold-400 bg-mogao-gold-50 px-3 py-2 text-xs font-medium text-mogao-lapis-800 hover:bg-mogao-gold-100 transition-colors"
             @click="$emit('action', message.action)"
           >
-            <span class="text-mogao-cinnabar">◎</span>
+            <span class="text-mogao-cinnabar" aria-hidden="true">◎</span>
             {{ message.action.label }}
             <span aria-hidden="true">→</span>
           </button>

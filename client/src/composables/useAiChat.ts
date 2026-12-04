@@ -1,4 +1,4 @@
-import { computed, ref } from 'vue'
+import { computed, ref, shallowRef } from "vue";
 import { aiAPI, AiRequestError } from "@/services/ai";
 import { readTourProgress, tourContext, tourProgressKey } from "@/services/tour";
 import type {
@@ -15,6 +15,7 @@ const isOpen = ref(false)
 const isStreaming = ref(false)
 const status = ref<AiStatus | null>(null)
 const context = ref<AiChatContext>({ page: 'home' })
+const detailPanel = shallowRef<HTMLElement | null>(null);
 const activeAction = ref<AiAction | null>(null)
 const actionTick = ref(0)
 
@@ -252,6 +253,7 @@ export function useAiChat() {
     isStreaming,
     status,
     context,
+    detailPanel,
     activeAction,
     actionTick,
     suggestions,

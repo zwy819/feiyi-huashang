@@ -1,21 +1,14 @@
 <template>
-  <Teleport to="body">
-      <div
-        ref="panelRoot"
-        class="ai-panel fixed inset-0 w-screen z-[60]"
-        :class="{ 'ai-panel-open': isOpen && mounted }"
-        :inert="!isOpen"
-        :aria-hidden="!isOpen"
-      >
-        <div class="ai-panel-backdrop absolute inset-0" @click="close" />
-
-        <section
-          class="absolute inset-0 md:inset-y-0 md:left-auto md:right-0 md:w-[460px] bg-mogao-leadwhite-50 shadow-2xl flex flex-col md:border-l md:border-mogao-ochre-200"
-          role="dialog"
-          aria-modal="true"
-          aria-label="织语 AI 导览"
-          :data-streaming="isStreaming ? 'true' : 'false'"
-        >
+  <AppSheet
+    :open="isOpen"
+    :dock-target="dockTarget"
+    title="织语 AI 导览"
+    :streaming="isStreaming ? 'true' : 'false'"
+    :content-class="panelClasses"
+    @close="close"
+    @focus-open.prevent
+    @focus-close.prevent
+  >
           <header class="relative overflow-hidden bg-mogao-lapis-900 text-white px-5 pt-5 pb-4">
             <div class="absolute -right-10 -top-12 w-40 h-40 rounded-full bg-mogao-gold/20 blur-2xl" />
             <div class="relative flex items-start justify-between gap-3">
@@ -24,7 +17,6 @@
                   <span class="w-8 h-8 rounded-full bg-mogao-cinnabar flex items-center justify-center font-serif text-sm">织</span>
                   <div>
                     <h2 class="font-serif text-lg font-bold tracking-wide">织语 · AI 导览</h2>
-                    <p class="text-[11px] text-mogao-leadwhite-300 mt-0.5">会讲解 · 能指认 · 可溯源</p>
                   </div>
                 </div>
                 <div class="mt-3 flex flex-wrap items-center gap-2 text-[11px] text-mogao-leadwhite-300">
@@ -51,7 +43,6 @@
             @scroll="onScroll"
           >
             <section v-if="messages.length === 0" class="pt-4">
-              <p class="text-xs tracking-[0.25em] text-mogao-gold-600 uppercase">Ask the collection</p>
               <h3 class="font-serif text-2xl font-bold text-mogao-lapis-800 mt-2 leading-snug">
                 想了解哪件<br />非遗服饰？
               </h3>
@@ -100,7 +91,7 @@
                 class="w-full resize-none rounded-xl border border-mogao-ochre-300 bg-white px-3.5 py-3 pr-24 text-sm leading-relaxed text-mogao-lapis-800 placeholder:text-mogao-ochre-400 focus:border-mogao-gold-500 focus:outline-none focus:ring-2 focus:ring-mogao-gold-200"
                 placeholder="问一件服饰、一种工艺，或一个地域…"
                 aria-label="输入你的问题"
-                @keydown.enter.exact.prevent="submit"
+                @keydown.enter.exact="onEnter"
               />
               <div class="absolute right-2.5 bottom-2.5 flex items-center gap-1.5">
                 <button
@@ -128,21 +119,22 @@
             :sources="drawerSources"
             :highlight="drawerHighlight"
             @close="drawerOpen = false"
+            @locate="handleAction"
           />
-        </section>
-      </div>
-  </Teleport>
+  </AppSheet>
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch } from "vue";
 import { useRoute, useRouter } from 'vue-router'
 import MessageBubble from './MessageBubble.vue'
 import SourceDrawer from './SourceDrawer.vue'
+import AppSheet from "@/components/Common/AppSheet.vue";
 import { useAiChat } from '@/composables/useAiChat'
 import { readTourProgress, tourProgressKey, visitTourStop } from "@/services/tour";
 import type { AiAction, AiMessage, AiSource } from '@/types/ai'
 
+const props = defineProps<{ dockTarget?: HTMLElement | null }>();
 const {
   isOpen,
   messages,
@@ -162,12 +154,18 @@ const {
 const route = useRoute()
 const router = useRouter()
 const draft = ref('')
-const panelRoot = ref<HTMLElement | null>(null);
-const mounted = ref(false);
 const inputRef = ref<HTMLTextAreaElement | null>(null)
 const scrollEl = ref<HTMLElement | null>(null)
 const endRef = ref<HTMLElement | null>(null)
 const follow = ref(true)
+let scrollPosition = 0;
+let trigger: HTMLElement | null = null;
+const panelClasses = computed(() => [
+  "flex min-h-0 min-w-0 flex-col overflow-hidden bg-mogao-leadwhite-50",
+  props.dockTarget
+    ? "h-[min(72dvh,700px)] min-h-[420px] rounded-xl border border-mogao-ochre-200 shadow-sm"
+    : "absolute inset-x-0 bottom-0 h-[64dvh] rounded-t-2xl shadow-2xl md:inset-y-0 md:left-auto md:h-full md:w-[460px] md:rounded-none",
+].join(" "));
 
 const drawerOpen = ref(false)
 const drawerSources = ref<AiSource[]>([])
@@ -186,18 +184,28 @@ const statusDotClass = computed(() => {
   return status.value.configured ? 'bg-mogao-malachite-400' : 'bg-mogao-cinnabar-400'
 })
 const contextLabel = computed(() => {
-  if (context.value.annotation_id) return '当前 3D 热点上下文'
-  if (context.value.camera) return '3D 空间上下文'
+  if (context.value.garment_name) {
+    return [context.value.garment_name, context.value.annotation_title].filter(Boolean).join(" · ");
+  }
+  if (context.value.annotation_id) return "当前 3D 热点";
   if (context.value.page === 'detail') return '当前服饰上下文'
   if (context.value.page === 'statistics') return '馆藏统计上下文'
   return '全馆导览'
 })
 
+function onEnter(event: KeyboardEvent): void {
+  if (event.isComposing || event.keyCode === 229) return;
+  event.preventDefault();
+  submit();
+}
+
 function submit(): void {
   const value = draft.value.trim()
   if (!value || isStreaming.value) return
   draft.value = ''
-  void ask(value).finally(() => nextTick(() => inputRef.value?.focus()))
+  void ask(value).finally(() => {
+    if (isOpen.value && !drawerOpen.value) void nextTick(() => inputRef.value?.focus({ preventScroll: true }));
+  });
 }
 
 function submitSuggestion(value: string): void {
@@ -212,7 +220,7 @@ function onScroll(): void {
 }
 
 function scrollToBottom(): void {
-  if (!follow.value) return
+  if (!isOpen.value || !follow.value) return;
   const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
   void nextTick(() => endRef.value?.scrollIntoView({ behavior, block: "end" }));
 }
@@ -245,10 +253,11 @@ function openCitation(messageId: string, sourceId: string): void {
 
 function handleAction(action: AiAction): void {
   if (!action.garment_id) return
+  drawerOpen.value = false;
   if (action.type === 'highlight_annotation' && action.annotation_id) {
     if (route.path === `/detail/${action.garment_id}`) {
       focusAction(action)
-      close()
+      if (!props.dockTarget) close();
       return
     }
     void router.push({
@@ -289,76 +298,20 @@ function applyTour(message: AiMessage): void {
   void router.push(destination);
 }
 
-function onKeydown(event: KeyboardEvent): void {
-  if (!isOpen.value) return;
-  if (event.key === 'Escape') {
-    if (drawerOpen.value) drawerOpen.value = false
-    else close()
-  }
-}
-
-onMounted(() => {
-  window.addEventListener('keydown', onKeydown)
-  // Establish the closed styles before the asynchronously loaded panel first opens.
-  panelRoot.value?.getBoundingClientRect();
-  mounted.value = true;
-})
-watch(isOpen, value => {
-  document.body.style.overflow = value ? "hidden" : "";
+watch(isOpen, async value => {
   if (value) {
-    follow.value = true;
-    void nextTick(() => {
-      inputRef.value?.focus();
-      endRef.value?.scrollIntoView({ block: "end" });
-    });
+    trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    await nextTick();
+    if (scrollEl.value) scrollEl.value.scrollTop = scrollPosition;
+    inputRef.value?.focus({ preventScroll: true });
   } else {
+    scrollPosition = scrollEl.value?.scrollTop ?? 0;
     drawerOpen.value = false;
+    await nextTick();
+    const target = trigger?.isConnected && trigger.getClientRects().length
+      ? trigger
+      : document.querySelector<HTMLElement>('[aria-label="打开织语 AI 导览"]');
+    target?.focus({ preventScroll: true });
   }
-}, { immediate: true, flush: "post" });
-onUnmounted(() => {
-  document.body.style.overflow = ''
-  window.removeEventListener('keydown', onKeydown)
-})
+}, { immediate: true });
 </script>
-
-<style scoped>
-.ai-panel {
-  --ai-panel-duration: 240ms;
-  --ai-panel-easing: cubic-bezier(0.2, 0, 0.2, 1);
-  visibility: hidden;
-  pointer-events: none;
-  transition: visibility 0s linear var(--ai-panel-duration);
-}
-.ai-panel-open {
-  visibility: visible;
-  pointer-events: auto;
-  transition-delay: 0s;
-}
-.ai-panel-backdrop {
-  backdrop-filter: blur(0px);
-  background-color: transparent;
-  transition:
-    backdrop-filter var(--ai-panel-duration) var(--ai-panel-easing),
-    background-color var(--ai-panel-duration) var(--ai-panel-easing);
-}
-.ai-panel > section {
-  opacity: 0;
-  transform: translateX(20px);
-  transition:
-    transform var(--ai-panel-duration) var(--ai-panel-easing),
-    opacity var(--ai-panel-duration) var(--ai-panel-easing);
-}
-.ai-panel-open > .ai-panel-backdrop {
-  @apply bg-mogao-lapis-900/30;
-  backdrop-filter: blur(2px);
-}
-.ai-panel-open > section {
-  opacity: 1;
-  transform: translateX(0);
-}
-@media (prefers-reduced-motion: reduce) {
-  .ai-panel {
-    --ai-panel-duration: 0s;
-  }
-}
-</style>

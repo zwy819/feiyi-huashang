@@ -15,22 +15,28 @@
       </button>
     </Transition>
 
-    <component :is="AiPanel" v-if="panelLoaded" />
+    <component :is="AiPanel" v-if="panelLoaded" :dock-target="dockTarget" />
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, defineAsyncComponent, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, onUnmounted, ref, watch } from "vue";
 import { useRoute } from 'vue-router'
 import { useAiChat } from '@/composables/useAiChat'
 
 const AiPanel = defineAsyncComponent(() => import('./AiPanel.vue'))
-const { isOpen, open, close, setContext } = useAiChat()
+const { isOpen, open, close, setContext, detailPanel } = useAiChat();
 const panelLoaded = ref(isOpen.value);
 watch(isOpen, value => {
   if (value) panelLoaded.value = true;
 });
 const route = useRoute()
+const wideScreen = window.matchMedia("(min-width: 1024px)");
+const isWide = ref(wideScreen.matches);
+const onResize = (event: MediaQueryListEvent) => { isWide.value = event.matches; };
+wideScreen.addEventListener("change", onResize);
+onUnmounted(() => wideScreen.removeEventListener("change", onResize));
+const dockTarget = computed(() => isWide.value && route.path.startsWith("/detail/") ? detailPanel.value : null);
 
 const visible = computed(() => !route.path.startsWith('/admin') && route.path !== '/login')
 watch(visible, value => {

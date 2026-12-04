@@ -82,6 +82,8 @@ export interface AiChatContext {
   garment_id?: number
   annotation_id?: number
   camera?: AiCameraState
+  garment_name?: string;
+  annotation_title?: string;
   tour?: TourContext;
 }
 

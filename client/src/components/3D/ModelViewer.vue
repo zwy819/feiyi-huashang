@@ -15,9 +15,10 @@
     <!-- WebGL 上下文丢失 -->
     <div
       v-else-if="webglLost"
-      class="absolute inset-0 flex items-center justify-center"
+      class="absolute inset-0 z-10 flex items-center justify-center"
     >
-      <div class="text-center p-8">
+      <div v-if="$slots.fallback" class="absolute inset-0"><slot name="fallback" /></div>
+      <div class="relative rounded-xl bg-mogao-leadwhite-50/95 p-5 text-center">
         <span class="text-4xl text-mogao-gold block mb-3">⚠</span>
         <p class="text-sm text-mogao-ochre-600">3D 渲染引擎暂时中断</p>
         <p class="text-xs text-mogao-ochre-500 mt-1">正在尝试恢复…</p>
@@ -33,9 +34,10 @@
     <!-- 加载错误 -->
     <div
       v-else-if="loadError"
-      class="absolute inset-0 flex items-center justify-center"
+      class="absolute inset-0 z-10 flex items-center justify-center"
     >
-      <div class="text-center p-8">
+      <div v-if="$slots.fallback" class="absolute inset-0"><slot name="fallback" /></div>
+      <div class="relative rounded-xl bg-mogao-leadwhite-50/95 p-5 text-center">
         <span class="text-4xl text-mogao-cinnabar-400 block mb-3">⚠</span>
         <p class="text-sm text-mogao-cinnabar-600">3D 模型加载失败</p>
         <p class="text-xs text-mogao-ochre-500 mt-1 max-w-xs mx-auto break-all">{{ loadError }}</p>
@@ -154,6 +156,7 @@ const emit = defineEmits<{
   (e: 'hotspot-click', annotation: Annotation): void
   (e: 'surface-click', position: { x: number; y: number; z: number }): void
   (e: 'model-ready'): void
+  (e: "model-unavailable"): void;
 }>()
 
 interface HTMLElementWithCleanup extends HTMLCanvasElement {
@@ -299,6 +302,9 @@ let groundMesh: THREE.Mesh | null = null
 let hemiLight: THREE.HemisphereLight | null = null
 let bgTexture: THREE.Texture | THREE.CanvasTexture | null = null
 let resizeObserver: ResizeObserver | null = null
+let intersectionObserver: IntersectionObserver | null = null;
+let inViewport = true;
+let pausedAt: number | null = null;
 
 // 模型空间信息 / 镜头导览状态
 const modelCenter = new THREE.Vector3()
@@ -352,7 +358,7 @@ function startCameraFlight(
     endPosition: endPosition.clone(),
     startTarget: controls.target.clone(),
     endTarget: endTarget.clone(),
-    startedAt: performance.now(),
+    startedAt: pausedAt ?? performance.now(),
     duration,
     autoRotateAfter,
   }
@@ -467,6 +473,7 @@ function initScene(): void {
     event.preventDefault()
     console.warn('[ModelViewer] WebGL 上下文丢失')
     webglLost.value = true
+    emit("model-unavailable");
   }
   const onContextRestored = () => {
     console.log('[ModelViewer] WebGL 上下文已恢复')
@@ -529,17 +536,35 @@ function initScene(): void {
   })
   resizeObserver.observe(container)
 
-  // Animation loop
-  function animate(): void {
-    animationId = requestAnimationFrame(animate)
-    updateCameraFlight(performance.now())
-    if (controls) controls.update()
-    updateHotspots()
-    if (renderer && scene && camera) {
-      renderer.render(scene, camera)
-    }
+  intersectionObserver = new IntersectionObserver(([entry]) => {
+    inViewport = entry.isIntersecting;
+    syncRendering();
+  });
+  intersectionObserver.observe(container);
+  document.addEventListener("visibilitychange", syncRendering);
+  syncRendering();
+}
+
+function animate(now: number): void {
+  animationId = requestAnimationFrame(animate);
+  updateCameraFlight(now);
+  controls?.update();
+  updateHotspots();
+  if (renderer && scene && camera) renderer.render(scene, camera);
+}
+
+function syncRendering(): void {
+  const now = performance.now();
+  if (!inViewport || document.hidden || webglLost.value) {
+    if (animationId !== null) cancelAnimationFrame(animationId);
+    animationId = null;
+    pausedAt ??= now;
+    return;
   }
-  animate()
+  if (!renderer || animationId !== null) return;
+  if (pausedAt !== null && cameraFlight) cameraFlight.startedAt += now - pausedAt;
+  pausedAt = null;
+  animationId = requestAnimationFrame(animate);
 }
 
 function loadModelIntoScene(url: string): void {
@@ -608,6 +633,7 @@ function loadModelIntoScene(url: string): void {
     (msg: string) => {
       loading.value = false
       loadError.value = msg
+      emit("model-unavailable");
     },
   )
 }
@@ -616,8 +642,18 @@ function retryLoad(): void {
   webglLost.value = false
   loadError.value = null
   loading.value = true
-  loadModelIntoScene(props.modelPath)
+  try {
+    if (!renderer) initScene();
+    loadModelIntoScene(props.modelPath);
+  } catch {
+    disposeScene();
+    loadError.value = "当前设备无法启用 WebGL，可继续查看封面和热点讲解。";
+    loading.value = false;
+    emit("model-unavailable");
+  }
 }
+
+watch(webglLost, syncRendering);
 
 // ============================================
 // 背景纹理生成（Canvas2D 程序化渐变）
@@ -757,6 +793,9 @@ function disposeScene(): void {
     resizeObserver.disconnect()
     resizeObserver = null
   }
+  intersectionObserver?.disconnect();
+  intersectionObserver = null;
+  document.removeEventListener("visibilitychange", syncRendering);
 
   scene = null
   camera = null
@@ -775,8 +814,7 @@ watch(
 onMounted(async () => {
   await nextTick()
   if (props.modelPath && containerRef.value) {
-    initScene()
-    loadModelIntoScene(props.modelPath)
+    retryLoad();
   } else if (!props.modelPath) {
     loading.value = false
   }
