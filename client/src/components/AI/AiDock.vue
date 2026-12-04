@@ -15,21 +15,24 @@
       </button>
     </Transition>
 
-    <component :is="AiPanel" v-if="panelLoaded" :dock-target="dockTarget" />
+    <component :is="AiPanel" v-if="panelLoaded" :dock-target="dockTarget" :trigger="panelTrigger" />
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, defineAsyncComponent, onUnmounted, ref, watch } from "vue";
+import { computed, defineAsyncComponent, onUnmounted, ref, shallowRef, watch } from "vue";
 import { useRoute } from 'vue-router'
 import { useAiChat } from '@/composables/useAiChat'
 
 const AiPanel = defineAsyncComponent(() => import('./AiPanel.vue'))
 const { isOpen, open, close, setContext, detailPanel } = useAiChat();
 const panelLoaded = ref(isOpen.value);
+const panelTrigger = shallowRef<HTMLElement | null>(null);
 watch(isOpen, value => {
-  if (value) panelLoaded.value = true;
-});
+  if (!value) return;
+  panelTrigger.value = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  panelLoaded.value = true;
+}, { flush: "sync" });
 const route = useRoute()
 const wideScreen = window.matchMedia("(min-width: 1024px)");
 const isWide = ref(wideScreen.matches);

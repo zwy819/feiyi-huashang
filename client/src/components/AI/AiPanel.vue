@@ -5,6 +5,7 @@
     title="织语 AI 导览"
     :streaming="isStreaming ? 'true' : 'false'"
     :content-class="panelClasses"
+    slide
     @close="close"
     @focus-open.prevent
     @focus-close.prevent
@@ -145,7 +146,7 @@ import { useQuestionRecording } from "@/composables/useQuestionRecording";
 import { readTourProgress, tourProgressKey, visitTourStop } from "@/services/tour";
 import type { AiAction, AiMessage, AiSource } from '@/types/ai'
 
-const props = defineProps<{ dockTarget?: HTMLElement | null }>();
+const props = defineProps<{ dockTarget?: HTMLElement | null; trigger?: HTMLElement | null }>();
 const {
   isOpen,
   prefilledQuestion,
@@ -180,11 +181,10 @@ const scrollEl = ref<HTMLElement | null>(null)
 const endRef = ref<HTMLElement | null>(null)
 const follow = ref(true)
 let scrollPosition = 0;
-let trigger: HTMLElement | null = null;
 const panelClasses = computed(() => [
   "flex min-h-0 min-w-0 flex-col overflow-hidden bg-mogao-leadwhite-50",
   props.dockTarget
-    ? "h-[min(72dvh,700px)] min-h-[420px] rounded-xl border border-mogao-ochre-200 shadow-sm"
+    ? "h-[var(--detail-ai-height)] rounded-xl border border-mogao-ochre-200 shadow-sm"
     : "absolute inset-x-0 bottom-0 h-[64dvh] rounded-t-2xl shadow-2xl md:inset-y-0 md:left-auto md:h-full md:w-[460px] md:rounded-none",
 ].join(" "));
 
@@ -323,7 +323,6 @@ function applyTour(message: AiMessage): void {
 
 watch(isOpen, async value => {
   if (value) {
-    trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     await nextTick();
     if (scrollEl.value) scrollEl.value.scrollTop = scrollPosition;
     inputRef.value?.focus({ preventScroll: true });
@@ -331,7 +330,8 @@ watch(isOpen, async value => {
     scrollPosition = scrollEl.value?.scrollTop ?? 0;
     drawerOpen.value = false;
     await nextTick();
-    const target = trigger?.isConnected && trigger.getClientRects().length
+    const trigger = props.trigger;
+    const target = trigger?.isConnected && trigger.getClientRects().length && !trigger.closest("[inert]")
       ? trigger
       : document.querySelector<HTMLElement>('[aria-label="打开织语 AI 导览"]');
     target?.focus({ preventScroll: true });

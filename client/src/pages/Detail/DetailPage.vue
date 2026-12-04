@@ -233,9 +233,9 @@
         </div>
 
         <!-- 右侧：信息卡片 -->
-        <div class="min-w-0 lg:col-span-2">
-          <div ref="detailPanel" id="detail-ai-panel" class="hidden lg:block" />
-          <div class="space-y-5" :class="{ 'lg:hidden': ai.isOpen.value }">
+        <div class="relative min-w-0 [--detail-ai-height:clamp(420px,72dvh,700px)] lg:col-span-2 lg:min-h-[var(--detail-ai-height)]">
+          <div ref="detailPanel" id="detail-ai-panel" class="pointer-events-none absolute inset-0 z-10 hidden lg:block" />
+          <div class="space-y-5 transition-opacity duration-200" :class="{ 'lg:opacity-0': ai.isOpen.value }" :inert="ai.isOpen.value">
           <!-- 标题 + 收藏 -->
           <div class="card-mogao p-6">
             <div class="flex items-start justify-between mb-4">
