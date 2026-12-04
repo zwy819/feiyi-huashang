@@ -58,11 +58,12 @@ func (p *OpenAIProvider) ChatStream(
 	onDelta func(string) error,
 ) (string, Usage, error) {
 	payload := map[string]any{
-		"model":       p.chatModel,
-		"messages":    messages,
-		"stream":      true,
-		"temperature": 0.3,
-		"max_tokens":  900,
+		"model":          p.chatModel,
+		"messages":       messages,
+		"stream":         true,
+		"stream_options": map[string]bool{"include_usage": true},
+		"temperature":    0.3,
+		"max_tokens":     900,
 	}
 	body, err := json.Marshal(payload)
 	if err != nil {
