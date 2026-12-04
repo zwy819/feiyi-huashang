@@ -346,7 +346,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, watch, nextTick, type Ref, type ComputedRef } from "vue";
+import { ref, computed, onMounted, onUnmounted, watch, nextTick, type Ref, type ComputedRef } from "vue";
 import { useRoute, useRouter, type RouteLocationNormalizedLoaded, type Router } from 'vue-router'
 import { garmentAPI, favoriteAPI, annotationAPI } from '@/services/api'
 import ModelViewer from '@/components/3D/ModelViewer.vue'
@@ -360,6 +360,7 @@ import type { Garment, RecommendItem } from '@/types/garment'
 import type { ApiResponse } from '@/types/api'
 import type { FavoriteCheckResult } from '@/types/favorite'
 import type { Annotation } from '@/types/annotation'
+import type { AiChatContext } from "@/types/ai";
 import type { TourPlan, TourStop } from '@/services/tour'
 
 const route: RouteLocationNormalizedLoaded = useRoute()
@@ -609,10 +610,10 @@ function openAi(): void {
   ai.open();
 }
 
-function syncAiContext(): void {
+function detailAiContext(): AiChatContext | undefined {
   if (!garment.value || Number(route.params.id) !== garment.value.id) return;
   const camera = viewerRef.value?.getCameraState?.();
-  ai.setContext({
+  return {
     page: "detail",
     garment_id: garment.value.id,
     garment_name: garment.value.name,
@@ -621,7 +622,12 @@ function syncAiContext(): void {
       annotation_title: activeAnnotation.value.title,
     } : {}),
     ...(camera ? { camera } : {}),
-  });
+  };
+}
+
+function syncAiContext(): void {
+  const context = detailAiContext();
+  if (context) ai.setContext(context);
 }
 
 function onModelReady(): void {
@@ -792,8 +798,10 @@ async function loadDetail(id: string | number): Promise<void> {
 
 watch([garment, activeAnnotation, ai.isOpen], syncAiContext, { flush: "post" });
 onMounted(() => {
+  ai.setDetailContextProvider(detailAiContext);
   void loadDetail(route.params.id as string);
 });
+onUnmounted(() => ai.setDetailContextProvider());
 watch(
   () => route.params.id,
   (id) => loadDetail(id as string),

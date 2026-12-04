@@ -23,6 +23,7 @@ const actionTick = ref(0)
 let activeRequest: { id: string; abort: AbortController } | null = null;
 const requests = new Map<string, { request: AiChatRequest; routeKey?: string }>();
 let statusPromise: Promise<void> | null = null
+let getDetailContext: (() => AiChatContext | undefined) | undefined;
 
 function ensureStatus(): Promise<void> {
   if (status.value?.configured) return Promise.resolve();
@@ -62,6 +63,10 @@ function setContext(nextContext: AiChatContext): void {
   context.value = { ...nextContext }
 }
 
+function setDetailContextProvider(provider?: () => AiChatContext | undefined): void {
+  getDetailContext = provider;
+}
+
 function makeMessage(role: AiMessage['role'], content: string): AiMessage {
   return {
     id: `${role}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
@@ -84,11 +89,12 @@ async function ask(text: string): Promise<void> {
   const question = text.trim();
   if (!question || activeRequest) return;
   const progress = readTourProgress();
+  const currentContext = context.value.page === "detail" ? getDetailContext?.() ?? context.value : context.value;
   const request = {
     message: question,
     history: historyForRequest(),
     context: JSON.parse(JSON.stringify({
-      ...context.value,
+      ...currentContext,
       ...(progress ? { tour: tourContext(progress) } : {}),
     })) as AiChatContext,
   };
@@ -262,6 +268,7 @@ export function useAiChat() {
     open,
     close,
     setContext,
+    setDetailContextProvider,
     ask,
     stop,
     clear,
