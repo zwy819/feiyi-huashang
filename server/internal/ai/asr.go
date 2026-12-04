@@ -84,7 +84,6 @@ func (p *OpenAIProvider) transcribe(ctx context.Context, model string, audio []b
 		"model": model, "stream": false,
 		"asr_options": map[string]any{"language": "zh"},
 		"messages": []map[string]any{
-			{"role": "system", "content": "非遗服饰术语：挑花、蜡染、缂丝、织锦、苗族百褶裙。"},
 			{"role": "user", "content": []map[string]any{
 				{"type": "input_audio", "input_audio": map[string]string{"data": data}},
 			}},
