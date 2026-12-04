@@ -1,7 +1,7 @@
 <template>
   <ConfigProvider :scroll-body="!hasStableScrollbarGutter">
     <router-view v-slot="{ Component }">
-      <transition name="page" @before-leave="element => element.setAttribute('inert', '')">
+      <transition name="page" @leave="(_, done) => done()">
         <component :is="Component" />
       </transition>
     </router-view>

@@ -28,13 +28,11 @@
       </header>
 
       <main class="mx-auto min-w-0 max-w-screen-2xl px-4 py-5 sm:px-6 sm:py-7 lg:px-8" aria-label="后台内容">
-        <div class="relative">
-          <RouterView v-slot="{ Component, route: sectionRoute }">
-            <Transition name="page" @before-leave="element => element.setAttribute('inert', '')">
-              <component :is="Component" :key="sectionRoute.name" />
-            </Transition>
-          </RouterView>
-        </div>
+        <RouterView v-slot="{ Component, route: sectionRoute }">
+          <Transition name="page" @leave="(_, done) => done()">
+            <component :is="Component" :key="sectionRoute.name" />
+          </Transition>
+        </RouterView>
       </main>
     </div>
 

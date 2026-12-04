@@ -1,9 +1,9 @@
 <template>
   <div class="flex flex-col min-h-screen">
     <Navbar />
-    <main class="relative flex-1">
+    <main class="flex-1">
       <router-view v-slot="{ Component }">
-        <Transition name="page" @before-leave="element => element.setAttribute('inert', '')">
+        <Transition name="page" @leave="(_, done) => done()">
           <component :is="Component" />
         </Transition>
       </router-view>
