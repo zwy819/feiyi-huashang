@@ -25,7 +25,8 @@ export function useSpeech() {
     if (!supported) return null
     const voices = window.speechSynthesis.getVoices()
     const chinese = voices.filter((voice) => voice.lang?.toLowerCase().startsWith('zh'))
-    return chinese.find((voice) => /huihui|yaoyao|xiaoxiao|female/i.test(voice.name))
+    return chinese.find(voice => /xiaoxiao|晓晓/i.test(voice.name))
+      ?? chinese.find(voice => /yaoyao|瑶瑶|huihui|慧慧|female/i.test(voice.name))
       ?? chinese[0]
       ?? null
   }
@@ -51,7 +52,7 @@ export function useSpeech() {
     const token = generation
     const item = new SpeechSynthesisUtterance(text.trim())
     item.lang = 'zh-CN'
-    item.rate = 0.95
+    item.rate = 0.9
     item.pitch = 1
     item.volume = 1
 

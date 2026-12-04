@@ -94,7 +94,7 @@ func (s *Service) synthesize(ctx context.Context, text string) ([]byte, error) {
 	}
 	voice := s.cfg.AITTSVoice
 	if voice == "" {
-		voice = "Cherry"
+		voice = config.DefaultTTSVoice
 	}
 
 	cachePath := filepath.Join(s.cacheDir, cacheKey(modelName, voice, text)+".wav")

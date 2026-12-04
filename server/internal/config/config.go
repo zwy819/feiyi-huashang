@@ -47,6 +47,8 @@ type Config struct {
 	AITTSCacheDir string
 }
 
+const DefaultTTSVoice = "Serena"
+
 func Load() *Config {
 	loadDotEnv()
 
@@ -80,7 +82,7 @@ func Load() *Config {
 
 		AITTSEnabled:  getEnvBool("AI_TTS_ENABLED", true),
 		AITTSModel:    getEnv("AI_TTS_MODEL", "qwen3-tts-flash"),
-		AITTSVoice:    getEnv("AI_TTS_VOICE", "Cherry"),
+		AITTSVoice:    getEnv("AI_TTS_VOICE", DefaultTTSVoice),
 		AITTSCacheDir: getEnv("AI_TTS_CACHE_DIR", "./data/tts"),
 	}
 }

@@ -93,7 +93,7 @@ AI_EMBEDDING_MODEL=text-embedding-v3
 # 自然语音讲解（Qwen-TTS，可选；失败时自动回退浏览器语音）
 AI_TTS_ENABLED=true
 AI_TTS_MODEL=qwen3-tts-flash
-AI_TTS_VOICE=Cherry
+AI_TTS_VOICE=Serena
 AI_TTS_CACHE_DIR=./data/tts
 AI_MOCK_MODE=false
 ```
