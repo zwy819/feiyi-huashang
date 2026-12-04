@@ -81,7 +81,7 @@
     </section>
 
     <!-- 每日一服 -->
-    <section class="page-container">
+    <section class="page-container" :aria-busy="loading">
       <div class="text-center mb-10">
         <h2 class="title-mogao font-serif text-2xl md:text-3xl font-bold text-mogao-lapis-800">
           每日一服
@@ -95,9 +95,14 @@
       </div>
 
       <!-- 加载中 -->
-      <div v-if="loading" class="max-w-2xl mx-auto animate-pulse">
-        <div class="aspect-video bg-mogao-ochre-100 rounded-lg" />
-        <div class="mt-4 h-6 w-1/3 bg-mogao-ochre-100 rounded" />
+      <div v-if="loading" class="loading-placeholder card-mogao mx-auto max-w-2xl overflow-hidden" aria-hidden="true">
+        <div class="aspect-video animate-pulse bg-mogao-ochre-100" />
+        <div class="space-y-4 p-6">
+          <div class="h-14 w-1/3 animate-pulse rounded bg-mogao-ochre-100" />
+          <div class="grid grid-cols-2 gap-3 md:grid-cols-4">
+            <div v-for="item in 4" :key="item" class="h-16 animate-pulse rounded bg-mogao-ochre-100" />
+          </div>
+        </div>
       </div>
 
       <!-- 每日一服卡片 -->

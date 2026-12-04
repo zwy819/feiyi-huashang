@@ -13,4 +13,4 @@ app.config.errorHandler = (err: unknown, _instance, info) => {
   console.error('[Vue ErrorHandler]', err, info)
 }
 
-app.mount('#app')
+void router.isReady().then(() => app.mount("#app"));

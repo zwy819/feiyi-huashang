@@ -1,12 +1,20 @@
 <template>
-  <div class="page-container">
+  <div class="page-container" :aria-busy="loading">
     <div class="mb-8">
       <h1 class="font-serif text-3xl font-bold text-mogao-lapis-800">地理分布与工艺流向</h1>
       <p class="mt-2 text-sm text-mogao-ochre-700">统计范围为本站登记的馆藏服饰，按馆藏档案的省份与工艺字段汇总。</p>
     </div>
 
     <!-- 加载中 -->
-    <Skeleton v-if="loading" type="detail" />
+    <div v-if="loading" aria-hidden="true">
+      <div class="mb-8 grid grid-cols-2 gap-4 md:grid-cols-4">
+        <Skeleton :count="4" class-name="card-mogao h-28 overflow-hidden" />
+      </div>
+      <div class="grid gap-8 lg:grid-cols-2">
+        <Skeleton class-name="card-mogao h-[340px] overflow-hidden md:h-[580px]" />
+        <Skeleton class-name="card-mogao h-[372px] overflow-hidden md:h-[680px]" />
+      </div>
+    </div>
 
     <template v-else>
       <!-- GeoJSON 降级提示 -->

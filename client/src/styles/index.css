@@ -45,6 +45,15 @@
   }
 }
 
+.loading-placeholder {
+  animation: loading-placeholder-in 160ms ease-out 140ms backwards;
+}
+
+@keyframes loading-placeholder-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 /* 替换内容直接入场，避免先退场留下空白；页面不位移以保持 fixed 控件定位。 */
 .page-enter-active {
   animation: page-in 160ms ease-out;

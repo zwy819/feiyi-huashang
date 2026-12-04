@@ -1,5 +1,5 @@
 <template>
-  <div class="page-container">
+  <div class="page-container" :aria-busy="loading">
     <!-- 面包屑导航 -->
     <nav class="flex items-center gap-2 text-xs text-mogao-ochre-500 mb-6">
       <router-link to="/" class="hover:text-mogao-cinnabar">首页</router-link>
@@ -11,7 +11,12 @@
 
     <!-- 加载中 -->
     <Transition name="content">
-      <Skeleton v-if="loading && !garment" type="detail" />
+      <div v-if="loading && !garment" class="grid gap-8 lg:grid-cols-5" aria-hidden="true">
+        <Skeleton class-name="card-mogao h-[480px] overflow-hidden lg:col-span-3" />
+        <div class="space-y-5 lg:col-span-2">
+          <Skeleton v-for="height in ['h-32', 'h-44', 'h-36']" :key="height" :class-name="`card-mogao overflow-hidden ${height}`" />
+        </div>
+      </div>
 
       <!-- 未找到 -->
       <div v-else-if="!garment" class="text-center py-20">
@@ -169,7 +174,7 @@
               </div>
             </Transition>
 
-            <GarmentCover v-if="!modelPath" :name="garment.name" :image="garment.image_url" class="aspect-video" />
+            <GarmentCover v-if="!modelPath" :name="garment.name" :image="garment.image_url" class="h-[480px]" />
             </div>
 
             <!-- 一句话路线执行条 -->
