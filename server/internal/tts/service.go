@@ -176,9 +176,28 @@ func (s *Service) callQwen(ctx context.Context, modelName, voice, text string) (
 		return nil, errors.New("tts response missing audio url")
 	}
 
-	audioResp, err := s.client.Get(parsed.Output.Audio.URL)
+	audioURL, err := url.Parse(parsed.Output.Audio.URL)
 	if err != nil {
-		return nil, err
+		return nil, errors.New("tts response contains invalid audio url")
+	}
+	host := audioURL.Hostname()
+	if audioURL.Scheme == "http" && strings.HasPrefix(host, "dashscope-result-") &&
+		strings.Contains(host, ".oss-") && strings.HasSuffix(host, ".aliyuncs.com") {
+		audioURL.Scheme = "https"
+	}
+	if audioURL.Scheme != "https" || host == "" || audioURL.User != nil {
+		return nil, errors.New("tts audio download requires an HTTPS URL")
+	}
+	audioRequest, err := http.NewRequestWithContext(ctx, http.MethodGet, audioURL.String(), nil)
+	if err != nil {
+		return nil, errors.New("tts response contains invalid audio url")
+	}
+	audioResp, err := s.client.Do(audioRequest)
+	if err != nil {
+		if ctx.Err() != nil {
+			return nil, ctx.Err()
+		}
+		return nil, errors.New("tts audio download failed")
 	}
 	defer audioResp.Body.Close()
 	if audioResp.StatusCode < 200 || audioResp.StatusCode >= 300 {
