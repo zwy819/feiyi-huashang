@@ -195,7 +195,7 @@ func (ing *Ingestor) collectDocuments(ctx context.Context) ([]KnowledgeDocument,
 		})
 	}
 
-	garments, _, err := ing.garmentStore.List(model.GarmentQueryParams{Page: 1, Limit: 1000})
+	garments, _, err := ing.garmentStore.List(ctx, model.GarmentQueryParams{Page: 1, Limit: 1000})
 	if err != nil {
 		return nil, fmt.Errorf("list garments: %w", err)
 	}

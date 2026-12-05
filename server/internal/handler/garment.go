@@ -45,8 +45,12 @@ func (h *GarmentHandler) List(c *gin.Context) {
 		CraftKeyword: c.Query("craft_keyword"),
 	}
 
-	garments, total, err := h.garmentStore.List(params)
+	ctx := c.Request.Context()
+	garments, total, err := h.garmentStore.List(ctx, params)
 	if err != nil {
+		if ctx.Err() != nil {
+			return
+		}
 		c.JSON(http.StatusInternalServerError, model.ErrorResponse(50001, "获取服饰列表失败"))
 		return
 	}

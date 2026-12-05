@@ -1,6 +1,7 @@
 package model
 
 import (
+	"context"
 	"database/sql"
 	"fmt"
 	"strings"
@@ -43,7 +44,7 @@ func NewGarmentStore(db *sql.DB) *GarmentStore {
 	return &GarmentStore{db: db}
 }
 
-func (s *GarmentStore) List(params GarmentQueryParams) ([]Garment, int, error) {
+func (s *GarmentStore) List(ctx context.Context, params GarmentQueryParams) ([]Garment, int, error) {
 	where := []string{"1=1"}
 	args := []interface{}{}
 
@@ -71,7 +72,7 @@ func (s *GarmentStore) List(params GarmentQueryParams) ([]Garment, int, error) {
 
 	var total int
 	countQuery := fmt.Sprintf("SELECT COUNT(*) FROM garments WHERE %s", strings.Join(where, " AND "))
-	if err := s.db.QueryRow(countQuery, args...).Scan(&total); err != nil {
+	if err := s.db.QueryRowContext(ctx, countQuery, args...).Scan(&total); err != nil {
 		return nil, 0, err
 	}
 
@@ -82,7 +83,7 @@ func (s *GarmentStore) List(params GarmentQueryParams) ([]Garment, int, error) {
 	)
 	queryArgs := append(args, params.Limit, offset)
 
-	rows, err := s.db.Query(query, queryArgs...)
+	rows, err := s.db.QueryContext(ctx, query, queryArgs...)
 	if err != nil {
 		return nil, 0, err
 	}
@@ -95,6 +96,9 @@ func (s *GarmentStore) List(params GarmentQueryParams) ([]Garment, int, error) {
 			return nil, 0, err
 		}
 		garments = append(garments, g)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, 0, err
 	}
 
 	if garments == nil {
