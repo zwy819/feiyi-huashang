@@ -56,7 +56,7 @@
           v-else-if="comments.length === 0"
           title="暂无评论"
           description="来抢沙发吧，分享你对这件服饰的见解"
-          icon="💬"
+          icon="chat"
         />
 
         <div v-else class="space-y-4 transition-opacity duration-150" :class="{ 'opacity-70 pointer-events-none': loading }" :inert="loading">
@@ -145,7 +145,10 @@
                     </svg>
                     <span>{{ comment.like_count }}</span>
                   </button>
-                  <span v-else class="text-xs text-mogao-ochre-400">💬 {{ comment.like_count }}</span>
+                  <span v-else class="inline-flex items-center gap-1.5 text-xs text-mogao-ochre-400">
+                    <AppIcon name="chat" class="text-base" />
+                    {{ comment.like_count }}
+                  </span>
 
                   <!-- 本人操作 -->
                   <template v-if="isMine(comment)">
@@ -226,6 +229,7 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/Common/AppIcon.vue";
 import { ref, computed, onMounted, type Ref, type ComputedRef } from 'vue'
 import { commentAPI } from '@/services/api'
 import { useAuth, useToast } from '@/composables'

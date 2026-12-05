@@ -39,7 +39,7 @@
         <!-- 空状态 -->
         <EmptyState
           v-else-if="submissions.length === 0"
-          icon="📨"
+          icon="inbox"
           title="暂无投稿"
           description="分享你身边的非遗服饰图片，为非遗传承贡献力量"
           :action="{ label: '去投稿', to: '/submit' }"
@@ -151,9 +151,10 @@
           </p>
           <p
             v-if="retractTarget.created_garment_id"
-            class="text-sm text-red-600 bg-red-50 px-3 py-2 rounded mb-4"
+            class="flex items-start gap-2 text-sm text-red-600 bg-red-50 px-3 py-2 rounded mb-4"
           >
-            ⚠️ 该投稿已关联服饰记录，撤回后将同时删除服饰，此操作不可撤销。
+            <AppIcon name="warning" class="mt-0.5 text-base" />
+            <span>该投稿已关联服饰记录，撤回后将同时删除服饰，此操作不可撤销。</span>
           </p>
           <p v-else class="text-sm text-mogao-ochre-500 mb-4">
             撤回后仍可在"已撤回"标签页中查看。
@@ -180,6 +181,7 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/Common/AppIcon.vue";
 import { ref, onMounted, type Ref } from 'vue'
 import { submissionAPI } from '@/services/api'
 import { formatDate } from '@/utils'

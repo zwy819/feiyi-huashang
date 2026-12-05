@@ -33,7 +33,9 @@
                 class="p-2 rounded-full text-mogao-leadwhite-300 hover:text-white hover:bg-white/10 transition-colors"
                 aria-label="关闭 AI 导览"
                 @click="close"
-              >✕</button>
+              >
+                <AppIcon name="close" />
+              </button>
             </div>
           </header>
 
@@ -136,6 +138,7 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/Common/AppIcon.vue";
 import { computed, nextTick, ref, watch } from "vue";
 import { useRoute, useRouter } from 'vue-router'
 import MessageBubble from './MessageBubble.vue'

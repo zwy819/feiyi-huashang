@@ -17,7 +17,9 @@
               class="p-2 rounded-full text-mogao-ochre-500 hover:text-mogao-cinnabar hover:bg-mogao-cinnabar-50 transition-colors"
               aria-label="关闭来源"
               @click="$emit('close')"
-            >✕</button>
+            >
+              <AppIcon name="close" />
+            </button>
           </header>
 
           <div ref="sourceList" class="flex-1 overflow-y-auto px-4 py-4 space-y-3">
@@ -41,7 +43,9 @@
               <p v-if="source.publisher" class="text-[11px] text-mogao-ochre-500 mt-0.5">{{ source.publisher }}</p>
               <p class="text-xs text-mogao-lapis-600 leading-relaxed mt-2">{{ source.snippet }}</p>
               <div class="mt-2 flex flex-wrap items-center gap-3 text-xs text-mogao-cinnabar">
-                <a v-if="source.url && isExternal(source.url)" :href="source.url" target="_blank" rel="noopener noreferrer">打开原文 ↗</a>
+                <a v-if="source.url && isExternal(source.url)" :href="source.url" target="_blank" rel="noopener noreferrer">
+                  打开原文 <AppIcon name="external" />
+                </a>
                 <RouterLink v-else-if="source.url?.startsWith('/') && !source.annotation_id" :to="source.url" @click="$emit('close')">查看馆藏 →</RouterLink>
                 <button
                   v-if="source.garment_id && source.annotation_id"
@@ -56,6 +60,7 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/Common/AppIcon.vue";
 import { ref, watch } from "vue";
 import AppSheet from "@/components/Common/AppSheet.vue";
 import type { AiAction, AiSource } from "@/types/ai";

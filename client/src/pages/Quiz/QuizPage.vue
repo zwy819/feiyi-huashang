@@ -3,7 +3,7 @@
     <Transition name="content">
       <!-- ======== 开始页 ======== -->
       <div v-if="phase === 'start'" class="text-center py-10">
-        <span class="text-7xl block mb-4">&#x1f3af;</span>
+        <AppIcon name="target" class="mb-4 text-6xl text-mogao-gold-600" />
         <h1 class="font-serif text-3xl font-bold text-mogao-lapis-800">华裳问答</h1>
         <p class="text-sm text-mogao-ochre-500 mt-3 max-w-md mx-auto leading-relaxed">
           从馆藏 40 余件非遗服饰中自动出题，考考你民族、朝代、纹样与工艺的知识。
@@ -24,7 +24,10 @@
 
         <!-- 排行榜 -->
         <div v-if="leaderboard.length > 0" class="card-mogao p-5 mt-10 text-left">
-          <h3 class="font-serif text-base font-semibold text-mogao-lapis-800 mb-3">&#x1f3c6; 排行榜</h3>
+          <h3 class="flex items-center gap-2 font-serif text-base font-semibold text-mogao-lapis-800 mb-3">
+            <AppIcon name="trophy" class="text-mogao-gold-600" />
+            排行榜
+          </h3>
           <div v-for="(item, i) in leaderboard" :key="item.user_id"
             class="flex items-center gap-3 py-1.5 text-sm border-b border-mogao-ochre-100 last:border-0">
             <span class="w-6 text-center font-semibold" :class="medalClass(i)">{{ i + 1 }}</span>
@@ -40,7 +43,10 @@
         <!-- 进度与计时 -->
         <div class="flex items-center justify-between mb-2 text-xs text-mogao-ochre-500">
           <span>第 {{ currentIndex + 1 }} / {{ questions.length }} 题</span>
-          <span class="font-mono">&#x23f1; {{ elapsed }}s</span>
+          <span class="inline-flex items-center gap-1 font-mono">
+            <AppIcon name="stopwatch" class="text-sm" />
+            {{ elapsed }}s
+          </span>
         </div>
         <div class="h-1.5 bg-mogao-ochre-100 rounded-full overflow-hidden mb-6">
           <div
@@ -80,7 +86,8 @@
                     : 'bg-mogao-cinnabar-50 border border-mogao-cinnabar-200'"
                 >
                   <p class="font-semibold" :class="chosenCorrect ? 'text-mogao-malachite-600' : 'text-mogao-cinnabar-600'">
-                    {{ chosenCorrect ? '✔ 回答正确' : `✘ 回答错误，正确答案是「${correctAnswer}」` }}
+                    <AppIcon :name="chosenCorrect ? 'check' : 'close'" class="mr-1" />
+                    {{ chosenCorrect ? '回答正确' : `回答错误，正确答案是「${correctAnswer}」` }}
                   </p>
                   <p v-if="currentQuestion.explanation" class="text-xs text-mogao-lapis-600 leading-relaxed mt-2">
                     {{ currentQuestion.explanation }}
@@ -107,6 +114,7 @@
         <div class="card-mogao p-8">
           <p class="text-sm text-mogao-ochre-500">
             {{ gradeComment }}
+            <AppIcon v-if="isPerfectScore" name="robe" class="ml-1 text-lg text-mogao-cinnabar" />
           </p>
           <p class="font-serif text-6xl font-bold text-mogao-cinnabar mt-4">{{ result.score }}</p>
           <p class="text-xs text-mogao-ochre-500 mt-1">分</p>
@@ -131,7 +139,10 @@
             <router-link to="/login" class="text-mogao-cinnabar underline underline-offset-2">登录</router-link>
             后成绩将记入排行榜
           </p>
-          <p v-else-if="isRecorded" class="text-xs text-mogao-malachite-600 mt-5">✔ 成绩已记入排行榜</p>
+          <p v-else-if="isRecorded" class="text-xs text-mogao-malachite-600 mt-5">
+            <AppIcon name="check" class="mr-1" />
+            成绩已记入排行榜
+          </p>
 
           <div class="flex items-center justify-center gap-3 mt-6">
             <button @click="backHome" class="btn-mogao-secondary text-sm">返回首页</button>
@@ -141,7 +152,10 @@
 
         <!-- 排行榜 -->
         <div v-if="leaderboard.length > 0" class="card-mogao p-5 mt-6 text-left">
-          <h3 class="font-serif text-base font-semibold text-mogao-lapis-800 mb-3">&#x1f3c6; 排行榜</h3>
+          <h3 class="flex items-center gap-2 font-serif text-base font-semibold text-mogao-lapis-800 mb-3">
+            <AppIcon name="trophy" class="text-mogao-gold-600" />
+            排行榜
+          </h3>
           <div v-for="(item, i) in leaderboard" :key="item.user_id"
             class="flex items-center gap-3 py-1.5 text-sm border-b border-mogao-ochre-100 last:border-0">
             <span class="w-6 text-center font-semibold" :class="medalClass(i)">{{ i + 1 }}</span>
@@ -156,6 +170,7 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/Common/AppIcon.vue";
 import { ref, computed, onMounted, onUnmounted, type Ref } from 'vue'
 import { useRouter, type Router } from 'vue-router'
 import { quizAPI } from '@/services/api'
@@ -194,10 +209,12 @@ let timerId: ReturnType<typeof setInterval> | null = null
 
 const currentQuestion = computed<QuizQuestion | null>(() => questions.value[currentIndex.value] || null)
 
+const isPerfectScore = computed(() => result.value?.correct_count === Math.max(result.value?.total ?? 0, 1));
+
 const gradeComment = computed<string>(() => {
   if (!result.value) return ''
   const ratio = result.value.correct_count / Math.max(result.value.total, 1)
-  if (ratio === 1) return '满贯！你已是华裳大家 👘'
+  if (isPerfectScore.value) return "满贯！你已是华裳大家";
   if (ratio >= 0.8) return '博古通今，功底不俗！'
   if (ratio >= 0.5) return '渐入佳境，再接再厉～'
   return '初识华裳，慢慢逛逛博物馆吧～'

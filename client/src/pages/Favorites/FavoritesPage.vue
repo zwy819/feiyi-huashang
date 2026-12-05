@@ -25,7 +25,7 @@
 
     <EmptyState
       v-else-if="favorites.length === 0"
-      icon="♡"
+      icon="heart"
       title="收藏夹为空"
       description="浏览服饰库，收藏感兴趣的非遗服饰"
       :action="{ label: '去浏览', to: '/explore' }"

@@ -59,7 +59,7 @@
               style="backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.18);"
               aria-label="开始 3D 语音导览"
             >
-              <span class="text-base leading-none">{{ speechSupported ? '🎧' : '▶' }}</span>
+              <AppIcon :name="speechSupported ? 'headphones' : 'play'" class="text-base" />
               {{ speechSupported ? '3D 语音导览' : '3D 导览' }}
             </button>
 
@@ -70,7 +70,7 @@
               class="absolute bottom-3 right-3 z-20 flex items-center gap-1.5 px-3 py-2 rounded-full text-xs text-white transition-all duration-300 hover:scale-105"
               style="background: rgba(60, 50, 40, 0.45); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1);"
             >
-              <span>&#x1f4f7;</span>
+              <AppIcon name="camera" class="text-base" />
               生成分享图
             </button>
 
@@ -151,7 +151,7 @@
                       :title="tourVoiceEnabled ? '关闭语音讲解' : '开启语音讲解'"
                       class="flex h-7 w-7 items-center justify-center rounded-full text-sm text-white/75 transition-colors hover:bg-white/10"
                     >
-                      {{ tourVoiceEnabled ? '🔊' : '🔇' }}
+                      <AppIcon :name="tourVoiceEnabled ? 'volume' : 'volumeOff'" class="text-base" />
                     </button>
                     <button
                       @click="openAi"
@@ -164,7 +164,7 @@
                       class="flex h-7 w-7 items-center justify-center rounded-full text-white/60 transition-colors hover:bg-white/10 hover:text-white"
                       aria-label="退出 3D 语音导览"
                     >
-                      ✕
+                      <AppIcon name="close" />
                     </button>
                   </div>
                 </div>
@@ -209,7 +209,7 @@
                       退出
                     </button>
                     <button @click="stopSpeech" class="flex h-7 w-7 items-center justify-center rounded-full text-white/70 hover:bg-white/10" aria-label="暂停路线语音">
-                      ❚❚
+                      <AppIcon name="pause" />
                     </button>
                   </div>
                 </div>
@@ -293,7 +293,9 @@
                 :aria-pressed="introActive"
                 class="inline-flex items-center gap-1.5 rounded-full border border-mogao-gold-300 bg-mogao-gold-50 px-3 py-2 text-xs font-medium text-mogao-lapis-700 transition-colors hover:bg-mogao-gold-100"
               >
-                <span class="text-sm leading-none">{{ introLoading ? '…' : introPaused ? '▶' : introSpeaking ? '❚❚' : '🔊' }}</span>
+                <AppIcon v-if="introLoading" name="loading" class="text-sm motion-safe:animate-spin" />
+                <AppIcon v-else-if="introPaused" name="play" class="text-sm" />
+                <AppIcon v-else :name="introSpeaking ? 'pause' : 'volume'" class="text-sm" />
                 {{ introButtonLabel }}
               </button>
               <button
@@ -363,6 +365,7 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/Common/AppIcon.vue";
 import { ref, computed, onMounted, onUnmounted, watch, nextTick, type Ref, type ComputedRef } from "vue";
 import { useRoute, useRouter, type RouteLocationNormalizedLoaded, type Router } from 'vue-router'
 import { garmentAPI, favoriteAPI, annotationAPI } from '@/services/api'

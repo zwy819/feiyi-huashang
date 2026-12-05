@@ -18,12 +18,12 @@
             :aria-expanded="navigationOpen"
             @click="navigationOpen = true"
           >
-            <span aria-hidden="true">☰</span> 菜单
+            <AppIcon name="menu" class="text-base" /> 菜单
           </button>
           <span class="truncate text-sm font-semibold text-mogao-lapis-800">{{ currentSection }}</span>
         </div>
         <RouterLink to="/" class="shrink-0 rounded px-2 py-2 text-sm text-mogao-lapis-700 hover:text-mogao-cinnabar focus-visible:outline focus-visible:outline-mogao-gold-500">
-          返回前台<span class="ml-1" aria-hidden="true">↗</span>
+          返回前台<AppIcon name="external" class="ml-1" />
         </RouterLink>
       </header>
 
@@ -49,7 +49,9 @@
           aria-label="关闭后台导航"
           class="h-10 w-10 rounded-lg text-white/80 hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-mogao-gold-400"
           @click="navigationOpen = false"
-        >×</button>
+        >
+          <AppIcon name="close" class="text-xl" />
+        </button>
       </header>
       <AdminNav @navigate="navigationOpen = false" />
     </AppSheet>
@@ -57,6 +59,7 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/Common/AppIcon.vue";
 import { computed, ref, watch } from "vue";
 import { RouterLink, RouterView, useRoute } from "vue-router";
 import AppSheet from "@/components/Common/AppSheet.vue";

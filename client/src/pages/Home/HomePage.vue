@@ -208,7 +208,7 @@
             class="block group"
           >
             <div class="card-mogao p-6 text-center h-full hover:shadow-mogao-lg transition-shadow">
-              <span :class="['text-4xl block mb-3', `text-mogao-${item.color}`]">{{ item.icon }}</span>
+              <AppIcon :name="item.icon" class="mb-3 text-4xl" :class="item.color" />
               <h3 class="font-serif text-lg font-semibold text-mogao-lapis-800 mb-2 group-hover:text-mogao-cinnabar transition-colors">
                 {{ item.title }}
               </h3>
@@ -222,6 +222,8 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/Common/AppIcon.vue";
+import type { IconName } from "@/components/Common/iconPaths";
 import { computed, defineAsyncComponent, ref, onBeforeUnmount, onMounted, type Ref } from "vue";
 import { garmentAPI } from '@/services/api'
 import EmptyState from "@/components/Common/EmptyState.vue";
@@ -231,7 +233,7 @@ import { useAiChat } from '@/composables/useAiChat'
 import type { Garment } from '@/types/garment'
 
 interface ExploreModule {
-  icon: string
+  icon: IconName;
   title: string
   desc: string
   to: string
@@ -278,11 +280,11 @@ function askExample(example: string): void {
 }
 
 const exploreModules: ExploreModule[] = [
-  { icon: '☷', title: '服饰浏览', desc: '按朝代、民族、工艺筛选', to: '/explore', color: 'cinnabar' },
-  { icon: '◎', title: '地理分布', desc: '查看全国非遗服饰分布', to: '/statistics', color: 'malachite' },
-  { icon: '🎯', title: '华裳问答', desc: '答题闯关涨知识赢积分', to: '/quiz', color: 'gold' },
-  { icon: '♡', title: '我的收藏', desc: '收藏喜欢的服饰', to: '/favorites', color: 'lapis' },
-]
+  { icon: "catalog", title: "服饰浏览", desc: "按朝代、民族、工艺筛选", to: "/explore", color: "text-mogao-cinnabar" },
+  { icon: "mapPin", title: "地理分布", desc: "查看全国非遗服饰分布", to: "/statistics", color: "text-mogao-malachite" },
+  { icon: "target", title: "华裳问答", desc: "答题闯关涨知识赢积分", to: "/quiz", color: "text-mogao-gold-600" },
+  { icon: "heart", title: "我的收藏", desc: "收藏喜欢的服饰", to: "/favorites", color: "text-mogao-lapis" },
+];
 
 onMounted(() => {
   void garmentAPI.list({ search: featuredGarmentName }).then(

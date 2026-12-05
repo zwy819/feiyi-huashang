@@ -43,7 +43,9 @@
 
           <!-- 未选择图片 -->
           <div v-else class="space-y-3">
-            <div class="text-4xl text-mogao-ochre-400">📷</div>
+            <div class="text-4xl text-mogao-ochre-500">
+              <AppIcon name="camera" />
+            </div>
             <p class="text-sm text-mogao-lapis-700/70">
               点击或拖拽上传服饰图片
             </p>
@@ -214,6 +216,7 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/Common/AppIcon.vue";
 import { ref, type Ref } from 'vue'
 import { useRouter, type Router } from 'vue-router'
 import { submissionAPI } from '@/services/api'

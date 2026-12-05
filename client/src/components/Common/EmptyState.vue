@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-col items-center justify-center py-16 px-4 text-center">
-    <span class="text-5xl text-mogao-ochre-300 mb-4">{{ icon }}</span>
+    <AppIcon v-if="icon" :name="icon" class="mb-4 text-5xl text-mogao-ochre-500" />
     <h3 class="font-serif text-xl font-semibold text-mogao-lapis-700 mb-2">
       {{ title }}
     </h3>
@@ -15,6 +15,9 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "./AppIcon.vue";
+import type { IconName } from "./iconPaths";
+
 interface EmptyAction {
   label: string
   to?: string
@@ -22,7 +25,7 @@ interface EmptyAction {
 }
 
 defineProps<{
-  icon?: string
+  icon?: IconName;
   title?: string
   description?: string
   action?: EmptyAction | null

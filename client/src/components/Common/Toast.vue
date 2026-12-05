@@ -14,14 +14,16 @@
             ]"
           >
             <span class="flex-shrink-0 w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-xs">
-              {{ typeIcons[t.type] || typeIcons.error }}
+              <AppIcon :name="typeIcons[t.type] || typeIcons.error" />
             </span>
             <span class="flex-1 leading-snug">{{ t.message }}</span>
             <button
+              type="button"
+              aria-label="关闭提示"
               @click="onClose(t.id)"
               class="flex-shrink-0 w-5 h-5 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-xs transition-colors"
             >
-              ✕
+              <AppIcon name="close" />
             </button>
           </div>
         </div>
@@ -31,6 +33,8 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "./AppIcon.vue";
+import type { IconName } from "./iconPaths";
 import { inject, type Ref } from 'vue'
 
 interface ToastItem {
@@ -48,11 +52,11 @@ const typeStyles: Record<string, string> = {
   info: 'bg-mogao-lapis text-white',
 }
 
-const typeIcons: Record<string, string> = {
-  error: '✕',
-  success: '✓',
-  info: 'ℹ',
-}
+const typeIcons: Record<string, IconName> = {
+  error: "close",
+  success: "check",
+  info: "info",
+};
 </script>
 
 <style scoped>

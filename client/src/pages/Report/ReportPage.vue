@@ -13,7 +13,7 @@
     <!-- 无收藏 -->
     <EmptyState
       v-else-if="favorites.length === 0"
-      icon="☷"
+      icon="catalog"
       title="暂无收藏"
       description="请先收藏非遗服饰后再生成报告"
       :action="{ label: '去浏览', to: '/explore' }"

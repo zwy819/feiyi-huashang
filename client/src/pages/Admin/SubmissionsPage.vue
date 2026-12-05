@@ -229,7 +229,7 @@
           </h2>
 
           <div v-if="uploadSuccess" class="text-center py-6">
-            <div class="text-3xl mb-2">✅</div>
+            <AppIcon name="checkCircle" class="mb-2 text-3xl text-mogao-malachite-600" />
             <p class="text-mogao-malachite-600 font-medium mb-3">模型上传成功</p>
             <button
               @click="completeAfterUpload()"
@@ -420,6 +420,7 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/Common/AppIcon.vue";
 import AdminTableRegion from "./AdminTableRegion.vue";
 import { ref, onMounted, type Ref } from 'vue'
 import { adminSubmissionAPI, adminModelAPI } from '@/services/api'

@@ -6,7 +6,7 @@
       class="absolute inset-0 flex items-center justify-center"
     >
       <div class="text-center">
-        <span class="text-6xl block mb-3">&#x1f457;</span>
+        <AppIcon name="robe" class="mb-3 text-6xl text-mogao-ochre-500" />
         <p class="text-sm text-mogao-ochre-500">3D 服饰展示</p>
         <p class="text-xs text-mogao-ochre-400 mt-1">暂无 3D 模型</p>
       </div>
@@ -19,7 +19,7 @@
     >
       <div v-if="$slots.fallback" class="absolute inset-0"><slot name="fallback" /></div>
       <div class="relative rounded-xl bg-mogao-leadwhite-50/95 p-5 text-center">
-        <span class="text-4xl text-mogao-gold block mb-3">⚠</span>
+        <AppIcon name="warning" class="mb-3 text-4xl text-mogao-gold-600" />
         <p class="text-sm text-mogao-ochre-600">3D 渲染引擎暂时中断</p>
         <p class="text-xs text-mogao-ochre-500 mt-1">正在尝试恢复…</p>
         <button
@@ -38,7 +38,7 @@
     >
       <div v-if="$slots.fallback" class="absolute inset-0"><slot name="fallback" /></div>
       <div class="relative rounded-xl bg-mogao-leadwhite-50/95 p-5 text-center">
-        <span class="text-4xl text-mogao-cinnabar-400 block mb-3">⚠</span>
+        <AppIcon name="warning" class="mb-3 text-4xl text-mogao-cinnabar-400" />
         <p class="text-sm text-mogao-cinnabar-600">3D 模型加载失败</p>
         <p class="text-xs text-mogao-ochre-500 mt-1 max-w-xs mx-auto break-all">{{ loadError }}</p>
         <button
@@ -91,8 +91,10 @@
         class="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs text-white transition-all duration-300 hover:scale-105"
         style="background: rgba(60, 50, 40, 0.45); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1);"
       >
-        <span class="w-4 h-4 rounded-full flex items-center justify-center text-[10px]"
-          :class="showAnnotations ? 'bg-mogao-cinnabar' : 'bg-white/25'">&#x1f3f7;</span>
+        <span class="h-5 w-5 rounded-full flex items-center justify-center"
+          :class="showAnnotations ? 'bg-mogao-cinnabar' : 'bg-white/25'">
+          <AppIcon name="tag" />
+        </span>
         {{ showAnnotations ? '隐藏讲解点' : '显示讲解点' }}
       </button>
     </div>
@@ -119,6 +121,7 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/Common/AppIcon.vue";
 import { ref, watch, computed, onMounted, onUnmounted, nextTick, type Ref } from 'vue'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'

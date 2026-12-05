@@ -50,9 +50,9 @@
             class="inline-flex items-center gap-2 rounded-lg border border-mogao-gold-400 bg-mogao-gold-50 px-3 py-2 text-xs font-medium text-mogao-lapis-800 hover:bg-mogao-gold-100 transition-colors"
             @click="$emit('action', message.action)"
           >
-            <span class="text-mogao-cinnabar" aria-hidden="true">◎</span>
+            <AppIcon name="mapPin" class="text-sm text-mogao-cinnabar" />
             {{ message.action.label }}
-            <span aria-hidden="true">→</span>
+            <AppIcon name="arrowRight" class="text-sm" />
           </button>
         </div>
 
@@ -70,7 +70,7 @@
             @click="$emit('sources', message)"
           >
             来源 {{ message.sources.length }}
-            <span aria-hidden="true">↗</span>
+            <AppIcon name="external" class="text-xs" />
           </button>
           <span v-if="message.usage" class="text-[10px] text-mogao-ochre-400">
             {{ message.usage.total_tokens }} tokens
@@ -88,7 +88,9 @@
               :aria-pressed="message.feedback === 1"
               :disabled="message.feedbackPending || !!message.feedback"
               @click="$emit('feedback', message, 1)"
-            >👍</button>
+            >
+              <AppIcon name="thumbUp" class="text-base" />
+            </button>
             <button
               type="button"
               class="p-1.5 rounded-full transition-colors disabled:cursor-default"
@@ -97,7 +99,9 @@
               :aria-pressed="message.feedback === -1"
               :disabled="message.feedbackPending || !!message.feedback"
               @click="$emit('feedback', message, -1)"
-            >👎</button>
+            >
+              <AppIcon name="thumbDown" class="text-base" />
+            </button>
             <p v-if="message.feedbackFailed" role="alert" class="w-full text-right text-xs text-mogao-cinnabar-700">反馈未保存，请重试。</p>
           </template>
         </div>
@@ -107,6 +111,7 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/Common/AppIcon.vue";
 import { computed } from 'vue'
 import ToolTrace from './ToolTrace.vue'
 import TourPreviewCard from "./TourPreviewCard.vue";

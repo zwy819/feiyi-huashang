@@ -92,7 +92,7 @@
           class="aspect-[2/1] bg-gradient-to-br from-mogao-leadwhite-50 to-mogao-ochre-50 rounded flex items-center justify-center"
         >
           <div class="text-center">
-            <span class="text-5xl block mb-3">&#x26b3;</span>
+            <AppIcon name="flow" class="mb-3 text-5xl text-mogao-ochre-500" />
             <p class="text-sm text-mogao-ochre-700">{{ sankeyData?.paths ? "暂无足够数据生成流向图" : "流向图数据加载失败" }}</p>
           </div>
         </div>
@@ -128,6 +128,7 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/Common/AppIcon.vue";
 import { ref, computed, nextTick, onMounted, onUnmounted, type Ref, type ComputedRef } from 'vue'
 import * as echarts from 'echarts/core'
 import { PieChart, MapChart, ScatterChart, EffectScatterChart, BarChart, SunburstChart } from 'echarts/charts'

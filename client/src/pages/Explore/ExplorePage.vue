@@ -12,7 +12,7 @@
           @click="pickPhoto"
           class="btn-mogao-secondary flex items-center gap-1.5 text-sm"
         >
-          <span aria-hidden="true">📷</span>
+          <AppIcon name="camera" class="text-base" />
           拍照识衣
         </button>
         <button
@@ -20,7 +20,7 @@
           @click="openRoute"
           class="btn-mogao-primary flex items-center gap-1.5 text-sm"
         >
-          <span aria-hidden="true">◈</span>
+          <AppIcon name="route" class="text-base" />
           一句话路线
         </button>
       </div>
@@ -75,7 +75,7 @@
 
         <div v-else-if="listError" role="alert">
           <EmptyState
-            icon="!"
+            icon="warning"
             title="服饰加载失败"
             :description="listError"
             :action="{ label: '重新加载', onClick: fetchGarments }"
@@ -84,7 +84,7 @@
 
         <EmptyState
           v-else-if="garments.length === 0"
-          icon="☷"
+          icon="catalog"
           title="未找到匹配的服饰"
           description="尝试调整搜索关键词或筛选条件"
           :action="{ label: '清除筛选', onClick: clearFilters }"
@@ -150,7 +150,9 @@
     >
       <header class="flex items-start justify-between gap-3">
         <h2 class="font-serif text-2xl font-bold text-mogao-lapis-800">拍照识衣</h2>
-        <button type="button" class="rounded-full p-2 hover:bg-mogao-ochre-100" aria-label="关闭拍照识衣" @click="closePhoto">✕</button>
+        <button type="button" class="rounded-full p-2 hover:bg-mogao-ochre-100" aria-label="关闭拍照识衣" @click="closePhoto">
+          <AppIcon name="close" />
+        </button>
       </header>
 
       <div class="mt-4 grid gap-4 sm:grid-cols-[minmax(0,220px)_1fr]">
@@ -229,7 +231,9 @@
                 <h2 class="mt-1 font-serif text-2xl font-bold text-mogao-lapis-800">一句话生成参观路线</h2>
                 <p class="mt-1 text-xs text-mogao-ochre-500">告诉织语你有多少时间、喜欢什么工艺，生成可逐站执行的 3D 路线。</p>
               </div>
-              <button class="rounded-full p-2 text-mogao-ochre-500 hover:bg-mogao-ochre-100" aria-label="关闭路线规划" @click="routeOpen = false">✕</button>
+              <button class="rounded-full p-2 text-mogao-ochre-500 hover:bg-mogao-ochre-100" aria-label="关闭路线规划" @click="routeOpen = false">
+                <AppIcon name="close" />
+              </button>
             </div>
 
             <div class="mt-4 flex flex-col gap-2 sm:flex-row">
@@ -297,6 +301,7 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/Common/AppIcon.vue";
 import { computed, ref, watch, onMounted, onBeforeUnmount, type Ref, type ComputedRef } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { garmentAPI } from '@/services/api'

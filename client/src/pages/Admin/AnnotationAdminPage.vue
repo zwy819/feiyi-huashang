@@ -19,7 +19,7 @@
       >
         <option :value="null">— 请选择服饰 —</option>
         <option v-for="g in garments" :key="g.id" :value="g.id">
-          {{ g.name }}（{{ g.dynasty }}代 · {{ g.ethnic }}）{{ garmentModelPath(g) ? ' ✔3D' : '' }}
+          {{ g.name }}（{{ g.dynasty }}代 · {{ g.ethnic }}）{{ garmentModelPath(g) ? " · 有 3D 模型" : "" }}
         </option>
       </select>
       <button
@@ -71,14 +71,14 @@
         </AdminTableRegion>
 
         <div v-else class="py-12 text-center">
-          <span class="text-4xl block mb-2">&#x1f3f7;</span>
+          <AppIcon name="tag" class="mb-2 text-4xl text-mogao-ochre-500" />
           <p class="text-sm text-mogao-ochre-500">该服饰还没有热点标注</p>
           <p class="text-xs text-mogao-ochre-400 mt-1">点击右上角「新增标注」开始添加</p>
         </div>
       </template>
 
       <div v-else class="py-12 text-center">
-        <span class="text-4xl block mb-2">&#x1f457;</span>
+        <AppIcon name="robe" class="mb-2 text-4xl text-mogao-ochre-500" />
         <p class="text-sm text-mogao-ochre-500">请先选择一件服饰</p>
       </div>
     </div>
@@ -182,6 +182,7 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/Common/AppIcon.vue";
 import AdminTableRegion from "./AdminTableRegion.vue";
 import { ref, computed, watch, onMounted, type Ref } from 'vue'
 import { garmentAPI, annotationAPI, adminAnnotationAPI } from '@/services/api'

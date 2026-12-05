@@ -12,9 +12,7 @@
               class="p-1 rounded-mogao text-mogao-ochre-500 hover:text-mogao-cinnabar hover:bg-mogao-ochre-50 transition-colors"
               aria-label="关闭"
             >
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-              </svg>
+              <AppIcon name="close" class="text-xl" />
             </button>
           </div>
 
@@ -37,7 +35,8 @@
               :disabled="!cardUrl"
               class="btn-mogao-primary text-sm disabled:opacity-40 disabled:cursor-not-allowed"
             >
-              ⬇ 下载 PNG
+              <AppIcon name="download" class="mr-1" />
+              下载 PNG
             </button>
           </div>
         </div>
@@ -47,6 +46,7 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/Common/AppIcon.vue";
 import { ref, watch, type Ref } from 'vue'
 import type { Garment } from '@/types/garment'
 

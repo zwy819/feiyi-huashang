@@ -14,7 +14,7 @@
     <Transition name="trace">
       <ol v-if="expanded" class="px-3 pb-3 space-y-2 border-t border-mogao-ochre-200 pt-2">
         <li v-for="(tool, index) in tools" :key="`${tool.name}-${index}`" class="flex items-start gap-2 text-[11px]">
-          <span class="mt-0.5 text-mogao-gold-600">{{ toolIcon(tool.name) }}</span>
+          <AppIcon :name="toolIcon(tool.name)" class="mt-0.5 text-sm text-mogao-gold-600" />
           <span class="flex-1">
             <span class="text-mogao-lapis-700">{{ toolLabel(tool.name) }}</span>
             <span class="text-mogao-ochre-500"> · {{ tool.summary }}</span>
@@ -27,6 +27,8 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/Common/AppIcon.vue";
+import type { IconName } from "@/components/Common/iconPaths";
 import { ref } from 'vue'
 import type { AiToolEvent } from '@/types/ai'
 
@@ -43,12 +45,12 @@ function toolLabel(name: string): string {
   }
 }
 
-function toolIcon(name: string): string {
+function toolIcon(name: string): IconName {
   switch (name) {
-    case 'get_statistics': return '▦'
-    case 'get_annotations': return '◎'
-    case 'find_similar': return '≈'
-    default: return '⌕'
+    case "get_statistics": return "chart";
+    case "get_annotations": return "tag";
+    case "find_similar": return "similar";
+    default: return "search";
   }
 }
 </script>
