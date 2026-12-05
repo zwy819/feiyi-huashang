@@ -250,9 +250,9 @@ function scrollToBottom(): void {
 }
 
 watch(
-  () => messages.value.map((message) => message.content.length + message.tools.length).join('|'),
+  () => messages.value.map(message => `${message.content.length}:${message.tools.length}:${message.phase ?? ""}`).join("|"),
   scrollToBottom,
-)
+);
 watch(
   () => messages.value.length,
   () => {
