@@ -191,7 +191,7 @@
 import AppIcon from "@/components/Common/AppIcon.vue";
 import AdminTableRegion from "./AdminTableRegion.vue";
 import { ref, computed, watch, onMounted, onBeforeUnmount, type Ref } from "vue";
-import { garmentAPI, annotationAPI, adminAnnotationAPI } from '@/services/api'
+import { garmentAPI, adminAnnotationAPI } from '@/services/api'
 import ModelViewer from '@/components/3D/ModelViewer.vue'
 import Modal from '@/components/Common/Modal.vue'
 import type { Annotation, AnnotationPayload } from '@/types/annotation'

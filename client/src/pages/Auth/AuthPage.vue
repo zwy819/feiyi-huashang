@@ -130,7 +130,7 @@ import { useRoute, useRouter } from "vue-router";
 import { loginReturnPath } from "@/router";
 import { useAuth } from '@/composables'
 import { authAPI } from '@/services/api'
-import type { LoginForm, RegisterForm, User } from '@/types/user'
+import type { User } from '@/types/user'
 
 interface AuthForm {
   username: string
