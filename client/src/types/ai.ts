@@ -129,6 +129,8 @@ export interface AiMessage {
   error?: string
   retryable?: boolean
   feedback?: 1 | -1
+  feedbackPending?: boolean;
+  feedbackFailed?: boolean;
   usage?: AiUsage
 }
 

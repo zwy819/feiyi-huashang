@@ -63,7 +63,7 @@
           @apply="$emit('apply-tour', message)"
         />
 
-        <div class="mt-3 flex flex-wrap items-center gap-2 border-t border-mogao-ochre-100 pt-2.5">
+        <div v-if="message.sources.length || message.usage || canRate" class="mt-3 flex flex-wrap items-center gap-2 border-t border-mogao-ochre-100 pt-2.5">
           <button
             v-if="message.sources.length"
             class="inline-flex items-center gap-1 rounded-full bg-mogao-ochre-50 px-2.5 py-1 text-[11px] text-mogao-lapis-600 hover:bg-mogao-ochre-100"
@@ -75,19 +75,31 @@
           <span v-if="message.usage" class="text-[10px] text-mogao-ochre-400">
             {{ message.usage.total_tokens }} tokens
           </span>
-          <span class="flex-1" />
-          <button
-            class="p-1.5 rounded-full transition-colors"
-            :class="message.feedback === 1 ? 'text-mogao-malachite-600 bg-mogao-malachite-50' : 'text-mogao-ochre-400 hover:text-mogao-malachite-600'"
-            aria-label="回答有帮助"
-            @click="$emit('feedback', message, 1)"
-          >👍</button>
-          <button
-            class="p-1.5 rounded-full transition-colors"
-            :class="message.feedback === -1 ? 'text-mogao-cinnabar bg-mogao-cinnabar-50' : 'text-mogao-ochre-400 hover:text-mogao-cinnabar'"
-            aria-label="回答没帮助"
-            @click="$emit('feedback', message, -1)"
-          >👎</button>
+          <template v-if="canRate">
+            <span class="flex-1" />
+            <span v-if="message.feedbackPending || message.feedback" role="status" class="text-[11px] text-mogao-lapis-600">
+              {{ message.feedbackPending ? "正在保存反馈…" : "反馈已保存" }}
+            </span>
+            <button
+              type="button"
+              class="p-1.5 rounded-full transition-colors disabled:cursor-default"
+              :class="message.feedback === 1 ? 'text-mogao-malachite-600 bg-mogao-malachite-50' : 'text-mogao-ochre-400 enabled:hover:text-mogao-malachite-600'"
+              aria-label="回答有帮助"
+              :aria-pressed="message.feedback === 1"
+              :disabled="message.feedbackPending || !!message.feedback"
+              @click="$emit('feedback', message, 1)"
+            >👍</button>
+            <button
+              type="button"
+              class="p-1.5 rounded-full transition-colors disabled:cursor-default"
+              :class="message.feedback === -1 ? 'text-mogao-cinnabar bg-mogao-cinnabar-50' : 'text-mogao-ochre-400 enabled:hover:text-mogao-cinnabar'"
+              aria-label="回答没帮助"
+              :aria-pressed="message.feedback === -1"
+              :disabled="message.feedbackPending || !!message.feedback"
+              @click="$emit('feedback', message, -1)"
+            >👎</button>
+            <p v-if="message.feedbackFailed" role="alert" class="w-full text-right text-xs text-mogao-cinnabar-700">反馈未保存，请重试。</p>
+          </template>
         </div>
       </div>
     </article>
@@ -114,6 +126,9 @@ const emit = defineEmits<{
 
 const sourceIds = computed(() => new Set(props.message.sources.map(source => source.id)));
 const rendered = computed(() => renderAiMarkdown(props.message.content, sourceIds.value));
+const canRate = computed(() =>
+  props.message.phase === "completed" && !!props.message.serverMessageId && !!props.message.content.trim(),
+);
 const phaseLabels: Record<AiChatPhase, string> = {
   connecting: "正在连接",
   connected: "已连接",

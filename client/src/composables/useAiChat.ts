@@ -226,13 +226,17 @@ async function retry(messageId: string): Promise<void> {
 }
 
 async function feedback(message: AiMessage, rating: 1 | -1): Promise<void> {
-  if (!message.serverMessageId || message.feedback) return
-  const previous = message.feedback
-  message.feedback = rating
+  if (message.phase !== "completed" || !message.content.trim() || !message.serverMessageId
+    || message.feedback || message.feedbackPending) return;
+  message.feedbackPending = true;
+  message.feedbackFailed = false;
   try {
-    await aiAPI.feedback(message.serverMessageId, rating)
+    await aiAPI.feedback(message.serverMessageId, rating);
+    message.feedback = rating;
   } catch {
-    message.feedback = previous
+    message.feedbackFailed = true;
+  } finally {
+    message.feedbackPending = false;
   }
 }
 
