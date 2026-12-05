@@ -57,6 +57,8 @@ api.interceptors.request.use(
 api.interceptors.response.use(
   (response) => response.data,
   (error) => {
+    if (axios.isCancel(error)) return Promise.reject(error);
+
     const message =
       error.response?.data?.message || error.message || '请求失败'
 
@@ -83,8 +85,8 @@ api.interceptors.response.use(
 // ===== 服饰相关 API =====
 export const garmentAPI = {
   /** 获取服饰列表 */
-  list: (params?: GarmentQueryParams) =>
-    api.get<unknown, ApiResponse<PaginatedData<Garment>>>('/garments', { params }),
+  list: (params?: GarmentQueryParams, signal?: AbortSignal) =>
+    api.get<unknown, ApiResponse<PaginatedData<Garment>>>("/garments", { params, signal }),
 
   /** 获取单件服饰详情 */
   getById: (id: number) =>

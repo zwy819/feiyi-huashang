@@ -323,7 +323,8 @@ const hasLoaded = ref(false);
 const listError = ref("");
 const page: Ref<number> = ref(1)
 const total: Ref<number> = ref(0)
-let listRequest = 0;
+let listRequest: AbortController | null = null;
+onBeforeUnmount(() => listRequest?.abort());
 
 const search: Ref<string> = ref('')
 const dynasty: Ref<string> = ref('')
@@ -532,7 +533,9 @@ function clearFilters(): void {
 }
 
 async function fetchGarments(): Promise<void> {
-  const request = ++listRequest;
+  listRequest?.abort();
+  const request = new AbortController();
+  listRequest = request;
   listError.value = "";
   loading.value = true
   try {
@@ -543,18 +546,19 @@ async function fetchGarments(): Promise<void> {
       dynasty: dynasty.value || undefined,
       ethnic: ethnic.value || undefined,
       craft_keyword: craft.value || undefined,
-    })
-    if (request !== listRequest) return;
+    }, request.signal);
+    if (request.signal.aborted) return;
     const data = (result as ApiResponse<PaginatedData<GarmentListItem>>).data || (result as unknown as PaginatedData<GarmentListItem>)
     garments.value = data.items || []
     total.value = data.total || 0
   } catch {
-    if (request !== listRequest) return;
+    if (request.signal.aborted) return;
     garments.value = [];
     total.value = 0;
     listError.value = "暂时无法获取服饰，请检查网络后重试。";
   } finally {
-    if (request === listRequest) {
+    if (request === listRequest && !request.signal.aborted) {
+      listRequest = null;
       loading.value = false;
       hasLoaded.value = true;
     }
