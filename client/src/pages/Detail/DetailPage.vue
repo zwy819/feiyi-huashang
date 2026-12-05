@@ -38,7 +38,7 @@
               ref="viewerRef"
               :model-path="modelPath"
               :auto-rotate="true"
-              :height="480"
+              class="!h-[clamp(280px,92vw,480px)] sm:!h-[480px]"
               :annotations="annotations"
               :tour-mode="tourActive"
               :show-background-picker="!tourActive"
@@ -47,7 +47,7 @@
               @model-unavailable="modelReady = false"
             >
               <template #fallback>
-                <GarmentCover :name="garment.name" :image="garment.image_url" class="h-full" />
+                <GarmentCover :name="garment.name" :image="garment.image_url" priority class="h-full" />
               </template>
             </ModelViewer>
 
@@ -177,7 +177,7 @@
               </div>
             </Transition>
 
-            <GarmentCover v-if="!modelPath" :name="garment.name" :image="garment.image_url" class="h-[480px]" />
+            <GarmentCover v-if="!modelPath" :name="garment.name" :image="garment.image_url" class="h-[clamp(280px,92vw,480px)] sm:h-[480px]" />
             </div>
 
             <!-- 一句话路线执行条 -->
@@ -461,7 +461,7 @@ const shareOpen: Ref<boolean> = ref(false)
 const shareScreenshot: Ref<string | null> = ref(null)
 
 function openShare(): void {
-  shareScreenshot.value = viewerRef.value?.capture() ?? null
+  shareScreenshot.value = modelReady.value ? viewerRef.value?.capture() ?? null : null;
   shareOpen.value = true
 }
 

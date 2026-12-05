@@ -55,7 +55,8 @@
       v-if="loading && modelPath && !loadError && !webglLost"
       class="absolute inset-0 flex items-center justify-center pointer-events-none z-10"
     >
-      <div class="flex flex-col items-center gap-2">
+      <div v-if="$slots.fallback" class="absolute inset-0"><slot name="fallback" /></div>
+      <div role="status" class="relative flex flex-col items-center gap-2 rounded-xl bg-mogao-leadwhite-50/95 p-3">
         <div class="w-8 h-8 border-2 border-mogao-cinnabar border-t-transparent rounded-full animate-spin" />
         <span class="text-xs text-mogao-ochre-600 whitespace-nowrap">加载模型中…</span>
       </div>
@@ -63,7 +64,7 @@
 
     <!-- 热点标注层（投影驱动的 HTML 圆点，指针事件仅落在圆点上） -->
     <div
-      v-if="hotspotsActive"
+      v-if="!loading && hotspotsActive"
       class="absolute inset-0 z-10 pointer-events-none"
     >
       <button
@@ -83,7 +84,7 @@
 
     <!-- 讲解点开关（放置模式下预览点常显，无需开关；导览模式下隐藏底部控件） -->
     <div
-      v-if="!placementMode && !tourMode && annotations.length > 0 && modelPath && !loadError && !webglLost"
+      v-if="!loading && !placementMode && !tourMode && annotations.length > 0 && modelPath && !loadError && !webglLost"
       class="absolute bottom-3 left-3 z-20"
     >
       <button
@@ -101,7 +102,7 @@
 
     <!-- 背景选择器（导览模式下隐藏，避免和导览控制条重叠） -->
     <div
-      v-if="showBackgroundPicker && !tourMode && modelPath && !loadError && !webglLost"
+      v-if="!loading && showBackgroundPicker && !tourMode && modelPath && !loadError && !webglLost"
       class="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-3 py-2 rounded-full transition-all duration-300"
       style="background: rgba(60, 50, 40, 0.45); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1);"
     >
@@ -308,6 +309,7 @@ let resizeObserver: ResizeObserver | null = null
 let intersectionObserver: IntersectionObserver | null = null;
 let inViewport = true;
 let pausedAt: number | null = null;
+let lastHotspotUpdate = -Infinity;
 
 // 模型空间信息 / 镜头导览状态
 const modelCenter = new THREE.Vector3()
@@ -403,6 +405,8 @@ function initScene(): void {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
   renderer.setSize(width, height)
   renderer.shadowMap.enabled = true
+  // 导览只移动镜头，模型和灯光未变化时可复用阴影贴图。
+  renderer.shadowMap.autoUpdate = false;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap
   // 色调映射 + 曝光（提亮暗部，保留高光细节）
   renderer.toneMapping = THREE.ACESFilmicToneMapping
@@ -496,6 +500,7 @@ function initScene(): void {
     // 用户上手即暂停自动巡展，避免热点等目标持续漂移
     if (controls && controls.autoRotate) {
       controls.autoRotate = false
+      syncRendering();
     }
   }
   const onPointerUp = (e: PointerEvent): void => {
@@ -554,9 +559,13 @@ function initScene(): void {
 
 function animate(now: number): void {
   updateCameraFlight(now);
-  if (controls?.autoRotate) controls.update();
+  const autoRotating = controls?.autoRotate === true;
+  if (autoRotating) controls?.update();
   if (renderer && scene && camera) renderer.render(scene, camera);
-  updateHotspots();
+  if (!autoRotating || now - lastHotspotUpdate >= 50) {
+    updateHotspots();
+    lastHotspotUpdate = now;
+  }
   animationId = null;
   if (cameraFlight || controls?.autoRotate) syncRendering();
 }
@@ -633,6 +642,8 @@ function loadModelIntoScene(url: string): void {
         groundMesh.position.y = modelCenter.y - modelSize.y / 2 - 0.05
       }
 
+      if (renderer) renderer.shadowMap.needsUpdate = true;
+      lastHotspotUpdate = -Infinity;
       loading.value = false
       syncRendering()
       emit('model-ready')
