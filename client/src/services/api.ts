@@ -140,20 +140,20 @@ export const favoriteAPI = {
 // ===== 统计相关 API =====
 export const statisticsAPI = {
   /** 获取地理分布数据 */
-  getGeoDistribution: () =>
-    api.get<unknown, ApiResponse<GeoDataItem[]>>('/statistics/geo'),
+  getGeoDistribution: (signal?: AbortSignal) =>
+    api.get<unknown, ApiResponse<GeoDataItem[]>>("/statistics/geo", { signal }),
 
   /** 获取工艺流向数据 */
-  getCraftFlow: () =>
-    api.get<unknown, ApiResponse<CraftFlowItem[]>>('/statistics/craft-flow'),
+  getCraftFlow: (signal?: AbortSignal) =>
+    api.get<unknown, ApiResponse<CraftFlowItem[]>>("/statistics/craft-flow", { signal }),
 
   /** 获取概览统计 */
-  getOverview: () =>
-    api.get<unknown, ApiResponse<OverviewStats>>('/statistics/overview'),
+  getOverview: (signal?: AbortSignal) =>
+    api.get<unknown, ApiResponse<OverviewStats>>("/statistics/overview", { signal }),
 
   /** 获取桑基图流向数据 */
-  async getSankey(): Promise<ApiResponse<SankeyData>> {
-    const result = await api.get<unknown, ApiResponse<SankeyData>>("/statistics/sankey");
+  async getSankey(signal?: AbortSignal): Promise<ApiResponse<SankeyData>> {
+    const result = await api.get<unknown, ApiResponse<SankeyData>>("/statistics/sankey", { signal });
     if (!Array.isArray(result.data?.paths)) throw new Error("流向图数据加载失败");
     return result;
   },

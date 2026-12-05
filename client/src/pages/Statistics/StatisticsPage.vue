@@ -1,142 +1,130 @@
 <template>
-  <div class="page-container" :aria-busy="loading">
+  <div class="page-container">
     <div class="mb-8">
       <h1 class="font-serif text-3xl font-bold text-mogao-lapis-800">地理分布与工艺流向</h1>
       <p class="mt-2 text-sm text-mogao-ochre-700">统计范围为本站登记的馆藏服饰，按馆藏档案的省份与工艺字段汇总。</p>
     </div>
 
-    <!-- 加载中 -->
-    <div v-if="loading" aria-hidden="true">
-      <div class="mb-8 grid grid-cols-2 gap-4 md:grid-cols-4">
-        <Skeleton :count="4" class-name="card-mogao h-28 overflow-hidden" />
-      </div>
-      <div class="grid gap-8 lg:grid-cols-2">
-        <Skeleton class-name="card-mogao h-[340px] overflow-hidden md:h-[580px]" />
-        <Skeleton class-name="card-mogao h-[372px] overflow-hidden md:h-[680px]" />
+    <div v-if="pending.overview" class="mb-8 grid grid-cols-2 gap-4 md:grid-cols-4" role="status">
+      <span class="sr-only">正在加载概览统计…</span>
+      <Skeleton :count="4" class-name="card-mogao h-28 overflow-hidden" />
+    </div>
+    <p v-else-if="!overview" role="status" class="mb-8 text-sm text-mogao-ochre-700">
+      概览统计加载失败。
+      <button type="button" class="ml-1 underline" @click="loadOverview">重试</button>
+    </p>
+
+    <!-- 概览统计卡片 -->
+    <div v-else class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+      <div
+        v-for="stat in overviewStats"
+        :key="stat.label"
+        :class="['card-mogao p-5 text-center border-t-2', `border-mogao-${stat.color}`]"
+      >
+        <p class="text-xs text-mogao-ochre-500">{{ stat.label }}</p>
+        <p :class="['text-3xl font-bold font-serif mt-1', `text-mogao-${stat.color}-600`]">
+          {{ stat.value }}
+        </p>
+        <p class="text-xs text-mogao-ochre-400">{{ stat.unit }}</p>
       </div>
     </div>
 
-    <template v-else>
-      <div
-        v-if="unavailableSections.length"
-        class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded border-l-4 border-mogao-cinnabar-400 bg-mogao-ochre-50 p-3"
-      >
-        <p role="status" class="text-sm text-mogao-lapis-800">
-          {{ unavailableSections.join("、") }}暂时无法加载。
-        </p>
-        <button type="button" class="btn-mogao-secondary text-sm" :disabled="retrying" @click="loadStatistics">
-          {{ retrying ? "正在重试…" : "重试加载失败的统计" }}
-        </button>
-      </div>
-
-      <!-- GeoJSON 降级提示 -->
-      <div
-        v-if="geoFallback && geoData?.length"
-        class="mb-4 p-3 rounded border-l-4 border-mogao-ochre-400 bg-mogao-ochre-50 text-sm text-mogao-ochre-700"
-      >
-        地图底图加载失败，已切换为散点图模式。
-        <span class="text-mogao-ochre-500">（仍可正常查看各省数据）</span>
-      </div>
-
-      <!-- 概览统计卡片 -->
-      <div v-if="overview" class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-        <div
-          v-for="stat in overviewStats"
-          :key="stat.label"
-          :class="['card-mogao p-5 text-center border-t-2', `border-mogao-${stat.color}`]"
-        >
-          <p class="text-xs text-mogao-ochre-500">{{ stat.label }}</p>
-          <p :class="['text-3xl font-bold font-serif mt-1', `text-mogao-${stat.color}-600`]">
-            {{ stat.value }}
-          </p>
-          <p class="text-xs text-mogao-ochre-400">{{ stat.unit }}</p>
-        </div>
-      </div>
-
-      <!-- 图表区域：地图 + 工艺饼图 -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <!-- 地理分布地图 -->
-        <div class="card-mogao min-w-0 p-4 sm:p-6">
-          <h3 class="font-serif text-lg font-semibold text-mogao-lapis-800 mb-4">
-            站内馆藏地理分布
-          </h3>
-          <div v-if="geoData?.length" class="relative h-72 md:h-[500px]" :aria-busy="geoLoading">
-            <div ref="geoChartRef" class="h-full" />
-            <p v-if="geoLoading" role="status" class="absolute inset-0 grid place-items-center text-sm text-mogao-ochre-700">
-              正在加载地图底图…
-            </p>
-          </div>
-          <p v-else class="text-sm text-mogao-ochre-700">{{ geoData ? "暂无地理分布数据" : "地理分布数据加载失败" }}</p>
-        </div>
-
-        <!-- 工艺柱状图 -->
-        <div class="card-mogao min-w-0 p-4 sm:p-6">
-          <h3 class="font-serif text-lg font-semibold text-mogao-lapis-800 mb-4">
-            工艺类型分布
-          </h3>
-          <div v-if="craftFlow?.length" ref="craftChartRef" class="h-80 md:h-[600px]" />
-          <p v-else class="text-sm text-mogao-ochre-700">{{ craftFlow ? "暂无工艺数据" : "工艺数据加载失败" }}</p>
-        </div>
-      </div>
-
-      <!-- 工艺流向旭日图 -->
-      <div class="card-mogao mt-8 p-4 sm:p-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <!-- 地理分布地图 -->
+      <div class="card-mogao min-w-0 p-4 sm:p-6">
         <h3 class="font-serif text-lg font-semibold text-mogao-lapis-800 mb-4">
-          朝代 → 民族 → 工艺 流向图
+          站内馆藏地理分布
         </h3>
-        <p v-if="sankeyData?.paths?.length" class="text-xs text-mogao-ochre-500 -mt-2 mb-4">
+        <p v-if="pending.geo || geoLoading" role="status" class="grid h-72 place-items-center text-sm text-mogao-ochre-700 md:h-[500px]">
+          {{ pending.geo ? "正在加载地理分布…" : "正在加载地图底图…" }}
+        </p>
+        <p v-else-if="!geoData" role="status" class="text-sm text-mogao-ochre-700">
+          地理分布数据加载失败。
+          <button type="button" class="ml-1 underline" @click="loadGeo">重试</button>
+        </p>
+        <template v-else-if="geoData.length">
+          <p v-if="!chinaGeoJSON" role="status" class="mb-2 text-sm text-mogao-ochre-700">地图底图加载失败，已切换为散点图。</p>
+          <StatisticsChart :option="geoOption" :map-data="chinaGeoJSON" label="馆藏地理分布图" class="h-72 md:h-[500px]" />
+        </template>
+        <p v-else class="text-sm text-mogao-ochre-700">暂无地理分布数据</p>
+      </div>
+
+      <!-- 工艺柱状图 -->
+      <div class="card-mogao min-w-0 p-4 sm:p-6">
+        <h3 class="font-serif text-lg font-semibold text-mogao-lapis-800 mb-4">
+          工艺类型分布
+        </h3>
+        <p v-if="pending.crafts" role="status" class="grid h-80 place-items-center text-sm text-mogao-ochre-700 md:h-[600px]">
+          正在加载工艺统计…
+        </p>
+        <p v-else-if="!craftFlow" role="status" class="text-sm text-mogao-ochre-700">
+          工艺数据加载失败。
+          <button type="button" class="ml-1 underline" @click="loadCrafts">重试</button>
+        </p>
+        <StatisticsChart v-else-if="craftFlow.length" :option="craftOption" label="工艺类型分布柱状图" class="h-80 md:h-[600px]" />
+        <p v-else class="text-sm text-mogao-ochre-700">暂无工艺数据</p>
+      </div>
+    </div>
+
+    <!-- 工艺流向旭日图 -->
+    <div class="card-mogao mt-8 p-4 sm:p-6">
+      <h3 class="font-serif text-lg font-semibold text-mogao-lapis-800 mb-4">
+        朝代 → 民族 → 工艺 流向图
+      </h3>
+      <p v-if="pending.flow" role="status" class="grid h-80 place-items-center text-sm text-mogao-ochre-700 md:h-[600px]">
+        正在加载工艺流向…
+      </p>
+      <p v-else-if="!sankeyData" role="status" class="text-sm text-mogao-ochre-700">
+        流向图数据加载失败。
+        <button type="button" class="ml-1 underline" @click="loadFlow">重试</button>
+      </p>
+      <template v-else-if="sankeyData.paths.length">
+        <p class="text-xs text-mogao-ochre-500 -mt-2 mb-4">
           从内到外依次为朝代、民族和工艺。含多种工艺的馆藏在相应工艺下分别计数。
         </p>
-        <div
-          v-if="!sankeyData?.paths?.length"
-          class="aspect-[2/1] bg-gradient-to-br from-mogao-leadwhite-50 to-mogao-ochre-50 rounded flex items-center justify-center"
-        >
-          <div class="text-center">
-            <AppIcon name="flow" class="mb-3 text-5xl text-mogao-ochre-500" />
-            <p class="text-sm text-mogao-ochre-700">{{ sankeyData?.paths ? "暂无足够数据生成流向图" : "流向图数据加载失败" }}</p>
-          </div>
+        <StatisticsChart :option="flowOption" label="朝代、民族、工艺流向旭日图" class="h-80 md:h-[600px]" />
+      </template>
+      <div
+        v-else
+        class="aspect-[2/1] bg-gradient-to-br from-mogao-leadwhite-50 to-mogao-ochre-50 rounded flex items-center justify-center"
+      >
+        <div class="text-center">
+          <AppIcon name="flow" class="mb-3 text-5xl text-mogao-ochre-500" />
+          <p class="text-sm text-mogao-ochre-700">暂无足够数据生成流向图</p>
         </div>
-        <div v-else ref="sunburstChartRef" class="h-80 md:h-[600px]" />
       </div>
+    </div>
 
-      <section class="mt-8 grid gap-4 md:grid-cols-2" aria-label="馆藏统计数据">
-        <div v-for="table in tables" :key="table.label" class="card-mogao p-4">
-          <table class="w-full text-left text-sm">
-            <caption class="mb-3 text-left font-serif text-lg font-semibold text-mogao-lapis-800">按{{ table.label }}统计</caption>
-            <thead class="bg-mogao-ochre-50 text-mogao-lapis-800">
-              <tr><th scope="col" class="px-2 py-2">{{ table.label }}</th><th scope="col" class="px-2 py-2 text-right">馆藏件数</th></tr>
-            </thead>
-            <tbody>
-              <tr v-for="row in table.rows" :key="row.name" class="border-b border-mogao-ochre-100">
-                <th scope="row" class="px-2 py-2 font-normal">
-                  <RouterLink
-                    v-if="table.label === '工艺'"
-                    :to="{ path: '/explore', query: { craft: row.name } }"
-                    class="text-mogao-lapis-800 underline underline-offset-2 hover:text-mogao-cinnabar-700"
-                  >{{ row.name }}</RouterLink>
-                  <template v-else>{{ row.name }}</template>
-                </th>
-                <td class="px-2 py-2 text-right tabular-nums">{{ row.count }}</td>
-              </tr>
-              <tr v-if="!table.rows.length"><td colspan="2" class="px-2 py-2 text-mogao-ochre-700">{{ table.unavailable ? "数据加载失败" : "暂无数据" }}</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-    </template>
+    <section class="mt-8 grid gap-4 md:grid-cols-2" aria-label="馆藏统计数据">
+      <div v-for="table in tables" :key="table.label" class="card-mogao p-4">
+        <table class="w-full text-left text-sm">
+          <caption class="mb-3 text-left font-serif text-lg font-semibold text-mogao-lapis-800">按{{ table.label }}统计</caption>
+          <thead class="bg-mogao-ochre-50 text-mogao-lapis-800">
+            <tr><th scope="col" class="px-2 py-2">{{ table.label }}</th><th scope="col" class="px-2 py-2 text-right">馆藏件数</th></tr>
+          </thead>
+          <tbody>
+            <tr v-for="row in table.rows" :key="row.name" class="border-b border-mogao-ochre-100">
+              <th scope="row" class="px-2 py-2 font-normal">
+                <RouterLink
+                  v-if="table.label === '工艺'"
+                  :to="{ path: '/explore', query: { craft: row.name } }"
+                  class="text-mogao-lapis-800 underline underline-offset-2 hover:text-mogao-cinnabar-700"
+                >{{ row.name }}</RouterLink>
+                <template v-else>{{ row.name }}</template>
+              </th>
+              <td class="px-2 py-2 text-right tabular-nums">{{ row.count }}</td>
+            </tr>
+            <tr v-if="!table.rows.length"><td colspan="2" class="px-2 py-2 text-mogao-ochre-700">{{ table.status }}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
   </div>
 </template>
 
 <script setup lang="ts">
 import AppIcon from "@/components/Common/AppIcon.vue";
-import { ref, computed, nextTick, onMounted, onUnmounted, type Ref, type ComputedRef } from 'vue'
-import * as echarts from 'echarts/core'
-import { PieChart, MapChart, ScatterChart, EffectScatterChart, BarChart, SunburstChart } from 'echarts/charts'
-import {
-  GridComponent, TooltipComponent, LegendComponent,
-  GeoComponent, VisualMapComponent,
-} from 'echarts/components'
-import { CanvasRenderer } from 'echarts/renderers'
+import { ref, shallowRef, computed, onMounted, onUnmounted, type Ref, type ComputedRef } from "vue";
 import { statisticsAPI } from '@/services/api'
 import { provinceCoordinates, mogaoColors, craftColors } from '@/utils'
 import Skeleton from '@/components/Common/Skeleton.vue'
@@ -146,13 +134,8 @@ import type {
 import type { ApiResponse } from '@/types/api'
 import type { EChartsOption } from 'echarts'
 import type { SunburstSeriesOption } from "echarts/charts";
-
-echarts.use([
-  PieChart, MapChart, ScatterChart, EffectScatterChart, BarChart, SunburstChart,
-  GridComponent, TooltipComponent, LegendComponent,
-  GeoComponent, VisualMapComponent,
-  CanvasRenderer,
-])
+import StatisticsChart from "./StatisticsChart.vue";
+import type { MapData } from "./statisticsCharts";
 
 // ───────── 类型 ─────────
 
@@ -180,40 +163,41 @@ const shortToFullProvince: Record<string, string> = {
 
 // ───────── 状态 ─────────
 
-const loading: Ref<boolean> = ref(true)
-const retrying = ref(false);
-const geoLoading = ref(true);
-const geoRequest = new AbortController();
-const geoData: Ref<GeoDataItem[] | null> = ref(null)
-const craftFlow: Ref<CraftFlowItem[] | null> = ref(null)
-const overview: Ref<OverviewStats | null> = ref(null)
-const sankeyData: Ref<SankeyData | null> = ref(null)
-const unavailableSections = computed(() => [
-  !overview.value && "概览统计",
-  !geoData.value && "地理分布",
-  !craftFlow.value && "工艺统计",
-  !sankeyData.value && "流向图",
-].filter(Boolean));
+const geoLoading = ref(false);
+const requests = new AbortController();
+const { signal } = requests;
+const geoData = ref<GeoDataItem[] | null>();
+const craftFlow = ref<CraftFlowItem[] | null>();
+const overview = ref<OverviewStats | null>();
+const sankeyData = ref<SankeyData | null>();
+const pending = computed(() => ({
+  overview: overview.value === undefined,
+  geo: geoData.value === undefined,
+  crafts: craftFlow.value === undefined,
+  flow: sankeyData.value === undefined,
+}));
 const tables = computed(() => [
-  { label: "省份", unavailable: !geoData.value, rows: (geoData.value ?? []).map(({ province, count }) => ({ name: province, count })) },
-  { label: "工艺", unavailable: !craftFlow.value, rows: (craftFlow.value ?? []).map(({ craft, count }) => ({ name: craft, count })) },
+  {
+    label: "省份",
+    status: tableStatus(geoData.value),
+    rows: (geoData.value ?? []).map(({ province, count }) => ({ name: province, count })),
+  },
+  {
+    label: "工艺",
+    status: tableStatus(craftFlow.value),
+    rows: (craftFlow.value ?? []).map(({ craft, count }) => ({ name: craft, count })),
+  },
 ]);
 
-/** 是否有注册好的 GeoJSON（用于 MapChart） */
-const chinaGeoRegistered: Ref<boolean> = ref(false)
-/** 是否触发了降级模式（散点图） */
-const geoFallback: Ref<boolean> = ref(false)
+const chinaGeoJSON = shallowRef<MapData>();
+const geoOption = computed(buildGeoOption);
+const craftOption = computed(buildCraftOption);
+const flowOption = computed(buildSunburstOption);
 
-// ───────── DOM refs ─────────
-
-const geoChartRef: Ref<HTMLElement | null> = ref(null)
-const craftChartRef: Ref<HTMLElement | null> = ref(null)
-const sunburstChartRef: Ref<HTMLElement | null> = ref(null)
-
-let geoChart: echarts.ECharts | null = null
-let craftChart: echarts.ECharts | null = null
-let sunburstChart: echarts.ECharts | null = null
-let resizeHandler: (() => void) | null = null
+function tableStatus(data: unknown[] | null | undefined): string {
+  if (data === undefined) return "正在加载…";
+  return data === null ? "数据加载失败" : "暂无数据";
+}
 
 // ───────── 概览统计 ─────────
 
@@ -231,31 +215,22 @@ const overviewStats: ComputedRef<OverviewStatDisplay[]> = computed(() => {
 
 /**
  * 加载中国省界 GeoJSON — 本地为主，CDN 降级
- * 全部失败则标记 geoFallback=true 切换为散点图
+ * 全部失败时使用散点图
  */
 async function loadChinaGeoJSON(signal: AbortSignal): Promise<void> {
-  const sources = [
-    { url: '/geojson/china.json', label: 'local' },
-    { url: 'https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json', label: 'CDN' },
-  ]
-
-  for (const src of sources) {
+  for (const url of ["/geojson/china.json", "https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json"]) {
     try {
-      const resp = await fetch(src.url, { signal: AbortSignal.any([signal, AbortSignal.timeout(8000)]) });
+      const resp = await fetch(url, { signal: AbortSignal.any([signal, AbortSignal.timeout(8000)]) });
       if (!resp.ok) continue
       const json = await resp.json()
       if (signal.aborted) return;
-      echarts.registerMap('china', json)
-      chinaGeoRegistered.value = true
-      return
+      if (json?.type !== "FeatureCollection" || !Array.isArray(json.features)) continue;
+      chinaGeoJSON.value = json;
+      return;
     } catch {
       if (signal.aborted) return;
     }
   }
-
-  // 全部失败 → 降级
-  geoFallback.value = true
-  chinaGeoRegistered.value = false
 }
 
 // ───────── 图表 Option 构建 ─────────
@@ -264,7 +239,7 @@ function buildGeoOption(): EChartsOption {
   if (!geoData.value) return {}
 
   // 有地图底图 → MapChart + effectScatter 叠加
-  if (chinaGeoRegistered.value) {
+  if (chinaGeoJSON.value) {
     // 构建 GeoJSON全名 → 数量的映射（用于 visualMap 和 tooltip）
     const provinceMap: Record<string, number> = {}
     geoData.value.forEach((item) => {
@@ -504,11 +479,12 @@ function buildSunburstOption(): EChartsOption {
   return {
     tooltip: {
       trigger: 'item',
+      renderMode: "richText",
       formatter: params => {
         if (Array.isArray(params) || !("treePathInfo" in params) || !Array.isArray(params.treePathInfo)) return "";
         const path = params.treePathInfo.slice(1).map(({ name }) => name).join(" → ");
         const unit = params.treePathInfo.length === 4 ? "件" : "条工艺记录";
-        return `${echarts.format.encodeHTML(path)}<br/>${Number(params.value)} ${unit}`;
+        return `${path}\n${Number(params.value)} ${unit}`;
       },
     },
     series: [{
@@ -566,89 +542,32 @@ function buildSunburstOption(): EChartsOption {
   }
 }
 
-// ───────── 图表生命周期 ─────────
-
-function initCharts(): void {
-  if (!geoLoading.value && !geoChart && geoChartRef.value) {
-    geoChart = echarts.init(geoChartRef.value);
-    geoChart.setOption(buildGeoOption());
-  }
-
-  // 工艺柱状图
-  if (!craftChart && craftChartRef.value) {
-    craftChart = echarts.init(craftChartRef.value)
-    craftChart.setOption(buildCraftOption())
-  }
-
-  // 旭日图（仅在有数据时渲染）
-  if (!sunburstChart && sunburstChartRef.value) {
-    sunburstChart = echarts.init(sunburstChartRef.value)
-    sunburstChart.setOption(buildSunburstOption())
-  }
-
-  if (resizeHandler) return;
-  resizeHandler = () => {
-    geoChart?.resize()
-    craftChart?.resize()
-    sunburstChart?.resize()
-  }
-  window.addEventListener('resize', resizeHandler)
-}
-
-function disposeCharts(): void {
-  geoChart?.dispose()
-  craftChart?.dispose()
-  sunburstChart?.dispose()
-  geoChart = null
-  craftChart = null
-  sunburstChart = null
-  if (resizeHandler) {
-    window.removeEventListener('resize', resizeHandler)
-    resizeHandler = null
-  }
-}
-
-// ───────── 数据获取 ─────────
-
-async function loadSection<T>(target: Ref<T | null>, get: () => Promise<ApiResponse<T>>): Promise<void> {
-  if (target.value !== null) return;
+async function loadSection<T>(target: Ref<T | null | undefined>, get: (signal: AbortSignal) => Promise<ApiResponse<T>>): Promise<void> {
+  target.value = undefined;
   try {
-    const result = await get();
-    if (!geoRequest.signal.aborted && result.code === 0 && result.data != null) {
-      target.value = result.data;
-    }
+    const result = await get(signal);
+    if (!signal.aborted) target.value = result.code === 0 ? result.data ?? null : null;
   } catch {
-    // An unavailable section stays eligible for retry.
+    if (!signal.aborted) target.value = null;
   }
 }
 
-async function loadStatistics(): Promise<void> {
-  if (retrying.value) return;
-  retrying.value = true;
-  await Promise.all([
-    loadSection(geoData, statisticsAPI.getGeoDistribution),
-    loadSection(craftFlow, statisticsAPI.getCraftFlow),
-    loadSection(overview, statisticsAPI.getOverview),
-    loadSection(sankeyData, statisticsAPI.getSankey),
-  ]);
-  if (geoRequest.signal.aborted) return;
-  loading.value = false;
-  retrying.value = false;
-  await nextTick();
-  if (!geoRequest.signal.aborted) initCharts();
+async function loadGeo(): Promise<void> {
+  geoLoading.value = true;
+  await loadSection(geoData, statisticsAPI.getGeoDistribution);
+  if (geoData.value?.length && !signal.aborted) await loadChinaGeoJSON(signal);
+  geoLoading.value = false;
 }
 
-onMounted(async () => {
-  void loadStatistics();
-  await loadChinaGeoJSON(geoRequest.signal);
-  if (geoRequest.signal.aborted) return;
-  geoLoading.value = false;
-  await nextTick();
-  if (!geoRequest.signal.aborted) initCharts();
-});
+const loadOverview = () => loadSection(overview, statisticsAPI.getOverview);
+const loadCrafts = () => loadSection(craftFlow, statisticsAPI.getCraftFlow);
+const loadFlow = () => loadSection(sankeyData, statisticsAPI.getSankey);
 
-onUnmounted(() => {
-  geoRequest.abort();
-  disposeCharts();
+onMounted(() => {
+  void loadOverview();
+  void loadGeo();
+  void loadCrafts();
+  void loadFlow();
 });
+onUnmounted(() => requests.abort());
 </script>
