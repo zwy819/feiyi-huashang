@@ -2,6 +2,7 @@ package handler
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"log"
@@ -152,6 +153,15 @@ func (h *AIHandler) Chat(c *gin.Context) {
 	}
 
 	if err := h.service.Chat(c.Request.Context(), req, clientKey, emit); err != nil {
+		var chatErr *ai.ChatError
+		if errors.As(err, &chatErr) {
+			err = emit("error", gin.H{
+				"code": chatErr.Code, "message": chatErr.Message, "retryable": chatErr.Retryable,
+			})
+			if err == nil {
+				return
+			}
+		}
 		log.Printf("[AI][HTTP] chat ended: %v", err)
 	}
 }
