@@ -1,0 +1,324 @@
+{
+  "samples": [
+    {
+      "id": "miao-pleated-skirt",
+      "image": "../client/public/covers/museum/miao-pleated-skirt.webp",
+      "condition": "clear",
+      "garment_ids": [
+        163
+      ]
+    },
+    {
+      "id": "miao-silver-garment",
+      "image": "../client/public/covers/museum/miao-silver-garment.webp",
+      "condition": "clear",
+      "garment_ids": [
+        164
+      ]
+    },
+    {
+      "id": "dong-glossy-cloth-jacket",
+      "image": "../client/public/covers/museum/dong-glossy-cloth-jacket.webp",
+      "condition": "clear",
+      "garment_ids": [
+        165
+      ]
+    },
+    {
+      "id": "buyi-batik-skirt",
+      "image": "../client/public/covers/museum/buyi-batik-skirt.webp",
+      "condition": "clear",
+      "garment_ids": [
+        166
+      ]
+    },
+    {
+      "id": "miao-counted-thread-headcloth",
+      "image": "../client/public/covers/museum/miao-counted-thread-headcloth.webp",
+      "condition": "clear",
+      "garment_ids": [
+        167
+      ]
+    },
+    {
+      "id": "dai-tube-skirt",
+      "image": "../client/public/covers/museum/dai-tube-skirt.webp",
+      "condition": "clear",
+      "garment_ids": [
+        168
+      ]
+    },
+    {
+      "id": "yi-batik-pleated-skirt",
+      "image": "../client/public/covers/museum/yi-batik-pleated-skirt.webp",
+      "condition": "clear",
+      "garment_ids": [
+        169
+      ]
+    },
+    {
+      "id": "bai-tie-dyed-jacket",
+      "image": "../client/public/covers/museum/bai-tie-dyed-jacket.webp",
+      "condition": "clear",
+      "garment_ids": [
+        170
+      ]
+    },
+    {
+      "id": "hani-barkcloth-shirt",
+      "image": "../client/public/covers/museum/hani-barkcloth-shirt.webp",
+      "condition": "clear",
+      "garment_ids": [
+        171
+      ]
+    },
+    {
+      "id": "yi-felt-cape",
+      "image": "../client/public/covers/museum/yi-felt-cape.webp",
+      "condition": "clear",
+      "garment_ids": [
+        172
+      ]
+    },
+    {
+      "id": "qiang-cloud-shoes",
+      "image": "../client/public/covers/museum/qiang-cloud-shoes.webp",
+      "condition": "clear",
+      "garment_ids": [
+        173
+      ]
+    },
+    {
+      "id": "sichuan-shu-embroidered-bridal-robe",
+      "image": "../client/public/covers/museum/sichuan-shu-embroidered-bridal-robe.webp",
+      "condition": "clear",
+      "garment_ids": [
+        174
+      ]
+    },
+    {
+      "id": "tibetan-pulu-robe",
+      "image": "../client/public/covers/museum/tibetan-pulu-robe.webp",
+      "condition": "clear",
+      "garment_ids": [
+        175
+      ]
+    },
+    {
+      "id": "tibetan-pangden-apron",
+      "image": "../client/public/covers/museum/tibetan-pangden-apron.webp",
+      "condition": "clear",
+      "garment_ids": [
+        176
+      ]
+    },
+    {
+      "id": "monpa-pulu-robe",
+      "image": "../client/public/covers/museum/monpa-pulu-robe.webp",
+      "condition": "clear",
+      "garment_ids": [
+        177
+      ]
+    },
+    {
+      "id": "uyghur-atlas-silk-dress",
+      "image": "../client/public/covers/museum/uyghur-atlas-silk-dress.webp",
+      "condition": "clear",
+      "garment_ids": [
+        178
+      ]
+    },
+    {
+      "id": "kazakh-embroidered-coat",
+      "image": "../client/public/covers/museum/kazakh-embroidered-coat.webp",
+      "condition": "clear",
+      "garment_ids": [
+        179
+      ]
+    },
+    {
+      "id": "kyrgyz-white-felt-hat",
+      "image": "../client/public/covers/museum/kyrgyz-white-felt-hat.webp",
+      "condition": "clear",
+      "garment_ids": [
+        180
+      ]
+    },
+    {
+      "id": "zhuang-brocade-quilt-cover",
+      "image": "../client/public/covers/museum/zhuang-brocade-quilt-cover.webp",
+      "condition": "clear",
+      "garment_ids": [
+        181
+      ]
+    },
+    {
+      "id": "yao-embroidered-panwang-jacket",
+      "image": "../client/public/covers/museum/yao-embroidered-panwang-jacket.webp",
+      "condition": "clear",
+      "garment_ids": [
+        182
+      ]
+    },
+    {
+      "id": "tujia-brocade-outfit",
+      "image": "../client/public/covers/museum/tujia-brocade-outfit.webp",
+      "condition": "clear",
+      "garment_ids": [
+        183
+      ]
+    },
+    {
+      "id": "miao-ribbon-skirt",
+      "image": "../client/public/covers/museum/miao-ribbon-skirt.webp",
+      "condition": "clear",
+      "garment_ids": [
+        184
+      ]
+    },
+    {
+      "id": "mongolian-long-robe",
+      "image": "../client/public/covers/museum/mongolian-long-robe.webp",
+      "condition": "clear",
+      "garment_ids": [
+        185
+      ]
+    },
+    {
+      "id": "mongolian-khalkha-robe",
+      "image": "../client/public/covers/museum/mongolian-khalkha-robe.webp",
+      "condition": "clear",
+      "garment_ids": [
+        186
+      ]
+    },
+    {
+      "id": "suzhou-embroidered-qipao",
+      "image": "../client/public/covers/museum/suzhou-embroidered-qipao.webp",
+      "condition": "clear",
+      "garment_ids": [
+        187
+      ]
+    },
+    {
+      "id": "han-kesi-ceremonial-robe",
+      "image": "../client/public/covers/museum/han-kesi-ceremonial-robe.webp",
+      "condition": "clear",
+      "garment_ids": [
+        188
+      ]
+    },
+    {
+      "id": "han-hangzhou-embroidered-gown",
+      "image": "../client/public/covers/museum/han-hangzhou-embroidered-gown.webp",
+      "condition": "clear",
+      "garment_ids": [
+        189
+      ]
+    },
+    {
+      "id": "she-phoenix-costume",
+      "image": "../client/public/covers/museum/she-phoenix-costume.webp",
+      "condition": "clear",
+      "garment_ids": [
+        190
+      ]
+    },
+    {
+      "id": "guangdong-chao-embroidered-bridal-outfit",
+      "image": "../client/public/covers/museum/guangdong-chao-embroidered-bridal-outfit.webp",
+      "condition": "clear",
+      "garment_ids": [
+        191
+      ]
+    },
+    {
+      "id": "fujian-huian-womens-outfit",
+      "image": "../client/public/covers/museum/fujian-huian-womens-outfit.webp",
+      "condition": "clear",
+      "garment_ids": [
+        192
+      ]
+    },
+    {
+      "id": "tibetan-amdo-robe",
+      "image": "../client/public/covers/museum/tibetan-amdo-robe.webp",
+      "condition": "clear",
+      "garment_ids": [
+        193
+      ]
+    },
+    {
+      "id": "yugur-red-tasseled-hat",
+      "image": "../client/public/covers/museum/yugur-red-tasseled-hat.webp",
+      "condition": "clear",
+      "garment_ids": [
+        194
+      ]
+    },
+    {
+      "id": "hui-embroidered-veil",
+      "image": "../client/public/covers/museum/hui-embroidered-veil.webp",
+      "condition": "clear",
+      "garment_ids": [
+        195
+      ]
+    },
+    {
+      "id": "shaanxi-dudou",
+      "image": "../client/public/covers/museum/shaanxi-dudou.webp",
+      "condition": "clear",
+      "garment_ids": [
+        196
+      ]
+    },
+    {
+      "id": "hubei-tujia-hand-swing-dance-jacket",
+      "image": "../client/public/covers/museum/hubei-tujia-hand-swing-dance-jacket.webp",
+      "condition": "clear",
+      "garment_ids": [
+        197
+      ]
+    },
+    {
+      "id": "li-tube-skirt",
+      "image": "../client/public/covers/museum/li-tube-skirt.webp",
+      "condition": "clear",
+      "garment_ids": [
+        198
+      ]
+    },
+    {
+      "id": "hezhen-fish-skin-coat",
+      "image": "../client/public/covers/museum/hezhen-fish-skin-coat.webp",
+      "condition": "clear",
+      "garment_ids": [
+        199
+      ]
+    },
+    {
+      "id": "korean-jeogori-and-chima",
+      "image": "../client/public/covers/museum/korean-jeogori-and-chima.webp",
+      "condition": "clear",
+      "garment_ids": [
+        200
+      ]
+    },
+    {
+      "id": "manchu-banner-robe",
+      "image": "../client/public/covers/museum/manchu-banner-robe.webp",
+      "condition": "clear",
+      "garment_ids": [
+        201
+      ]
+    },
+    {
+      "id": "gaoshan-shell-bead-vest",
+      "image": "../client/public/covers/museum/gaoshan-shell-bead-vest.webp",
+      "condition": "clear",
+      "garment_ids": [
+        202
+      ]
+    }
+  ]
+}
