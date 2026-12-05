@@ -25,7 +25,7 @@
         </button>
       </div>
     </div>
-    <input ref="photoInput" type="file" accept="image/*" class="hidden" @change="onPhotoChange" />
+    <input ref="photoInput" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" @change="onPhotoChange" />
 
     <!-- 搜索 + 筛选栏 -->
     <div class="card-mogao p-4 mb-8">
@@ -157,7 +157,8 @@
         <img v-if="photoPreview" :src="photoPreview" alt="本地预览的服饰照片" class="h-40 w-full rounded-xl bg-mogao-ochre-100 object-contain sm:h-48" />
         <div class="min-w-0 space-y-3 rounded-xl border border-mogao-ochre-200 bg-white p-4 text-sm">
           <p v-if="photoError" role="alert" class="text-mogao-cinnabar-700">{{ photoError }}</p>
-          <p v-if="photoLoading" role="status" class="text-mogao-ochre-700">正在识别图片并匹配馆藏…</p>
+          <p v-if="photoPreparing" role="status" class="text-mogao-ochre-700">正在准备图片…</p>
+          <p v-else-if="photoLoading" role="status" class="text-mogao-ochre-700">正在识别图片并匹配馆藏…</p>
           <template v-else-if="visionResult">
             <section>
               <h3 class="font-semibold text-mogao-lapis-800">图中可见特征</h3>
@@ -296,7 +297,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch, onMounted, type Ref, type ComputedRef } from 'vue'
+import { computed, ref, watch, onMounted, onBeforeUnmount, type Ref, type ComputedRef } from "vue";
 import { useRouter } from 'vue-router'
 import { garmentAPI } from '@/services/api'
 import { aiAPI } from '@/services/ai'
@@ -337,6 +338,7 @@ const router = useRouter()
 const ai = useAiChat();
 const photoInput = ref<HTMLInputElement | null>(null)
 const photoOpen = ref(false)
+const photoPreparing = ref(false);
 const photoLoading = ref(false)
 const photoError = ref('')
 const photoPreview = ref('')
@@ -370,13 +372,45 @@ function pickPhoto(): void {
   photoInput.value?.click()
 }
 
-function readAsDataURL(file: File): Promise<string> {
+async function preparePhoto(file: File): Promise<string> {
+  const image = await createImageBitmap(file, { imageOrientation: "from-image" });
+  let upload: Blob = file;
+  try {
+    const scale = Math.min(1, 1600 / Math.max(image.width, image.height));
+    if (scale < 1 || file.size > 1024 * 1024) {
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(image.width * scale));
+      canvas.height = Math.max(1, Math.round(image.height * scale));
+      const context = canvas.getContext("2d", { alpha: false });
+      if (!context) throw new Error("无法处理图片");
+      context.fillStyle = "#fff";
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.imageSmoothingQuality = "high";
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      upload = await encodePhoto(canvas, "image/jpeg");
+      if (file.type === "image/png" && upload.size > file.size) {
+        const png = await encodePhoto(canvas, "image/png");
+        if (png.size < upload.size) upload = png;
+      }
+    }
+  } finally {
+    image.close();
+  }
+  return new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(upload);
+  });
+}
+
+function encodePhoto(canvas: HTMLCanvasElement, type: "image/jpeg" | "image/png"): Promise<Blob> {
   return new Promise((resolve, reject) => {
-    const reader = new FileReader()
-    reader.onload = () => resolve(String(reader.result || ''))
-    reader.onerror = () => reject(new Error('图片读取失败'))
-    reader.readAsDataURL(file)
-  })
+    canvas.toBlob(blob => {
+      if (blob) resolve(blob);
+      else reject(new Error("无法编码图片"));
+    }, type, 0.9);
+  });
 }
 
 async function onPhotoChange(event: Event): Promise<void> {
@@ -388,6 +422,7 @@ async function onPhotoChange(event: Event): Promise<void> {
   photoRequest = null;
   const selection = ++photoSelection;
   photoOpen.value = true;
+  photoPreparing.value = false;
   photoLoading.value = false;
   photoPreview.value = "";
   photoError.value = "";
@@ -397,16 +432,19 @@ async function onPhotoChange(event: Event): Promise<void> {
     photoError.value = '请选择图片文件（JPG/PNG/WebP）。'
     return
   }
-  if (file.size > 8 * 1024 * 1024) {
-    photoError.value = '图片不能超过 8MB，请压缩后再试。'
+  if (file.size > 20 * 1024 * 1024) {
+    photoError.value = "图片不能超过 20 MB，请压缩后再试。";
     return
   }
 
+  photoPreparing.value = true;
   try {
-    const preview = await readAsDataURL(file);
+    const preview = await preparePhoto(file);
     if (selection === photoSelection) photoPreview.value = preview;
   } catch {
     if (selection === photoSelection) photoError.value = "无法读取图片，请换图重试。";
+  } finally {
+    if (selection === photoSelection) photoPreparing.value = false;
   }
 }
 
@@ -434,10 +472,13 @@ function closePhoto(): void {
   photoRequest?.abort();
   photoRequest = null;
   photoOpen.value = false;
+  photoPreparing.value = false;
   photoLoading.value = false;
   photoPreview.value = "";
   visionResult.value = null;
 }
+
+onBeforeUnmount(closePhoto);
 
 function restorePhotoFocus(event: Event): void {
   event.preventDefault();
