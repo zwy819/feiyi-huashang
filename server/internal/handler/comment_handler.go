@@ -1,27 +1,54 @@
 package handler
 
 import (
+	"context"
+	"log"
 	"net/http"
 	"strconv"
 	"strings"
 
 	"nonlegacy-garment-3d/server/internal/model"
+	"nonlegacy-garment-3d/server/internal/service"
 
 	"github.com/gin-gonic/gin"
 )
 
 // CommentHandler 评论相关 handler
 type CommentHandler struct {
-	commentStore  *model.CommentStore
-	garmentStore  *model.GarmentStore
+	commentStore *model.CommentStore
+	garmentStore *model.GarmentStore
+	moderation   *service.CommentModeration
 }
 
 // NewCommentHandler 创建评论 handler
-func NewCommentHandler(commentStore *model.CommentStore, garmentStore *model.GarmentStore) *CommentHandler {
+func NewCommentHandler(commentStore *model.CommentStore, garmentStore *model.GarmentStore, moderation *service.CommentModeration) *CommentHandler {
 	return &CommentHandler{
 		commentStore: commentStore,
 		garmentStore: garmentStore,
+		moderation:   moderation,
 	}
+}
+
+func (h *CommentHandler) moderationStatus(ctx context.Context, content string) string {
+	if !h.moderation.Configured() {
+		return "pending"
+	}
+	enabled, err := h.commentStore.AutoModerationEnabled(ctx)
+	if err != nil {
+		log.Printf("[评论审核] 读取开关失败: %v", err)
+		return "pending"
+	}
+	if !enabled {
+		return "pending"
+	}
+	approved, err := h.moderation.Approve(ctx, content)
+	if err != nil {
+		log.Printf("[评论审核] 百炼请求失败: %T", err)
+	}
+	if approved {
+		return "approved"
+	}
+	return "pending"
 }
 
 // -------- 用户端 / 公开端 --------
@@ -100,6 +127,7 @@ func (h *CommentHandler) Create(c *gin.Context) {
 		GarmentID: body.GarmentID,
 		UserID:    userID,
 		Content:   body.Content,
+		Status:    h.moderationStatus(c.Request.Context(), body.Content),
 	}
 	id, err := h.commentStore.Create(com)
 	if err != nil {
@@ -108,11 +136,14 @@ func (h *CommentHandler) Create(c *gin.Context) {
 	}
 
 	created, _ := h.commentStore.GetByID(id, userID)
-	c.JSON(http.StatusCreated, model.SuccessMessage("评论已提交，审核通过后将公开展示", created))
+	message := "评论已提交，审核通过后将公开展示"
+	if com.Status == "approved" {
+		message = "评论已发布"
+	}
+	c.JSON(http.StatusCreated, model.SuccessMessage(message, created))
 }
 
 // Update 编辑自己的评论 PUT /api/comments/:id（JWT）
-// 编辑后评论重置为 pending 重新审核
 func (h *CommentHandler) Update(c *gin.Context) {
 	userID := c.GetInt64("user_id")
 
@@ -151,13 +182,18 @@ func (h *CommentHandler) Update(c *gin.Context) {
 		return
 	}
 
-	if err := h.commentStore.UpdateContent(id, body.Content); err != nil {
+	status := h.moderationStatus(c.Request.Context(), body.Content)
+	if err := h.commentStore.UpdateContent(id, body.Content, status); err != nil {
 		c.JSON(http.StatusInternalServerError, model.ErrorResponse(50001, "编辑评论失败"))
 		return
 	}
 
 	updated, _ := h.commentStore.GetByID(id, userID)
-	c.JSON(http.StatusOK, model.SuccessMessage("评论已更新，将重新进入审核", updated))
+	message := "评论已更新，将重新进入审核"
+	if status == "approved" {
+		message = "评论已更新并公开"
+	}
+	c.JSON(http.StatusOK, model.SuccessMessage(message, updated))
 }
 
 // Delete 删除自己的评论 DELETE /api/comments/:id（JWT）
@@ -260,6 +296,44 @@ func (h *CommentHandler) Unlike(c *gin.Context) {
 }
 
 // -------- 管理端（审核） --------
+
+type commentModerationSettings struct {
+	Enabled    bool `json:"enabled"`
+	Configured bool `json:"configured"`
+}
+
+func (h *CommentHandler) AdminModerationSettings(c *gin.Context) {
+	enabled, err := h.commentStore.AutoModerationEnabled(c.Request.Context())
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, model.ErrorResponse(50001, "获取评论审核设置失败"))
+		return
+	}
+	c.JSON(http.StatusOK, model.SuccessResponse(commentModerationSettings{
+		Enabled: enabled, Configured: h.moderation.Configured(),
+	}))
+}
+
+func (h *CommentHandler) AdminUpdateModerationSettings(c *gin.Context) {
+	var body struct {
+		Enabled *bool `json:"enabled" binding:"required"`
+	}
+	if err := c.ShouldBindJSON(&body); err != nil {
+		c.JSON(http.StatusBadRequest, model.ErrorResponse(40001, "请选择是否开启百炼评论审核"))
+		return
+	}
+	configured := h.moderation.Configured()
+	if *body.Enabled && !configured {
+		c.JSON(http.StatusBadRequest, model.ErrorResponse(40002, "请先配置 AI 对话的百炼业务空间地址和 API Key，或单独配置评论审核"))
+		return
+	}
+	if err := h.commentStore.SetAutoModerationEnabled(c.Request.Context(), *body.Enabled); err != nil {
+		c.JSON(http.StatusInternalServerError, model.ErrorResponse(50001, "保存评论审核设置失败"))
+		return
+	}
+	c.JSON(http.StatusOK, model.SuccessResponse(commentModerationSettings{
+		Enabled: *body.Enabled, Configured: configured,
+	}))
+}
 
 // AdminList 管理员评论列表 GET /api/admin/comments?status=pending
 func (h *CommentHandler) AdminList(c *gin.Context) {

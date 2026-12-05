@@ -13,6 +13,11 @@ export interface Comment {
   updated_at: string
 }
 
+export interface CommentModerationSettings {
+  enabled: boolean;
+  configured: boolean;
+}
+
 export type CommentStatus = 'pending' | 'approved' | 'rejected'
 
 export const CommentStatusLabels: Record<CommentStatus, string> = {

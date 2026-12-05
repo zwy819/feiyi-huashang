@@ -3,6 +3,39 @@
     <div class="flex items-center justify-between mb-6">
       <h1 class="text-2xl font-bold text-mogao-lapis-900">评论审核</h1>
     </div>
+    <section class="mb-4 rounded-xl border border-mogao-ochre-200 bg-white px-4 py-3">
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <label id="auto-moderation-label" for="auto-moderation" class="font-medium text-mogao-lapis-900">百炼自动审核</label>
+          <p id="auto-moderation-description" class="mt-1 text-sm text-mogao-lapis-700">
+            {{ moderationSettings && !moderationSettings.configured
+              ? "请先配置 AI 对话的百炼业务空间地址和 API Key，或单独配置评论审核。"
+              : "审核新发布和编辑的评论。合规概率达到 95% 的评论自动公开，其余交由人工审核。" }}
+          </p>
+        </div>
+        <button
+          id="auto-moderation"
+          type="button"
+          role="switch"
+          aria-labelledby="auto-moderation-label"
+          aria-describedby="auto-moderation-description"
+          :aria-checked="moderationSettings?.enabled ?? false"
+          :disabled="!moderationSettings || savingModeration || (!moderationSettings.configured && !moderationSettings.enabled)"
+          class="flex min-h-10 shrink-0 items-center gap-2 rounded-md px-2 text-sm font-medium text-mogao-lapis-900 focus-visible:outline focus-visible:outline-mogao-gold-500 disabled:opacity-50"
+          @click="toggleAutoModeration"
+        >
+          <span>{{ savingModeration ? "保存中…" : moderationSettings ? (moderationSettings.enabled ? "已开启" : "已关闭") : "未获取" }}</span>
+          <span
+            aria-hidden="true"
+            class="flex h-6 w-11 items-center rounded-full p-0.5"
+            :class="moderationSettings?.enabled ? 'justify-end bg-mogao-lapis-700' : 'bg-gray-500'"
+          >
+            <span class="h-5 w-5 rounded-full bg-white" />
+          </span>
+        </button>
+      </div>
+      <p v-if="moderationError" role="alert" class="mt-2 text-sm text-mogao-cinnabar-700">{{ moderationError }}</p>
+    </section>
     <p v-if="actionError" role="alert" class="mb-3 rounded-lg border border-mogao-cinnabar-200 bg-mogao-cinnabar-50 px-4 py-3 text-sm text-mogao-cinnabar-700">{{ actionError }}</p>
 
     <TabsRoot :model-value="activeStatus" activation-mode="manual" @update:model-value="selectStatus">
@@ -241,18 +274,22 @@ import { onMounted, ref } from "vue";
 import { TabsContent, TabsList, TabsRoot, TabsTrigger } from "reka-ui";
 import AppSheet from "@/components/Common/AppSheet.vue";
 import AdminTableRegion from "./AdminTableRegion.vue";
-import { adminCommentAPI } from '@/services/api'
+import { adminCommentAPI } from "@/services/api";
 import {
   CommentStatusLabels,
   CommentStatusColors,
   type Comment,
-} from '@/types/comment'
+  type CommentModerationSettings,
+} from "@/types/comment";
 import type { ApiResponse, PaginatedData } from '@/types/api'
 
 const loading = ref(true);
 const hasLoaded = ref(false);
 const error = ref<string | null>(null);
 const actionError = ref("");
+const moderationSettings = ref<CommentModerationSettings>();
+const savingModeration = ref(false);
+const moderationError = ref("");
 const comments = ref<Comment[]>([]);
 const page = ref(1);
 const limit = 20;
@@ -280,6 +317,29 @@ function selectStatus(status: string | number): void {
   activeStatus.value = status;
   page.value = 1;
   void loadComments();
+}
+
+async function loadModerationSettings(): Promise<void> {
+  try {
+    const response = await adminCommentAPI.moderationSettings();
+    moderationSettings.value = response.data;
+  } catch (err) {
+    moderationError.value = err instanceof Error ? err.message : "获取评论审核设置失败";
+  }
+}
+
+async function toggleAutoModeration(): Promise<void> {
+  if (!moderationSettings.value || savingModeration.value) return;
+  savingModeration.value = true;
+  moderationError.value = "";
+  try {
+    const response = await adminCommentAPI.setAutoModeration(!moderationSettings.value.enabled);
+    moderationSettings.value = response.data;
+  } catch (err) {
+    moderationError.value = err instanceof Error ? err.message : "保存评论审核设置失败";
+  } finally {
+    savingModeration.value = false;
+  }
 }
 
 async function loadComments() {
@@ -364,5 +424,8 @@ function handleDelete(): void {
   void reviewComment(id, () => adminCommentAPI.remove(id), () => { deleteTarget.value = null; });
 }
 
-onMounted(loadComments);
+onMounted(() => {
+  void loadComments();
+  void loadModerationSettings();
+});
 </script>

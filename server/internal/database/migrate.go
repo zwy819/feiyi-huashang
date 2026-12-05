@@ -151,7 +151,7 @@ func RunMigrations(db *sql.DB) error {
 		`CREATE INDEX IF NOT EXISTS idx_submissions_user_id ON submissions(user_id)`,
 		`CREATE INDEX IF NOT EXISTS idx_submissions_status ON submissions(status)`,
 
-		// 服饰评论表（需管理员审核后公开）
+		// 服饰评论表
 		`CREATE TABLE IF NOT EXISTS comments (
 			id INTEGER PRIMARY KEY AUTOINCREMENT,
 			garment_id INTEGER NOT NULL,
@@ -167,6 +167,12 @@ func RunMigrations(db *sql.DB) error {
 		`CREATE INDEX IF NOT EXISTS idx_comments_garment_id ON comments(garment_id)`,
 		`CREATE INDEX IF NOT EXISTS idx_comments_user_id ON comments(user_id)`,
 		`CREATE INDEX IF NOT EXISTS idx_comments_status ON comments(status)`,
+		`CREATE TABLE IF NOT EXISTS comment_moderation_settings (
+			id INTEGER PRIMARY KEY CHECK(id = 1),
+			laya_enabled INTEGER NOT NULL CHECK(laya_enabled IN (0, 1))
+		)`,
+		`INSERT INTO comment_moderation_settings (id, laya_enabled) VALUES (1, 0)
+			ON CONFLICT(id) DO NOTHING`,
 
 		// 服饰热点标注表（3D 模型上的纹样/工艺讲解点，坐标为展示场景世界坐标）
 		`CREATE TABLE IF NOT EXISTS annotations (

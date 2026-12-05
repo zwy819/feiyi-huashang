@@ -61,7 +61,8 @@ func SetupRouter(
 	adminGarmentHandler := handler.NewAdminGarmentHandler(garmentStore)
 	dashboardHandler := handler.NewAdminDashboardHandler(garmentStore, modelStore, userStore, favoriteStore)
 	submissionHandler := handler.NewSubmissionHandler(submissionStore, submissionService, garmentStore, modelStore)
-	commentHandler := handler.NewCommentHandler(commentStore, garmentStore)
+	commentModeration := service.NewCommentModeration(cfg.BailianModerationURL, cfg.DashScopeAPIKey)
+	commentHandler := handler.NewCommentHandler(commentStore, garmentStore, commentModeration)
 	annotationHandler := handler.NewAnnotationHandler(annotationStore, garmentStore)
 	quizHandler := handler.NewQuizHandler(quizStore, quizService)
 	aiHandler := handler.NewAIHandler(aiService)
@@ -231,6 +232,8 @@ func SetupRouter(
 		adminComments := admin.Group("/comments")
 		{
 			adminComments.GET("", commentHandler.AdminList)
+			adminComments.GET("/settings", commentHandler.AdminModerationSettings)
+			adminComments.PUT("/settings", commentHandler.AdminUpdateModerationSettings)
 			adminComments.PUT("/:id/approve", commentHandler.AdminApprove)
 			adminComments.PUT("/:id/reject", commentHandler.AdminReject)
 			adminComments.DELETE("/:id", commentHandler.AdminDelete)

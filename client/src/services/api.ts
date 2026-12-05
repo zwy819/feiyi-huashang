@@ -16,7 +16,7 @@ import type {
 } from '@/types/statistics'
 import type { FavoriteItem, FavoriteCheckResult } from '@/types/favorite'
 import type { Submission } from '@/types/submission'
-import type { Comment } from '@/types/comment'
+import type { Comment, CommentModerationSettings } from "@/types/comment";
 import type { Annotation, AnnotationPayload } from '@/types/annotation'
 import type {
   QuizAnswerItem,
@@ -304,6 +304,12 @@ export const commentAPI = {
 }
 
 export const adminCommentAPI = {
+  moderationSettings: () =>
+    api.get<unknown, ApiResponse<CommentModerationSettings>>("/admin/comments/settings"),
+
+  setAutoModeration: (enabled: boolean) =>
+    api.put<unknown, ApiResponse<CommentModerationSettings>>("/admin/comments/settings", { enabled }),
+
   /** 管理员获取评论列表（可按状态筛选） */
   list: (params?: { page?: number; limit?: number; status?: string }) =>
     api.get<unknown, ApiResponse<PaginatedData<Comment>>>('/admin/comments', { params }),

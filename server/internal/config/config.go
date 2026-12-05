@@ -2,8 +2,10 @@ package config
 
 import (
 	"bufio"
+	"net/url"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strconv"
 	"strings"
 	"time"
@@ -19,6 +21,9 @@ type Config struct {
 	UploadDir          string
 	MaxUploadSize      int64
 	MaxImageUploadSize int64
+
+	BailianModerationURL string
+	DashScopeAPIKey      string
 
 	// AI docent. Keys are only read from the environment (or the ignored
 	// server/.env file); they are never exposed by the status endpoint.
@@ -49,10 +54,12 @@ type Config struct {
 
 const DefaultTTSVoice = "Serena"
 
+var bailianWorkspaceHost = regexp.MustCompile(`^((?:ws|llm)-[a-z0-9][a-z0-9-]*)\.(cn-beijing|ap-southeast-1|us-east-1|eu-central-1|ap-northeast-1|cn-hongkong)\.maas\.(?:aliyuncs\.com|qwencloudapi\.com)$`)
+
 func Load() *Config {
 	loadDotEnv()
 
-	return &Config{
+	cfg := &Config{
 		Port:               getEnv("PORT", "3001"),
 		AppEnv:             getEnv("APP_ENV", "development"),
 		DBPath:             getEnv("DB_PATH", "./data/nonlegacy.db"),
@@ -62,6 +69,9 @@ func Load() *Config {
 		UploadDir:          getEnv("UPLOAD_DIR", "./data/models"),
 		MaxUploadSize:      getEnvInt64("MAX_UPLOAD_SIZE", 52428800),
 		MaxImageUploadSize: getEnvInt64("MAX_IMAGE_UPLOAD_SIZE", 10485760),
+
+		BailianModerationURL: strings.TrimSpace(getEnv("BAILIAN_MODERATION_URL", "")),
+		DashScopeAPIKey:      strings.TrimSpace(getEnv("DASHSCOPE_API_KEY", "")),
 
 		AIEnabled:          getEnvBool("AI_ENABLED", true),
 		AIAgentEnabled:     getEnvBool("AI_AGENT_ENABLED", false),
@@ -85,6 +95,26 @@ func Load() *Config {
 		AITTSVoice:    getEnv("AI_TTS_VOICE", DefaultTTSVoice),
 		AITTSCacheDir: getEnv("AI_TTS_CACHE_DIR", "./data/tts"),
 	}
+	sharedModerationURL := bailianSystemOneURL(cfg.AIBaseURL)
+	if cfg.BailianModerationURL == "" {
+		cfg.BailianModerationURL = sharedModerationURL
+	}
+	if sharedModerationURL != "" && cfg.BailianModerationURL == sharedModerationURL && cfg.DashScopeAPIKey == "" {
+		cfg.DashScopeAPIKey = cfg.AIAPIKey
+	}
+	return cfg
+}
+
+func bailianSystemOneURL(baseURL string) string {
+	base, err := url.Parse(strings.TrimSpace(baseURL))
+	if err != nil || base.Scheme != "https" || base.User != nil || base.Port() != "" {
+		return ""
+	}
+	match := bailianWorkspaceHost.FindStringSubmatch(strings.ToLower(base.Hostname()))
+	if match == nil {
+		return ""
+	}
+	return "https://" + match[1] + "." + match[2] + ".maas.aliyuncs.com/compatible-mode/v1/systemone"
 }
 
 func (c *Config) IsDevelopment() bool {

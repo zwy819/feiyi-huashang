@@ -1,11 +1,12 @@
 package model
 
 import (
+	"context"
 	"database/sql"
 	"time"
 )
 
-// Comment 服饰评论记录（需管理员审核后公开）
+// Comment 服饰评论记录
 type Comment struct {
 	ID           int64     `json:"id"`
 	GarmentID    int64     `json:"garment_id"`
@@ -56,11 +57,11 @@ func scanComment(scanner interface{ Scan(...interface{}) error }) (*Comment, err
 	return com, nil
 }
 
-// Create 创建评论（初始状态 pending，审核通过后公开）
+// Create 创建评论
 func (s *CommentStore) Create(com *Comment) (int64, error) {
 	result, err := s.db.Exec(
-		`INSERT INTO comments (garment_id, user_id, content, status) VALUES (?, ?, ?, 'pending')`,
-		com.GarmentID, com.UserID, com.Content,
+		`INSERT INTO comments (garment_id, user_id, content, status) VALUES (?, ?, ?, COALESCE(NULLIF(?, ''), 'pending'))`,
+		com.GarmentID, com.UserID, com.Content, com.Status,
 	)
 	if err != nil {
 		return 0, err
@@ -178,12 +179,24 @@ func (s *CommentStore) List(params CommentQueryParams) ([]Comment, int, error) {
 	return coms, total, nil
 }
 
-// UpdateContent 用户编辑评论内容 — 重置为 pending 重新审核
-func (s *CommentStore) UpdateContent(id int64, content string) error {
+// UpdateContent 同时保存编辑后的评论和审核状态
+func (s *CommentStore) UpdateContent(id int64, content, status string) error {
 	_, err := s.db.Exec(
-		`UPDATE comments SET content=?, status='pending', reject_reason='', updated_at=CURRENT_TIMESTAMP WHERE id=?`,
-		content, id,
+		`UPDATE comments SET content=?, status=?, reject_reason='', updated_at=CURRENT_TIMESTAMP WHERE id=?`,
+		content, status, id,
 	)
+	return err
+}
+
+func (s *CommentStore) AutoModerationEnabled(ctx context.Context) (bool, error) {
+	var enabled bool
+	// 保留原有列名，复用已有数据库中的自动审核开关。
+	err := s.db.QueryRowContext(ctx, `SELECT laya_enabled FROM comment_moderation_settings WHERE id = 1`).Scan(&enabled)
+	return enabled, err
+}
+
+func (s *CommentStore) SetAutoModerationEnabled(ctx context.Context, enabled bool) error {
+	_, err := s.db.ExecContext(ctx, `UPDATE comment_moderation_settings SET laya_enabled = ? WHERE id = 1`, enabled)
 	return err
 }
 

@@ -30,7 +30,7 @@
           </button>
         </div>
         <p class="text-xs text-mogao-ochre-400 mt-2">
-          评论提交后需经管理员审核，通过后将公开展示
+          评论审核通过后将公开展示
         </p>
       </template>
       <template v-else>
@@ -99,7 +99,7 @@
                   class="w-full px-3.5 py-2.5 text-sm border border-mogao-cinnabar-300 rounded-mogao
                          focus:outline-none focus:border-mogao-cinnabar focus:ring-1 focus:ring-mogao-cinnabar-300 resize-none"
                 />
-                <p class="text-xs text-mogao-ochre-400 mt-1 mb-2">保存后将重新进入审核</p>
+                <p class="text-xs text-mogao-ochre-400 mt-1 mb-2">保存后将重新审核</p>
                 <div class="flex gap-3">
                   <button
                     @click="saveEdit(comment.id)"
@@ -262,11 +262,11 @@ async function submitComment(): Promise<void> {
   if (!content) return
   submitting.value = true
   try {
-    await commentAPI.create({ garment_id: props.garmentId, content })
+    const response = await commentAPI.create({ garment_id: props.garmentId, content });
     newContent.value = ''
     page.value = 1
     await loadComments()
-    showToast('评论已提交，审核通过后将公开展示', 'success')
+    showToast(response.message ?? "评论已提交", "success");
   } catch (err) {
     showToast(err instanceof Error ? err.message : '发表评论失败', 'error')
   } finally {
@@ -315,11 +315,11 @@ async function saveEdit(id: number): Promise<void> {
   if (!content) return
   submitting.value = true
   try {
-    await commentAPI.update(id, content)
+    const response = await commentAPI.update(id, content);
     editingId.value = null
     editingContent.value = ''
     await loadComments()
-    showToast('评论已更新，将重新进入审核', 'success')
+    showToast(response.message ?? "评论已更新", "success");
   } catch (err) {
     showToast(err instanceof Error ? err.message : '编辑评论失败', 'error')
   } finally {

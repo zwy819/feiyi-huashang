@@ -107,6 +107,14 @@ go run ./cmd/api -ingest
 # 或管理员调用 POST /api/admin/ai/reindex
 ```
 
+### 配置百炼评论审核（可选）
+
+当 `AI_BASE_URL` 指向百炼业务空间时，评论审核会使用同一业务空间和 `AI_API_KEY`，自动生成 `decision-model` 的 System One 地址。
+
+需要单独配置时，在 `server/.env` 中通过 `BAILIAN_MODERATION_URL` 和 `DASHSCOPE_API_KEY` 填写对应业务空间的 System One 完整地址和 API Key。 [百炼接口地址](https://help.aliyun.com/zh/model-studio/decision-model-api)
+
+重启服务后，在管理后台的「评论审核」页查看「百炼自动审核」开关。首次使用时默认关闭，已有数据库沿用上次保存的状态。开启时，新发布和编辑的评论交由 `decision-model` 审核。模型判定合规且该选项的概率达到 95% 时自动公开，其余评论以及调用失败或超时的评论进入人工审核。
+
 ## AI 导览工作流
 
 ```text
