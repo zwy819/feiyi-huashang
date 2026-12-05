@@ -5,7 +5,7 @@
  * tags is added. This avoids pulling a full Markdown + DOM sanitizer bundle into
  * the initial page while keeping citations clickable.
  */
-export function renderAiMarkdown(input: string): string {
+export function renderAiMarkdown(input: string, sourceIds: ReadonlySet<string>): string {
   const source = (input || '').replace(/\r\n/g, '\n')
   const lines = source.split('\n')
   const html: string[] = []
@@ -28,7 +28,7 @@ export function renderAiMarkdown(input: string): string {
     const heading = line.match(/^(#{1,3})\s+(.+)$/)
     if (heading) {
       closeList()
-      html.push(`<h3>${inline(heading[2])}</h3>`)
+      html.push(`<h3>${inline(heading[2], sourceIds)}</h3>`)
       continue
     }
 
@@ -39,7 +39,7 @@ export function renderAiMarkdown(input: string): string {
         list = 'ul'
         html.push('<ul>')
       }
-      html.push(`<li>${inline(bullet[1])}</li>`)
+      html.push(`<li>${inline(bullet[1], sourceIds)}</li>`)
       continue
     }
 
@@ -50,24 +50,26 @@ export function renderAiMarkdown(input: string): string {
         list = 'ol'
         html.push('<ol>')
       }
-      html.push(`<li>${inline(ordered[1])}</li>`)
+      html.push(`<li>${inline(ordered[1], sourceIds)}</li>`)
       continue
     }
 
     closeList()
-    html.push(`<p>${inline(line)}</p>`)
+    html.push(`<p>${inline(line, sourceIds)}</p>`)
   }
   closeList()
   return html.join('')
 }
 
-function inline(text: string): string {
+function inline(text: string, sourceIds: ReadonlySet<string>): string {
   let value = escapeHtml(text)
   value = value.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
   value = value.replace(/`([^`]+)`/g, '<code>$1</code>')
-  value = value.replace(/\[S(\d+)\]/g, (_match, id: string) =>
-    `<button type="button" class="ai-cite" data-cite="S${id}" aria-label="查看来源 S${id}">S${id}</button>`,
-  )
+  value = value.replace(/\[[ \t]*S(\d+)[ \t]*\]|【[ \t]*S(\d+)[ \t]*】/g, (match, square, fullWidth) => {
+    const id = `S${square ?? fullWidth}`;
+    if (!sourceIds.has(id)) return match;
+    return `<button type="button" class="ai-cite" data-cite="${id}" aria-label="查看来源 ${id}">${id}</button>`;
+  });
   return value
 }
 

@@ -162,7 +162,7 @@ async function runRequest(request: AiChatRequest, current: AiMessage, routeKey?:
         },
         onDone: done => {
           if (!isCurrent()) return;
-          current.content = done.content || current.content;
+          current.content = done.content;
           current.serverMessageId = done.message_id;
           current.usage = done.usage;
           current.phase = "completed";

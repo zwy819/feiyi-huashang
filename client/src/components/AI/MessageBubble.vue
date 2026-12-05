@@ -112,7 +112,8 @@ const emit = defineEmits<{
   (e: "apply-tour", message: AiMessage): void;
 }>()
 
-const rendered = computed(() => renderAiMarkdown(props.message.content))
+const sourceIds = computed(() => new Set(props.message.sources.map(source => source.id)));
+const rendered = computed(() => renderAiMarkdown(props.message.content, sourceIds.value));
 const phaseLabels: Record<AiChatPhase, string> = {
   connecting: "正在连接",
   connected: "已连接",
