@@ -71,11 +71,12 @@ export function visitTourStop(plan: TourPlan, index = 0) {
 }
 
 export const tourAPI = {
-  async plan(query: string): Promise<TourPlan> {
+  async plan(query: string, signal?: AbortSignal): Promise<TourPlan> {
     const response = await fetch('/api/tour/plan', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ query }),
+      signal,
     })
     const payload = await response.json()
     if (!response.ok) throw new Error(payload?.message || '路线生成失败')

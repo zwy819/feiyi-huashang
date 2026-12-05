@@ -16,6 +16,7 @@
           拍照识衣
         </button>
         <button
+          ref="routeTrigger"
           type="button"
           @click="openRoute"
           class="btn-mogao-primary flex items-center gap-1.5 text-sm"
@@ -221,50 +222,50 @@
       <p v-else-if="visionResult" class="mt-4 rounded-lg bg-mogao-ochre-50 px-3 py-2 text-sm">没有找到足够接近的馆藏。可以换一张清晰照片，或按民族与工艺筛选。</p>
     </AppSheet>
 
-    <Teleport to="body">
-      <Transition name="overlay">
-        <div
-          v-if="routeOpen"
-          class="fixed inset-0 z-[70] flex items-center justify-center bg-mogao-lapis-900/40 px-4 py-6 backdrop-blur-[2px]"
-          @click.self="routeOpen = false"
-        >
-          <section class="max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-mogao-leadwhite-50 p-5 shadow-2xl">
-            <div class="flex items-start justify-between gap-3">
+    <AppSheet
+      :open="routeOpen"
+      title="一句话生成参观路线"
+      :z-index="70"
+      content-class="absolute left-1/2 top-1/2 max-h-[88dvh] w-[calc(100%-2rem)] max-w-3xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl bg-mogao-leadwhite-50 p-5 shadow-2xl"
+      @close="closeRoute"
+      @focus-open="focusRouteInput"
+      @focus-close="restoreRouteFocus"
+    >
+      <div class="flex items-start justify-between gap-3">
               <div>
-                <p class="text-[10px] tracking-[0.2em] text-mogao-gold-600">ONE-SENTENCE ROUTE</p>
-                <h2 class="mt-1 font-serif text-2xl font-bold text-mogao-lapis-800">一句话生成参观路线</h2>
+                <h2 class="font-serif text-2xl font-bold text-mogao-lapis-800">一句话生成参观路线</h2>
                 <p class="mt-1 text-xs text-mogao-ochre-500">告诉织语你有多少时间、喜欢什么工艺，生成可逐站执行的 3D 路线。</p>
               </div>
-              <button class="rounded-full p-2 text-mogao-ochre-500 hover:bg-mogao-ochre-100" aria-label="关闭路线规划" @click="routeOpen = false">
+              <button type="button" class="rounded-full p-2 text-mogao-ochre-500 hover:bg-mogao-ochre-100" aria-label="关闭路线规划" @click="closeRoute">
                 <AppIcon name="close" />
               </button>
-            </div>
+      </div>
 
-            <div class="mt-4 flex flex-col gap-2 sm:flex-row">
+      <form class="mt-4 flex flex-col gap-2 sm:flex-row" @submit.prevent="generateRoute">
               <input
+                ref="routeInput"
                 v-model="routeQuery"
                 type="text"
                 aria-label="参观时间与兴趣"
                 maxlength="200"
                 class="min-w-0 flex-1 rounded-xl border border-mogao-ochre-300 bg-white px-3.5 py-2.5 text-sm text-mogao-lapis-800 placeholder:text-mogao-ochre-400 focus:border-mogao-gold-500 focus:outline-none focus:ring-2 focus:ring-mogao-gold-200"
                 placeholder="例如：我有40分钟，喜欢刺绣和银饰，想看最有代表性的"
-                @keydown.enter.prevent="generateRoute"
               />
               <button
-                type="button"
+                type="submit"
                 class="btn-mogao-primary shrink-0 text-sm disabled:opacity-40"
                 :disabled="routeLoading || !routeQuery.trim()"
-                @click="generateRoute"
               >
                 {{ routeLoading ? '规划中…' : '生成路线' }}
               </button>
-            </div>
+      </form>
 
-            <p v-if="routeError" class="mt-3 rounded-lg bg-mogao-cinnabar-50 px-3 py-2 text-xs text-mogao-cinnabar-700">
+      <p v-if="routeLoading" role="status" class="sr-only">正在生成参观路线…</p>
+      <p v-if="routeError" role="alert" class="mt-3 rounded-lg bg-mogao-cinnabar-50 px-3 py-2 text-xs text-mogao-cinnabar-700">
               {{ routeError }}
-            </p>
+      </p>
 
-            <template v-if="routePlan">
+      <template v-if="routePlan">
               <div class="mt-4 flex items-center justify-between gap-3 border-b border-mogao-ochre-200 pb-2">
                 <h3 class="font-serif text-lg font-semibold text-mogao-lapis-800">{{ routePlan.title }}</h3>
                 <span class="text-xs text-mogao-ochre-500">共 {{ routePlan.stops.length }} 站 · 约 {{ routePlan.total_minutes }} 分钟</span>
@@ -293,14 +294,11 @@
                 <p class="text-[11px] leading-relaxed text-mogao-ochre-500">路线按馆藏与热点生成；进入详情后可逐站镜头飞行、语音讲解，随时退出。</p>
                 <button type="button" class="btn-mogao-primary shrink-0 text-sm" @click="startRoute">开始路线</button>
               </div>
-            </template>
-            <p v-else class="mt-4 text-xs leading-relaxed text-mogao-ochre-500">
+      </template>
+      <p v-else-if="!routeLoading && !routeError" class="mt-4 text-xs leading-relaxed text-mogao-ochre-500">
               试试：“我有 30 分钟，想看蜡染和银饰”“第一次来，想看最有代表性的 5 件”。
-            </p>
-          </section>
-        </div>
-      </Transition>
-    </Teleport>
+      </p>
+    </AppSheet>
   </div>
 </template>
 
@@ -386,6 +384,10 @@ const routeLoading = ref(false)
 const routeError = ref('')
 const routeQuery = ref('我有40分钟，喜欢刺绣和银饰，想看最有代表性的')
 const routePlan = ref<TourPlan | null>(null)
+const routeTrigger = ref<HTMLButtonElement | null>(null);
+const routeInput = ref<HTMLInputElement | null>(null);
+let routeRequest: AbortController | null = null;
+onBeforeUnmount(closeRoute);
 
 const visionAttributes = computed(() => {
   if (!visionResult.value) return []
@@ -534,24 +536,50 @@ function openRoute(): void {
   routeOpen.value = true
 }
 
+function closeRoute(): void {
+  routeRequest?.abort();
+  routeRequest = null;
+  routeOpen.value = false;
+  routeLoading.value = false;
+}
+
+function focusRouteInput(event: Event): void {
+  event.preventDefault();
+  routeInput.value?.focus({ preventScroll: true });
+}
+
+function restoreRouteFocus(event: Event): void {
+  event.preventDefault();
+  routeTrigger.value?.focus({ preventScroll: true });
+}
+
 async function generateRoute(): Promise<void> {
-  if (!routeQuery.value.trim() || routeLoading.value) return
-  routeLoading.value = true
-  routeError.value = ''
-  routePlan.value = null
+  const query = routeQuery.value.trim();
+  if (!query || routeRequest) return;
+  const request = new AbortController();
+  routeRequest = request;
+  routeLoading.value = true;
+  routeError.value = "";
+  routePlan.value = null;
   try {
-    routePlan.value = await tourAPI.plan(routeQuery.value.trim())
+    const plan = await tourAPI.plan(query, request.signal);
+    if (routeRequest === request) routePlan.value = plan;
   } catch (error) {
-    routeError.value = error instanceof Error ? error.message : '路线生成失败，请稍后重试。'
+    if (routeRequest === request) {
+      routeError.value = error instanceof Error ? error.message : "路线生成失败，请稍后重试。";
+    }
   } finally {
-    routeLoading.value = false
+    if (routeRequest === request) {
+      routeRequest = null;
+      routeLoading.value = false;
+    }
   }
 }
 
 function startRoute(): void {
   const plan = routePlan.value
   if (!plan || !plan.stops.length) return
-  routeOpen.value = false
+  closeRoute();
   void router.push(visitTourStop(plan));
 }
 
