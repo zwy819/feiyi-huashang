@@ -114,9 +114,9 @@
 
       <!-- 每日一服卡片 -->
       <div v-else-if="dailyGarment" class="max-w-2xl mx-auto card-mogao overflow-hidden">
-        <div ref="dailyPreview" class="relative aspect-video">
+        <div id="daily-garment-preview" class="relative aspect-video">
           <ModelViewer
-            v-if="dailyPreviewVisible && dailyModelPath"
+            v-if="showDailyModel && dailyModelPath"
             :model-path="dailyModelPath"
             :show-background-picker="false"
             class="!absolute inset-0 !h-full !rounded-none"
@@ -138,12 +138,23 @@
                 {{ dailyGarment.dynasty }}代 · {{ dailyGarment.ethnic }} · {{ dailyGarment.province }}
               </p>
             </div>
-            <router-link
-              :to="`/detail/${dailyGarment.id}`"
-              class="btn-mogao-secondary text-sm"
-            >
-              查看详情
-            </router-link>
+            <div class="flex flex-wrap justify-end gap-2">
+              <button
+                v-if="dailyModelPath"
+                type="button"
+                class="btn-mogao-secondary text-sm"
+                aria-controls="daily-garment-preview"
+                @click="showDailyModel = !showDailyModel"
+              >
+                {{ showDailyModel ? "查看封面" : "查看 3D" }}
+              </button>
+              <router-link
+                :to="`/detail/${dailyGarment.id}`"
+                class="btn-mogao-secondary text-sm"
+              >
+                查看详情
+              </router-link>
+            </div>
           </div>
 
           <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
@@ -199,7 +210,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, defineAsyncComponent, ref, onMounted, watch, type Ref } from "vue";
+import { computed, defineAsyncComponent, ref, onMounted, type Ref } from "vue";
 import { garmentAPI } from '@/services/api'
 import GarmentCover from "@/components/Common/GarmentCover.vue";
 import UserContributions from '@/components/UserContributions/UserContributions.vue'
@@ -226,22 +237,10 @@ const showModel = ref(false);
 const featuredGarmentName = "苗族百褶裙";
 const featuredGarment = ref<Garment | null>(null);
 const modelPath = `/models/${encodeURIComponent(featuredGarmentName)}.glb`;
-const dailyPreview = ref<HTMLElement | null>(null);
-const dailyPreviewVisible = ref(false);
+const showDailyModel = ref(false);
 const dailyModelPath = computed(() => {
   const garment = dailyGarment.value;
   return garment?.model_id ? `/api/models/${garment.model_id}/file` : garment?.model_url?.trim();
-});
-
-watch(dailyPreview, (preview, _, onCleanup) => {
-  if (!preview || !dailyModelPath.value || dailyPreviewVisible.value) return;
-  const observer = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    dailyPreviewVisible.value = true;
-    observer.disconnect();
-  });
-  observer.observe(preview);
-  onCleanup(() => observer.disconnect());
 });
 
 const aiExamples: string[] = [
