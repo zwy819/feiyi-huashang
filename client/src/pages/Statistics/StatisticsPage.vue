@@ -48,7 +48,12 @@
           <h3 class="font-serif text-lg font-semibold text-mogao-lapis-800 mb-4">
             站内馆藏地理分布
           </h3>
-          <div ref="geoChartRef" class="h-72 md:h-[500px]" />
+          <div class="relative h-72 md:h-[500px]" :aria-busy="geoLoading">
+            <div ref="geoChartRef" class="h-full" />
+            <p v-if="geoLoading" role="status" class="absolute inset-0 grid place-items-center text-sm text-mogao-ochre-700">
+              正在加载地图底图…
+            </p>
+          </div>
         </div>
 
         <!-- 工艺柱状图 -->
@@ -103,9 +108,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted, type Ref, type ComputedRef } from 'vue'
+import { ref, computed, nextTick, onMounted, onUnmounted, type Ref, type ComputedRef } from 'vue'
 import * as echarts from 'echarts/core'
-import { PieChart, MapChart, BarChart, SunburstChart } from 'echarts/charts'
+import { PieChart, MapChart, ScatterChart, EffectScatterChart, BarChart, SunburstChart } from 'echarts/charts'
 import {
   GridComponent, TooltipComponent, LegendComponent,
   GeoComponent, VisualMapComponent,
@@ -121,7 +126,7 @@ import type { ApiResponse } from '@/types/api'
 import type { EChartsOption } from 'echarts'
 
 echarts.use([
-  PieChart, MapChart, BarChart, SunburstChart,
+  PieChart, MapChart, ScatterChart, EffectScatterChart, BarChart, SunburstChart,
   GridComponent, TooltipComponent, LegendComponent,
   GeoComponent, VisualMapComponent,
   CanvasRenderer,
@@ -154,6 +159,8 @@ const shortToFullProvince: Record<string, string> = {
 // ───────── 状态 ─────────
 
 const loading: Ref<boolean> = ref(true)
+const geoLoading = ref(true);
+const geoRequest = new AbortController();
 const geoData: Ref<GeoDataItem[] | null> = ref(null)
 const craftFlow: Ref<CraftFlowItem[] | null> = ref(null)
 const overview: Ref<OverviewStats | null> = ref(null)
@@ -197,7 +204,7 @@ const overviewStats: ComputedRef<OverviewStatDisplay[]> = computed(() => {
  * 加载中国省界 GeoJSON — 本地为主，CDN 降级
  * 全部失败则标记 geoFallback=true 切换为散点图
  */
-async function loadChinaGeoJSON(): Promise<void> {
+async function loadChinaGeoJSON(signal: AbortSignal): Promise<void> {
   const sources = [
     { url: '/geojson/china.json', label: 'local' },
     { url: 'https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json', label: 'CDN' },
@@ -205,15 +212,15 @@ async function loadChinaGeoJSON(): Promise<void> {
 
   for (const src of sources) {
     try {
-      const resp = await fetch(src.url, { signal: AbortSignal.timeout(8000) })
+      const resp = await fetch(src.url, { signal: AbortSignal.any([signal, AbortSignal.timeout(8000)]) });
       if (!resp.ok) continue
       const json = await resp.json()
+      if (signal.aborted) return;
       echarts.registerMap('china', json)
       chinaGeoRegistered.value = true
       return
     } catch {
-      // 尝试下一个来源
-      continue
+      if (signal.aborted) return;
     }
   }
 
@@ -586,13 +593,7 @@ function buildSunburstOption(): EChartsOption {
 // ───────── 图表生命周期 ─────────
 
 function initCharts(): void {
-  // 地理分布图（地图或散点）
-  if (geoChartRef.value) {
-    geoChart = echarts.init(geoChartRef.value)
-    geoChart.setOption(buildGeoOption())
-  }
-
-  // 工艺饼图
+  // 工艺柱状图
   if (craftChartRef.value) {
     craftChart = echarts.init(craftChartRef.value)
     craftChart.setOption(buildCraftOption())
@@ -628,6 +629,7 @@ function disposeCharts(): void {
 // ───────── 数据获取 ─────────
 
 onMounted(async () => {
+  const mapReady = loadChinaGeoJSON(geoRequest.signal);
   try {
     const [geoRes, flowRes, overviewRes, sankeyRes] = await Promise.all([
       statisticsAPI.getGeoDistribution(),
@@ -722,13 +724,22 @@ onMounted(async () => {
         { source: '高山族', target: '珠绣', value: 1 },
       ],
     }
-  } finally {
-    // 先加载 GeoJSON（在 loading 状态下并行），再初始化图表
-    await loadChinaGeoJSON()
-    loading.value = false
-    setTimeout(initCharts, 0)
   }
+  if (geoRequest.signal.aborted) return;
+  loading.value = false;
+  await nextTick();
+  if (geoRequest.signal.aborted) return;
+  initCharts();
+
+  await mapReady;
+  if (geoRequest.signal.aborted || !geoChartRef.value) return;
+  geoChart = echarts.init(geoChartRef.value);
+  geoChart.setOption(buildGeoOption());
+  geoLoading.value = false;
 })
 
-onUnmounted(disposeCharts)
+onUnmounted(() => {
+  geoRequest.abort();
+  disposeCharts();
+});
 </script>
