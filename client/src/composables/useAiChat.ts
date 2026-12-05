@@ -78,10 +78,20 @@ function makeMessage(role: AiMessage['role'], content: string): AiMessage {
 }
 
 function historyForRequest(): AiChatTurn[] {
-  return messages.value
-    .filter(message => message.content.trim() && (message.role === "user" || message.phase === "completed"))
-    .slice(-8)
-    .map((message) => ({ role: message.role, content: message.content }))
+  const maxMessages = 8 * 2;
+  const maxMessageLength = 1200;
+  let remainingCharacters = 5000;
+  const history: AiChatTurn[] = [];
+  for (let index = messages.value.length - 1; index >= 0 && history.length < maxMessages; index--) {
+    const message = messages.value[index];
+    if (message.role === "assistant" && message.phase !== "completed") continue;
+    const content = Array.from(message.content.trim()).slice(0, maxMessageLength);
+    if (!content.length) continue;
+    if (content.length > remainingCharacters) break;
+    history.push({ role: message.role, content: content.join("") });
+    remainingCharacters -= content.length;
+  }
+  return history.reverse();
 }
 
 async function ask(text: string): Promise<void> {
