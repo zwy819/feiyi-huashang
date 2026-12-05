@@ -84,16 +84,16 @@
         <h3 class="font-serif text-lg font-semibold text-mogao-lapis-800 mb-4">
           朝代 → 民族 → 工艺 流向图
         </h3>
-        <p v-if="sankeyData?.links.length" class="text-xs text-mogao-ochre-500 -mt-2 mb-4">
-          内圈为朝代，中圈为民族，外圈为工艺 — 点击扇区可深入查看
+        <p v-if="sankeyData?.paths?.length" class="text-xs text-mogao-ochre-500 -mt-2 mb-4">
+          从内到外依次为朝代、民族和工艺。含多种工艺的馆藏在相应工艺下分别计数。
         </p>
         <div
-          v-if="!sankeyData || sankeyData.links.length === 0"
+          v-if="!sankeyData?.paths?.length"
           class="aspect-[2/1] bg-gradient-to-br from-mogao-leadwhite-50 to-mogao-ochre-50 rounded flex items-center justify-center"
         >
           <div class="text-center">
             <span class="text-5xl block mb-3">&#x26b3;</span>
-            <p class="text-sm text-mogao-ochre-700">{{ sankeyData ? "暂无足够数据生成流向图" : "流向图数据加载失败" }}</p>
+            <p class="text-sm text-mogao-ochre-700">{{ sankeyData?.paths ? "暂无足够数据生成流向图" : "流向图数据加载失败" }}</p>
           </div>
         </div>
         <div v-else ref="sunburstChartRef" class="h-80 md:h-[600px]" />
@@ -137,6 +137,7 @@ import type {
 } from '@/types/statistics'
 import type { ApiResponse } from '@/types/api'
 import type { EChartsOption } from 'echarts'
+import type { SunburstSeriesOption } from "echarts/charts";
 
 echarts.use([
   PieChart, MapChart, ScatterChart, EffectScatterChart, BarChart, SunburstChart,
@@ -458,78 +459,31 @@ function buildCraftOption(): EChartsOption {
   }
 }
 
-/**
- * 将桑基图数据（nodes + links）转换为旭日图层级数据
- * 链路结构：朝代 → 民族 → 工艺
- */
-function buildSunburstData(): Record<string, any> | null {
-  if (!sankeyData.value) return null
-
-  const { nodes, links } = sankeyData.value
-
-  // 推断节点层级：仅 source → dynasty；source+target → ethnic；仅 target → craft
-  const allSources = new Set(links.map((l) => l.source))
-  const allTargets = new Set(links.map((l) => l.target))
-  const nodeLevel: Record<string, 'dynasty' | 'ethnic' | 'craft'> = {}
-
-  for (const node of nodes) {
-    if (allSources.has(node.name) && !allTargets.has(node.name)) {
-      nodeLevel[node.name] = 'dynasty'
-    } else if (allSources.has(node.name) && allTargets.has(node.name)) {
-      nodeLevel[node.name] = 'ethnic'
-    } else if (!allSources.has(node.name) && allTargets.has(node.name)) {
-      nodeLevel[node.name] = 'craft'
+function buildSunburstData(paths: SankeyData["paths"]): SunburstSeriesOption["data"] {
+  const dynasties = new Map<string, Map<string, { name: string; value: number }[]>>();
+  for (const { dynasty, ethnic, craft, count } of paths) {
+    let ethnics = dynasties.get(dynasty);
+    if (!ethnics) {
+      ethnics = new Map();
+      dynasties.set(dynasty, ethnics);
     }
-  }
-
-  // 构建 ethnic → craft 映射
-  const ethnicCrafts: Record<string, Array<{ name: string; value: number }>> = {}
-  for (const l of links) {
-    const srcLevel = nodeLevel[l.source]
-    const tgtLevel = nodeLevel[l.target]
-    if (srcLevel === 'ethnic' && tgtLevel === 'craft') {
-      if (!ethnicCrafts[l.source]) ethnicCrafts[l.source] = []
-      ethnicCrafts[l.source].push({ name: l.target, value: l.value })
+    let crafts = ethnics.get(ethnic);
+    if (!crafts) {
+      crafts = [];
+      ethnics.set(ethnic, crafts);
     }
+    crafts.push({ name: craft, value: count });
   }
 
-  // 构建 dynasty → ethnic 映射
-  const dynastyChildren: Record<string, Array<{ name: string; value: number; children: any[] }>> = {}
-  for (const l of links) {
-    const srcLevel = nodeLevel[l.source]
-    const tgtLevel = nodeLevel[l.target]
-    if (srcLevel === 'dynasty' && tgtLevel === 'ethnic') {
-      if (!dynastyChildren[l.source]) dynastyChildren[l.source] = []
-      dynastyChildren[l.source].push({
-        name: l.target,
-        value: l.value,
-        children: (ethnicCrafts[l.target] || []).map((c) => ({
-          name: c.name,
-          value: c.value,
-        })),
-      })
-    }
-  }
-
-  // 构建顶级 sunburst data
-  const result: Record<string, any>[] = []
-  for (const dynasty of Object.keys(dynastyChildren)) {
-    result.push({
-      name: dynasty,
-      itemStyle: { color: '#2E4A7A' },
-      children: dynastyChildren[dynasty].map((eth) => ({
-        name: eth.name,
-        itemStyle: { color: '#C43A31' },
-        children: eth.children.map((craft) => ({
-          name: craft.name,
-          value: craft.value,
-          itemStyle: { color: '#2E7D5A' },
-        })),
-      })),
-    })
-  }
-
-  return result
+  return Array.from(dynasties, ([dynasty, ethnics]) => ({
+    name: dynasty,
+    itemStyle: { color: "#2E4A7A" },
+    children: Array.from(ethnics, ([ethnic, crafts]) => ({
+      name: ethnic,
+      itemStyle: { color: "#C43A31" },
+      children: crafts.map(craft => ({ ...craft, itemStyle: { color: "#2E7D5A" } })),
+    })),
+  }));
 }
 
 /**
@@ -537,27 +491,21 @@ function buildSunburstData(): Record<string, any> | null {
  * 内圈=朝代，中圈=民族，外圈=工艺
  */
 function buildSunburstOption(): EChartsOption {
-  const data = buildSunburstData()
-  if (!data) return {}
+  const data = buildSunburstData(sankeyData.value?.paths ?? []);
 
   return {
     tooltip: {
       trigger: 'item',
-      formatter: (params: any) => {
-        // 构建完整路径
-        const path: string[] = []
-        let node = params
-        while (node) {
-          if (node.name) path.unshift(node.name)
-          node = node.parentNode
-        }
-        const pct = params.percent ? ` (${params.percent}%)` : ''
-        return `${path.join(' → ')}<br/>关联数量：${params.value ?? '-'} 件${pct}`
+      formatter: params => {
+        if (Array.isArray(params) || !("treePathInfo" in params) || !Array.isArray(params.treePathInfo)) return "";
+        const path = params.treePathInfo.slice(1).map(({ name }) => name).join(" → ");
+        const unit = params.treePathInfo.length === 4 ? "件" : "条工艺记录";
+        return `${echarts.format.encodeHTML(path)}<br/>${Number(params.value)} ${unit}`;
       },
     },
     series: [{
       type: 'sunburst',
-      data: data as any[],
+      data,
       radius: ['0%', '75%'],
       center: ['50%', '50%'],
       sort: 'desc',

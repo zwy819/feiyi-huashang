@@ -15,19 +15,13 @@ export interface OverviewStats {
   totalProvinces: number
 }
 
-export interface SankeyNode {
-  name: string
-}
-
-export interface SankeyLink {
-  source: string
-  target: string
-  value: number
-}
-
 export interface SankeyData {
-  nodes: SankeyNode[]
-  links: SankeyLink[]
+  paths: {
+    dynasty: string;
+    ethnic: string;
+    craft: string;
+    count: number;
+  }[];
 }
 
 export interface DashboardStats {

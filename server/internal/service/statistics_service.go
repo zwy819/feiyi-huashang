@@ -2,6 +2,7 @@ package service
 
 import (
 	"database/sql"
+	"sort"
 	"strings"
 
 	"nonlegacy-garment-3d/server/internal/model"
@@ -50,13 +51,18 @@ type SankeyLink struct {
 type SankeyData struct {
 	Nodes []SankeyNode `json:"nodes"`
 	Links []SankeyLink `json:"links"`
+	Paths []CraftPath  `json:"paths"`
 }
 
-// RawGarmentRow 原始服饰记录（用于构建桑基图）
-type RawGarmentRow struct {
-	Dynasty string
-	Ethnic  string
-	Craft   string
+type craftPathKey struct {
+	Dynasty string `json:"dynasty"`
+	Ethnic  string `json:"ethnic"`
+	Craft   string `json:"craft"`
+}
+
+type CraftPath struct {
+	craftPathKey
+	Count int `json:"count"`
 }
 
 func (s *StatisticsService) GetGeoDistribution() ([]GeoItem, error) {
@@ -139,54 +145,43 @@ func (s *StatisticsService) GetSankeyData() (*SankeyData, error) {
 	}
 	defer rows.Close()
 
-	var records []RawGarmentRow
-	for rows.Next() {
-		var r RawGarmentRow
-		if err := rows.Scan(&r.Dynasty, &r.Ethnic, &r.Craft); err != nil {
-			return nil, err
-		}
-		// 拆分复合工艺（如 "蜡染+刺绣" → ["蜡染", "刺绣"]）
-		crafts := splitCrafts(r.Craft)
-		for _, craft := range crafts {
-			records = append(records, RawGarmentRow{
-				Dynasty: r.Dynasty,
-				Ethnic:  r.Ethnic,
-				Craft:   craft,
-			})
-		}
-	}
-
-	// 统计朝代→民族
 	type linkKey struct {
 		Source string
 		Target string
 	}
-	dynastyToEthnic := make(map[linkKey]int)
-	for _, r := range records {
-		dynastyToEthnic[linkKey{r.Dynasty, r.Ethnic}]++
-	}
-
-	// 统计民族→工艺
-	ethnicToCraft := make(map[linkKey]int)
-	for _, r := range records {
-		ethnicToCraft[linkKey{r.Ethnic, r.Craft}]++
-	}
-
-	// 收集所有不重复节点
 	nodeSet := make(map[string]struct{})
-	for _, r := range records {
-		nodeSet[r.Dynasty] = struct{}{}
-		nodeSet[r.Ethnic] = struct{}{}
-		nodeSet[r.Craft] = struct{}{}
+	dynastyToEthnic := make(map[linkKey]int)
+	ethnicToCraft := make(map[linkKey]int)
+	pathCounts := make(map[craftPathKey]int)
+	for rows.Next() {
+		var dynasty, ethnic, craftField string
+		if err := rows.Scan(&dynasty, &ethnic, &craftField); err != nil {
+			return nil, err
+		}
+		nodeSet[dynasty] = struct{}{}
+		nodeSet[ethnic] = struct{}{}
+		seenCrafts := make(map[string]struct{})
+		for _, craft := range splitCrafts(craftField) {
+			nodeSet[craft] = struct{}{}
+			dynastyToEthnic[linkKey{dynasty, ethnic}]++
+			ethnicToCraft[linkKey{ethnic, craft}]++
+			if _, seen := seenCrafts[craft]; !seen && strings.TrimSpace(craft) != "" {
+				pathCounts[craftPathKey{dynasty, ethnic, craft}]++
+				seenCrafts[craft] = struct{}{}
+			}
+		}
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
 	}
 
-	var nodes []SankeyNode
+	nodes := make([]SankeyNode, 0, len(nodeSet))
 	for name := range nodeSet {
 		nodes = append(nodes, SankeyNode{Name: name})
 	}
 
 	// 构建 links
-	var links []SankeyLink
+	links := make([]SankeyLink, 0, len(dynastyToEthnic)+len(ethnicToCraft))
 	for k, v := range dynastyToEthnic {
 		links = append(links, SankeyLink{Source: k.Source, Target: k.Target, Value: v})
 	}
@@ -194,14 +189,21 @@ func (s *StatisticsService) GetSankeyData() (*SankeyData, error) {
 		links = append(links, SankeyLink{Source: k.Source, Target: k.Target, Value: v})
 	}
 
-	if nodes == nil {
-		nodes = []SankeyNode{}
+	paths := make([]CraftPath, 0, len(pathCounts))
+	for path, count := range pathCounts {
+		paths = append(paths, CraftPath{craftPathKey: path, Count: count})
 	}
-	if links == nil {
-		links = []SankeyLink{}
-	}
-
-	return &SankeyData{Nodes: nodes, Links: links}, nil
+	sort.Slice(paths, func(i, j int) bool {
+		left, right := paths[i], paths[j]
+		if left.Dynasty != right.Dynasty {
+			return left.Dynasty < right.Dynasty
+		}
+		if left.Ethnic != right.Ethnic {
+			return left.Ethnic < right.Ethnic
+		}
+		return left.Craft < right.Craft
+	})
+	return &SankeyData{Nodes: nodes, Links: links, Paths: paths}, nil
 }
 
 // splitCrafts 拆分复合工艺字符串

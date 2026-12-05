@@ -138,8 +138,11 @@ export const statisticsAPI = {
     api.get<unknown, ApiResponse<OverviewStats>>('/statistics/overview'),
 
   /** 获取桑基图流向数据 */
-  getSankey: () =>
-    api.get<unknown, ApiResponse<SankeyData>>('/statistics/sankey'),
+  async getSankey(): Promise<ApiResponse<SankeyData>> {
+    const result = await api.get<unknown, ApiResponse<SankeyData>>("/statistics/sankey");
+    if (!Array.isArray(result.data?.paths)) throw new Error("流向图数据加载失败");
+    return result;
+  },
 }
 
 // ===== 报告相关 API =====
