@@ -375,6 +375,7 @@ GET /api/daily
 - 按日期唯一，每天仅推送一件
 - 先查 `daily_picks` 表今日是否有记录 → 有则返回已推送的
 - 无则通过 `ORDER BY RANDOM()` 随机选一件，记录到 `daily_picks`，下次请求直接返回
+- 馆藏为空时返回 HTTP 200，`code` 为 `0`，`data` 为 `null`，当天有馆藏后可重新请求。
 
 **成功响应 (200)：**
 

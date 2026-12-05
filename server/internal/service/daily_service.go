@@ -33,6 +33,9 @@ func (s *DailyService) GetDaily() (*model.Garment, error) {
 	}
 
 	garment, err := s.garmentStore.GetRandomForDaily()
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil, nil
+	}
 	if err != nil {
 		return nil, err
 	}
