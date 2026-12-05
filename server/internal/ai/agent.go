@@ -89,7 +89,7 @@ func agentTools() []map[string]any {
 		{"get_garment_detail", "查询真实馆藏ID的工艺、材质、文化寓意与说明。", map[string]any{"garment_id": map[string]string{"type": "integer"}}, []string{"garment_id"}},
 		{"get_annotations", "查询真实馆藏ID的3D热点ID、标题与讲解，用于指认细节。", map[string]any{"garment_id": map[string]string{"type": "integer"}}, []string{"garment_id"}},
 		{"find_similar", "查询与指定馆藏相似的真实服饰。", map[string]any{"garment_id": map[string]string{"type": "integer"}}, []string{"garment_id"}},
-		{"get_statistics", "查询本馆数据库统计。total返回类别总数或服饰总数；ranking返回前8分类及件数。", map[string]any{
+		{"get_statistics", "查询本馆数据库统计。total返回类别总数或服饰总数；ranking返回前8名的分类及件数，包含并列项。", map[string]any{
 			"dimension": map[string]any{"type": "string", "enum": []string{"province", "ethnic", "craft", "dynasty", "garment"}},
 			"mode":      map[string]any{"type": "string", "enum": []string{"total", "ranking"}},
 			"ethnic":    map[string]string{"type": "string"},

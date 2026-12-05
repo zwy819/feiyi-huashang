@@ -753,19 +753,6 @@ func statsMode(q string) string {
 	return "ranking"
 }
 
-func statsSummary(dim string, items []StatsItem) string {
-	var b strings.Builder
-	fmt.Fprintf(&b, "馆藏按%s统计（前 %d 组）：", dimensionLabel(dim), len(items))
-	for i, item := range items {
-		if i > 0 {
-			b.WriteString("；")
-		}
-		fmt.Fprintf(&b, "%s %d 件", item.Label, item.Count)
-	}
-	b.WriteString("。")
-	return b.String()
-}
-
 func dimensionLabel(dim string) string {
 	switch dim {
 	case "province":

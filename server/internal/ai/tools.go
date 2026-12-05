@@ -52,6 +52,8 @@ type StatsItem struct {
 	Count int    `json:"count"`
 }
 
+const statisticsRankLimit = 8
+
 type Toolbox struct {
 	db              *sql.DB
 	garmentStore    *model.GarmentStore
@@ -200,14 +202,18 @@ func (t *Toolbox) GetStatistics(ctx context.Context, dimension string, filters F
 	}
 	where, args := garmentWhere(filters, "")
 	where = append(where, column+" != ''")
+	args = append(args, statisticsRankLimit)
 	rows, err := t.db.QueryContext(ctx, fmt.Sprintf(`
-		SELECT %s, COUNT(*) AS n FROM garments WHERE %s
-		GROUP BY %s ORDER BY n DESC, %s ASC LIMIT 8`, column, strings.Join(where, " AND "), column, column), args...)
+		WITH ranked AS (
+			SELECT %s AS label, COUNT(*) AS n, RANK() OVER (ORDER BY COUNT(*) DESC) AS position
+			FROM garments WHERE %s GROUP BY %s
+		)
+		SELECT label, n FROM ranked WHERE position <= ? ORDER BY n DESC, label ASC`, column, strings.Join(where, " AND "), column), args...)
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
-	items := make([]StatsItem, 0, 8)
+	items := make([]StatsItem, 0, statisticsRankLimit)
 	for rows.Next() {
 		var item StatsItem
 		if err := rows.Scan(&item.Label, &item.Count); err != nil {
@@ -247,11 +253,43 @@ func (t *Toolbox) StatisticsSummary(ctx context.Context, dimension, mode string,
 		return "", fmt.Errorf("unsupported statistics mode %q", mode)
 	}
 	items, err := t.GetStatistics(ctx, dimension, filters)
+	if err != nil {
+		return "", err
+	}
 	summary := statsSummary(dimension, items)
 	if !filters.Empty() {
 		summary = "筛选条件：" + filters.Summary() + "。" + summary
 	}
-	return summary, err
+	return summary, nil
+}
+
+func statsSummary(dimension string, items []StatsItem) string {
+	label := dimensionLabel(dimension)
+	if len(items) == 0 {
+		return fmt.Sprintf("本项目馆藏按%s统计，暂无可排名的分类。", label)
+	}
+	var summary strings.Builder
+	fmt.Fprintf(&summary, "本项目馆藏按%s字段统计，列出前 %d 名（含并列）：", label, statisticsRankLimit)
+	for start := 0; start < len(items); {
+		end := start + 1
+		for end < len(items) && items[end].Count == items[start].Count {
+			end++
+		}
+		if start > 0 {
+			summary.WriteString("；")
+		}
+		if end-start > 1 {
+			summary.WriteString("并列")
+		}
+		fmt.Fprintf(&summary, "第 %d 名（%d 件）：%s", start+1, items[start].Count, items[start].Label)
+		for _, item := range items[start+1 : end] {
+			summary.WriteString("、")
+			summary.WriteString(item.Label)
+		}
+		start = end
+	}
+	summary.WriteString("。")
+	return summary.String()
 }
 
 func matchesDimension(query, column, value string) bool {
