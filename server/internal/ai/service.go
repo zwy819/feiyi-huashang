@@ -222,7 +222,7 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 	}
 	if req.Context.AnnotationID > 0 {
 		if a, err := s.toolbox.annotationStore.GetByID(req.Context.AnnotationID); err == nil {
-			if contextGarment == nil || a.GarmentID == contextGarment.ID {
+			if req.Context.GarmentID == 0 || a.GarmentID == req.Context.GarmentID {
 				contextAnnotation = a
 			}
 		}
@@ -240,6 +240,10 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 				}
 			}
 		}
+	}
+	req.Context.AnnotationID = 0
+	if contextAnnotation != nil {
+		req.Context.AnnotationID = contextAnnotation.ID
 	}
 	history := sanitizeHistory(req.History, s.cfg.AIMaxHistoryTurns*2)
 
