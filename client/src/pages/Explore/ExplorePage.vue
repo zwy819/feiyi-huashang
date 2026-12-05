@@ -45,12 +45,12 @@
       <!-- 筛选行 -->
       <div class="flex flex-wrap gap-3">
         <select v-model="dynasty" aria-label="按朝代筛选" class="px-3 py-2 text-sm border border-mogao-ochre-200 rounded-mogao bg-white focus:outline-none focus:border-mogao-cinnabar text-mogao-lapis-700">
-          <option v-for="opt in DYNASTY_OPTIONS" :key="opt" :value="opt">
+          <option v-for="opt in dynastyOptions" :key="opt" :value="opt">
             {{ opt || '全部朝代' }}
           </option>
         </select>
         <select v-model="ethnic" aria-label="按民族筛选" class="px-3 py-2 text-sm border border-mogao-ochre-200 rounded-mogao bg-white focus:outline-none focus:border-mogao-cinnabar text-mogao-lapis-700">
-          <option v-for="opt in ETHNIC_OPTIONS" :key="opt" :value="opt">
+          <option v-for="opt in ethnicOptions" :key="opt" :value="opt">
             {{ opt || '全部民族' }}
           </option>
         </select>
@@ -63,6 +63,10 @@
           清除筛选
         </button>
       </div>
+      <p v-if="facetsFailed" role="status" class="mt-3 text-sm text-mogao-ochre-700">
+        暂时无法获取筛选选项。
+        <button type="button" class="underline" @click="loadFacets">重新加载</button>
+      </p>
     </div>
 
     <!-- 服饰网格 -->
@@ -302,8 +306,9 @@
 
 <script setup lang="ts">
 import AppIcon from "@/components/Common/AppIcon.vue";
-import { computed, ref, watch, onMounted, onBeforeUnmount, type Ref, type ComputedRef } from "vue";
-import { useRoute, useRouter } from "vue-router";
+import { computed, nextTick, ref, watch, onMounted, onBeforeUnmount, type Ref, type ComputedRef } from "vue";
+import { useRoute, useRouter, type LocationQueryRaw } from "vue-router";
+import { exploreScrollTop } from "@/router";
 import { garmentAPI } from '@/services/api'
 import { aiAPI } from '@/services/ai'
 import { tourAPI, visitTourStop, type TourPlan } from "@/services/tour";
@@ -315,39 +320,49 @@ import EmptyState from '@/components/Common/EmptyState.vue'
 import GarmentCover from "@/components/Common/GarmentCover.vue";
 import AppSheet from "@/components/Common/AppSheet.vue";
 import type { GarmentListItem } from '@/types/garment'
-import type { ApiResponse, PaginatedData } from '@/types/api'
+import type { GarmentFacets } from "@/types/api";
 import type { AiVisionResult } from '@/types/ai'
-
-const DYNASTY_OPTIONS: string[] = ['', '唐', '宋', '元', '明', '清', '现代']
-const ETHNIC_OPTIONS: string[] = ['', '汉族', '苗族', '藏族', '蒙古族', '傣族', '维吾尔族', '壮族', '彝族', '满族', '回族']
-const CRAFT_OPTIONS: string[] = ['', '刺绣', '蜡染', '织锦', '缂丝', '扎染', '挑花', '印花']
 
 const garments: Ref<GarmentListItem[]> = ref([])
 const loading: Ref<boolean> = ref(true)
 const hasLoaded = ref(false);
 const listError = ref("");
-const page: Ref<number> = ref(1)
 const total: Ref<number> = ref(0)
 let listRequest: AbortController | null = null;
-onBeforeUnmount(() => listRequest?.abort());
+let facetsRequest: AbortController | null = null;
+onBeforeUnmount(() => {
+  listRequest?.abort();
+  facetsRequest?.abort();
+});
 
-const search: Ref<string> = ref('')
-const dynasty: Ref<string> = ref('')
-const ethnic: Ref<string> = ref('')
 const route = useRoute();
 const router = useRouter();
-const craft = computed({
-  get: () => typeof route.query.craft === "string" ? route.query.craft : "",
-  set(value: string) {
-    const query = { ...route.query };
-    if (value) query.craft = value;
-    else delete query.craft;
-    void router.replace({ query });
+const page = computed({
+  get() {
+    const value = Number(queryValue("page"));
+    return Number.isSafeInteger(value) && value > 0 ? value : 1;
   },
+  set(value: number) { replaceQuery({ page: value > 1 ? value : undefined }); },
 });
-const craftOptions = computed(() => CRAFT_OPTIONS.includes(craft.value) ? CRAFT_OPTIONS : [...CRAFT_OPTIONS, craft.value]);
 
-const debouncedSearch: Ref<string> = useDebounce(search, 400)
+const routeSearch = computed(() => queryValue("search"));
+const search = ref(routeSearch.value);
+const dynasty = filterValue("dynasty");
+const ethnic = filterValue("ethnic");
+const craft = filterValue("craft");
+const facets = ref<GarmentFacets>({ dynasties: [], ethnics: [], crafts: [] });
+const facetsFailed = ref(false);
+const dynastyOptions = computed(() => filterOptions(facets.value.dynasties, dynasty.value));
+const ethnicOptions = computed(() => filterOptions(facets.value.ethnics, ethnic.value));
+const craftOptions = computed(() => filterOptions(facets.value.crafts, craft.value));
+
+const debouncedSearch = useDebounce(search, 400);
+watch(routeSearch, value => { search.value = value; });
+watch(debouncedSearch, value => {
+  if (value.trim() !== routeSearch.value) {
+    replaceQuery({ search: value.trim() || undefined, page: undefined });
+  }
+});
 
 const totalPages: ComputedRef<number> = computed(() => Math.ceil(total.value / 12))
 
@@ -541,10 +556,45 @@ function startRoute(): void {
 }
 
 function clearFilters(): void {
-  search.value = ''
-  dynasty.value = ''
-  ethnic.value = ''
-  craft.value = ''
+  search.value = "";
+  replaceQuery({ search: undefined, dynasty: undefined, ethnic: undefined, craft: undefined, page: undefined });
+}
+
+function queryValue(key: string): string {
+  const value = route.query[key];
+  return typeof value === "string" ? value : "";
+}
+
+function replaceQuery(changes: LocationQueryRaw): void {
+  void router.replace({ query: { ...route.query, ...changes } });
+}
+
+function filterValue(key: "dynasty" | "ethnic" | "craft") {
+  return computed({
+    get: () => queryValue(key),
+    set(value: string) {
+      replaceQuery({ [key]: value || undefined, search: search.value.trim() || undefined, page: undefined });
+    },
+  });
+}
+
+function filterOptions(values: string[], selected: string): string[] {
+  return selected && !values.includes(selected) ? ["", ...values, selected] : ["", ...values];
+}
+
+async function loadFacets(): Promise<void> {
+  if (facetsRequest) return;
+  const request = new AbortController();
+  facetsRequest = request;
+  facetsFailed.value = false;
+  try {
+    const { data } = await garmentAPI.facets(request.signal);
+    if (!request.signal.aborted) facets.value = data;
+  } catch {
+    if (!request.signal.aborted) facetsFailed.value = true;
+  } finally {
+    facetsRequest = null;
+  }
 }
 
 async function fetchGarments(): Promise<void> {
@@ -557,13 +607,13 @@ async function fetchGarments(): Promise<void> {
     const result = await garmentAPI.list({
       page: page.value,
       limit: 12,
-      search: debouncedSearch.value || undefined,
+      search: routeSearch.value || undefined,
       dynasty: dynasty.value || undefined,
       ethnic: ethnic.value || undefined,
       craft_tag: craft.value || undefined,
     }, request.signal);
     if (request.signal.aborted) return;
-    const data = (result as ApiResponse<PaginatedData<GarmentListItem>>).data || (result as unknown as PaginatedData<GarmentListItem>)
+    const { data } = result;
     garments.value = data.items || []
     total.value = data.total || 0
   } catch {
@@ -580,17 +630,15 @@ async function fetchGarments(): Promise<void> {
   }
 }
 
-// 筛选条件变化时重置分页
-watch([debouncedSearch, dynasty, ethnic, craft], () => {
-  page.value = 1
-})
+watch([page, routeSearch, dynasty, ethnic, craft], fetchGarments);
 
-// 页码或筛选条件变化时重新获取
-watch([page, debouncedSearch, dynasty, ethnic, craft], () => {
-  fetchGarments()
-})
-
-onMounted(() => {
-  fetchGarments()
-})
+onMounted(async () => {
+  void loadFacets();
+  const top = exploreScrollTop;
+  await fetchGarments();
+  if (top && route.name === "Explore" && !listError.value) {
+    await nextTick();
+    window.scrollTo({ top, behavior: "instant" });
+  }
+});
 </script>

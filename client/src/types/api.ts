@@ -24,3 +24,9 @@ export interface GarmentQueryParams extends PaginatedParams {
   craft_keyword?: string;
   craft_tag?: string;
 }
+
+export interface GarmentFacets {
+  dynasties: string[];
+  ethnics: string[];
+  crafts: string[];
+}

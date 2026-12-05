@@ -92,6 +92,7 @@ func SetupRouter(
 		garments := api.Group("/garments")
 		{
 			garments.GET("", garmentHandler.List)
+			garments.GET("/facets", garmentHandler.ListFacets)
 			garments.GET("/:id", garmentHandler.GetByID)
 			garments.GET("/:id/recommend", garmentHandler.GetRecommendChain)
 			garments.GET("/:id/annotations", annotationHandler.ListByGarment)

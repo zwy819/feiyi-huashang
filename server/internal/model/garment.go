@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	"slices"
 	"strings"
 	"time"
 )
@@ -37,12 +38,57 @@ type GarmentQueryParams struct {
 	CraftTag     string
 }
 
+type GarmentFacets struct {
+	Dynasties []string `json:"dynasties"`
+	Ethnics   []string `json:"ethnics"`
+	Crafts    []string `json:"crafts"`
+}
+
 type GarmentStore struct {
 	db *sql.DB
 }
 
 func NewGarmentStore(db *sql.DB) *GarmentStore {
 	return &GarmentStore{db: db}
+}
+
+func (s *GarmentStore) ListFacets(ctx context.Context) (GarmentFacets, error) {
+	rows, err := s.db.QueryContext(ctx, `SELECT DISTINCT COALESCE(dynasty, ''), COALESCE(ethnic, ''), COALESCE(craft, '') FROM garments`)
+	if err != nil {
+		return GarmentFacets{}, err
+	}
+	defer rows.Close()
+
+	dynasties, ethnics, crafts := map[string]struct{}{}, map[string]struct{}{}, map[string]struct{}{}
+	for rows.Next() {
+		var dynasty, ethnic, craftField string
+		if err := rows.Scan(&dynasty, &ethnic, &craftField); err != nil {
+			return GarmentFacets{}, err
+		}
+		if strings.TrimSpace(dynasty) != "" {
+			dynasties[dynasty] = struct{}{}
+		}
+		if strings.TrimSpace(ethnic) != "" {
+			ethnics[ethnic] = struct{}{}
+		}
+		for _, craft := range SplitCrafts(craftField) {
+			crafts[craft] = struct{}{}
+		}
+	}
+	if err := rows.Err(); err != nil {
+		return GarmentFacets{}, err
+	}
+
+	return GarmentFacets{Dynasties: sortedFacetValues(dynasties), Ethnics: sortedFacetValues(ethnics), Crafts: sortedFacetValues(crafts)}, nil
+}
+
+func sortedFacetValues(values map[string]struct{}) []string {
+	result := make([]string, 0, len(values))
+	for value := range values {
+		result = append(result, value)
+	}
+	slices.Sort(result)
+	return result
 }
 
 func (s *GarmentStore) List(ctx context.Context, params GarmentQueryParams) ([]Garment, int, error) {

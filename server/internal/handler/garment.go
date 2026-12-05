@@ -64,6 +64,19 @@ func (h *GarmentHandler) List(c *gin.Context) {
 	}))
 }
 
+func (h *GarmentHandler) ListFacets(c *gin.Context) {
+	ctx := c.Request.Context()
+	facets, err := h.garmentStore.ListFacets(ctx)
+	if ctx.Err() != nil {
+		return
+	}
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, model.ErrorResponse(50001, "获取服饰筛选项失败"))
+		return
+	}
+	c.JSON(http.StatusOK, model.SuccessResponse(facets))
+}
+
 func (h *GarmentHandler) GetByID(c *gin.Context) {
 	id, err := strconv.ParseInt(c.Param("id"), 10, 64)
 	if err != nil {

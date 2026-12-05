@@ -1,6 +1,7 @@
 import axios, { type AxiosInstance } from 'axios'
 import type {
   ApiResponse,
+  GarmentFacets,
   GarmentQueryParams,
   PaginatedData,
 } from '@/types/api'
@@ -87,6 +88,9 @@ export const garmentAPI = {
   /** 获取服饰列表 */
   list: (params?: GarmentQueryParams, signal?: AbortSignal) =>
     api.get<unknown, ApiResponse<PaginatedData<Garment>>>("/garments", { params, signal }),
+
+  facets: (signal?: AbortSignal) =>
+    api.get<unknown, ApiResponse<GarmentFacets>>("/garments/facets", { signal }),
 
   /** 获取单件服饰详情 */
   getById: (id: number, signal?: AbortSignal) =>
