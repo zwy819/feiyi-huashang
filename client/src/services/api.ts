@@ -100,7 +100,7 @@ export const garmentAPI = {
 
   /** 获取每日一服 */
   getDaily: (signal?: AbortSignal) =>
-    api.get<unknown, ApiResponse<Garment | null>>("/daily", { signal }),
+    api.get<unknown, ApiResponse<Garment | null> & { pick_date?: string }>("/daily", { signal }),
 }
 
 // ===== 收藏相关 API =====

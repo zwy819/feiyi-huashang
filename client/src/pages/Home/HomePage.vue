@@ -96,9 +96,9 @@
         <p class="mt-3 text-sm text-mogao-ochre-600">
           每天一件非遗服饰，走近中华衣冠之美
         </p>
-        <p class="text-xs text-mogao-ochre-400 mt-1">
-          {{ formatDate(new Date().toISOString()) }}
-        </p>
+        <time v-if="dailyDateLabel" :datetime="dailyPickDate" class="mt-1 block text-xs text-mogao-ochre-400">
+          {{ dailyDateLabel }}
+        </time>
       </div>
 
       <!-- 加载中 -->
@@ -228,7 +228,6 @@ import EmptyState from "@/components/Common/EmptyState.vue";
 import GarmentCover from "@/components/Common/GarmentCover.vue";
 import UserContributions from '@/components/UserContributions/UserContributions.vue'
 import { useAiChat } from '@/composables/useAiChat'
-import { formatDate } from '@/utils'
 import type { Garment } from '@/types/garment'
 
 interface ExploreModule {
@@ -240,6 +239,8 @@ interface ExploreModule {
 }
 
 const dailyGarment: Ref<Garment | null> = ref(null)
+const dailyPickDate = ref("");
+const dailyDateLabel = computed(() => dailyPickDate.value.replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$1年$2月$3日"));
 const loading: Ref<boolean> = ref(true)
 const dailyError = ref(false);
 let dailyRequest: AbortController | null = null;
@@ -300,12 +301,13 @@ async function loadDaily(): Promise<void> {
   dailyError.value = false;
   showDailyModel.value = false;
   try {
-    const { code, data } = await garmentAPI.getDaily(request.signal);
+    const { code, data, pick_date } = await garmentAPI.getDaily(request.signal);
     if (request.signal.aborted) return;
     if (code !== 0 || (data !== null && (!Number.isSafeInteger(data?.id) || data.id <= 0 || !data.name?.trim()))) {
       dailyError.value = true;
       return;
     }
+    dailyPickDate.value = pick_date && /^\d{4}-\d{2}-\d{2}$/.test(pick_date) ? pick_date : "";
     dailyGarment.value = data;
   } catch {
     if (!request.signal.aborted) dailyError.value = true;

@@ -372,7 +372,7 @@ GET /api/daily
 
 **业务规则：**
 
-- 按日期唯一，每天仅推送一件
+- 按北京时间（`Asia/Shanghai`）的自然日选取，成功响应的 `pick_date` 为选取日期，格式为 `YYYY-MM-DD`。
 - 先查 `daily_picks` 表今日是否有记录 → 有则返回已推送的
 - 无则通过 `ORDER BY RANDOM()` 随机选一件，记录到 `daily_picks`，下次请求直接返回
 - 馆藏为空时返回 HTTP 200，`code` 为 `0`，`data` 为 `null`，当天有馆藏后可重新请求。
@@ -383,6 +383,7 @@ GET /api/daily
 {
   "code": 0,
   "message": null,
+  "pick_date": "2026-12-05",
   "data": {
     "id": 2,
     "name": "苏绣旗袍",

@@ -99,11 +99,14 @@ func (h *GarmentHandler) GetRecommendChain(c *gin.Context) {
 }
 
 func (h *GarmentHandler) GetDaily(c *gin.Context) {
-	garment, err := h.dailyService.GetDaily()
+	date, garment, err := h.dailyService.GetDaily()
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, model.ErrorResponse(50001, "获取每日推荐失败"))
 		return
 	}
 
-	c.JSON(http.StatusOK, model.SuccessResponse(garment))
+	c.JSON(http.StatusOK, struct {
+		model.Response
+		PickDate string `json:"pick_date"`
+	}{Response: model.SuccessResponse(garment), PickDate: date})
 }

@@ -5,6 +5,7 @@ import (
 	"errors"
 	"strings"
 	"time"
+	_ "time/tzdata"
 
 	"nonlegacy-garment-3d/server/internal/model"
 )
@@ -18,9 +19,18 @@ func NewDailyService(dailyPickStore *model.DailyPickStore, garmentStore *model.G
 	return &DailyService{dailyPickStore: dailyPickStore, garmentStore: garmentStore}
 }
 
-func (s *DailyService) GetDaily() (*model.Garment, error) {
-	today := time.Now().Format("2006-01-02")
+var dailyLocation, dailyLocationErr = time.LoadLocation("Asia/Shanghai")
 
+func (s *DailyService) GetDaily() (string, *model.Garment, error) {
+	if dailyLocationErr != nil {
+		return "", nil, dailyLocationErr
+	}
+	today := time.Now().In(dailyLocation).Format(time.DateOnly)
+	garment, err := s.getDailyForDate(today)
+	return today, garment, err
+}
+
+func (s *DailyService) getDailyForDate(today string) (*model.Garment, error) {
 	var previous *model.Garment
 	pick, err := s.dailyPickStore.GetByDate(today)
 	if err == nil {
