@@ -89,13 +89,14 @@ export const garmentAPI = {
     api.get<unknown, ApiResponse<PaginatedData<Garment>>>("/garments", { params, signal }),
 
   /** 获取单件服饰详情 */
-  getById: (id: number) =>
-    api.get<unknown, ApiResponse<Garment>>(`/garments/${id}`),
+  getById: (id: number, signal?: AbortSignal) =>
+    api.get<unknown, ApiResponse<Garment>>(`/garments/${id}`, { signal }),
 
   /** 获取推荐链 */
-  getRecommendChain: (id: number) =>
+  getRecommendChain: (id: number, signal?: AbortSignal) =>
     api.get<unknown, ApiResponse<{ items: Array<{ id: number; name: string; similarity: number }> }>>(
       `/garments/${id}/recommend`,
+      { signal },
     ),
 
   /** 获取每日一服 */
@@ -118,9 +119,10 @@ export const favoriteAPI = {
     api.delete<unknown, ApiResponse<null>>(`/favorites/${garmentId}`),
 
   /** 检查是否已收藏 */
-  check: (garmentId: number) =>
+  check: (garmentId: number, signal?: AbortSignal) =>
     api.get<unknown, ApiResponse<FavoriteCheckResult>>(
       `/favorites/check/${garmentId}`,
+      { signal },
     ),
 }
 
@@ -321,8 +323,8 @@ export const adminCommentAPI = {
 // ===== 热点标注相关 API =====
 export const annotationAPI = {
   /** 获取某服饰的热点标注列表（公开） */
-  listByGarment: (garmentId: number) =>
-    api.get<unknown, ApiResponse<Annotation[]>>(`/garments/${garmentId}/annotations`),
+  listByGarment: (garmentId: number, signal?: AbortSignal) =>
+    api.get<unknown, ApiResponse<Annotation[]>>(`/garments/${garmentId}/annotations`, { signal }),
 }
 
 export const adminAnnotationAPI = {

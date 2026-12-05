@@ -257,14 +257,18 @@
                   问织语
                 </button>
                 <button
+                  type="button"
                   @click="toggleFavorite"
                   :class="[
-                    'p-2 rounded-full transition-colors',
+                    'p-2 rounded-full transition-colors disabled:opacity-50',
                     isFavored
                       ? 'text-mogao-cinnabar bg-mogao-cinnabar-50'
                       : 'text-mogao-ochre-400 hover:text-mogao-cinnabar hover:bg-mogao-cinnabar-50',
                   ]"
-                  :aria-label="isFavored ? '取消收藏' : '添加收藏'"
+                  :aria-label="favoriteLabel"
+                  :title="favoriteLabel"
+                  :disabled="favoritePending"
+                  :aria-busy="favoritePending"
                 >
                   <svg class="w-6 h-6" :fill="isFavored ? 'currentColor' : 'none'" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
@@ -395,8 +399,15 @@ const {
 const garment: Ref<Garment | null> = ref(null)
 const recommends: Ref<RecommendItem[]> = ref([])
 const loading: Ref<boolean> = ref(true)
-let detailRequest = 0;
+let detailRequest: AbortController | null = null;
 const isFavored: Ref<boolean> = ref(false)
+const favoritePending = ref(false);
+const favoriteCheckFailed = ref(false);
+const favoriteLabel = computed(() => {
+  if (favoritePending.value) return "正在更新收藏状态";
+  if (favoriteCheckFailed.value) return "重试查询收藏状态";
+  return isFavored.value ? "取消收藏" : "添加收藏";
+});
 const annotations: Ref<Annotation[]> = ref([])
 const activeAnnotation: Ref<Annotation | null> = ref(null)
 
@@ -725,10 +736,15 @@ watch(
 )
 
 async function loadDetail(id: string | number): Promise<void> {
-  const request = ++detailRequest;
+  detailRequest?.abort();
+  const request = new AbortController();
+  detailRequest = request;
+  const { signal } = request;
   loading.value = true
   recommends.value = [];
   isFavored.value = false;
+  favoritePending.value = false;
+  favoriteCheckFailed.value = false;
   stopSpeech()
   if (tourActive.value) stopTour(false)
   routePlan.value = null;
@@ -741,9 +757,9 @@ async function loadDetail(id: string | number): Promise<void> {
 
   // 热点标注独立加载（失败不影响主内容展示）
   annotationAPI
-    .listByGarment(Number(id))
+    .listByGarment(Number(id), signal)
     .then((res) => {
-      if (request !== detailRequest) return;
+      if (signal.aborted) return;
       annotations.value = (res as ApiResponse<Annotation[]>).data || []
       if (route.query.route === '1' && restoreRoute()) return
       const requested = Number(route.query.annotation)
@@ -752,38 +768,35 @@ async function loadDetail(id: string | number): Promise<void> {
       }
     })
     .catch(() => {
-      if (request !== detailRequest) return;
+      if (signal.aborted) return;
       annotations.value = []
     })
 
   const garmentID = Number(id);
-  void garmentAPI.getRecommendChain(garmentID).then(response => {
-    if (request !== detailRequest) return;
+  void garmentAPI.getRecommendChain(garmentID, signal).then(response => {
+    if (signal.aborted) return;
     const result = response as ApiResponse<{ items: RecommendItem[] }> & { items?: RecommendItem[] };
     recommends.value = result.data?.items ?? result.items ?? [];
   }, () => {});
-  const favorite = localStorage.getItem("token") ? favoriteAPI.check(garmentID).catch(() => undefined) : undefined;
+  if (localStorage.getItem("token")) void checkFavorite(garmentID, signal);
 
   try {
-    const [detailRes, favRes] = await Promise.all([garmentAPI.getById(garmentID), favorite]);
-    if (request !== detailRequest) return;
+    const detailRes = await garmentAPI.getById(garmentID, signal);
+    if (signal.aborted) return;
     modelReady.value = false;
     const detailData = detailRes as ApiResponse<Garment> | Garment
     garment.value = (detailData as ApiResponse<Garment>).data || (detailData as Garment)
-
-    const favData = favRes as FavoriteCheckResult | ApiResponse<FavoriteCheckResult> | undefined
-    isFavored.value = favData
-      ? (favData as ApiResponse<FavoriteCheckResult>).data?.isFavorited || (favData as FavoriteCheckResult).isFavorited
-      : false
   } catch {
-    if (request !== detailRequest) return;
+    if (signal.aborted) return;
     garment.value = null;
   } finally {
-    if (request === detailRequest) {
+    if (!signal.aborted) {
       loading.value = false
       const requested = Number(route.query.annotation)
       if (!routeActive.value && Number.isFinite(requested) && requested > 0) {
-        void nextTick(() => focusAnnotationID(requested))
+        void nextTick(() => {
+          if (!signal.aborted) focusAnnotationID(requested);
+        });
       }
     }
   }
@@ -794,27 +807,56 @@ onMounted(() => {
   ai.setDetailContextProvider(detailAiContext);
   void loadDetail(route.params.id as string);
 });
-onUnmounted(() => ai.setDetailContextProvider());
+onUnmounted(() => {
+  detailRequest?.abort();
+  ai.setDetailContextProvider();
+});
 watch(
   () => route.params.id,
   (id) => loadDetail(id as string),
 )
 
+async function checkFavorite(id: number, signal: AbortSignal): Promise<void> {
+  favoritePending.value = true;
+  favoriteCheckFailed.value = false;
+  try {
+    const result = await favoriteAPI.check(id, signal) as ApiResponse<FavoriteCheckResult> & Partial<FavoriteCheckResult>;
+    if (signal.aborted) return;
+    const favored = result.data?.isFavorited ?? result.isFavorited;
+    if (typeof favored === "boolean") isFavored.value = favored;
+    else favoriteCheckFailed.value = true;
+  } catch {
+    if (!signal.aborted) favoriteCheckFailed.value = true;
+  } finally {
+    if (!signal.aborted) favoritePending.value = false;
+  }
+}
+
 async function toggleFavorite(): Promise<void> {
+  if (favoritePending.value || !detailRequest) return;
   if (!localStorage.getItem('token')) {
     router.push('/login')
     return
   }
   const id = Number(route.params.id)
+  const { signal } = detailRequest;
+  if (favoriteCheckFailed.value) {
+    await checkFavorite(id, signal);
+    return;
+  }
+  favoritePending.value = true;
+  const wasFavored = isFavored.value;
   try {
-    if (isFavored.value) {
+    if (wasFavored) {
       await favoriteAPI.remove(id)
     } else {
       await favoriteAPI.add(id)
     }
-    isFavored.value = !isFavored.value
+    if (!signal.aborted) isFavored.value = !wasFavored;
   } catch (err: unknown) {
     console.error('收藏操作失败:', err)
+  } finally {
+    if (!signal.aborted) favoritePending.value = false;
   }
 }
 </script>
