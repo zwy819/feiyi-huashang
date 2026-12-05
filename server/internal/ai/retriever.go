@@ -7,7 +7,10 @@ import (
 	"sort"
 	"strings"
 	"sync"
+	"time"
 )
+
+const queryEmbeddingTimeout = 3 * time.Second
 
 type ChunkMetadata struct {
 	DocKey       string `json:"doc_key"`
@@ -54,7 +57,7 @@ func (r *Retriever) Size() int {
 
 func (r *Retriever) Search(ctx context.Context, query string, topK int) []RetrievedChunk {
 	query = strings.TrimSpace(query)
-	if query == "" {
+	if query == "" || ctx.Err() != nil {
 		return nil
 	}
 	if topK <= 0 {
@@ -76,7 +79,16 @@ func (r *Retriever) Search(ctx context.Context, query string, topK int) []Retrie
 
 	var vector []RetrievedChunk
 	if r.embedder != nil {
-		vecs, err := r.embedder.Embed(ctx, []string{truncateRunes(query, 600)})
+		budget := queryEmbeddingTimeout
+		if deadline, ok := ctx.Deadline(); ok {
+			budget = min(budget, time.Until(deadline)/3)
+		}
+		embeddingCtx, cancel := context.WithTimeout(ctx, budget)
+		vecs, err := r.embedder.Embed(embeddingCtx, []string{truncateRunes(query, 600)})
+		cancel()
+		if ctx.Err() != nil {
+			return nil
+		}
 		if err != nil {
 			log.Printf("[AI][RAG] 查询向量化失败，仅使用 BM25: %v", err)
 		} else if len(vecs) == 1 && len(vecs[0]) > 0 {
