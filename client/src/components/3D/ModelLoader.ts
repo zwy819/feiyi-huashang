@@ -1,5 +1,6 @@
 import { Box3, LoaderUtils, Vector3, type BufferGeometry, type Group, type Material, type Mesh, type Texture } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 
 const LOAD_TIMEOUT_MS = 180_000;
 
@@ -70,7 +71,7 @@ export function loadModel(
       if (signal.aborted) return;
 
       const base = LoaderUtils.extractUrlBase(url);
-      ({ scene } = await new GLTFLoader().parseAsync(data, base));
+      ({ scene } = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(data, base));
     } catch (error: unknown) {
       if (!signal.aborted) onError?.(error instanceof Error ? error.message : "模型加载失败");
       return;

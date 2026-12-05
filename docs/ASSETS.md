@@ -34,6 +34,18 @@ $manifest.files | ForEach-Object {
 }
 ```
 
+## 压缩模型副本
+
+查看器支持使用 Meshopt 压缩的 GLB。打包工具保留已有顶点精度和贴图，要求指定一个新的输出文件。
+
+```powershell
+cd tools
+pnpm install
+node pack-model.mjs "../client/public/models/彝族.glb" "./彝族-meshopt.glb"
+```
+
+若采用新模型发布资产，在更新 Release 文件时同步更新清单中的大小和 SHA-256。
+
 ## 使用边界
 
 - 模型是依据服饰资料制作的数字复原/艺术化展示，不是文物级三维扫描。
