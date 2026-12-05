@@ -23,6 +23,7 @@ type ChatError struct {
 	Code      int
 	Message   string
 	Retryable bool
+	usage     Usage
 }
 
 func (e *ChatError) Error() string { return e.Message }
@@ -189,13 +190,18 @@ func (s *Service) Chat(ctx context.Context, req ChatRequest, clientKey string, e
 	defer cancel()
 
 	if err := s.chat(runCtx, req, message, conversationID, sessionHash, messageID, emit); err != nil {
+		var chatErr *ChatError
+		var usage Usage
+		if errors.As(err, &chatErr) {
+			usage = chatErr.usage
+		}
 		latency := time.Since(start).Milliseconds()
 		_ = s.usage.Record(ctx, UsageRecord{
 			SessionHash: sessionHash, Endpoint: "chat", Model: s.cfg.AIChatModel,
+			PromptTokens: usage.PromptTokens, CompletionTokens: usage.CompletionTokens,
 			LatencyMS: latency, Status: statusForError(err),
 		})
-		var chatErr *ChatError
-		if errors.As(err, &chatErr) {
+		if chatErr != nil {
 			_ = emit("error", map[string]any{
 				"code": chatErr.Code, "message": chatErr.Message, "retryable": chatErr.Retryable,
 			})
@@ -535,6 +541,7 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 		usage  Usage
 		err    error
 	)
+	outputLimited := false
 	if s.cfg.AIMockMode {
 		answer = mockAnswer(evidence, message)
 		if err := streamText(emit, answer); err != nil {
@@ -544,7 +551,8 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 		answer, usage, err = s.provider.ChatStream(ctx, messages, func(delta string) error {
 			return emit("delta", map[string]string{"text": delta})
 		})
-		if err != nil {
+		outputLimited = errors.Is(err, errChatOutputLimit)
+		if err != nil && !outputLimited {
 			if errors.Is(ctx.Err(), context.DeadlineExceeded) {
 				return &ChatError{Code: 50401, Message: "AI 模型响应超时，请重试", Retryable: true}
 			}
@@ -567,6 +575,9 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 	usage.PromptTokens += planningUsage.PromptTokens
 	usage.CompletionTokens += planningUsage.CompletionTokens
 	usage.TotalTokens = usage.PromptTokens + usage.CompletionTokens
+	if outputLimited {
+		return &ChatError{Code: 50202, Message: "回答达到长度上限，请缩小问题范围后再提问", usage: usage}
+	}
 	action := s.resolveAction(ctx, highlightID, contextAnnotation, contextGarment, evidence, finalText)
 	if action != nil {
 		if err := emit("action", action); err != nil {

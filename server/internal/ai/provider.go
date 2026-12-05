@@ -5,12 +5,15 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
 	"strings"
 	"time"
 )
+
+var errChatOutputLimit = errors.New("model reached the chat output limit")
 
 type Message struct {
 	Role    string `json:"role"`
@@ -88,6 +91,7 @@ func (p *OpenAIProvider) ChatStream(
 
 	var full strings.Builder
 	var usage Usage
+	outputLimited := false
 	scanner := bufio.NewScanner(resp.Body)
 	scanner.Buffer(make([]byte, 64*1024), 2*1024*1024)
 	for scanner.Scan() {
@@ -103,6 +107,9 @@ func (p *OpenAIProvider) ChatStream(
 			continue
 		}
 		if data == "[DONE]" {
+			if outputLimited {
+				return full.String(), usage, errChatOutputLimit
+			}
 			return full.String(), usage, nil
 		}
 		var event struct {
@@ -110,7 +117,8 @@ func (p *OpenAIProvider) ChatStream(
 				Message string `json:"message"`
 			} `json:"error"`
 			Choices []struct {
-				Delta struct {
+				FinishReason string `json:"finish_reason"`
+				Delta        struct {
 					Content string `json:"content"`
 				} `json:"delta"`
 				Message struct {
@@ -135,6 +143,9 @@ func (p *OpenAIProvider) ChatStream(
 			usage.TotalTokens = event.Usage.TotalTokens
 		}
 		for _, choice := range event.Choices {
+			if choice.FinishReason == "length" {
+				outputLimited = true
+			}
 			delta := choice.Delta.Content
 			if delta == "" {
 				delta = choice.Message.Content
