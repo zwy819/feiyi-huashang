@@ -122,7 +122,7 @@
 import { ref, watch, computed, onMounted, onUnmounted, nextTick, type Ref } from 'vue'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
-import { loadModel } from './ModelLoader'
+import { disposeModel, loadModel } from "./ModelLoader";
 import type { Annotation } from '@/types/annotation'
 
 interface Props {
@@ -578,6 +578,7 @@ function loadModelIntoScene(url: string): void {
   // 清除旧模型
   if (currentModel) {
     scene.remove(currentModel)
+    disposeModel(currentModel);
     currentModel = null
   }
 
@@ -757,17 +758,7 @@ function disposeScene(): void {
   // 清理模型
   if (currentModel && scene) {
     scene.remove(currentModel)
-    currentModel.traverse((child: THREE.Object3D) => {
-      const mesh = child as THREE.Mesh
-      if (mesh.geometry) mesh.geometry.dispose()
-      if (mesh.material) {
-        if (Array.isArray(mesh.material)) {
-          mesh.material.forEach((m: THREE.Material) => m.dispose())
-        } else {
-          mesh.material.dispose()
-        }
-      }
-    })
+    disposeModel(currentModel);
     currentModel = null
   }
 
