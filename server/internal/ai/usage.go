@@ -51,10 +51,16 @@ func NewUsageStore(db *sql.DB) *UsageStore {
 }
 
 func (s *UsageStore) DailyTokens(ctx context.Context) (int64, error) {
+	now := time.Now()
+	start := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, now.Location())
+	end := start.AddDate(0, 0, 1)
+
+	// SQLite CURRENT_TIMESTAMP stores UTC timestamps.
 	var n sql.NullInt64
 	err := s.db.QueryRowContext(ctx, `
 		SELECT SUM(prompt_tokens + completion_tokens) FROM ai_usage
-		WHERE date(created_at) = date('now','localtime')`).Scan(&n)
+		WHERE created_at >= ? AND created_at < ?`,
+		start.UTC().Format(time.DateTime), end.UTC().Format(time.DateTime)).Scan(&n)
 	if err != nil {
 		return 0, err
 	}
