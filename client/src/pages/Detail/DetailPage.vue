@@ -594,18 +594,15 @@ function nextRouteStop(): void {
     return
   }
   const stop = plan.stops[nextIndex]
-  routeIndex.value = nextIndex
   const revision = typeof route.query.tour_revision === "string" ? route.query.tour_revision : undefined;
   sessionStorage.setItem("feiyi-route", JSON.stringify({ plan, index: nextIndex, revision }));
   stopSpeech()
-  if (stop.garment_id !== garment.value?.id) {
-    void router.push({
-      path: `/detail/${stop.garment_id}`,
-      query: { annotation: String(stop.annotation_id), route: "1", tour_revision: revision },
-    })
-    return
-  }
-  focusRouteStop()
+  const destination = {
+    path: `/detail/${stop.garment_id}`,
+    query: { annotation: String(stop.annotation_id), route: "1", tour_revision: revision },
+  };
+  if (stop.garment_id === garment.value?.id) void router.replace(destination);
+  else void router.push(destination);
 }
 
 function exitRoute(): void {
@@ -614,6 +611,10 @@ function exitRoute(): void {
   routeIndex.value = 0
   stopSpeech()
   viewerRef.value?.resetView?.(true)
+  const query = { ...route.query };
+  delete query.route;
+  delete query.tour_revision;
+  void router.replace({ query });
 }
 
 function openAi(): void {
@@ -680,16 +681,17 @@ watch(
 )
 
 watch(
-  () => route.query.annotation,
-  (value) => {
-    const id = Number(value)
+  [() => route.query.annotation, () => route.query.tour_revision, () => route.query.route],
+  ([annotation]) => {
+    if (garment.value?.id !== Number(route.params.id)) return;
+    if (restoreRoute()) return;
+    if (routePlan.value) stopSpeech();
+    routePlan.value = null;
+    routeIndex.value = 0;
+    const id = Number(annotation);
     if (Number.isFinite(id) && id > 0) focusAnnotationID(id)
   },
 )
-
-watch(() => route.query.tour_revision, () => {
-  if (garment.value?.id === Number(route.params.id)) restoreRoute();
-});
 
 const attributes: ComputedRef<[string, string][]> = computed(() => {
   if (!garment.value) return []
@@ -729,8 +731,9 @@ async function loadDetail(id: string | number): Promise<void> {
   isFavored.value = false;
   stopSpeech()
   if (tourActive.value) stopTour(false)
+  routePlan.value = null;
+  routeIndex.value = 0;
   if (route.query.route !== '1') {
-    routePlan.value = null
     sessionStorage.removeItem('feiyi-route')
   }
   annotations.value = []
