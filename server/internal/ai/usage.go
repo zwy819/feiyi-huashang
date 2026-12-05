@@ -85,7 +85,8 @@ func (s *UsageStore) Record(ctx context.Context, record UsageRecord) error {
 func (s *UsageStore) SaveFeedback(ctx context.Context, messageID string, rating int, reason, model string) error {
 	_, err := s.db.ExecContext(ctx, `
 		INSERT INTO ai_feedback (message_id, rating, reason, model, retrieval_version)
-		VALUES (?, ?, ?, ?, ?)`,
-		messageID, rating, reason, model, retrievalVersion)
+		SELECT ?, ?, ?, ?, ?
+		WHERE NOT EXISTS (SELECT 1 FROM ai_feedback WHERE message_id = ?)`,
+		messageID, rating, reason, model, retrievalVersion, messageID)
 	return err
 }
