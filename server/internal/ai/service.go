@@ -253,8 +253,17 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 	}
 	history := sanitizeHistory(req.History, s.cfg.AIMaxHistoryTurns*2)
 
-	filters, _ := s.toolbox.ExtractFilters(ctx, message)
+	filters, filterErr := s.toolbox.ExtractFilters(ctx, message)
 	statsIntent := statsDimension(message)
+	if statsIntent != "" {
+		mode := statsMode(message)
+		if isDirectStatistics(message, statsIntent, mode) {
+			if filterErr != nil {
+				return statisticsError(ctx, filterErr)
+			}
+			return s.answerStatistics(ctx, statsIntent, mode, filters, conversationID, sessionHash, messageID, start, emit)
+		}
+	}
 	var earlierQuestions []string
 	if contextGarment == nil && filters.Empty() && statsIntent == "" && refersToGarment(message) {
 		for i := len(history) - 1; i > 0 && history[i].Role == "assistant" && history[i-1].Role == "user"; i -= 2 {
@@ -361,7 +370,7 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 		return nil
 	}
 
-	// Statistics questions are answered from SQL aggregates, not model guesses.
+	// Include the aggregate as evidence when the question asks for more than a count or ranking.
 	if statsIntent != "" {
 		toolStart := time.Now()
 		summary, err := s.toolbox.StatisticsSummary(ctx, statsIntent, statsMode(message), filters)

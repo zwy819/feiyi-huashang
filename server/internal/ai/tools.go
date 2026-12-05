@@ -103,6 +103,10 @@ func (t *Toolbox) ExtractFilters(ctx context.Context, query string) (FilterSet, 
 				}
 			}
 		}
+		if err := rows.Err(); err != nil {
+			rows.Close()
+			return filters, err
+		}
 		rows.Close()
 	}
 	return filters, nil

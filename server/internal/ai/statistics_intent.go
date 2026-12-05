@@ -66,3 +66,14 @@ func statsMode(q string) string {
 	}
 	return "ranking"
 }
+
+func isDirectStatistics(q, dimension, mode string) bool {
+	if dimension == "" || (dimension == "garment" && mode == "ranking") {
+		return false
+	}
+	if containsAny(q, []string{"为什么", "为何", "原因", "解释", "分析", "说明了", "意味着", "比较", "对比", "差异", "区别", "推荐", "路线", "规划", "并", "以及", "同时"}) {
+		return false
+	}
+	return groupedStatistics.MatchString(q) || countedCategory.MatchString(q) ||
+		containsAny(q, []string{"统计", "多少", "几件", "几种", "数量", "总数", "最多", "最常见", "排名"})
+}
