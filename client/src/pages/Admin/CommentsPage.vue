@@ -72,7 +72,7 @@
             <th class="px-4 py-3 font-medium">评论人</th>
             <th class="px-4 py-3 font-medium">状态</th>
             <th class="px-4 py-3 font-medium">点赞</th>
-            <th class="px-4 py-3 font-medium">发表时间</th>
+            <th class="px-4 py-3 font-medium">发表时间（北京时间）</th>
             <th class="px-4 py-3 font-medium">操作</th>
           </tr>
         </thead>
@@ -97,7 +97,8 @@
                 class="text-mogao-lapis-700 hover:text-mogao-cinnabar-500 transition-colors"
                 :title="comment.garment_name || `服饰 #${comment.garment_id}`"
               >
-                {{ comment.garment_name || `#${comment.garment_id}` }}
+                <span class="underline underline-offset-2">{{ comment.garment_name || `#${comment.garment_id}` }}</span>
+                <span class="ml-1" aria-hidden="true">↗</span>
               </router-link>
             </td>
             <td class="px-4 py-3 text-mogao-lapis-700/60">{{ comment.username || '-' }}</td>
@@ -110,7 +111,9 @@
               </span>
             </td>
             <td class="px-4 py-3 text-mogao-lapis-700/60">{{ comment.like_count }}</td>
-            <td class="px-4 py-3 text-mogao-lapis-700/60 text-xs">{{ comment.created_at }}</td>
+            <td class="px-4 py-3 text-mogao-lapis-700/60 text-xs whitespace-nowrap">
+              <time :datetime="comment.created_at">{{ formatPublishedAt(comment.created_at) }}</time>
+            </td>
             <td class="px-4 py-3">
               <div class="flex gap-2 flex-wrap">
                 <!-- pending → approve / reject -->
@@ -311,6 +314,24 @@ const tabs = [
   { key: 'rejected', label: '已驳回' },
   { key: 'all', label: '全部' },
 ]
+
+const publishedAtFormatter = new Intl.DateTimeFormat("en", {
+  timeZone: "Asia/Shanghai",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  hourCycle: "h23",
+});
+
+function formatPublishedAt(value: string): string {
+  const { year, month, day, hour, minute, second } = Object.fromEntries(
+    publishedAtFormatter.formatToParts(new Date(value)).map(({ type, value }) => [type, value]),
+  );
+  return `${year.padStart(4, "0")}-${month}-${day} ${hour}:${minute}:${second}`;
+}
 
 function selectStatus(status: string | number): void {
   if (typeof status !== "string" || status === activeStatus.value) return;
