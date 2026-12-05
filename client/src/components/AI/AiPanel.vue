@@ -81,7 +81,6 @@
               @action="handleAction"
               @apply-tour="applyTour"
             />
-            <div ref="endRef" />
           </div>
 
           <footer class="border-t border-mogao-ochre-200 bg-white/80 px-4 pt-3 pb-4">
@@ -181,7 +180,6 @@ watch(prefilledQuestion, value => {
 }, { immediate: true });
 const inputRef = ref<HTMLTextAreaElement | null>(null)
 const scrollEl = ref<HTMLElement | null>(null)
-const endRef = ref<HTMLElement | null>(null)
 const follow = ref(true)
 let scrollPosition = 0;
 const panelClasses = computed(() => [
@@ -241,15 +239,16 @@ function submitSuggestion(value: string): void {
 }
 
 function onScroll(): void {
-  const el = scrollEl.value
-  if (!el) return
-  follow.value = el.scrollHeight - el.scrollTop - el.clientHeight < 90
+  const el = scrollEl.value;
+  if (!el) return;
+  follow.value = el.scrollHeight - el.scrollTop - el.clientHeight <= 1;
 }
 
 function scrollToBottom(): void {
-  if (!isOpen.value || !follow.value) return;
-  const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-  void nextTick(() => endRef.value?.scrollIntoView({ behavior, block: "end" }));
+  void nextTick(() => {
+    const el = scrollEl.value;
+    if (isOpen.value && follow.value && el) el.scrollTop = el.scrollHeight;
+  });
 }
 
 watch(
