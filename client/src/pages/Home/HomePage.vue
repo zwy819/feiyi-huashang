@@ -177,6 +177,18 @@
           </div>
         </div>
       </div>
+      <div v-else class="card-mogao mx-auto max-w-2xl" role="status">
+        <EmptyState
+          v-if="dailyError"
+          title="暂时无法加载每日一服"
+          :action="{ label: '重新加载', onClick: loadDaily }"
+        />
+        <EmptyState
+          v-else
+          title="今日暂无推荐服饰"
+          :action="{ label: '浏览馆藏', to: '/explore' }"
+        />
+      </div>
     </section>
 
     <!-- 用户贡献 -->
@@ -210,14 +222,14 @@
 </template>
 
 <script setup lang="ts">
-import { computed, defineAsyncComponent, ref, onMounted, type Ref } from "vue";
+import { computed, defineAsyncComponent, ref, onBeforeUnmount, onMounted, type Ref } from "vue";
 import { garmentAPI } from '@/services/api'
+import EmptyState from "@/components/Common/EmptyState.vue";
 import GarmentCover from "@/components/Common/GarmentCover.vue";
 import UserContributions from '@/components/UserContributions/UserContributions.vue'
 import { useAiChat } from '@/composables/useAiChat'
 import { formatDate } from '@/utils'
 import type { Garment } from '@/types/garment'
-import type { ApiResponse } from '@/types/api'
 
 interface ExploreModule {
   icon: string
@@ -229,6 +241,8 @@ interface ExploreModule {
 
 const dailyGarment: Ref<Garment | null> = ref(null)
 const loading: Ref<boolean> = ref(true)
+const dailyError = ref(false);
+let dailyRequest: AbortController | null = null;
 const aiQuestion: Ref<string> = ref('')
 const ai = useAiChat();
 const { isStreaming } = ai;
@@ -278,31 +292,29 @@ onMounted(() => {
   );
 });
 
-onMounted(async () => {
+async function loadDaily(): Promise<void> {
+  if (dailyRequest) return;
+  const request = new AbortController();
+  dailyRequest = request;
+  loading.value = true;
+  dailyError.value = false;
+  showDailyModel.value = false;
   try {
-    const res = await garmentAPI.getDaily()
-    const data = (res as ApiResponse<Garment>).data || (res as unknown as Garment)
-    dailyGarment.value = data
-  } catch {
-    dailyGarment.value = {
-      id: 1,
-      name: featuredGarmentName,
-      dynasty: '清',
-      ethnic: '苗族',
-      craft: '蜡染 + 刺绣',
-      material: '棉麻混纺',
-      pattern: '几何纹 + 花卉纹',
-      cultural_meaning: '象征苗族的迁徙历史与自然崇拜',
-      province: '贵州',
-      description: '',
-      image_url: '',
-      model_url: modelPath,
-      model_id: null,
-      created_at: '',
-      updated_at: '',
+    const { code, data } = await garmentAPI.getDaily(request.signal);
+    if (request.signal.aborted) return;
+    if (code !== 0 || (data !== null && (!Number.isSafeInteger(data?.id) || data.id <= 0 || !data.name?.trim()))) {
+      dailyError.value = true;
+      return;
     }
+    dailyGarment.value = data;
+  } catch {
+    if (!request.signal.aborted) dailyError.value = true;
   } finally {
-    loading.value = false
+    dailyRequest = null;
+    if (!request.signal.aborted) loading.value = false;
   }
-})
+}
+
+onMounted(loadDaily);
+onBeforeUnmount(() => dailyRequest?.abort());
 </script>
