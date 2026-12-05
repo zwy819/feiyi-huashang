@@ -12,9 +12,11 @@
 
     <!-- 服饰选择 -->
     <div class="card-mogao p-4 mb-6 flex flex-wrap items-center gap-3">
-      <label class="text-sm text-mogao-lapis-700 font-medium flex-shrink-0">选择服饰</label>
+      <label for="annotation-garment" class="text-sm text-mogao-lapis-700 font-medium flex-shrink-0">选择服饰</label>
       <select
+        id="annotation-garment"
         v-model="selectedGarmentId"
+        :disabled="editorOpen || saving || !!deleteTarget"
         class="flex-1 min-w-56 px-3 py-2 border border-mogao-ochre-200 rounded-mogao bg-white text-sm focus:outline-none focus:border-mogao-cinnabar"
       >
         <option :value="null">— 请选择服饰 —</option>
@@ -24,7 +26,7 @@
       </select>
       <button
         @click="openCreate"
-        :disabled="!selectedGarmentId"
+        :disabled="!selectedGarmentId || loading || listFailed"
         class="btn-mogao-primary text-sm disabled:opacity-40 disabled:cursor-not-allowed"
       >
         + 新增标注
@@ -32,8 +34,12 @@
     </div>
 
     <!-- 标注列表 -->
-    <div class="card-mogao overflow-hidden">
-      <div v-if="loading" class="p-10 text-center text-sm text-mogao-ochre-500">加载中…</div>
+    <div class="card-mogao overflow-hidden" :aria-busy="loading">
+      <div v-if="loading" role="status" class="p-10 text-center text-sm text-mogao-ochre-500">加载中…</div>
+      <div v-else-if="listFailed" role="status" class="p-10 text-center text-sm text-mogao-ochre-700">
+        暂时无法获取热点标注。
+        <button type="button" class="underline" @click="loadAnnotations">重新加载</button>
+      </div>
 
       <template v-else-if="selectedGarmentId">
         <AdminTableRegion v-if="annotations.length > 0" label="热点列表">
@@ -184,7 +190,7 @@
 <script setup lang="ts">
 import AppIcon from "@/components/Common/AppIcon.vue";
 import AdminTableRegion from "./AdminTableRegion.vue";
-import { ref, computed, watch, onMounted, type Ref } from 'vue'
+import { ref, computed, watch, onMounted, onBeforeUnmount, type Ref } from "vue";
 import { garmentAPI, annotationAPI, adminAnnotationAPI } from '@/services/api'
 import ModelViewer from '@/components/3D/ModelViewer.vue'
 import Modal from '@/components/Common/Modal.vue'
@@ -199,6 +205,9 @@ const garments: Ref<Garment[]> = ref([])
 const annotations: Ref<Annotation[]> = ref([])
 const selectedGarmentId: Ref<number | null> = ref(null)
 const loading: Ref<boolean> = ref(true)
+const listFailed = ref(false);
+let listRequest: AbortController | null = null;
+onBeforeUnmount(() => listRequest?.abort());
 
 // ===== 编辑弹窗状态 =====
 const editorOpen: Ref<boolean> = ref(false)
@@ -256,18 +265,28 @@ async function loadGarments(): Promise<void> {
 }
 
 async function loadAnnotations(): Promise<void> {
-  if (!selectedGarmentId.value) {
-    annotations.value = []
-    return
+  listRequest?.abort();
+  listRequest = null;
+  annotations.value = [];
+  listFailed.value = false;
+  const garmentId = selectedGarmentId.value;
+  if (!garmentId) {
+    loading.value = false;
+    return;
   }
-  loading.value = true
+  const request = new AbortController();
+  listRequest = request;
+  loading.value = true;
   try {
-    const res = await adminAnnotationAPI.list({ garment_id: selectedGarmentId.value })
-    annotations.value = (res as ApiResponse<Annotation[]>).data || []
+    const { data } = await adminAnnotationAPI.list({ garment_id: garmentId }, request.signal);
+    if (!request.signal.aborted) annotations.value = data ?? [];
   } catch {
-    annotations.value = []
+    if (!request.signal.aborted) listFailed.value = true;
   } finally {
-    loading.value = false
+    if (!request.signal.aborted) {
+      listRequest = null;
+      loading.value = false;
+    }
   }
 }
 
@@ -281,6 +300,7 @@ function openCreate(): void {
 }
 
 function openEdit(a: Annotation): void {
+  if (a.garment_id !== selectedGarmentId.value) return;
   editingId.value = a.id
   form.value = {
     title: a.title,
@@ -325,6 +345,7 @@ async function save(): Promise<void> {
 }
 
 function confirmDelete(a: Annotation): void {
+  if (a.garment_id !== selectedGarmentId.value) return;
   deleteTarget.value = a
 }
 

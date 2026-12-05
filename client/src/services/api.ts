@@ -340,8 +340,8 @@ export const annotationAPI = {
 
 export const adminAnnotationAPI = {
   /** 管理员获取标注列表（可按服饰过滤，含服饰名称） */
-  list: (params?: { garment_id?: number }) =>
-    api.get<unknown, ApiResponse<Annotation[]>>('/admin/annotations', { params }),
+  list: (params?: { garment_id?: number }, signal?: AbortSignal) =>
+    api.get<unknown, ApiResponse<Annotation[]>>("/admin/annotations", { params, signal }),
 
   /** 管理员创建标注 */
   create: (data: AnnotationPayload & { garment_id: number }) =>
