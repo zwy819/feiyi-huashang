@@ -254,7 +254,18 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 	history := sanitizeHistory(req.History, s.cfg.AIMaxHistoryTurns*2)
 
 	filters, _ := s.toolbox.ExtractFilters(ctx, message)
-	namedGarment, _ := s.toolbox.FindGarmentByName(ctx, message)
+	statsIntent := statsDimension(message)
+	var earlierQuestions []string
+	if contextGarment == nil && filters.Empty() && statsIntent == "" && refersToGarment(message) {
+		for i := len(history) - 1; i > 0 && history[i].Role == "assistant" && history[i-1].Role == "user"; i -= 2 {
+			question := history[i-1].Content
+			earlierQuestions = append(earlierQuestions, question)
+			if !refersToGarment(question) {
+				break
+			}
+		}
+	}
+	namedGarment, _ := s.toolbox.FindGarmentByName(ctx, message, earlierQuestions...)
 	queryGarment := contextGarment
 	if namedGarment != nil {
 		if g, err := s.toolbox.GetGarment(ctx, namedGarment.ID); err == nil {
@@ -351,7 +362,6 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 	}
 
 	// Statistics questions are answered from SQL aggregates, not model guesses.
-	statsIntent := statsDimension(message)
 	if statsIntent != "" {
 		toolStart := time.Now()
 		summary, err := s.toolbox.StatisticsSummary(ctx, statsIntent, statsMode(message), filters)
@@ -694,6 +704,19 @@ func (s *Service) emitEvidenceTrace(emit EmitFunc, recalled []evidenceTraceSourc
 		})
 	}
 	return emit("evidence_trace", trace)
+}
+
+func refersToGarment(question string) bool {
+	afterThen := question
+	if suffix, ok := strings.CutPrefix(question, "那"); ok {
+		afterThen = strings.TrimLeft(strings.TrimPrefix(suffix, "么"), "，, ")
+	}
+	for _, prefix := range []string{"它的", "它是", "它用", "它有", "这件", "那件", "该服饰", "这套服饰", "刚才提到的服饰"} {
+		if strings.HasPrefix(question, prefix) || strings.HasPrefix(afterThen, prefix) {
+			return true
+		}
+	}
+	return false
 }
 
 func sanitizeHistory(history []ChatTurn, max int) []ChatTurn {

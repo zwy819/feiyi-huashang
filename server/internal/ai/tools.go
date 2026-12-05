@@ -111,26 +111,53 @@ func (t *Toolbox) ExtractFilters(ctx context.Context, query string) (FilterSet, 
 	return filters, nil
 }
 
-func (t *Toolbox) FindGarmentByName(ctx context.Context, query string) (*GarmentBrief, error) {
+func (t *Toolbox) FindGarmentByName(ctx context.Context, query string, earlierQuestions ...string) (*GarmentBrief, error) {
 	rows, err := t.db.QueryContext(ctx, `SELECT id, name, dynasty, ethnic, craft, province, model_id FROM garments ORDER BY id`)
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
 	var best *GarmentBrief
+	earlierMatches := make([]struct {
+		garment *GarmentBrief
+		count   int
+	}, len(earlierQuestions))
 	for rows.Next() {
 		var g GarmentBrief
 		if err := rows.Scan(&g.ID, &g.Name, &g.Dynasty, &g.Ethnic, &g.Craft, &g.Province, &g.ModelID); err != nil {
 			return nil, err
 		}
+		if g.Name == "" {
+			continue
+		}
 		if strings.Contains(query, g.Name) {
-			copy := g
-			if best == nil || len([]rune(copy.Name)) > len([]rune(best.Name)) {
-				best = &copy
+			if best == nil || len([]rune(g.Name)) > len([]rune(best.Name)) {
+				best = &g
+			}
+		}
+		if best == nil {
+			for i, question := range earlierQuestions {
+				if strings.Contains(question, g.Name) {
+					earlierMatches[i].garment = &g
+					earlierMatches[i].count++
+				}
 			}
 		}
 	}
-	return best, rows.Err()
+	if err := rows.Err(); err != nil || best != nil {
+		return best, err
+	}
+	for _, match := range earlierMatches {
+		switch match.count {
+		case 1:
+			return match.garment, nil
+		case 0:
+			continue
+		default:
+			return nil, nil
+		}
+	}
+	return nil, nil
 }
 
 func (t *Toolbox) SearchGarments(ctx context.Context, filters FilterSet, name string, limit int) ([]GarmentBrief, error) {
