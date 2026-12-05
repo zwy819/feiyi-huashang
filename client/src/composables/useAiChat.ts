@@ -26,7 +26,6 @@ let statusPromise: Promise<void> | null = null
 let getDetailContext: (() => AiChatContext | undefined) | undefined;
 
 function ensureStatus(): Promise<void> {
-  if (status.value?.configured) return Promise.resolve();
   if (statusPromise) return statusPromise
   statusPromise = aiAPI
     .getStatus()
@@ -111,9 +110,9 @@ async function runRequest(request: AiChatRequest, current: AiMessage, routeKey?:
   isOpen.value = true;
   const isCurrent = () => activeRequest?.id === id;
   try {
-    await ensureStatus();
+    if (statusPromise || !status.value?.enabled || !status.value.configured) await ensureStatus();
     if (!isCurrent()) return;
-    if (!status.value?.configured) {
+    if (!status.value?.enabled || !status.value.configured) {
       throw new AiRequestError(status.value?.message || "AI 导览暂未配置");
     }
     await aiAPI.streamChat(

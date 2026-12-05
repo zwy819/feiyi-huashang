@@ -25,7 +25,7 @@
                     <span class="w-1.5 h-1.5 rounded-full" :class="statusDotClass" />
                     {{ statusText }}
                   </span>
-                  <span v-if="status?.agent_enabled && !status.mock_mode">Agent 已启用</span>
+                  <span v-if="status?.enabled && status.configured && status.agent_enabled && !status.mock_mode">Agent 已启用</span>
                   <span class="rounded-full bg-white/10 px-2.5 py-1">{{ contextLabel }}</span>
                 </div>
               </div>
@@ -195,14 +195,15 @@ const tourNotices = ref<Record<string, string>>({});
 
 const statusText = computed(() => {
   if (!status.value) return '连接中…'
+  if (!status.value.enabled || !status.value.configured) return status.value.message;
   if (status.value.mock_mode) return '演示模式'
-  if (status.value.configured) return status.value.model || '已连接'
-  return '未配置模型'
+  return status.value.model || '已连接';
 })
 const statusDotClass = computed(() => {
   if (!status.value) return 'bg-mogao-ochre-300'
+  if (!status.value.enabled || !status.value.configured) return "bg-mogao-cinnabar-400";
   if (status.value.mock_mode) return 'bg-mogao-gold-400'
-  return status.value.configured ? 'bg-mogao-malachite-400' : 'bg-mogao-cinnabar-400'
+  return "bg-mogao-malachite-400";
 })
 const contextLabel = computed(() => {
   if (context.value.garment_name) {
