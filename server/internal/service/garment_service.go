@@ -15,6 +15,7 @@ func NewGarmentService(garmentStore *model.GarmentStore) *GarmentService {
 type RecommendItem struct {
 	ID         int64  `json:"id"`
 	Name       string `json:"name"`
+	ImageURL   string `json:"image_url,omitempty"`
 	Similarity int    `json:"similarity"`
 }
 
@@ -41,6 +42,7 @@ func (s *GarmentService) GetRecommendChain(id int64) ([]RecommendItem, error) {
 		items = append(items, RecommendItem{
 			ID:         g.ID,
 			Name:       g.Name,
+			ImageURL:   g.ImageURL,
 			Similarity: similarity,
 		})
 	}

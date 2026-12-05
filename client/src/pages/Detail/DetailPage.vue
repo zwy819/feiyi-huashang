@@ -337,12 +337,15 @@
           v-for="rec in recommends"
           :key="rec.id"
           :to="`/detail/${rec.id}`"
-          class="card-mogao p-4 block hover:shadow-mogao-lg transition-shadow"
+          class="card-mogao block overflow-hidden transition-shadow hover:shadow-mogao-lg"
         >
-          <h4 class="font-serif font-semibold text-mogao-lapis-700">{{ rec.name }}</h4>
-          <p class="text-xs text-mogao-ochre-500 mt-1">
-            {{ rec.similarity >= 2 ? '民族与工艺双重匹配' : '部分标签匹配' }}
-          </p>
+          <GarmentCover :name="rec.name" :image="rec.image_url" class="aspect-[4/3] w-full" />
+          <div class="p-4">
+            <h4 class="font-serif font-semibold text-mogao-lapis-700">{{ rec.name }}</h4>
+            <p class="text-xs text-mogao-ochre-500 mt-1">
+              {{ rec.similarity >= 2 ? '民族与工艺双重匹配' : '部分标签匹配' }}
+            </p>
+          </div>
         </router-link>
       </div>
     </div>

@@ -5,6 +5,7 @@ export interface TourStop {
   ethnic: string
   craft: string
   province: string
+  image_url?: string;
   annotation_id: number
   annotation_title: string
   duration_min: number

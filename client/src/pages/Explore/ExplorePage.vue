@@ -266,10 +266,13 @@
                   :key="stop.order"
                   class="flex items-start gap-3 rounded-xl border border-mogao-ochre-200 bg-white p-3"
                 >
-                  <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-mogao-cinnabar text-xs font-semibold text-white">{{ stop.order }}</span>
+                  <GarmentCover :name="stop.name" :image="stop.image_url" class="aspect-[4/3] w-20 shrink-0 rounded-md sm:w-24" />
                   <div class="min-w-0 flex-1">
                     <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                      <span class="font-serif text-sm font-semibold text-mogao-lapis-800">{{ stop.name }}</span>
+                      <div class="flex items-start gap-1.5">
+                        <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-mogao-cinnabar text-xs font-semibold text-white">{{ stop.order }}</span>
+                        <span class="font-serif text-sm font-semibold text-mogao-lapis-800">{{ stop.name }}</span>
+                      </div>
                       <span class="text-[11px] text-mogao-ochre-500">{{ stop.ethnic }} · {{ stop.craft }} · {{ stop.duration_min }} 分钟</span>
                     </div>
                     <p class="mt-1 text-xs text-mogao-lapis-600">3D 热点：{{ stop.annotation_title }}</p>

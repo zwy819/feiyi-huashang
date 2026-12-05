@@ -44,5 +44,6 @@ export interface GarmentFormData {
 export interface RecommendItem {
   id: number
   name: string
+  image_url?: string;
   similarity: number
 }

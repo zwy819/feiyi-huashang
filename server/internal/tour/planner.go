@@ -18,6 +18,7 @@ type Stop struct {
 	Ethnic          string `json:"ethnic"`
 	Craft           string `json:"craft"`
 	Province        string `json:"province"`
+	ImageURL        string `json:"image_url,omitempty"`
 	AnnotationID    int64  `json:"annotation_id"`
 	AnnotationTitle string `json:"annotation_title"`
 	DurationMin     int    `json:"duration_min"`
@@ -132,7 +133,7 @@ func (s *Service) PlanVisit(ctx context.Context, minutes int, interests, exclusi
 
 func (s *Service) plan(ctx context.Context, minutes int, interests, exclusions []string, excludeGarments map[int64]bool, limit int, strict, representative bool) (Plan, error) {
 	rows, err := s.db.QueryContext(ctx,
-		`SELECT g.id, g.name, g.ethnic, g.craft, g.province, g.description, g.model_id, a.id, a.title
+		`SELECT g.id, g.name, g.ethnic, g.craft, g.province, COALESCE(g.image_url, ''), g.description, g.model_id, a.id, a.title
 		FROM garments g JOIN annotations a ON a.id = (
 			SELECT id FROM annotations WHERE garment_id = g.id ORDER BY sort_order, id LIMIT 1
 		)
@@ -148,6 +149,7 @@ func (s *Service) plan(ctx context.Context, minutes int, interests, exclusions [
 		ethnic      string
 		craft       string
 		province    string
+		imageURL    string
 		description string
 		modelID     sql.NullInt64
 		annotation  int64
@@ -158,7 +160,7 @@ func (s *Service) plan(ctx context.Context, minutes int, interests, exclusions [
 	var candidates []candidate
 	for rows.Next() {
 		var c candidate
-		if err := rows.Scan(&c.id, &c.name, &c.ethnic, &c.craft, &c.province, &c.description, &c.modelID, &c.annotation, &c.title); err != nil {
+		if err := rows.Scan(&c.id, &c.name, &c.ethnic, &c.craft, &c.province, &c.imageURL, &c.description, &c.modelID, &c.annotation, &c.title); err != nil {
 			return Plan{}, err
 		}
 		if excludeGarments[c.id] {
@@ -242,6 +244,7 @@ func (s *Service) plan(ctx context.Context, minutes int, interests, exclusions [
 			Ethnic:          c.ethnic,
 			Craft:           c.craft,
 			Province:        c.province,
+			ImageURL:        c.imageURL,
 			AnnotationID:    c.annotation,
 			AnnotationTitle: c.title,
 			DurationMin:     perStop,
