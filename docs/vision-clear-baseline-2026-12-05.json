@@ -1,0 +1,789 @@
+{
+  "started_at": "2026-12-05T04:08:40.244Z",
+  "total": 40,
+  "items": [
+    {
+      "id": "miao-pleated-skirt",
+      "condition": "clear",
+      "garment_ids": [
+        163
+      ],
+      "image_bytes": 336226,
+      "candidate_ids": [
+        163,
+        169,
+        192,
+        195,
+        164
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 6377,
+      "request_ms": 6385,
+      "error": null
+    },
+    {
+      "id": "miao-silver-garment",
+      "condition": "clear",
+      "garment_ids": [
+        164
+      ],
+      "image_bytes": 466688,
+      "candidate_ids": [
+        164,
+        163,
+        184,
+        190,
+        167
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 5473,
+      "request_ms": 5490,
+      "error": null
+    },
+    {
+      "id": "dong-glossy-cloth-jacket",
+      "condition": "clear",
+      "garment_ids": [
+        165
+      ],
+      "image_bytes": 231854,
+      "candidate_ids": [
+        165,
+        181
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 3023,
+      "request_ms": 3030,
+      "error": null
+    },
+    {
+      "id": "buyi-batik-skirt",
+      "condition": "clear",
+      "garment_ids": [
+        166
+      ],
+      "image_bytes": 512836,
+      "candidate_ids": [
+        166,
+        163,
+        169,
+        180
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 4334,
+      "request_ms": 4345,
+      "error": null
+    },
+    {
+      "id": "miao-counted-thread-headcloth",
+      "condition": "clear",
+      "garment_ids": [
+        167
+      ],
+      "image_bytes": 405854,
+      "candidate_ids": [
+        167,
+        180,
+        200,
+        201
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 4265,
+      "request_ms": 4277,
+      "error": null
+    },
+    {
+      "id": "dai-tube-skirt",
+      "condition": "clear",
+      "garment_ids": [
+        168
+      ],
+      "image_bytes": 223264,
+      "candidate_ids": [
+        168,
+        181,
+        184,
+        198
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 5655,
+      "request_ms": 5663,
+      "error": null
+    },
+    {
+      "id": "yi-batik-pleated-skirt",
+      "condition": "clear",
+      "garment_ids": [
+        169
+      ],
+      "image_bytes": 367960,
+      "candidate_ids": [
+        169,
+        163,
+        166,
+        181,
+        184
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 4702,
+      "request_ms": 4735,
+      "error": null
+    },
+    {
+      "id": "bai-tie-dyed-jacket",
+      "condition": "clear",
+      "garment_ids": [
+        170
+      ],
+      "image_bytes": 245886,
+      "candidate_ids": [
+        170,
+        167,
+        178,
+        181,
+        184
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 4494,
+      "request_ms": 4502,
+      "error": null
+    },
+    {
+      "id": "hani-barkcloth-shirt",
+      "condition": "clear",
+      "garment_ids": [
+        171
+      ],
+      "image_bytes": 327616,
+      "candidate_ids": [],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 2542,
+      "request_ms": 2551,
+      "error": null
+    },
+    {
+      "id": "yi-felt-cape",
+      "condition": "clear",
+      "garment_ids": [
+        172
+      ],
+      "image_bytes": 268334,
+      "candidate_ids": [
+        165,
+        181
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 4285,
+      "request_ms": 4293,
+      "error": null
+    },
+    {
+      "id": "qiang-cloud-shoes",
+      "condition": "clear",
+      "garment_ids": [
+        173
+      ],
+      "image_bytes": 302122,
+      "candidate_ids": [
+        173,
+        180,
+        185,
+        199
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 4484,
+      "request_ms": 4492,
+      "error": null
+    },
+    {
+      "id": "sichuan-shu-embroidered-bridal-robe",
+      "condition": "clear",
+      "garment_ids": [
+        174
+      ],
+      "image_bytes": 302202,
+      "candidate_ids": [
+        164
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 4132,
+      "request_ms": 4138,
+      "error": null
+    },
+    {
+      "id": "tibetan-pulu-robe",
+      "condition": "clear",
+      "garment_ids": [
+        175
+      ],
+      "image_bytes": 224864,
+      "candidate_ids": [
+        163,
+        165,
+        168,
+        169,
+        170
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 3076,
+      "request_ms": 3091,
+      "error": null
+    },
+    {
+      "id": "tibetan-pangden-apron",
+      "condition": "clear",
+      "garment_ids": [
+        176
+      ],
+      "image_bytes": 297394,
+      "candidate_ids": [],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 4480,
+      "request_ms": 4487,
+      "error": null
+    },
+    {
+      "id": "monpa-pulu-robe",
+      "condition": "clear",
+      "garment_ids": [
+        177
+      ],
+      "image_bytes": 188008,
+      "candidate_ids": [
+        177
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 3381,
+      "request_ms": 3386,
+      "error": null
+    },
+    {
+      "id": "uyghur-atlas-silk-dress",
+      "condition": "clear",
+      "garment_ids": [
+        178
+      ],
+      "image_bytes": 146676,
+      "candidate_ids": [
+        178,
+        181,
+        184
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 5099,
+      "request_ms": 5104,
+      "error": null
+    },
+    {
+      "id": "kazakh-embroidered-coat",
+      "condition": "clear",
+      "garment_ids": [
+        179
+      ],
+      "image_bytes": 236688,
+      "candidate_ids": [
+        180,
+        185
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 2928,
+      "request_ms": 2935,
+      "error": null
+    },
+    {
+      "id": "kyrgyz-white-felt-hat",
+      "condition": "clear",
+      "garment_ids": [
+        180
+      ],
+      "image_bytes": 151040,
+      "candidate_ids": [
+        179,
+        180,
+        163,
+        165,
+        168
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 3645,
+      "request_ms": 3651,
+      "error": null
+    },
+    {
+      "id": "zhuang-brocade-quilt-cover",
+      "condition": "clear",
+      "garment_ids": [
+        181
+      ],
+      "image_bytes": 542512,
+      "candidate_ids": [
+        181,
+        165,
+        184,
+        198
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 4475,
+      "request_ms": 4485,
+      "error": null
+    },
+    {
+      "id": "yao-embroidered-panwang-jacket",
+      "condition": "clear",
+      "garment_ids": [
+        182
+      ],
+      "image_bytes": 424754,
+      "candidate_ids": [
+        163,
+        165,
+        168,
+        169,
+        170
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 2815,
+      "request_ms": 2827,
+      "error": null
+    },
+    {
+      "id": "tujia-brocade-outfit",
+      "condition": "clear",
+      "garment_ids": [
+        183
+      ],
+      "image_bytes": 266548,
+      "candidate_ids": [
+        163,
+        169,
+        181,
+        184
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 3160,
+      "request_ms": 3166,
+      "error": null
+    },
+    {
+      "id": "miao-ribbon-skirt",
+      "condition": "clear",
+      "garment_ids": [
+        184
+      ],
+      "image_bytes": 401856,
+      "candidate_ids": [
+        163,
+        169,
+        181,
+        184
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 4410,
+      "request_ms": 4419,
+      "error": null
+    },
+    {
+      "id": "mongolian-long-robe",
+      "condition": "clear",
+      "garment_ids": [
+        185
+      ],
+      "image_bytes": 132116,
+      "candidate_ids": [
+        173,
+        185,
+        199
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 4216,
+      "request_ms": 4219,
+      "error": null
+    },
+    {
+      "id": "mongolian-khalkha-robe",
+      "condition": "clear",
+      "garment_ids": [
+        186
+      ],
+      "image_bytes": 253482,
+      "candidate_ids": [
+        185,
+        186,
+        168,
+        183,
+        197
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 5619,
+      "request_ms": 5625,
+      "error": null
+    },
+    {
+      "id": "suzhou-embroidered-qipao",
+      "condition": "clear",
+      "garment_ids": [
+        187
+      ],
+      "image_bytes": 89346,
+      "candidate_ids": [
+        201,
+        163,
+        164,
+        165,
+        173
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 3381,
+      "request_ms": 3398,
+      "error": null
+    },
+    {
+      "id": "han-kesi-ceremonial-robe",
+      "condition": "clear",
+      "garment_ids": [
+        188
+      ],
+      "image_bytes": 293194,
+      "candidate_ids": [
+        168,
+        183,
+        197,
+        188,
+        163
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 5103,
+      "request_ms": 5110,
+      "error": null
+    },
+    {
+      "id": "han-hangzhou-embroidered-gown",
+      "condition": "clear",
+      "garment_ids": [
+        189
+      ],
+      "image_bytes": 128816,
+      "candidate_ids": [
+        190,
+        191
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 3536,
+      "request_ms": 3542,
+      "error": null
+    },
+    {
+      "id": "she-phoenix-costume",
+      "condition": "clear",
+      "garment_ids": [
+        190
+      ],
+      "image_bytes": 168284,
+      "candidate_ids": [
+        163,
+        169
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 2668,
+      "request_ms": 2674,
+      "error": null
+    },
+    {
+      "id": "guangdong-chao-embroidered-bridal-outfit",
+      "condition": "clear",
+      "garment_ids": [
+        191
+      ],
+      "image_bytes": 229676,
+      "candidate_ids": [
+        190,
+        191,
+        200
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 4869,
+      "request_ms": 4900,
+      "error": null
+    },
+    {
+      "id": "fujian-huian-womens-outfit",
+      "condition": "clear",
+      "garment_ids": [
+        192
+      ],
+      "image_bytes": 117098,
+      "candidate_ids": [
+        200
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 3317,
+      "request_ms": 3321,
+      "error": null
+    },
+    {
+      "id": "tibetan-amdo-robe",
+      "condition": "clear",
+      "garment_ids": [
+        193
+      ],
+      "image_bytes": 143460,
+      "candidate_ids": [],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 4723,
+      "request_ms": 4728,
+      "error": null
+    },
+    {
+      "id": "yugur-red-tasseled-hat",
+      "condition": "clear",
+      "garment_ids": [
+        194
+      ],
+      "image_bytes": 258810,
+      "candidate_ids": [
+        180,
+        196
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 5007,
+      "request_ms": 5011,
+      "error": null
+    },
+    {
+      "id": "hui-embroidered-veil",
+      "condition": "clear",
+      "garment_ids": [
+        195
+      ],
+      "image_bytes": 216126,
+      "candidate_ids": [],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 4402,
+      "request_ms": 4408,
+      "error": null
+    },
+    {
+      "id": "shaanxi-dudou",
+      "condition": "clear",
+      "garment_ids": [
+        196
+      ],
+      "image_bytes": 217906,
+      "candidate_ids": [
+        196,
+        163,
+        164,
+        165,
+        173
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 5330,
+      "request_ms": 5336,
+      "error": null
+    },
+    {
+      "id": "hubei-tujia-hand-swing-dance-jacket",
+      "condition": "clear",
+      "garment_ids": [
+        197
+      ],
+      "image_bytes": 345874,
+      "candidate_ids": [
+        181,
+        184,
+        198,
+        202
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 4530,
+      "request_ms": 4546,
+      "error": null
+    },
+    {
+      "id": "li-tube-skirt",
+      "condition": "clear",
+      "garment_ids": [
+        198
+      ],
+      "image_bytes": 192666,
+      "candidate_ids": [
+        168,
+        181,
+        183,
+        197,
+        198
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 4411,
+      "request_ms": 4417,
+      "error": null
+    },
+    {
+      "id": "hezhen-fish-skin-coat",
+      "condition": "clear",
+      "garment_ids": [
+        199
+      ],
+      "image_bytes": 268578,
+      "candidate_ids": [
+        178
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 2658,
+      "request_ms": 2666,
+      "error": null
+    },
+    {
+      "id": "korean-jeogori-and-chima",
+      "condition": "clear",
+      "garment_ids": [
+        200
+      ],
+      "image_bytes": 106248,
+      "candidate_ids": [
+        200,
+        163,
+        164,
+        165,
+        173
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 4988,
+      "request_ms": 4991,
+      "error": null
+    },
+    {
+      "id": "manchu-banner-robe",
+      "condition": "clear",
+      "garment_ids": [
+        201
+      ],
+      "image_bytes": 153854,
+      "candidate_ids": [
+        201,
+        167,
+        200
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 4449,
+      "request_ms": 4455,
+      "error": null
+    },
+    {
+      "id": "gaoshan-shell-bead-vest",
+      "condition": "clear",
+      "garment_ids": [
+        202
+      ],
+      "image_bytes": 501348,
+      "candidate_ids": [
+        181,
+        184,
+        198,
+        202
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 5888,
+      "request_ms": 5899,
+      "error": null
+    }
+  ],
+  "finished_at": "2026-12-05T04:15:44.875Z",
+  "summary": {
+    "total": 40,
+    "succeeded": 40,
+    "known_samples": 40,
+    "top1": 15,
+    "top3": 19,
+    "out_of_catalog_samples": 0,
+    "out_of_catalog_completed": 0,
+    "out_of_catalog_false_recommendations": 0,
+    "request_p95_ms": 5663
+  },
+  "by_condition": {
+    "clear": {
+      "total": 40,
+      "succeeded": 40,
+      "known_samples": 40,
+      "top1": 15,
+      "top3": 19,
+      "out_of_catalog_samples": 0,
+      "out_of_catalog_completed": 0,
+      "out_of_catalog_false_recommendations": 0,
+      "request_p95_ms": 5663
+    },
+    "occluded": {
+      "total": 0,
+      "succeeded": 0,
+      "known_samples": 0,
+      "top1": 0,
+      "top3": 0,
+      "out_of_catalog_samples": 0,
+      "out_of_catalog_completed": 0,
+      "out_of_catalog_false_recommendations": 0,
+      "request_p95_ms": null
+    },
+    "detail": {
+      "total": 0,
+      "succeeded": 0,
+      "known_samples": 0,
+      "top1": 0,
+      "top3": 0,
+      "out_of_catalog_samples": 0,
+      "out_of_catalog_completed": 0,
+      "out_of_catalog_false_recommendations": 0,
+      "request_p95_ms": null
+    },
+    "out_of_catalog": {
+      "total": 0,
+      "succeeded": 0,
+      "known_samples": 0,
+      "top1": 0,
+      "top3": 0,
+      "out_of_catalog_samples": 0,
+      "out_of_catalog_completed": 0,
+      "out_of_catalog_false_recommendations": 0,
+      "request_p95_ms": null
+    }
+  }
+}
