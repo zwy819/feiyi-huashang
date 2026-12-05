@@ -135,7 +135,7 @@ func (s *Service) Status(ctx context.Context) Status {
 	case s.provider == nil:
 		status.Message = "未配置 AI_API_KEY，普通浏览不受影响"
 	default:
-		status.Message = "已连接 " + s.cfg.AIChatModel
+		status.Message = "已配置 " + s.cfg.AIChatModel
 	}
 	return status
 }
@@ -217,6 +217,22 @@ func (s *Service) Chat(ctx context.Context, req ChatRequest, clientKey string, e
 
 func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversationID, sessionHash, messageID string, emit EmitFunc) error {
 	start := time.Now()
+	if answer := scopeRefusal(message); answer != "" {
+		if err := emit("sources", []Source{}); err != nil {
+			return err
+		}
+		if err := streamText(emit, answer); err != nil {
+			return err
+		}
+		if err := emit("done", map[string]any{
+			"conversation_id": conversationID, "message_id": messageID, "content": answer,
+			"usage": Usage{}, "latency_ms": time.Since(start).Milliseconds(), "sources_used": []string{},
+		}); err != nil {
+			return err
+		}
+		_ = s.usage.Record(ctx, UsageRecord{SessionHash: sessionHash, Endpoint: "chat", Model: s.cfg.AIChatModel, LatencyMS: time.Since(start).Milliseconds(), Status: "refused"})
+		return nil
+	}
 	toolCalls := 0
 	var contextGarment *model.Garment
 	var contextAnnotation *model.Annotation
@@ -597,7 +613,7 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 	if outputLimited {
 		return &ChatError{Code: 50202, Message: "回答达到长度上限，请缩小问题范围后再提问", usage: usage}
 	}
-	action := s.resolveAction(ctx, highlightID, contextAnnotation, contextGarment, evidence, finalText)
+	action := s.resolveAction(ctx, highlightID, evidence, finalText)
 	if action != nil {
 		if err := emit("action", action); err != nil {
 			return err
@@ -626,7 +642,7 @@ func (s *Service) emitTool(emit EmitFunc, name, summary string, start time.Time)
 	})
 }
 
-func (s *Service) resolveAction(ctx context.Context, highlightID int64, contextAnnotation *model.Annotation, contextGarment *model.Garment, evidence []evidenceItem, answer string) *Action {
+func (s *Service) resolveAction(ctx context.Context, highlightID int64, evidence []evidenceItem, answer string) *Action {
 	if highlightID > 0 {
 		if a, err := s.toolbox.annotationStore.GetByID(highlightID); err == nil {
 			for _, item := range evidence {
@@ -636,25 +652,10 @@ func (s *Service) resolveAction(ctx context.Context, highlightID int64, contextA
 			}
 		}
 	}
-	if contextAnnotation != nil {
-		return &Action{Type: "highlight_annotation", GarmentID: contextAnnotation.GarmentID, AnnotationID: contextAnnotation.ID, Label: "在 3D 中查看「" + contextAnnotation.Title + "」"}
-	}
 	for _, item := range evidence {
 		if item.Source.AnnotationID > 0 && item.Source.Title != "" && strings.Contains(answer, strings.TrimPrefix(item.Source.Title, "3D 讲解 · ")) {
 			if a, err := s.toolbox.annotationStore.GetByID(item.Source.AnnotationID); err == nil {
 				return &Action{Type: "highlight_annotation", GarmentID: a.GarmentID, AnnotationID: a.ID, Label: "在 3D 中查看「" + a.Title + "」"}
-			}
-		}
-	}
-	// When the user is already on a garment page and asks about its details,
-	// offer the first relevant hotspot even if the model forgot the marker.
-	// IDs still come from the server's evidence, never from model output.
-	if contextGarment != nil {
-		for _, item := range evidence {
-			if item.Source.AnnotationID > 0 && item.Source.GarmentID == contextGarment.ID {
-				if a, err := s.toolbox.annotationStore.GetByID(item.Source.AnnotationID); err == nil {
-					return &Action{Type: "highlight_annotation", GarmentID: a.GarmentID, AnnotationID: a.ID, Label: "在 3D 中查看「" + a.Title + "」"}
-				}
 			}
 		}
 	}
