@@ -2,7 +2,7 @@
   <div :class="message.role === 'user' ? 'flex justify-end' : 'flex justify-start'">
     <div
       v-if="message.role === 'user'"
-      class="max-w-[88%] rounded-2xl rounded-br-sm bg-mogao-lapis-800 text-mogao-leadwhite-50 px-4 py-3 text-sm leading-relaxed shadow-sm"
+      class="max-w-[88%] [overflow-wrap:anywhere] rounded-2xl rounded-br-sm bg-mogao-lapis-800 text-mogao-leadwhite-50 px-4 py-3 text-sm leading-relaxed shadow-sm"
     >
       {{ message.content }}
     </div>
@@ -27,7 +27,7 @@
 
         <div
           v-if="message.content"
-          class="ai-markdown text-sm leading-relaxed text-mogao-lapis-700"
+          class="ai-markdown [overflow-wrap:anywhere] text-sm leading-relaxed text-mogao-lapis-700"
           @click="onContentClick"
           v-html="rendered"
         />
