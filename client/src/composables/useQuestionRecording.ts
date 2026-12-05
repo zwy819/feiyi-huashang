@@ -47,6 +47,13 @@ export function useQuestionRecording(draft: Ref<string>, panelOpen: Ref<boolean>
         return;
       }
       stream = microphone;
+      for (const track of microphone.getTracks()) {
+        track.addEventListener("ended", () => {
+          if (stream !== microphone) return;
+          cancel();
+          audioError.value = "麦克风已断开或权限已撤销，请重新录音或直接输入文字。";
+        }, { once: true });
+      }
       context = new AudioContext({ sampleRate: wavRate });
       const rate = context.sampleRate;
       const source = context.createMediaStreamSource(stream);
