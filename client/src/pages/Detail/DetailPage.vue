@@ -18,10 +18,13 @@
         </div>
       </div>
 
-      <!-- 未找到 -->
+      <!-- 加载失败 -->
       <div v-else-if="!garment" class="text-center py-20">
-        <p class="text-mogao-cinnabar">服饰信息未找到</p>
-        <router-link to="/explore" class="btn-mogao-primary mt-4 inline-block">返回浏览</router-link>
+        <p role="alert" class="text-mogao-cinnabar">暂时无法加载服饰信息，请重试。</p>
+        <div class="mt-4 flex justify-center gap-3">
+          <button type="button" class="btn-mogao-primary" @click="loadDetail(String(route.params.id))">重新加载</button>
+          <router-link to="/explore" class="btn-mogao-secondary">返回浏览</router-link>
+        </div>
       </div>
 
       <!-- 详情内容 -->
@@ -325,7 +328,7 @@
     />
 
     <!-- 相似馆藏推荐 -->
-    <div v-if="recommends.length > 0" class="mt-12">
+    <div v-if="garment && recommends.length > 0" class="mt-12">
       <h2 class="title-mogao font-serif text-xl font-bold text-mogao-lapis-800 mb-6">
         相似馆藏推荐
       </h2>
@@ -722,6 +725,8 @@ watch(
 async function loadDetail(id: string | number): Promise<void> {
   const request = ++detailRequest;
   loading.value = true
+  recommends.value = [];
+  isFavored.value = false;
   stopSpeech()
   if (tourActive.value) stopTour(false)
   if (route.query.route !== '1') {
@@ -748,24 +753,20 @@ async function loadDetail(id: string | number): Promise<void> {
       annotations.value = []
     })
 
+  const garmentID = Number(id);
+  void garmentAPI.getRecommendChain(garmentID).then(response => {
+    if (request !== detailRequest) return;
+    const result = response as ApiResponse<{ items: RecommendItem[] }> & { items?: RecommendItem[] };
+    recommends.value = result.data?.items ?? result.items ?? [];
+  }, () => {});
+  const favorite = localStorage.getItem("token") ? favoriteAPI.check(garmentID).catch(() => undefined) : undefined;
+
   try {
-    const requests: Promise<unknown>[] = [
-      garmentAPI.getById(Number(id)),
-      garmentAPI.getRecommendChain(Number(id)),
-    ]
-    if (localStorage.getItem('token')) {
-      requests.push(
-        favoriteAPI.check(Number(id)).catch(() => ({ isFavorited: false })),
-      )
-    }
-    const [detailRes, recRes, favRes] = await Promise.all(requests)
+    const [detailRes, favRes] = await Promise.all([garmentAPI.getById(garmentID), favorite]);
     if (request !== detailRequest) return;
     modelReady.value = false;
     const detailData = detailRes as ApiResponse<Garment> | Garment
     garment.value = (detailData as ApiResponse<Garment>).data || (detailData as Garment)
-
-    const recData = recRes as ApiResponse<{ items: RecommendItem[] }> | { items: RecommendItem[] }
-    recommends.value = (recData as ApiResponse<{ items: RecommendItem[] }>).data?.items || (recData as { items: RecommendItem[] }).items || []
 
     const favData = favRes as FavoriteCheckResult | ApiResponse<FavoriteCheckResult> | undefined
     isFavored.value = favData
@@ -773,28 +774,7 @@ async function loadDetail(id: string | number): Promise<void> {
       : false
   } catch {
     if (request !== detailRequest) return;
-    garment.value = {
-      id: Number(id),
-      name: '苗族百褶裙',
-      dynasty: '清',
-      ethnic: '苗族',
-      craft: '蜡染 + 刺绣',
-      material: '棉麻混纺',
-      pattern: '几何纹 + 花卉纹',
-      cultural_meaning: '百褶裙是苗族女性传统服饰，裙褶象征苗族祖先迁徙途中翻越的山川；几何纹代表星空与大地，花卉纹寓意生命繁衍，整体承载着苗族的迁徙历史与自然崇拜。',
-      province: '贵州',
-      description: '苗族百褶裙以蜡染为底、刺绣为饰，制作需经纺纱、织布、蜡染、刺绣、压褶等多道工序。',
-      image_url: '',
-      model_url: '',
-      model_id: null,
-      created_at: '',
-      updated_at: '',
-    }
-    recommends.value = [
-      { id: 2, name: '苏绣旗袍', similarity: 0 },
-      { id: 3, name: '藏族氆氇袍', similarity: 0 },
-      { id: 4, name: '蒙古族长袍', similarity: 0 },
-    ]
+    garment.value = null;
   } finally {
     if (request === detailRequest) {
       loading.value = false
