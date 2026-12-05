@@ -113,9 +113,9 @@
 
       <!-- 每日一服卡片 -->
       <div v-else-if="dailyGarment" class="max-w-2xl mx-auto card-mogao overflow-hidden">
-        <div class="relative aspect-video">
+        <div ref="dailyPreview" class="relative aspect-video">
           <ModelViewer
-            v-if="dailyModelPath"
+            v-if="dailyPreviewVisible && dailyModelPath"
             :model-path="dailyModelPath"
             :show-background-picker="false"
             class="!absolute inset-0 !h-full !rounded-none"
@@ -198,7 +198,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, defineAsyncComponent, ref, onMounted, type Ref } from "vue";
+import { computed, defineAsyncComponent, ref, onMounted, watch, type Ref } from "vue";
 import { garmentAPI } from '@/services/api'
 import GarmentCover from "@/components/Common/GarmentCover.vue";
 import UserContributions from '@/components/UserContributions/UserContributions.vue'
@@ -224,10 +224,24 @@ const showModel = ref(false);
 const featuredGarmentName = "苗族百褶裙";
 const featuredGarment = ref<Garment | null>(null);
 const modelPath = `/models/${encodeURIComponent(featuredGarmentName)}.glb`;
+const dailyPreview = ref<HTMLElement | null>(null);
+const dailyPreviewVisible = ref(false);
 const dailyModelPath = computed(() => {
   const garment = dailyGarment.value;
   return garment?.model_id ? `/api/models/${garment.model_id}/file` : garment?.model_url?.trim();
 });
+
+watch(dailyPreview, (preview, _, onCleanup) => {
+  if (!preview || !dailyModelPath.value || dailyPreviewVisible.value) return;
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    dailyPreviewVisible.value = true;
+    observer.disconnect();
+  });
+  observer.observe(preview);
+  onCleanup(() => observer.disconnect());
+});
+
 const aiExamples: string[] = [
   '秋天婚礼，想要刺绣元素',
   '苗族百褶裙为什么有这么多褶？',
