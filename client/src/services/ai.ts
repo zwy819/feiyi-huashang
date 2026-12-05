@@ -47,7 +47,10 @@ async function parseError(response: Response): Promise<AiRequestError> {
 
 export const aiAPI = {
   async getStatus(): Promise<AiStatus> {
-    const response = await fetch('/api/ai/status', { headers: { Accept: 'application/json' } })
+    const response = await fetch("/api/ai/status", {
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(5000),
+    });
     if (!response.ok) throw await parseError(response)
     const payload = await response.json()
     return payload.data as AiStatus

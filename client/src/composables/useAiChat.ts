@@ -39,7 +39,7 @@ function ensureStatus(): Promise<void> {
         mock_mode: false,
         model: '',
         chunks: 0,
-        message: '无法连接 AI 导览服务',
+        message: "暂时无法获取导览状态",
       }
     })
     .finally(() => {
@@ -118,13 +118,9 @@ async function runRequest(request: AiChatRequest, current: AiMessage, routeKey?:
   requests.set(id, { request, routeKey });
   isStreaming.value = true;
   isOpen.value = true;
+  if (!status.value?.enabled || !status.value.configured) void ensureStatus();
   const isCurrent = () => activeRequest?.id === id;
   try {
-    if (statusPromise || !status.value?.enabled || !status.value.configured) await ensureStatus();
-    if (!isCurrent()) return;
-    if (!status.value?.enabled || !status.value.configured) {
-      throw new AiRequestError(status.value?.message || "AI 导览暂未配置");
-    }
     await aiAPI.streamChat(
       request,
       {
