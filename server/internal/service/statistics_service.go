@@ -3,7 +3,6 @@ package service
 import (
 	"database/sql"
 	"sort"
-	"strings"
 
 	"nonlegacy-garment-3d/server/internal/model"
 )
@@ -23,10 +22,7 @@ type GeoItem struct {
 	Count    int    `json:"count"`
 }
 
-type CraftFlowItem struct {
-	Craft string `json:"craft"`
-	Count int    `json:"count"`
-}
+type CraftFlowItem = model.CraftCount
 
 type OverviewStats struct {
 	TotalGarments  int `json:"totalGarments"`
@@ -89,26 +85,13 @@ func (s *StatisticsService) GetGeoDistribution() ([]GeoItem, error) {
 }
 
 func (s *StatisticsService) GetCraftFlow() ([]CraftFlowItem, error) {
-	rows, err := s.db.Query(
-		"SELECT craft, COUNT(*) as count FROM garments WHERE craft != '' GROUP BY craft ORDER BY count DESC",
-	)
+	rows, err := s.db.Query("SELECT craft FROM garments WHERE craft != ''")
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
 
-	var items []CraftFlowItem
-	for rows.Next() {
-		var item CraftFlowItem
-		if err := rows.Scan(&item.Craft, &item.Count); err != nil {
-			return nil, err
-		}
-		items = append(items, item)
-	}
-	if items == nil {
-		items = []CraftFlowItem{}
-	}
-	return items, nil
+	return model.CountCraftRows(rows, "")
 }
 
 func (s *StatisticsService) GetOverview() (*OverviewStats, error) {
@@ -158,17 +141,13 @@ func (s *StatisticsService) GetSankeyData() (*SankeyData, error) {
 		if err := rows.Scan(&dynasty, &ethnic, &craftField); err != nil {
 			return nil, err
 		}
-		nodeSet[dynasty] = struct{}{}
-		nodeSet[ethnic] = struct{}{}
-		seenCrafts := make(map[string]struct{})
-		for _, craft := range splitCrafts(craftField) {
+		for _, craft := range model.SplitCrafts(craftField) {
+			nodeSet[dynasty] = struct{}{}
+			nodeSet[ethnic] = struct{}{}
 			nodeSet[craft] = struct{}{}
 			dynastyToEthnic[linkKey{dynasty, ethnic}]++
 			ethnicToCraft[linkKey{ethnic, craft}]++
-			if _, seen := seenCrafts[craft]; !seen && strings.TrimSpace(craft) != "" {
-				pathCounts[craftPathKey{dynasty, ethnic, craft}]++
-				seenCrafts[craft] = struct{}{}
-			}
+			pathCounts[craftPathKey{dynasty, ethnic, craft}]++
 		}
 	}
 	if err := rows.Err(); err != nil {
@@ -204,20 +183,4 @@ func (s *StatisticsService) GetSankeyData() (*SankeyData, error) {
 		return left.Craft < right.Craft
 	})
 	return &SankeyData{Nodes: nodes, Links: links, Paths: paths}, nil
-}
-
-// splitCrafts 拆分复合工艺字符串
-func splitCrafts(craft string) []string {
-	parts := strings.Split(craft, "+")
-	var result []string
-	for _, p := range parts {
-		trimmed := strings.TrimSpace(p)
-		if trimmed != "" {
-			result = append(result, trimmed)
-		}
-	}
-	if len(result) == 0 {
-		return []string{craft}
-	}
-	return result
 }

@@ -200,9 +200,13 @@ func (s *GarmentStore) CountDistinctEthnics() (int, error) {
 }
 
 func (s *GarmentStore) CountDistinctCrafts() (int, error) {
-	var count int
-	err := s.db.QueryRow("SELECT COUNT(DISTINCT craft) FROM garments WHERE craft != ''").Scan(&count)
-	return count, err
+	rows, err := s.db.Query("SELECT craft FROM garments WHERE craft != ''")
+	if err != nil {
+		return 0, err
+	}
+	defer rows.Close()
+	counts, err := CountCraftRows(rows, "")
+	return len(counts), err
 }
 
 func (s *GarmentStore) CountDistinctProvinces() (int, error) {

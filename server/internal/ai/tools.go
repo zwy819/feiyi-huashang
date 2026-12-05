@@ -89,12 +89,9 @@ func (t *Toolbox) ExtractFilters(ctx context.Context, query string) (FilterSet, 
 				rows.Close()
 				return filters, err
 			}
-			// Craft cells sometimes contain "蜡染+刺绣"; match each part.
 			parts := []string{value}
 			if dim.column == "craft" {
-				parts = strings.FieldsFunc(value, func(r rune) bool {
-					return r == '+' || r == '、' || r == '/' || r == ' '
-				})
+				parts = model.SplitCrafts(value)
 			}
 			for _, part := range parts {
 				part = strings.TrimSpace(part)
@@ -220,9 +217,23 @@ func (t *Toolbox) GetAnnotations(ctx context.Context, garmentID int64) ([]model.
 }
 
 func (t *Toolbox) GetStatistics(ctx context.Context, dimension string, filters FilterSet) ([]StatsItem, error) {
+	if dimension == "craft" {
+		counts, err := t.craftCounts(ctx, filters)
+		if err != nil {
+			return nil, err
+		}
+		items := make([]StatsItem, 0, len(counts))
+		for i, item := range counts {
+			if i >= statisticsRankLimit && item.Count != counts[statisticsRankLimit-1].Count {
+				break
+			}
+			items = append(items, StatsItem{Label: item.Craft, Count: item.Count})
+		}
+		return items, nil
+	}
 	column := ""
 	switch dimension {
-	case "province", "ethnic", "craft", "dynasty":
+	case "province", "ethnic", "dynasty":
 		column = dimension
 	default:
 		return nil, fmt.Errorf("unsupported statistics dimension %q", dimension)
@@ -252,11 +263,15 @@ func (t *Toolbox) GetStatistics(ctx context.Context, dimension string, filters F
 }
 
 func (t *Toolbox) CountStatistics(ctx context.Context, dimension string, filters FilterSet) (int, error) {
+	if dimension == "craft" {
+		counts, err := t.craftCounts(ctx, filters)
+		return len(counts), err
+	}
 	where, args := garmentWhere(filters, "")
 	expression := "COUNT(*)"
 	switch dimension {
 	case "garment":
-	case "province", "ethnic", "craft", "dynasty":
+	case "province", "ethnic", "dynasty":
 		expression = fmt.Sprintf("COUNT(DISTINCT %s)", dimension)
 		where = append(where, dimension+" != ''")
 	default:
@@ -265,6 +280,19 @@ func (t *Toolbox) CountStatistics(ctx context.Context, dimension string, filters
 	var count int
 	err := t.db.QueryRowContext(ctx, "SELECT "+expression+" FROM garments WHERE "+strings.Join(where, " AND "), args...).Scan(&count)
 	return count, err
+}
+
+func (t *Toolbox) craftCounts(ctx context.Context, filters FilterSet) ([]model.CraftCount, error) {
+	requiredCraft := filters.Craft
+	filters.Craft = ""
+	where, args := garmentWhere(filters, "")
+	where = append(where, "craft != ''")
+	rows, err := t.db.QueryContext(ctx, "SELECT craft FROM garments WHERE "+strings.Join(where, " AND "), args...)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	return model.CountCraftRows(rows, requiredCraft)
 }
 
 func (t *Toolbox) StatisticsSummary(ctx context.Context, dimension, mode string, filters FilterSet) (string, error) {
