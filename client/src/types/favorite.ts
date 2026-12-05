@@ -9,6 +9,8 @@ export interface FavoriteItem {
   garment_craft?: string
   garment_province?: string
   garment_image_url?: string
+  garment_model_id?: number | null;
+  garment_model_url?: string;
 }
 
 export interface FavoriteCheckResult {

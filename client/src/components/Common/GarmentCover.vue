@@ -8,7 +8,8 @@
       height="540"
       :loading="priority ? 'eager' : 'lazy'"
       :fetchpriority="priority ? 'high' : 'auto'"
-      class="h-full w-full object-cover"
+      class="h-full w-full"
+      :class="contain ? 'object-contain' : 'object-cover'"
       @error="failedUrl = src"
     />
     <div v-else class="grid h-full w-full place-items-center bg-gradient-to-br from-mogao-leadwhite-50 to-mogao-ochre-100 text-sm text-mogao-ochre-700">
@@ -24,7 +25,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 
-const props = defineProps<{ name: string; image?: string; priority?: boolean }>();
+const props = defineProps<{ name: string; image?: string; priority?: boolean; contain?: boolean }>();
 const failedUrl = ref("");
 const src = computed(() => props.image?.trim() || "");
 const reconstruction = computed(() => src.value.startsWith("/covers/"));

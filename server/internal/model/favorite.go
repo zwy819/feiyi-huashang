@@ -17,6 +17,8 @@ type Favorite struct {
 	GarmentCraft    string `json:"garment_craft,omitempty"`
 	GarmentProvince string `json:"garment_province,omitempty"`
 	GarmentImageURL string `json:"garment_image_url,omitempty"`
+	GarmentModelID  *int64 `json:"garment_model_id,omitempty"`
+	GarmentModelURL string `json:"garment_model_url,omitempty"`
 }
 
 type FavoriteStore struct {
@@ -46,7 +48,7 @@ func (s *FavoriteStore) Remove(userID, garmentID int64) error {
 func (s *FavoriteStore) ListByUser(userID int64) ([]Favorite, error) {
 	rows, err := s.db.Query(
 		`SELECT f.id, f.user_id, f.garment_id, f.created_at,
-		        g.name, g.dynasty, g.ethnic, g.craft, g.province, g.image_url
+		        g.name, g.dynasty, g.ethnic, g.craft, g.province, g.image_url, g.model_id, g.model_url
 		 FROM favorites f
 		 JOIN garments g ON f.garment_id = g.id
 		 WHERE f.user_id = ?
@@ -62,7 +64,7 @@ func (s *FavoriteStore) ListByUser(userID int64) ([]Favorite, error) {
 	for rows.Next() {
 		var f Favorite
 		if err := rows.Scan(&f.ID, &f.UserID, &f.GarmentID, &f.CreatedAt,
-			&f.GarmentName, &f.GarmentDynasty, &f.GarmentEthnic, &f.GarmentCraft, &f.GarmentProvince, &f.GarmentImageURL); err != nil {
+			&f.GarmentName, &f.GarmentDynasty, &f.GarmentEthnic, &f.GarmentCraft, &f.GarmentProvince, &f.GarmentImageURL, &f.GarmentModelID, &f.GarmentModelURL); err != nil {
 			return nil, err
 		}
 		favs = append(favs, f)
