@@ -5,6 +5,7 @@
     :z-index="70"
     content-class="absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-mogao-leadwhite-50 shadow-2xl"
     @close="$emit('close')"
+    @focus-open="focusSource"
     @focus-close="restoreFocus"
   >
           <header class="flex items-start justify-between gap-3 px-5 py-4 border-b border-mogao-ochre-200">
@@ -19,11 +20,13 @@
             >✕</button>
           </header>
 
-          <div class="flex-1 overflow-y-auto px-4 py-4 space-y-3">
+          <div ref="sourceList" class="flex-1 overflow-y-auto px-4 py-4 space-y-3">
             <article
               v-for="source in sources"
               :key="source.id"
-              class="block rounded-lg border p-3.5 transition-colors"
+              :data-selected="highlight === source.id ? '' : undefined"
+              :tabindex="highlight === source.id ? -1 : undefined"
+              class="block scroll-mt-4 rounded-lg border p-3.5 transition-colors"
               :class="highlight === source.id
                 ? 'border-mogao-cinnabar bg-mogao-cinnabar-50/60'
                 : 'border-mogao-ochre-200 bg-white hover:border-mogao-gold-400'"
@@ -53,7 +56,7 @@
 </template>
 
 <script setup lang="ts">
-import { watch } from "vue";
+import { ref, watch } from "vue";
 import AppSheet from "@/components/Common/AppSheet.vue";
 import type { AiAction, AiSource } from "@/types/ai";
 
@@ -64,10 +67,19 @@ const props = defineProps<{
 }>()
 
 defineEmits<{ close: []; locate: [action: AiAction] }>();
+const sourceList = ref<HTMLElement | null>(null);
 let trigger: HTMLElement | null = null;
 watch(() => props.open, open => {
   if (open) trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
 });
+
+function focusSource(event: Event): void {
+  const selected = sourceList.value?.querySelector<HTMLElement>("[data-selected]");
+  if (!selected) return;
+  event.preventDefault();
+  selected.scrollIntoView({ block: "start", behavior: "instant" });
+  selected.focus({ preventScroll: true });
+}
 
 function restoreFocus(event: Event): void {
   event.preventDefault();
