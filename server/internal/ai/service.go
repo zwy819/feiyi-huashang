@@ -759,38 +759,6 @@ func streamText(emit EmitFunc, text string) error {
 	return nil
 }
 
-func statsDimension(q string) string {
-	if !containsAny(q, []string{"统计", "分布", "最多", "最常见", "数量", "排名", "多少", "几种", "几件", "哪几个", "哪个省", "哪个民族", "哪些民族", "哪些工艺"}) {
-		return ""
-	}
-	switch {
-	case containsAny(q, []string{"多少件", "几件", "馆藏数量", "服饰数量", "藏品数量"}) && !containsAny(q, []string{"最多", "排名", "前"}):
-		return "garment"
-	case containsAny(q, []string{"省", "地区", "地域", "分布"}):
-		return "province"
-	case containsAny(q, []string{"民族"}):
-		return "ethnic"
-	case containsAny(q, []string{"工艺", "技艺"}):
-		return "craft"
-	case containsAny(q, []string{"朝代", "年代"}):
-		return "dynasty"
-	case containsAny(q, []string{"馆藏", "服饰", "藏品"}):
-		return "garment"
-	default:
-		return ""
-	}
-}
-
-func statsMode(q string) string {
-	if containsAny(q, []string{"最多", "最常见", "排名", "前", "分布", "哪些", "哪几个"}) {
-		return "ranking"
-	}
-	if containsAny(q, []string{"多少", "总数", "总共", "一共", "几种", "几件"}) {
-		return "total"
-	}
-	return "ranking"
-}
-
 func dimensionLabel(dim string) string {
 	switch dim {
 	case "province":
