@@ -211,7 +211,7 @@ func (p *OpenAIProvider) VisionJSON(
 	modelName string,
 	imageDataURL string,
 	prompt string,
-) (string, error) {
+) (string, Usage, error) {
 	payload := map[string]any{
 		"model": modelName,
 		"messages": []any{map[string]any{
@@ -226,22 +226,22 @@ func (p *OpenAIProvider) VisionJSON(
 	}
 	body, err := json.Marshal(payload)
 	if err != nil {
-		return "", err
+		return "", Usage{}, err
 	}
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, p.baseURL+"/chat/completions", bytes.NewReader(body))
 	if err != nil {
-		return "", err
+		return "", Usage{}, err
 	}
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Authorization", "Bearer "+p.apiKey)
 
 	resp, err := p.httpClient.Do(req)
 	if err != nil {
-		return "", err
+		return "", Usage{}, err
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		return "", providerHTTPError(resp)
+		return "", Usage{}, providerHTTPError(resp)
 	}
 	var result struct {
 		Choices []struct {
@@ -249,14 +249,15 @@ func (p *OpenAIProvider) VisionJSON(
 				Content string `json:"content"`
 			} `json:"message"`
 		} `json:"choices"`
+		Usage Usage `json:"usage"`
 	}
 	if err := json.NewDecoder(io.LimitReader(resp.Body, 4*1024*1024)).Decode(&result); err != nil {
-		return "", err
+		return "", Usage{}, err
 	}
 	if len(result.Choices) == 0 {
-		return "", fmt.Errorf("vision response missing choices")
+		return "", result.Usage, fmt.Errorf("vision response missing choices")
 	}
-	return result.Choices[0].Message.Content, nil
+	return result.Choices[0].Message.Content, result.Usage, nil
 }
 
 func providerHTTPError(resp *http.Response) error {

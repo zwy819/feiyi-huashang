@@ -49,21 +49,38 @@ func (s *Service) VisualSearch(ctx context.Context, ip, imageDataURL string) (*V
 	if s == nil || !s.Available() || s.provider == nil {
 		return nil, errNotConfigured
 	}
-	if !s.limiter.Allow(ip) {
-		return nil, errRateLimited
-	}
 	if !strings.HasPrefix(imageDataURL, "data:image/") {
 		return nil, &ChatError{Code: 40002, Message: "图片格式不正确", Retryable: false}
 	}
+	if !s.limiter.Allow(ip) {
+		return nil, errRateLimited
+	}
+	if s.cfg.AIDailyTokenBudget > 0 {
+		if tokens, err := s.usage.DailyTokens(ctx); err == nil && tokens >= s.cfg.AIDailyTokenBudget {
+			return nil, errQuota
+		}
+	}
 
 	start := time.Now()
-	raw, err := s.provider.VisionJSON(ctx, s.cfg.AIVisionModel, imageDataURL, visionPrompt)
+	raw, usage, err := s.provider.VisionJSON(ctx, s.cfg.AIVisionModel, imageDataURL, visionPrompt)
+	var attrs VisualAttributes
+	if err == nil {
+		attrs, err = parseVisualAttributes(raw)
+		if err != nil {
+			err = fmt.Errorf("parse vision result: %w", err)
+		}
+	}
+	status := "ok"
+	if err != nil {
+		status = statusForError(err)
+	}
+	_ = s.usage.Record(ctx, UsageRecord{
+		SessionHash: hashKey(ip), Endpoint: "vision-search", Model: s.cfg.AIVisionModel,
+		PromptTokens: usage.PromptTokens, CompletionTokens: usage.CompletionTokens,
+		LatencyMS: time.Since(start).Milliseconds(), Status: status,
+	})
 	if err != nil {
 		return nil, err
-	}
-	attrs, err := parseVisualAttributes(raw)
-	if err != nil {
-		return nil, fmt.Errorf("parse vision result: %w", err)
 	}
 
 	candidates, err := s.rankVisualCandidates(ctx, attrs)

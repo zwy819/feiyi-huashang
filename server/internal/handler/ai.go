@@ -106,7 +106,11 @@ func (h *AIHandler) VisionSearch(c *gin.Context) {
 	result, err := h.service.VisualSearch(c.Request.Context(), c.ClientIP(), req.Image)
 	if err != nil {
 		if chatErr, ok := err.(*ai.ChatError); ok {
-			c.JSON(http.StatusBadRequest, model.ErrorResponse(chatErr.Code, chatErr.Message))
+			status := http.StatusBadRequest
+			if chatErr.Code == 42901 || chatErr.Code == 42902 {
+				status = http.StatusTooManyRequests
+			}
+			c.JSON(status, model.ErrorResponse(chatErr.Code, chatErr.Message))
 			return
 		}
 		log.Printf("[AI][Vision] 识别失败: %v", err)
