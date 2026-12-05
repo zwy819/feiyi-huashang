@@ -99,8 +99,11 @@ func (p *OpenAIProvider) ChatStream(
 			continue
 		}
 		data := strings.TrimSpace(strings.TrimPrefix(line, "data:"))
-		if data == "" || data == "[DONE]" {
+		if data == "" {
 			continue
+		}
+		if data == "[DONE]" {
+			return full.String(), usage, nil
 		}
 		var event struct {
 			Error *struct {
@@ -121,7 +124,7 @@ func (p *OpenAIProvider) ChatStream(
 			} `json:"usage"`
 		}
 		if err := json.Unmarshal([]byte(data), &event); err != nil {
-			continue
+			return full.String(), usage, fmt.Errorf("invalid model stream event: %w", err)
 		}
 		if event.Error != nil && event.Error.Message != "" {
 			return full.String(), usage, &ProviderError{Status: http.StatusBadGateway, Message: event.Error.Message}
@@ -150,7 +153,7 @@ func (p *OpenAIProvider) ChatStream(
 	if err := scanner.Err(); err != nil {
 		return full.String(), usage, err
 	}
-	return full.String(), usage, nil
+	return full.String(), usage, io.ErrUnexpectedEOF
 }
 
 func (p *OpenAIProvider) Embed(ctx context.Context, texts []string) ([][]float32, error) {
