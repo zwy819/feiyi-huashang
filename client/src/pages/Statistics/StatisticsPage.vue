@@ -17,9 +17,21 @@
     </div>
 
     <template v-else>
+      <div
+        v-if="unavailableSections.length"
+        class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded border-l-4 border-mogao-cinnabar-400 bg-mogao-ochre-50 p-3"
+      >
+        <p role="status" class="text-sm text-mogao-lapis-800">
+          {{ unavailableSections.join("、") }}暂时无法加载。
+        </p>
+        <button type="button" class="btn-mogao-secondary text-sm" :disabled="retrying" @click="loadStatistics">
+          {{ retrying ? "正在重试…" : "重试加载失败的统计" }}
+        </button>
+      </div>
+
       <!-- GeoJSON 降级提示 -->
       <div
-        v-if="geoFallback"
+        v-if="geoFallback && geoData?.length"
         class="mb-4 p-3 rounded border-l-4 border-mogao-ochre-400 bg-mogao-ochre-50 text-sm text-mogao-ochre-700"
       >
         地图底图加载失败，已切换为散点图模式。
@@ -48,12 +60,13 @@
           <h3 class="font-serif text-lg font-semibold text-mogao-lapis-800 mb-4">
             站内馆藏地理分布
           </h3>
-          <div class="relative h-72 md:h-[500px]" :aria-busy="geoLoading">
+          <div v-if="geoData?.length" class="relative h-72 md:h-[500px]" :aria-busy="geoLoading">
             <div ref="geoChartRef" class="h-full" />
             <p v-if="geoLoading" role="status" class="absolute inset-0 grid place-items-center text-sm text-mogao-ochre-700">
               正在加载地图底图…
             </p>
           </div>
+          <p v-else class="text-sm text-mogao-ochre-700">{{ geoData ? "暂无地理分布数据" : "地理分布数据加载失败" }}</p>
         </div>
 
         <!-- 工艺柱状图 -->
@@ -61,7 +74,8 @@
           <h3 class="font-serif text-lg font-semibold text-mogao-lapis-800 mb-4">
             工艺类型分布
           </h3>
-          <div ref="craftChartRef" class="h-80 md:h-[600px]" />
+          <div v-if="craftFlow?.length" ref="craftChartRef" class="h-80 md:h-[600px]" />
+          <p v-else class="text-sm text-mogao-ochre-700">{{ craftFlow ? "暂无工艺数据" : "工艺数据加载失败" }}</p>
         </div>
       </div>
 
@@ -70,7 +84,7 @@
         <h3 class="font-serif text-lg font-semibold text-mogao-lapis-800 mb-4">
           朝代 → 民族 → 工艺 流向图
         </h3>
-        <p class="text-xs text-mogao-ochre-500 -mt-2 mb-4">
+        <p v-if="sankeyData?.links.length" class="text-xs text-mogao-ochre-500 -mt-2 mb-4">
           内圈为朝代，中圈为民族，外圈为工艺 — 点击扇区可深入查看
         </p>
         <div
@@ -79,8 +93,7 @@
         >
           <div class="text-center">
             <span class="text-5xl block mb-3">&#x26b3;</span>
-            <p class="text-sm text-mogao-ochre-500">暂无足够数据生成流向图</p>
-            <p class="text-xs text-mogao-ochre-400 mt-1">扩充种子数据后将自动展示</p>
+            <p class="text-sm text-mogao-ochre-700">{{ sankeyData ? "暂无足够数据生成流向图" : "流向图数据加载失败" }}</p>
           </div>
         </div>
         <div v-else ref="sunburstChartRef" class="h-80 md:h-[600px]" />
@@ -98,7 +111,7 @@
                 <th scope="row" class="px-2 py-2 font-normal">{{ row.name }}</th>
                 <td class="px-2 py-2 text-right tabular-nums">{{ row.count }}</td>
               </tr>
-              <tr v-if="!table.rows.length"><td colspan="2" class="px-2 py-2 text-mogao-ochre-700">暂无数据</td></tr>
+              <tr v-if="!table.rows.length"><td colspan="2" class="px-2 py-2 text-mogao-ochre-700">{{ table.unavailable ? "数据加载失败" : "暂无数据" }}</td></tr>
             </tbody>
           </table>
         </div>
@@ -159,15 +172,22 @@ const shortToFullProvince: Record<string, string> = {
 // ───────── 状态 ─────────
 
 const loading: Ref<boolean> = ref(true)
+const retrying = ref(false);
 const geoLoading = ref(true);
 const geoRequest = new AbortController();
 const geoData: Ref<GeoDataItem[] | null> = ref(null)
 const craftFlow: Ref<CraftFlowItem[] | null> = ref(null)
 const overview: Ref<OverviewStats | null> = ref(null)
 const sankeyData: Ref<SankeyData | null> = ref(null)
+const unavailableSections = computed(() => [
+  !overview.value && "概览统计",
+  !geoData.value && "地理分布",
+  !craftFlow.value && "工艺统计",
+  !sankeyData.value && "流向图",
+].filter(Boolean));
 const tables = computed(() => [
-  { label: "省份", rows: (geoData.value ?? []).map(({ province, count }) => ({ name: province, count })) },
-  { label: "工艺", rows: (craftFlow.value ?? []).map(({ craft, count }) => ({ name: craft, count })) },
+  { label: "省份", unavailable: !geoData.value, rows: (geoData.value ?? []).map(({ province, count }) => ({ name: province, count })) },
+  { label: "工艺", unavailable: !craftFlow.value, rows: (craftFlow.value ?? []).map(({ craft, count }) => ({ name: craft, count })) },
 ]);
 
 /** 是否有注册好的 GeoJSON（用于 MapChart） */
@@ -593,18 +613,24 @@ function buildSunburstOption(): EChartsOption {
 // ───────── 图表生命周期 ─────────
 
 function initCharts(): void {
+  if (!geoLoading.value && !geoChart && geoChartRef.value) {
+    geoChart = echarts.init(geoChartRef.value);
+    geoChart.setOption(buildGeoOption());
+  }
+
   // 工艺柱状图
-  if (craftChartRef.value) {
+  if (!craftChart && craftChartRef.value) {
     craftChart = echarts.init(craftChartRef.value)
     craftChart.setOption(buildCraftOption())
   }
 
   // 旭日图（仅在有数据时渲染）
-  if (sunburstChartRef.value && sankeyData.value && sankeyData.value.links.length > 0) {
+  if (!sunburstChart && sunburstChartRef.value) {
     sunburstChart = echarts.init(sunburstChartRef.value)
     sunburstChart.setOption(buildSunburstOption())
   }
 
+  if (resizeHandler) return;
   resizeHandler = () => {
     geoChart?.resize()
     craftChart?.resize()
@@ -628,115 +654,42 @@ function disposeCharts(): void {
 
 // ───────── 数据获取 ─────────
 
-onMounted(async () => {
-  const mapReady = loadChinaGeoJSON(geoRequest.signal);
+async function loadSection<T>(target: Ref<T | null>, get: () => Promise<ApiResponse<T>>): Promise<void> {
+  if (target.value !== null) return;
   try {
-    const [geoRes, flowRes, overviewRes, sankeyRes] = await Promise.all([
-      statisticsAPI.getGeoDistribution(),
-      statisticsAPI.getCraftFlow(),
-      statisticsAPI.getOverview(),
-      statisticsAPI.getSankey(),
-    ])
-
-    geoData.value = (geoRes as ApiResponse<GeoDataItem[]>).data || (geoRes as unknown as GeoDataItem[])
-    craftFlow.value = (flowRes as ApiResponse<CraftFlowItem[]>).data || (flowRes as unknown as CraftFlowItem[])
-    overview.value = (overviewRes as ApiResponse<OverviewStats>).data || (overviewRes as unknown as OverviewStats)
-    sankeyData.value = (sankeyRes as ApiResponse<SankeyData>).data || (sankeyRes as unknown as SankeyData)
+    const result = await get();
+    if (!geoRequest.signal.aborted && result.code === 0 && result.data != null) {
+      target.value = result.data;
+    }
   } catch {
-    // fallback 数据 — 与 35 件种子数据保持一致
-    geoData.value = [
-      { province: '贵州', count: 5 }, { province: '云南', count: 4 },
-      { province: '四川', count: 3 }, { province: '西藏', count: 3 },
-      { province: '新疆', count: 3 }, { province: '广西', count: 2 },
-      { province: '湖南', count: 2 }, { province: '内蒙古', count: 2 },
-      { province: '江苏', count: 2 }, { province: '浙江', count: 2 },
-      { province: '广东', count: 1 }, { province: '福建', count: 1 },
-      { province: '青海', count: 1 }, { province: '甘肃', count: 1 },
-      { province: '宁夏', count: 1 }, { province: '陕西', count: 1 },
-      { province: '湖北', count: 1 }, { province: '海南', count: 1 },
-      { province: '黑龙江', count: 1 }, { province: '吉林', count: 1 },
-      { province: '辽宁', count: 1 }, { province: '台湾', count: 1 },
-    ]
-    craftFlow.value = [
-      { craft: '刺绣', count: 8 }, { craft: '织锦', count: 5 },
-      { craft: '蜡染', count: 4 }, { craft: '氆氇织造', count: 4 },
-      { craft: '挑花', count: 3 }, { craft: '贴花', count: 3 },
-      { craft: '缂丝', count: 2 }, { craft: '扎染', count: 2 },
-      { craft: '擀毡', count: 2 }, { craft: '珠绣', count: 2 },
-    ]
-    overview.value = {
-      totalGarments: 35, totalEthnics: 26, totalCrafts: 32, totalProvinces: 22,
-    }
-    sankeyData.value = {
-      nodes: [
-        { name: '清' }, { name: '明' }, { name: '元' }, { name: '现代' }, { name: '古代' },
-        { name: '苗族' }, { name: '汉族' }, { name: '藏族' }, { name: '蒙古族' }, { name: '傣族' },
-        { name: '彝族' }, { name: '侗族' }, { name: '布依族' }, { name: '羌族' },
-        { name: '壮族' }, { name: '瑶族' }, { name: '土家族' },
-        { name: '维吾尔族' }, { name: '哈萨克族' }, { name: '柯尔克孜族' },
-        { name: '白族' }, { name: '哈尼族' }, { name: '畲族' },
-        { name: '门巴族' }, { name: '裕固族' }, { name: '回族' },
-        { name: '黎族' }, { name: '赫哲族' }, { name: '朝鲜族' },
-        { name: '满族' }, { name: '高山族' },
-        { name: '蜡染' }, { name: '刺绣' }, { name: '织锦' }, { name: '氆氇织造' },
-        { name: '挑花' }, { name: '扎染' }, { name: '缂丝' }, { name: '擀毡' },
-        { name: '贴花' }, { name: '珠绣' }, { name: '银饰锻造' }, { name: '蜀绣' },
-      ],
-      links: [
-        { source: '清', target: '苗族', value: 4 }, { source: '清', target: '彝族', value: 2 },
-        { source: '清', target: '藏族', value: 3 }, { source: '清', target: '傣族', value: 1 },
-        { source: '清', target: '侗族', value: 1 }, { source: '清', target: '布依族', value: 1 },
-        { source: '清', target: '壮族', value: 1 }, { source: '清', target: '瑶族', value: 1 },
-        { source: '清', target: '土家族', value: 2 }, { source: '清', target: '维吾尔族', value: 1 },
-        { source: '清', target: '哈萨克族', value: 1 }, { source: '清', target: '柯尔克孜族', value: 1 },
-        { source: '清', target: '畲族', value: 1 }, { source: '清', target: '门巴族', value: 1 },
-        { source: '清', target: '裕固族', value: 1 }, { source: '清', target: '黎族', value: 1 },
-        { source: '清', target: '赫哲族', value: 1 }, { source: '清', target: '满族', value: 1 },
-        { source: '清', target: '高山族', value: 1 }, { source: '清', target: '汉族', value: 2 },
-        { source: '明', target: '苗族', value: 2 }, { source: '明', target: '汉族', value: 1 },
-        { source: '元', target: '蒙古族', value: 1 },
-        { source: '现代', target: '汉族', value: 3 }, { source: '现代', target: '藏族', value: 1 },
-        { source: '现代', target: '白族', value: 1 }, { source: '现代', target: '羌族', value: 1 },
-        { source: '现代', target: '回族', value: 1 }, { source: '现代', target: '朝鲜族', value: 1 },
-        { source: '古代', target: '哈尼族', value: 1 },
-        { source: '苗族', target: '蜡染', value: 3 }, { source: '苗族', target: '刺绣', value: 5 },
-        { source: '苗族', target: '织锦', value: 1 }, { source: '苗族', target: '挑花', value: 2 },
-        { source: '苗族', target: '银饰锻造', value: 1 },
-        { source: '汉族', target: '刺绣', value: 5 }, { source: '汉族', target: '缂丝', value: 1 },
-        { source: '汉族', target: '蜀绣', value: 1 }, { source: '汉族', target: '贴花', value: 1 },
-        { source: '藏族', target: '氆氇织造', value: 4 }, { source: '蒙古族', target: '刺绣', value: 2 },
-        { source: '蒙古族', target: '贴花', value: 2 }, { source: '傣族', target: '织锦', value: 1 },
-        { source: '彝族', target: '蜡染', value: 1 }, { source: '彝族', target: '挑花', value: 1 },
-        { source: '彝族', target: '贴花', value: 1 }, { source: '彝族', target: '擀毡', value: 1 },
-        { source: '侗族', target: '刺绣', value: 1 }, { source: '布依族', target: '蜡染', value: 1 },
-        { source: '羌族', target: '刺绣', value: 1 }, { source: '壮族', target: '织锦', value: 1 },
-        { source: '瑶族', target: '刺绣', value: 1 }, { source: '瑶族', target: '挑花', value: 1 },
-        { source: '土家族', target: '织锦', value: 3 }, { source: '土家族', target: '刺绣', value: 1 },
-        { source: '维吾尔族', target: '织锦', value: 1 },
-        { source: '哈萨克族', target: '刺绣', value: 1 }, { source: '哈萨克族', target: '贴花', value: 1 },
-        { source: '柯尔克孜族', target: '擀毡', value: 1 }, { source: '柯尔克孜族', target: '刺绣', value: 1 },
-        { source: '白族', target: '扎染', value: 1 }, { source: '哈尼族', target: '织锦', value: 1 },
-        { source: '畲族', target: '刺绣', value: 1 }, { source: '畲族', target: '织锦', value: 1 },
-        { source: '门巴族', target: '氆氇织造', value: 1 }, { source: '裕固族', target: '刺绣', value: 1 },
-        { source: '裕固族', target: '珠绣', value: 1 }, { source: '回族', target: '刺绣', value: 1 },
-        { source: '黎族', target: '织锦', value: 1 }, { source: '赫哲族', target: '贴花', value: 1 },
-        { source: '朝鲜族', target: '刺绣', value: 1 }, { source: '满族', target: '刺绣', value: 1 },
-        { source: '高山族', target: '珠绣', value: 1 },
-      ],
-    }
+    // An unavailable section stays eligible for retry.
   }
+}
+
+async function loadStatistics(): Promise<void> {
+  if (retrying.value) return;
+  retrying.value = true;
+  await Promise.all([
+    loadSection(geoData, statisticsAPI.getGeoDistribution),
+    loadSection(craftFlow, statisticsAPI.getCraftFlow),
+    loadSection(overview, statisticsAPI.getOverview),
+    loadSection(sankeyData, statisticsAPI.getSankey),
+  ]);
   if (geoRequest.signal.aborted) return;
   loading.value = false;
+  retrying.value = false;
   await nextTick();
-  if (geoRequest.signal.aborted) return;
-  initCharts();
+  if (!geoRequest.signal.aborted) initCharts();
+}
 
-  await mapReady;
-  if (geoRequest.signal.aborted || !geoChartRef.value) return;
-  geoChart = echarts.init(geoChartRef.value);
-  geoChart.setOption(buildGeoOption());
+onMounted(async () => {
+  void loadStatistics();
+  await loadChinaGeoJSON(geoRequest.signal);
+  if (geoRequest.signal.aborted) return;
   geoLoading.value = false;
-})
+  await nextTick();
+  if (!geoRequest.signal.aborted) initCharts();
+});
 
 onUnmounted(() => {
   geoRequest.abort();
