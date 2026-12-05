@@ -78,20 +78,28 @@ function makeMessage(role: AiMessage['role'], content: string): AiMessage {
 }
 
 function historyForRequest(): AiChatTurn[] {
-  const maxMessages = 8 * 2;
+  const maxTurns = 8;
   const maxMessageLength = 1200;
   let remainingCharacters = 5000;
-  const history: AiChatTurn[] = [];
-  for (let index = messages.value.length - 1; index >= 0 && history.length < maxMessages; index--) {
-    const message = messages.value[index];
-    if (message.role === "assistant" && message.phase !== "completed") continue;
-    const content = Array.from(message.content.trim()).slice(0, maxMessageLength);
-    if (!content.length) continue;
-    if (content.length > remainingCharacters) break;
-    history.push({ role: message.role, content: content.join("") });
-    remainingCharacters -= content.length;
+  const turns: [AiChatTurn, AiChatTurn][] = [];
+  const conversation = messages.value;
+  for (let index = conversation.length - 1; index > 0 && turns.length < maxTurns; index -= 2) {
+    const answer = conversation[index];
+    const question = conversation[index - 1];
+    if (answer.phase !== "completed") continue;
+
+    const questionContent = Array.from(question.content.trim()).slice(0, maxMessageLength);
+    const answerContent = Array.from(answer.content.trim()).slice(0, maxMessageLength);
+    if (!questionContent.length || !answerContent.length) continue;
+    const turnLength = questionContent.length + answerContent.length;
+    if (turnLength > remainingCharacters) break;
+    turns.push([
+      { role: "user", content: questionContent.join("") },
+      { role: "assistant", content: answerContent.join("") },
+    ]);
+    remainingCharacters -= turnLength;
   }
-  return history.reverse();
+  return turns.reverse().flat();
 }
 
 async function ask(text: string): Promise<void> {
