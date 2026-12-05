@@ -150,10 +150,11 @@ export const statisticsAPI = {
 
 // ===== 报告相关 API =====
 export const reportAPI = {
-  /** 生成并下载 PDF 报告（携带客户端离屏渲染的服饰预览图） */
-  generate: (payload: { ids: number[]; images?: Record<string, string> }) =>
-    api.post('/report/generate', payload, {
+  /** 生成并下载带服饰图片的 PDF 报告 */
+  generate: (payload: { ids: number[]; images?: Record<string, string>; image_kinds?: Record<string, string> }, signal?: AbortSignal) =>
+    api.post<unknown, Blob>('/report/generate', payload, {
       responseType: 'blob',
+      signal,
     }),
 }
 

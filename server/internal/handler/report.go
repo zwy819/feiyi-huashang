@@ -19,10 +19,11 @@ func NewReportHandler(reportService *service.ReportService) *ReportHandler {
 }
 
 // reportRequest POST /api/report/generate 的请求体。
-// images 为服饰 ID → 客户端离屏渲染的预览图 dataURL（JPEG/PNG），可缺省。
+// images 按服饰 ID 提供可选的 JPEG 或 PNG data URL，image_kinds 标记图片来源。
 type reportRequest struct {
-	IDs    []int64           `json:"ids"`
-	Images map[string]string `json:"images"`
+	IDs        []int64           `json:"ids"`
+	Images     map[string]string `json:"images"`
+	ImageKinds map[string]string `json:"image_kinds"`
 }
 
 func (h *ReportHandler) Generate(c *gin.Context) {
@@ -32,7 +33,12 @@ func (h *ReportHandler) Generate(c *gin.Context) {
 	)
 
 	var req reportRequest
-	if err := c.ShouldBindJSON(&req); err == nil {
+	if c.Request.Method == http.MethodPost {
+		c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, 32<<20)
+		if err := c.ShouldBindJSON(&req); err != nil {
+			c.JSON(http.StatusBadRequest, model.ErrorResponse(40002, "报告请求无效或图片总大小超过 32 MB"))
+			return
+		}
 		// POST：JSON 携带 ids 与预览图
 		ids = req.IDs
 		if len(req.Images) > 0 {
@@ -42,7 +48,7 @@ func (h *ReportHandler) Generate(c *gin.Context) {
 				if _, err := fmt.Sscanf(gidStr, "%d", &gid); err != nil || gid <= 0 {
 					continue
 				}
-				if payload := service.ParseImageDataURL(dataURL); payload != nil {
+				if payload := service.ParseImageDataURL(dataURL, req.ImageKinds[gidStr]); payload != nil {
 					images[gid] = payload
 				}
 			}

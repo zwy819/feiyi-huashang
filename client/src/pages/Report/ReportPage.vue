@@ -2,7 +2,7 @@
   <div class="page-container">
     <div class="mb-8">
       <h1 class="font-serif text-3xl font-bold text-mogao-lapis-800">导出报告</h1>
-      <p class="mt-2 text-sm text-mogao-ochre-500">将收藏的非遗服饰生成 PDF 报告，附带每件服饰的三维预览图</p>
+      <p class="mt-2 text-sm text-mogao-ochre-600">把收藏整理成带图片和馆藏说明的 PDF 图册</p>
     </div>
 
     <!-- 加载中 -->
@@ -26,19 +26,17 @@
         <h3 class="font-serif text-lg font-semibold text-mogao-lapis-800 mb-4">
           报告内容预览（共 {{ favorites.length }} 件）
         </h3>
-        <div class="space-y-2">
+        <div class="grid gap-3 md:grid-cols-2">
           <div
-            v-for="(fav, i) in favorites"
+            v-for="fav in favorites"
             :key="fav.id || fav.garment_id"
-            class="flex items-center gap-4 px-4 py-3 bg-mogao-ochre-50 rounded-lg"
+            class="flex min-w-0 items-center gap-4 rounded-lg bg-mogao-ochre-50 p-3"
           >
-            <span class="font-serif text-mogao-cinnabar text-lg w-8 text-center">
-              {{ i + 1 }}
-            </span>
+            <GarmentCover :name="fav.garment_name || '馆藏服饰'" :image="fav.garment_image_url" contain class="aspect-square w-24 shrink-0 rounded" />
             <div class="flex-1">
               <p class="font-medium text-mogao-lapis-700">{{ fav.garment_name }}</p>
               <p class="text-xs text-mogao-ochre-500">
-                {{ dynastyLabel(fav.garment_dynasty) }} · {{ fav.garment_ethnic || '' }} · {{ fav.garment_craft || '' }} · {{ fav.garment_province || '' }}
+                {{ [dynastyLabel(fav.garment_dynasty), fav.garment_ethnic, fav.garment_craft, fav.garment_province].filter(Boolean).join(" · ") }}
               </p>
             </div>
           </div>
@@ -50,7 +48,7 @@
         <h3 class="font-serif text-lg font-semibold text-mogao-lapis-800 mb-3">报告说明</h3>
         <ul class="text-sm text-mogao-lapis-600 space-y-2 list-disc list-inside">
           <li>报告格式：PDF（含封面与每件服饰的专属页面）</li>
-          <li>包含内容：服饰三维预览图、名称、朝代、民族、工艺、材质、纹样、文化寓意</li>
+          <li>包含内容：馆藏封面或三维预览、服饰档案及文化寓意</li>
           <li>生成日期：{{ formatDate(new Date().toISOString()) }}</li>
         </ul>
       </div>
@@ -68,7 +66,8 @@
           </span>
           <span v-else>生成并下载 PDF 报告</span>
         </button>
-        <p v-if="renderProgress" class="mt-3 text-sm text-mogao-ochre-600">{{ renderProgress }}</p>
+        <p v-if="renderProgress" role="status" class="mt-3 text-sm text-mogao-ochre-600">{{ renderProgress }}</p>
+        <p v-if="generationError" role="alert" class="mt-3 text-sm text-mogao-cinnabar-700">{{ generationError }}</p>
         <p v-if="generated" class="mt-3 text-sm text-mogao-malachite-600">
           报告已生成，若未自动下载请检查浏览器下载设置
         </p>
@@ -82,7 +81,7 @@
             下载 PDF
           </a>
         </div>
-        <iframe :src="previewUrl" class="w-full h-[720px] border border-mogao-ochre-200 rounded" />
+        <iframe :src="previewUrl" title="收藏图册 PDF 预览" class="w-full h-[720px] border border-mogao-ochre-200 rounded" />
       </div>
     </div>
   </div>
@@ -91,9 +90,11 @@
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount, type Ref } from 'vue'
 import * as THREE from 'three'
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
-import { reportAPI, favoriteAPI, garmentAPI } from '@/services/api'
+import { disposeModel, loadModel } from "@/components/3D/ModelLoader";
+import { reportAPI, favoriteAPI } from '@/services/api'
 import EmptyState from '@/components/Common/EmptyState.vue'
+import GarmentCover from "@/components/Common/GarmentCover.vue";
+import { favoriteModelPath } from "@/utils/favorite";
 import { formatDate } from '@/utils'
 import type { ApiResponse } from '@/types/api'
 import type { FavoriteItem } from '@/types/favorite'
@@ -104,6 +105,8 @@ const generating: Ref<boolean> = ref(false)
 const generated: Ref<boolean> = ref(false)
 const renderProgress: Ref<string> = ref('')
 const previewUrl: Ref<string> = ref('')
+const generationError = ref("");
+let generation: AbortController | null = null;
 
 // "清"→"清代"；"现代/古代"这类已含"代"的原样保留
 function dynastyLabel(dynasty?: string): string {
@@ -161,34 +164,26 @@ function createCaptureRig(): CaptureRig {
   return { renderer, scene, camera }
 }
 
-/** 释放模型占用的几何体 / 材质 / 纹理显存 */
-function disposeModel(model: THREE.Object3D): void {
-  model.traverse((child) => {
-    const mesh = child as THREE.Mesh
-    if (!mesh.isMesh) return
-    mesh.geometry?.dispose()
-    const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material]
-    for (const mat of materials) {
-      if (!mat) continue
-      for (const value of Object.values(mat)) {
-        if (value && (value as THREE.Texture).isTexture) (value as THREE.Texture).dispose()
-      }
-      mat.dispose()
+function captureModel(rig: CaptureRig, path: string, signal: AbortSignal): Promise<string | null> {
+  return new Promise(resolve => {
+    const stop = AbortSignal.any([signal, AbortSignal.timeout(15000)]);
+    if (stop.aborted) {
+      resolve(null);
+      return;
     }
-  })
-}
-
-/** 加载单件服饰模型并渲染为 900×900 JPEG dataURL；失败返回 null（报告页自动降级为占位面板） */
-function captureModel(rig: CaptureRig, modelId: number): Promise<string | null> {
-  return new Promise((resolve) => {
-    new GLTFLoader().load(
-      `/api/models/${modelId}/file`,
-      (gltf) => {
+    const finish = (image: string | null) => {
+      stop.removeEventListener("abort", abort);
+      resolve(image);
+    };
+    const abort = () => {
+      cancel();
+      finish(null);
+    };
+    const cancel = loadModel(
+      path,
+      model => {
         try {
-          const model = gltf.scene
           const box = new THREE.Box3().setFromObject(model)
-          const center = box.getCenter(new THREE.Vector3())
-          model.position.sub(center)
           const size = box.getSize(new THREE.Vector3())
           const maxDim = Math.max(size.x, size.y, size.z) || 1
           rig.scene.add(model)
@@ -198,51 +193,92 @@ function captureModel(rig: CaptureRig, modelId: number): Promise<string | null> 
           rig.camera.position.set(dist * 0.62, dist * 0.42, dist * 0.78)
           rig.camera.lookAt(0, 0, 0)
           rig.renderer.render(rig.scene, rig.camera)
-          const dataURL = rig.renderer.domElement.toDataURL('image/jpeg', 0.9)
-
-          rig.scene.remove(model)
-          disposeModel(model)
-          resolve(dataURL)
+          finish(rig.renderer.domElement.toDataURL("image/jpeg", 0.88));
         } catch {
-          resolve(null)
+          finish(null);
+        } finally {
+          rig.scene.remove(model);
+          disposeModel(model);
         }
       },
       undefined,
-      () => resolve(null),
-    )
-  })
+      () => finish(null),
+    );
+    stop.addEventListener("abort", abort, { once: true });
+  });
+}
+
+async function captureCover(url: string, signal: AbortSignal): Promise<string | null> {
+  try {
+    const response = await fetch(url, { signal: AbortSignal.any([signal, AbortSignal.timeout(6000)]) });
+    if (!response.ok) return null;
+    const image = await createImageBitmap(await response.blob());
+    try {
+      const scale = Math.min(1, 1080 / Math.max(image.width, image.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(image.width * scale));
+      canvas.height = Math.max(1, Math.round(image.height * scale));
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return null;
+      ctx.fillStyle = "#fcfaf7";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+      return canvas.toDataURL("image/jpeg", 0.88);
+    } finally {
+      image.close();
+    }
+  } catch {
+    return null;
+  }
 }
 
 async function handleGenerate(): Promise<void> {
+  if (generation) return;
+  generation = new AbortController();
+  const { signal } = generation;
   generating.value = true
   generated.value = false
+  generationError.value = "";
   let rig: CaptureRig | null = null
+  let canCaptureModel = true;
   try {
     // 1. 逐件离屏渲染预览图
     const ids: number[] = []
     const images: Record<string, string> = {}
+    const imageKinds: Record<string, string> = {};
     for (let i = 0; i < favorites.value.length; i++) {
       const fav = favorites.value[i]
       const gid = fav.garment_id
       if (!gid) continue
       ids.push(gid)
       renderProgress.value = `正在生成预览图 (${i + 1}/${favorites.value.length})：${fav.garment_name || ''}`
-      await new Promise((r) => setTimeout(r, 0)) // 让进度文本有机会渲染
-      try {
-        const res = (await garmentAPI.getById(gid)) as unknown as ApiResponse<{ model_id: number | null }>
-        const modelId = res.data?.model_id
-        if (!modelId) continue
-        rig = rig ?? createCaptureRig()
-        const dataURL = await captureModel(rig, modelId)
-        if (dataURL) images[String(gid)] = dataURL
-      } catch {
-        // 单件失败不影响整体报告，该页使用占位面板
+      const coverUrl = fav.garment_image_url?.trim();
+      const cover = coverUrl ? await captureCover(coverUrl, signal) : null;
+      if (signal.aborted) return;
+      if (cover) {
+        images[gid] = cover;
+        imageKinds[gid] = coverUrl?.startsWith("/covers/") ? "reconstruction" : "cover";
+        continue;
       }
+      const model = favoriteModelPath(fav);
+      if (!model || !canCaptureModel) continue;
+      try {
+        rig ??= createCaptureRig();
+        const image = await captureModel(rig, model, signal);
+        if (image) {
+          images[gid] = image;
+          imageKinds[gid] = "model";
+        }
+      } catch {
+        canCaptureModel = false;
+      }
+      if (signal.aborted) return;
     }
 
     // 2. 提交生成 PDF
     renderProgress.value = '正在生成 PDF 报告...'
-    const response = (await reportAPI.generate({ ids, images })) as unknown as Blob
+    const response = await reportAPI.generate({ ids, images, image_kinds: imageKinds }, signal);
+    if (signal.aborted) return;
 
     // 3. 触发下载 + 在线预览
     const blob = new Blob([response], { type: 'application/pdf' })
@@ -257,16 +293,19 @@ async function handleGenerate(): Promise<void> {
     document.body.removeChild(link)
 
     generated.value = true
-  } catch (err: unknown) {
-    console.error('报告生成失败:', err)
+  } catch {
+    if (!signal.aborted) generationError.value = "暂时无法生成报告，请重试。";
   } finally {
     rig?.renderer.dispose()
+    rig?.renderer.forceContextLoss();
+    generation = null;
     renderProgress.value = ''
     generating.value = false
   }
 }
 
 onBeforeUnmount(() => {
+  generation?.abort();
   if (previewUrl.value) URL.revokeObjectURL(previewUrl.value)
 })
 </script>
