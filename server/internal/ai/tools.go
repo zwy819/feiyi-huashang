@@ -193,8 +193,8 @@ func garmentWhere(filters FilterSet, name string) ([]string, []any) {
 		args = append(args, filters.Province)
 	}
 	if filters.Craft != "" {
-		where = append(where, "craft LIKE ?")
-		args = append(args, "%"+filters.Craft+"%")
+		where = append(where, model.CraftTagPredicate)
+		args = append(args, filters.Craft)
 	}
 	if filters.Dynasty != "" {
 		where = append(where, "dynasty = ?")
@@ -283,8 +283,6 @@ func (t *Toolbox) CountStatistics(ctx context.Context, dimension string, filters
 }
 
 func (t *Toolbox) craftCounts(ctx context.Context, filters FilterSet) ([]model.CraftCount, error) {
-	requiredCraft := filters.Craft
-	filters.Craft = ""
 	where, args := garmentWhere(filters, "")
 	where = append(where, "craft != ''")
 	rows, err := t.db.QueryContext(ctx, "SELECT craft FROM garments WHERE "+strings.Join(where, " AND "), args...)
@@ -292,7 +290,7 @@ func (t *Toolbox) craftCounts(ctx context.Context, filters FilterSet) ([]model.C
 		return nil, err
 	}
 	defer rows.Close()
-	return model.CountCraftRows(rows, requiredCraft)
+	return model.CountCraftRows(rows)
 }
 
 func (t *Toolbox) StatisticsSummary(ctx context.Context, dimension, mode string, filters FilterSet) (string, error) {

@@ -22,4 +22,5 @@ export interface GarmentQueryParams extends PaginatedParams {
   ethnic?: string
   craft?: string
   craft_keyword?: string;
+  craft_tag?: string;
 }

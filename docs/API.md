@@ -228,6 +228,7 @@ GET /api/garments
 | `ethnic` | string | — | 民族精确筛选 |
 | `craft` | string | — | 工艺精确筛选 |
 | `craft_keyword` | string | — | 工艺包含关键词筛选，如「蜡染」同时匹配「蜡染+刺绣」；与其他条件取交集 |
+| `craft_tag` | string | — | 按单项工艺精确筛选。例如「刺绣」匹配「蜡染+刺绣」，与其他条件取交集。 |
 
 **示例请求：**
 

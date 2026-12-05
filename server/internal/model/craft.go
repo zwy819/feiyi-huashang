@@ -2,10 +2,26 @@ package model
 
 import (
 	"database/sql"
+	"database/sql/driver"
 	"slices"
 	"sort"
 	"strings"
+
+	"modernc.org/sqlite"
 )
+
+const CraftTagPredicate = "has_craft(craft, ?) = 1"
+
+func init() {
+	sqlite.MustRegisterDeterministicScalarFunction("has_craft", 2, func(_ *sqlite.FunctionContext, args []driver.Value) (driver.Value, error) {
+		field, _ := args[0].(string)
+		craft, _ := args[1].(string)
+		if slices.Contains(SplitCrafts(field), craft) {
+			return int64(1), nil
+		}
+		return int64(0), nil
+	})
+}
 
 type CraftCount struct {
 	Craft string `json:"craft"`
@@ -30,18 +46,14 @@ func SplitCrafts(field string) []string {
 }
 
 // CountCraftRows expects one craft field per garment. The caller closes rows.
-func CountCraftRows(rows *sql.Rows, requiredCraft string) ([]CraftCount, error) {
+func CountCraftRows(rows *sql.Rows) ([]CraftCount, error) {
 	counts := make(map[string]int)
 	for rows.Next() {
 		var field string
 		if err := rows.Scan(&field); err != nil {
 			return nil, err
 		}
-		crafts := SplitCrafts(field)
-		if requiredCraft != "" && !slices.Contains(crafts, requiredCraft) {
-			continue
-		}
-		for _, craft := range crafts {
+		for _, craft := range SplitCrafts(field) {
 			counts[craft]++
 		}
 	}

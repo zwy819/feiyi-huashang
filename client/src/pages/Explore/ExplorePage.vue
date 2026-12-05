@@ -55,7 +55,7 @@
           </option>
         </select>
         <select v-model="craft" aria-label="按工艺筛选" class="px-3 py-2 text-sm border border-mogao-ochre-200 rounded-mogao bg-white focus:outline-none focus:border-mogao-cinnabar text-mogao-lapis-700">
-          <option v-for="opt in CRAFT_OPTIONS" :key="opt" :value="opt">
+          <option v-for="opt in craftOptions" :key="opt" :value="opt">
             {{ opt || '全部工艺' }}
           </option>
         </select>
@@ -298,7 +298,7 @@
 
 <script setup lang="ts">
 import { computed, ref, watch, onMounted, onBeforeUnmount, type Ref, type ComputedRef } from "vue";
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from "vue-router";
 import { garmentAPI } from '@/services/api'
 import { aiAPI } from '@/services/ai'
 import { tourAPI, visitTourStop, type TourPlan } from "@/services/tour";
@@ -329,13 +329,23 @@ onBeforeUnmount(() => listRequest?.abort());
 const search: Ref<string> = ref('')
 const dynasty: Ref<string> = ref('')
 const ethnic: Ref<string> = ref('')
-const craft: Ref<string> = ref('')
+const route = useRoute();
+const router = useRouter();
+const craft = computed({
+  get: () => typeof route.query.craft === "string" ? route.query.craft : "",
+  set(value: string) {
+    const query = { ...route.query };
+    if (value) query.craft = value;
+    else delete query.craft;
+    void router.replace({ query });
+  },
+});
+const craftOptions = computed(() => CRAFT_OPTIONS.includes(craft.value) ? CRAFT_OPTIONS : [...CRAFT_OPTIONS, craft.value]);
 
 const debouncedSearch: Ref<string> = useDebounce(search, 400)
 
 const totalPages: ComputedRef<number> = computed(() => Math.ceil(total.value / 12))
 
-const router = useRouter()
 const ai = useAiChat();
 const photoInput = ref<HTMLInputElement | null>(null)
 const photoOpen = ref(false)
@@ -545,7 +555,7 @@ async function fetchGarments(): Promise<void> {
       search: debouncedSearch.value || undefined,
       dynasty: dynasty.value || undefined,
       ethnic: ethnic.value || undefined,
-      craft_keyword: craft.value || undefined,
+      craft_tag: craft.value || undefined,
     }, request.signal);
     if (request.signal.aborted) return;
     const data = (result as ApiResponse<PaginatedData<GarmentListItem>>).data || (result as unknown as PaginatedData<GarmentListItem>)

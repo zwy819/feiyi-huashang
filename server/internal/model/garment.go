@@ -34,6 +34,7 @@ type GarmentQueryParams struct {
 	Ethnic       string
 	Craft        string
 	CraftKeyword string
+	CraftTag     string
 }
 
 type GarmentStore struct {
@@ -68,6 +69,10 @@ func (s *GarmentStore) List(ctx context.Context, params GarmentQueryParams) ([]G
 	if params.CraftKeyword != "" {
 		where = append(where, "instr(craft, ?) > 0")
 		args = append(args, params.CraftKeyword)
+	}
+	if params.CraftTag != "" {
+		where = append(where, CraftTagPredicate)
+		args = append(args, params.CraftTag)
 	}
 
 	var total int
@@ -205,7 +210,7 @@ func (s *GarmentStore) CountDistinctCrafts() (int, error) {
 		return 0, err
 	}
 	defer rows.Close()
-	counts, err := CountCraftRows(rows, "")
+	counts, err := CountCraftRows(rows)
 	return len(counts), err
 }
 

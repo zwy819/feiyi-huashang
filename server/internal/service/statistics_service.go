@@ -91,7 +91,7 @@ func (s *StatisticsService) GetCraftFlow() ([]CraftFlowItem, error) {
 	}
 	defer rows.Close()
 
-	return model.CountCraftRows(rows, "")
+	return model.CountCraftRows(rows)
 }
 
 func (s *StatisticsService) GetOverview() (*OverviewStats, error) {

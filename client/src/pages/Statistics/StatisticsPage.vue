@@ -108,7 +108,14 @@
             </thead>
             <tbody>
               <tr v-for="row in table.rows" :key="row.name" class="border-b border-mogao-ochre-100">
-                <th scope="row" class="px-2 py-2 font-normal">{{ row.name }}</th>
+                <th scope="row" class="px-2 py-2 font-normal">
+                  <RouterLink
+                    v-if="table.label === '工艺'"
+                    :to="{ path: '/explore', query: { craft: row.name } }"
+                    class="text-mogao-lapis-800 underline underline-offset-2 hover:text-mogao-cinnabar-700"
+                  >{{ row.name }}</RouterLink>
+                  <template v-else>{{ row.name }}</template>
+                </th>
                 <td class="px-2 py-2 text-right tabular-nums">{{ row.count }}</td>
               </tr>
               <tr v-if="!table.rows.length"><td colspan="2" class="px-2 py-2 text-mogao-ochre-700">{{ table.unavailable ? "数据加载失败" : "暂无数据" }}</td></tr>

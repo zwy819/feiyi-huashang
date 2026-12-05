@@ -43,6 +43,7 @@ func (h *GarmentHandler) List(c *gin.Context) {
 		Ethnic:       c.Query("ethnic"),
 		Craft:        c.Query("craft"),
 		CraftKeyword: c.Query("craft_keyword"),
+		CraftTag:     c.Query("craft_tag"),
 	}
 
 	ctx := c.Request.Context()
