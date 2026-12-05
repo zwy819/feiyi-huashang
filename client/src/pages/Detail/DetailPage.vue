@@ -838,7 +838,7 @@ async function checkFavorite(id: number, signal: AbortSignal): Promise<void> {
 async function toggleFavorite(): Promise<void> {
   if (favoritePending.value || !detailRequest) return;
   if (!localStorage.getItem('token')) {
-    router.push('/login')
+    void router.push({ name: "Login", query: { redirect: route.fullPath } });
     return
   }
   const id = Number(route.params.id)

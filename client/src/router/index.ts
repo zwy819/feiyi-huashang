@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
+import { createRouter, createWebHistory, type RouteLocationNormalized, type RouteRecordRaw } from "vue-router";
 
 const routes: RouteRecordRaw[] = [
   {
@@ -135,6 +135,21 @@ const router = createRouter({
   },
 })
 
+export function loginLocation(destination: RouteLocationNormalized) {
+  return {
+    name: destination.meta.requiresAdmin ? "AdminLogin" : "Login",
+    query: { redirect: destination.fullPath },
+  };
+}
+
+export function loginReturnPath(value: unknown, admin = false): string {
+  const fallback = admin ? "/admin" : "/";
+  if (typeof value !== "string" || !/^\/(?![/\\])/.test(value)) return fallback;
+  const destination = router.resolve(value);
+  if (!destination.name || destination.name === "Login" || destination.name === "AdminLogin") return fallback;
+  return Boolean(destination.meta.requiresAdmin) === admin ? destination.fullPath : fallback;
+}
+
 // 登录守卫
 router.beforeEach((to, _from, next) => {
   const token = localStorage.getItem('token')
@@ -146,7 +161,7 @@ router.beforeEach((to, _from, next) => {
       try {
         const user = JSON.parse(userStr) as { role?: string }
         if (user.role === 'admin') {
-          next('/admin')
+          next(loginReturnPath(to.query.redirect, true));
           return
         }
       } catch {
@@ -159,7 +174,7 @@ router.beforeEach((to, _from, next) => {
 
   if (to.path === '/login') {
     if (token) {
-      next('/')
+      next(loginReturnPath(to.query.redirect));
     } else {
       next()
     }
@@ -167,14 +182,14 @@ router.beforeEach((to, _from, next) => {
   }
 
   if (to.meta.requiresAuth && !token) {
-    next('/login')
+    next(loginLocation(to));
     return
   }
 
   if (to.meta.requiresAdmin) {
     const userStr = localStorage.getItem('user')
     if (!userStr) {
-      next('/admin/login')
+      next(loginLocation(to));
       return
     }
     try {
@@ -184,7 +199,7 @@ router.beforeEach((to, _from, next) => {
         return
       }
     } catch {
-      next('/admin/login')
+      next(loginLocation(to));
       return
     }
   }

@@ -84,8 +84,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, type Ref } from 'vue'
-import { useRouter, type Router } from 'vue-router'
+import { ref, type Ref } from "vue";
+import { useRoute, useRouter } from "vue-router";
+import { loginReturnPath } from "@/router";
 import { useAuth } from '@/composables'
 import { authAPI } from '@/services/api'
 import type { User } from '@/types/user'
@@ -95,19 +96,13 @@ interface LoginForm {
   password: string
 }
 
-const router: Router = useRouter()
-const { isAuthenticated, login, user } = useAuth()
+const route = useRoute();
+const router = useRouter();
+const { login } = useAuth();
 
 const form: Ref<LoginForm> = ref({ username: '', password: '' })
 const error: Ref<string> = ref('')
 const loading: Ref<boolean> = ref(false)
-
-// 已登录管理员直接跳转后台
-onMounted(() => {
-  if (isAuthenticated.value && user.value?.role === 'admin') {
-    router.replace('/admin')
-  }
-})
 
 async function handleLogin(): Promise<void> {
   error.value = ''
@@ -140,7 +135,7 @@ async function handleLogin(): Promise<void> {
       created_at: '',
     }
     login(data.token, userData)
-    router.replace('/admin')
+    void router.replace(loginReturnPath(route.query.redirect, true));
   } catch (err: unknown) {
     error.value = err instanceof Error ? err.message : '登录失败，请重试'
   } finally {

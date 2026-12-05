@@ -125,8 +125,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, type Ref } from 'vue'
-import { useRouter, type Router } from 'vue-router'
+import { ref, type Ref } from "vue";
+import { useRoute, useRouter } from "vue-router";
+import { loginReturnPath } from "@/router";
 import { useAuth } from '@/composables'
 import { authAPI } from '@/services/api'
 import type { LoginForm, RegisterForm, User } from '@/types/user'
@@ -137,20 +138,14 @@ interface AuthForm {
   password: string
 }
 
-const router: Router = useRouter()
-const { isAuthenticated, login } = useAuth()
+const route = useRoute();
+const router = useRouter();
+const { login } = useAuth();
 
 const tab: Ref<'login' | 'register'> = ref('login')
 const form: Ref<AuthForm> = ref({ username: '', email: '', password: '' })
 const error: Ref<string> = ref('')
 const loading: Ref<boolean> = ref(false)
-
-// 已登录用户直接跳转首页
-onMounted(() => {
-  if (isAuthenticated.value) {
-    router.replace('/')
-  }
-})
 
 function switchTab(t: 'login' | 'register'): void {
   tab.value = t
@@ -180,7 +175,7 @@ async function handleSubmit(): Promise<void> {
       const data = result?.data || result
       login(data.token, { id: data.id, username: data.username, email: data.email, role: data.role || 'user' } as User)
     }
-    router.replace('/')
+    void router.replace(loginReturnPath(route.query.redirect));
   } catch (err: unknown) {
     error.value = err instanceof Error ? err.message : '操作失败，请重试'
   } finally {

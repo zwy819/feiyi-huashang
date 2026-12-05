@@ -1,4 +1,5 @@
 import axios, { type AxiosInstance } from 'axios'
+import router, { loginLocation } from "@/router";
 import type {
   ApiResponse,
   GarmentFacets,
@@ -63,15 +64,21 @@ api.interceptors.response.use(
     const message =
       error.response?.data?.message || error.message || '请求失败'
 
-    // 401 未登录 → 清除本地 token 并跳转登录页
+    const endpoint = error.config?.url;
+    if (endpoint === "/auth/login" || endpoint === "/auth/register") {
+      return Promise.reject(new Error(message));
+    }
+
     if (error.response?.status === 401) {
-      localStorage.removeItem('token')
-      localStorage.removeItem('user')
-      if (typeof window !== 'undefined') {
-        window.__showToast?.('登录已过期，请重新登录', 'info')
-        setTimeout(() => {
-          window.location.href = '/login'
-        }, 800)
+      const token = localStorage.getItem("token");
+      if (token && error.config?.headers.get("Authorization") === `Bearer ${token}`) {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        const href = router.resolve(loginLocation(router.currentRoute.value)).href;
+        window.__showToast?.("登录已过期，请重新登录", "info");
+        window.setTimeout(() => {
+          if (!localStorage.getItem("token")) window.location.replace(href);
+        }, 800);
       }
     } else {
       if (typeof window !== 'undefined') {
