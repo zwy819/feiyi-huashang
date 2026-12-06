@@ -6,7 +6,8 @@
         <h1 class="font-serif text-3xl font-bold text-mogao-lapis-800">服饰浏览</h1>
         <p class="mt-2 text-sm text-mogao-ochre-500">浏览非遗服饰数据库，探索千年衣冠之美</p>
       </div>
-      <div class="flex shrink-0 items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <router-link to="/compare" class="btn-mogao-secondary text-sm">3D 对比导览</router-link>
         <button
           type="button"
           @click="pickPhoto"

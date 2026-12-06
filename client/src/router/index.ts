@@ -31,6 +31,11 @@ const routes: RouteRecordRaw[] = [
         component: () => import('@/pages/Detail/DetailPage.vue'),
       },
       {
+        path: "compare",
+        name: "Compare",
+        component: () => import("@/pages/Compare/ComparePage.vue"),
+      },
+      {
         path: 'favorites',
         name: 'Favorites',
         component: () => import('@/pages/Favorites/FavoritesPage.vue'),

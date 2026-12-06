@@ -96,6 +96,18 @@ export const aiAPI = {
     }
   },
 
+  async compareGarments(question: string, garmentIds: number[], signal: AbortSignal): Promise<ComparisonRow[]> {
+    const response = await fetch("/api/ai/compare", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question, garment_ids: garmentIds }),
+      signal,
+    });
+    if (!response.ok) throw await parseError(response);
+    const payload = await response.json();
+    return payload.data;
+  },
+
   async feedback(messageID: string, rating: 1 | -1, reason = ''): Promise<void> {
     const response = await fetch('/api/ai/feedback', {
       method: 'POST',
@@ -128,6 +140,14 @@ export const aiAPI = {
     const payload = await response.json();
     return payload.data.text;
   },
+}
+
+export interface ComparisonRow {
+  dimension: string;
+  evidence: [
+    { garment_id: number; annotation_id: number; title: string; excerpt: string } | null,
+    { garment_id: number; annotation_id: number; title: string; excerpt: string } | null,
+  ];
 }
 
 export class AiStreamInterruptedError extends Error {
