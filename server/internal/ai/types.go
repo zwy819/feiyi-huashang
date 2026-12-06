@@ -11,6 +11,7 @@ type Source struct {
 	Publisher    string `json:"publisher,omitempty"`
 	URL          string `json:"url,omitempty"`
 	Snippet      string `json:"snippet"`
+	Verbatim     bool   `json:"verbatim,omitempty"`
 	GarmentID    int64  `json:"garment_id,omitempty"`
 	AnnotationID int64  `json:"annotation_id,omitempty"`
 }

@@ -561,13 +561,16 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 	sources := make([]Source, 0, len(evidence))
 	for i := range evidence {
 		evidence[i].Source.ID = fmt.Sprintf("S%d", i+1)
+		evidence[i].Content = truncateRunes(evidence[i].Content, 950)
 		sources = append(sources, evidence[i].Source)
 	}
-	if err := emit("sources", sources); err != nil {
-		return err
+	noEvidence := len(evidence) == 0 && s.retrievalMode() != "off"
+	if s.cfg.AIMockMode || noEvidence {
+		if err := emit("sources", sources); err != nil {
+			return err
+		}
 	}
-
-	if len(evidence) == 0 && s.retrievalMode() != "off" {
+	if noEvidence {
 		answer := "馆藏资料中未找到直接依据。你可以换一个更具体的问法，例如指定服饰名称、民族、省份或工艺，我再从馆藏档案里帮你查。"
 		if err := streamText(emit, answer); err != nil {
 			return err
@@ -591,6 +594,7 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 		usage  Usage
 		err    error
 	)
+	actionEvidence := evidence
 	outputLimited := false
 	if s.cfg.AIMockMode {
 		answer = mockAnswer(evidence, message)
@@ -598,9 +602,9 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 			return err
 		}
 	} else {
-		answer, usage, err = s.provider.ChatStream(ctx, messages, func(delta string) error {
-			return emit("delta", map[string]string{"text": delta})
-		})
+		quotes := quoteStream{evidence: evidence, emit: emit}
+		var modelText string
+		modelText, usage, err = s.provider.ChatStream(ctx, messages, quotes.write)
 		outputLimited = errors.Is(err, errChatOutputLimit)
 		if err != nil && !outputLimited {
 			if errors.Is(ctx.Err(), context.DeadlineExceeded) {
@@ -611,6 +615,26 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 			}
 			log.Printf("[AI][Chat] provider error: %v", err)
 			return &ChatError{Code: 50201, Message: "AI 模型暂时不可用，请稍后重试", Retryable: true}
+		}
+		if usage.CompletionTokens == 0 {
+			usage.CompletionTokens = estimateTokens(modelText)
+		}
+		if err := quotes.addLine(quotes.pending); err != nil {
+			return err
+		}
+		actionEvidence = quotes.cited
+		sources = quotes.sources()
+		answer = strings.Join(quotes.text, "\n\n")
+		if len(sources) == 0 && !outputLimited {
+			if err := emit("sources", sources); err != nil {
+				return err
+			}
+			answer = "馆藏资料中未找到能直接支持这个问题的原文。你可以指定服饰、工艺或模型部位再问。"
+			if err := streamText(emit, answer); err != nil {
+				return err
+			}
+		} else if _, highlightID := stripHighlight(modelText); highlightID > 0 {
+			answer += fmt.Sprintf("\n[[HIGHLIGHT:%d]]", highlightID)
 		}
 	}
 
@@ -628,7 +652,7 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 	if outputLimited {
 		return &ChatError{Code: 50202, Message: "回答达到长度上限，请缩小问题范围后再提问", usage: usage}
 	}
-	action := s.resolveAction(ctx, highlightID, evidence, finalText)
+	action := s.resolveAction(ctx, highlightID, actionEvidence, finalText)
 	if action != nil {
 		if err := emit("action", action); err != nil {
 			return err

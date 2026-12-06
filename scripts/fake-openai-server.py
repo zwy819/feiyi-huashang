@@ -55,17 +55,13 @@ class Handler(BaseHTTPRequestHandler):
         if self.path.endswith("/chat/completions"):
             messages = body.get("messages") or []
             prompt = messages[-1].get("content", "") if messages else ""
-            ids = []
-            for match in re.findall(r"\[S(\d+)\]", prompt):
-                if match not in ids:
-                    ids.append(match)
-            first = "S" + ids[0] if ids else "S1"
-            second = "S" + ids[1] if len(ids) > 1 else first
-            answer = (
-                "根据馆藏档案与 3D 讲解，这件服饰可以从形制、工艺和纹样三个层面理解。"
-                f"馆藏记录提供了名称、民族与地域信息[{first}]；3D 讲解进一步说明了对应部位的结构与工艺[{second}]。"
-                "这些内容适合用于导览，但不能作为文物鉴定结论。"
-            )
+            evidence = re.findall(r"(?m)^\[(S\d+)\] 类型：[^\n]+\n([^\n]+)", prompt)
+            lines = []
+            for source, text in evidence[:2]:
+                excerpt = text[:80].strip()
+                if len(excerpt) >= 6:
+                    lines.append(f"资料记载：{excerpt} [[{source}:{excerpt}]]")
+            answer = "\n".join(lines) or "馆藏资料中未找到直接依据。"
             if not body.get("stream"):
                 self._json({
                     "choices": [{"message": {"content": answer}, "finish_reason": "stop"}],
