@@ -271,17 +271,8 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 
 	filters, filterErr := s.toolbox.ExtractFilters(ctx, message)
 	statsIntent := statsDimension(message)
-	if statsIntent != "" {
-		mode := statsMode(message)
-		if isDirectStatistics(message, statsIntent, mode) {
-			if filterErr != nil {
-				return statisticsError(ctx, filterErr)
-			}
-			return s.answerStatistics(ctx, statsIntent, mode, filters, conversationID, sessionHash, messageID, start, emit)
-		}
-	}
 	var earlierQuestions []string
-	if contextGarment == nil && filters.Empty() && statsIntent == "" && refersToGarment(message) {
+	if contextGarment == nil && filters.Empty() && refersToGarment(message) {
 		for i := len(history) - 1; i > 0 && history[i].Role == "assistant" && history[i-1].Role == "user"; i -= 2 {
 			question := history[i-1].Content
 			earlierQuestions = append(earlierQuestions, question)
@@ -290,11 +281,34 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 			}
 		}
 	}
+	factLookupStart := time.Now()
 	namedGarment, _ := s.toolbox.FindGarmentByName(ctx, message, earlierQuestions...)
 	queryGarment := contextGarment
 	if namedGarment != nil {
 		if g, err := s.toolbox.GetGarment(ctx, namedGarment.ID); err == nil {
 			queryGarment = g
+		}
+	}
+	if contextAnnotation == nil || namedGarment != nil {
+		if facts := garmentFacts(message, queryGarment); facts != "" {
+			source := Source{
+				ID: "S1", Type: "馆藏", Title: "馆藏档案 · " + queryGarment.Name,
+				Publisher: "非遗华裳馆藏", URL: fmt.Sprintf("/detail/%d", queryGarment.ID),
+				Snippet: facts, GarmentID: queryGarment.ID,
+			}
+			if err := s.emitEvidenceTrace(emit, nil, []evidenceItem{{Source: source, Content: facts}}); err != nil {
+				return err
+			}
+			return s.answerFromSource(ctx, source, "get_garment_info", conversationID, sessionHash, messageID, start, factLookupStart, emit)
+		}
+	}
+	if statsIntent != "" {
+		mode := statsMode(message)
+		if isDirectStatistics(message, statsIntent, mode) {
+			if filterErr != nil {
+				return statisticsError(ctx, filterErr)
+			}
+			return s.answerStatistics(ctx, statsIntent, mode, filters, conversationID, sessionHash, messageID, start, emit)
 		}
 	}
 
