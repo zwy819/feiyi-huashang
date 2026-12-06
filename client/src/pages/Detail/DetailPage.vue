@@ -155,8 +155,15 @@
                     <button @click="exitRoute" class="rounded-full px-2 py-1.5 text-[11px] text-white/70 hover:bg-white/10" aria-label="退出路线">
                       退出
                     </button>
-                    <button @click="stopSpeech" class="flex h-7 w-7 items-center justify-center rounded-full text-white/70 hover:bg-white/10" aria-label="暂停路线语音">
-                      <AppIcon name="pause" />
+                    <button
+                      v-if="speechSupported"
+                      type="button"
+                      class="inline-flex min-h-8 items-center gap-1 rounded-full px-2 text-xs text-white hover:bg-white/10"
+                      :aria-label="tourLoading ? '取消加载路线语音' : `${routeVoiceLabel}路线语音`"
+                      @click="toggleRouteVoice"
+                    >
+                      <AppIcon :name="tourLoading ? 'loading' : tourSpeaking ? 'pause' : 'play'" :class="{ 'motion-safe:animate-spin': tourLoading }" />
+                      {{ routeVoiceLabel }}
                     </button>
                   </div>
                 </div>
@@ -375,6 +382,12 @@ const routePlan: Ref<TourPlan | null> = ref(null)
 const routeIndex: Ref<number> = ref(0)
 const routeStop = computed<TourStop | null>(() => routePlan.value?.stops[routeIndex.value] ?? null)
 const routeActive = computed(() => !!routePlan.value && !!routeStop.value)
+const routeVoiceLabel = computed(() => {
+  if (tourLoading.value) return "加载中";
+  if (tourSpeaking.value) return "暂停";
+  if (speechKind.value === "tour" && speechPaused.value) return "继续";
+  return "播放";
+});
 
 const introActive = computed(() => speechKind.value === 'intro')
 const introSpeaking = computed(() => introActive.value && speechSpeaking.value)
@@ -540,10 +553,25 @@ function focusRouteStop(): void {
   if (tourActive.value) stopTour(false)
   activeAnnotation.value = annotation
   void nextTick(() => {
+    if (routeStop.value !== stop) return;
     viewerRef.value?.focusAnnotation?.(stop.annotation_id)
-    const text = `路线第${stop.order}站，${stop.name}。${stop.annotation_title}。${annotation.content}`
-    speakAnnotation(stop.annotation_id, stop.order, text)
+    playRouteVoice();
   })
+}
+
+function playRouteVoice(): void {
+  const stop = routeStop.value;
+  const annotation = annotations.value.find(item => item.id === stop?.annotation_id);
+  if (!stop || !annotation || !speechSupported) return;
+  const text = `路线第${stop.order}站，${stop.name}。${annotation.title}。${annotation.content}`;
+  speakAnnotation(stop.annotation_id, stop.order, text);
+}
+
+function toggleRouteVoice(): void {
+  if (tourLoading.value) stopSpeech();
+  else if (tourSpeaking.value) pauseSpeech();
+  else if (speechKind.value === "tour" && speechPaused.value) resumeSpeech();
+  else playRouteVoice();
 }
 
 function nextRouteStop(): void {

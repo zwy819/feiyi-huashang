@@ -120,10 +120,13 @@ export function useNarration() {
 
   function resume(): void {
     if (remoteKind.value && audio) {
+      const current = token
       void audio.play().then(() => {
+        if (current !== token) return
         remoteSpeaking.value = true
         remotePaused.value = false
       }).catch(() => {
+        if (current !== token) return
         resetRemote()
         browser.speak(lastFallbackText, lastKind)
       })
