@@ -94,6 +94,17 @@
                 <p class="text-xs text-mogao-lapis-600 leading-relaxed mt-2">
                   {{ activeAnnotation.content }}
                 </p>
+                <details v-if="activeAnnotation.reconstruction" class="mt-2 max-h-44 overflow-auto text-xs leading-relaxed text-mogao-lapis-700">
+                  <summary class="cursor-pointer font-medium">数字复原依据</summary>
+                  <p class="mt-2 font-medium">参考资料的适用范围</p>
+                  <p>{{ activeAnnotation.reconstruction.reference_scope }}</p>
+                  <a :href="activeAnnotation.reconstruction.reference_url" target="_blank" rel="noopener noreferrer" class="underline">
+                    {{ activeAnnotation.reconstruction.reference_title }}
+                  </a>
+                  <p class="mt-2 font-medium">项目复原说明</p>
+                  <p>{{ activeAnnotation.reconstruction.interpretation }}</p>
+                  <button type="button" class="mt-1 underline" @click="askHere(true)">问这处复原依据</button>
+                </details>
                 <div class="mt-3 flex items-center justify-between gap-2 border-t border-mogao-ochre-200/60 pt-2.5">
                   <span class="text-[10px] text-mogao-lapis-400">继续了解这处细节</span>
                   <button
@@ -638,14 +649,17 @@ function onModelReady(): void {
   if (activeAnnotation.value) viewerRef.value?.focusAnnotation(activeAnnotation.value.id);
 }
 
-function askHere(): void {
+function askHere(reconstruction = false): void {
   const annotation = activeAnnotation.value
   if (!annotation) {
     openAi()
     return
   }
   openAi()
-  void nextTick(() => ai.ask(`请结合当前 3D 镜头，讲解「${annotation.title}」的工艺、纹样和观看要点，并给出依据。`))
+  const question = reconstruction
+    ? `「${annotation.title}」在数字复原时依据了哪些资料？模型细节中哪些属于项目的艺术化处理？`
+    : `请结合当前 3D 镜头，讲解「${annotation.title}」的工艺、纹样和观看要点，并给出依据。`;
+  void nextTick(() => ai.ask(question));
 }
 
 function focusAnnotationID(id: number): void {

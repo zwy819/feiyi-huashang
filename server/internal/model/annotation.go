@@ -8,17 +8,18 @@ import (
 // Annotation 服饰 3D 模型热点标注（纹样/工艺讲解点）
 // 坐标为前端展示场景的世界坐标：模型经包围盒平移居中后不旋转，坐标稳定可复现
 type Annotation struct {
-	ID           int64     `json:"id"`
-	GarmentID    int64     `json:"garment_id"`
-	GarmentName  string    `json:"garment_name,omitempty"`
-	Title        string    `json:"title"`
-	Content      string    `json:"content"`
-	PositionX    float64   `json:"position_x"`
-	PositionY    float64   `json:"position_y"`
-	PositionZ    float64   `json:"position_z"`
-	SortOrder    int       `json:"sort_order"`
-	CreatedAt    time.Time `json:"created_at"`
-	UpdatedAt    time.Time `json:"updated_at"`
+	ID             int64           `json:"id"`
+	GarmentID      int64           `json:"garment_id"`
+	GarmentName    string          `json:"garment_name,omitempty"`
+	Title          string          `json:"title"`
+	Content        string          `json:"content"`
+	PositionX      float64         `json:"position_x"`
+	PositionY      float64         `json:"position_y"`
+	PositionZ      float64         `json:"position_z"`
+	SortOrder      int             `json:"sort_order"`
+	CreatedAt      time.Time       `json:"created_at"`
+	UpdatedAt      time.Time       `json:"updated_at"`
+	Reconstruction *Reconstruction `json:"reconstruction,omitempty"`
 }
 
 // AnnotationStore 热点标注数据访问层
@@ -33,20 +34,22 @@ func NewAnnotationStore(db *sql.DB) *AnnotationStore {
 
 func scanAnnotation(scanner interface{ Scan(...interface{}) error }) (*Annotation, error) {
 	a := &Annotation{}
-	err := scanner.Scan(&a.ID, &a.GarmentID, &a.Title, &a.Content,
+	err := scanner.Scan(&a.ID, &a.GarmentID, &a.GarmentName, &a.Title, &a.Content,
 		&a.PositionX, &a.PositionY, &a.PositionZ, &a.SortOrder,
 		&a.CreatedAt, &a.UpdatedAt)
 	if err != nil {
 		return nil, err
 	}
+	attachReconstruction(a)
 	return a, nil
 }
 
 // ListByGarment 某服饰的标注列表（按 sort_order 升序，公开接口）
 func (s *AnnotationStore) ListByGarment(garmentID int64) ([]Annotation, error) {
 	rows, err := s.db.Query(
-		`SELECT id, garment_id, title, content, position_x, position_y, position_z, sort_order, created_at, updated_at
-		 FROM annotations WHERE garment_id = ? ORDER BY sort_order ASC, id ASC`, garmentID)
+		`SELECT a.id, a.garment_id, g.name, a.title, a.content, a.position_x, a.position_y, a.position_z, a.sort_order, a.created_at, a.updated_at
+		 FROM annotations a JOIN garments g ON g.id = a.garment_id
+		 WHERE a.garment_id = ? ORDER BY a.sort_order ASC, a.id ASC`, garmentID)
 	if err != nil {
 		return nil, err
 	}
@@ -99,8 +102,8 @@ func (s *AnnotationStore) List(garmentID int64) ([]Annotation, error) {
 // GetByID 根据 ID 获取标注
 func (s *AnnotationStore) GetByID(id int64) (*Annotation, error) {
 	row := s.db.QueryRow(
-		`SELECT id, garment_id, title, content, position_x, position_y, position_z, sort_order, created_at, updated_at
-		 FROM annotations WHERE id = ?`, id)
+		`SELECT a.id, a.garment_id, g.name, a.title, a.content, a.position_x, a.position_y, a.position_z, a.sort_order, a.created_at, a.updated_at
+		 FROM annotations a JOIN garments g ON g.id = a.garment_id WHERE a.id = ?`, id)
 	return scanAnnotation(row)
 }
 

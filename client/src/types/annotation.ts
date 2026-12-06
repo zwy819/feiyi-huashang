@@ -17,6 +17,12 @@ export interface Annotation {
   sort_order: number
   created_at: string
   updated_at: string
+  reconstruction?: {
+    reference_title: string;
+    reference_url: string;
+    reference_scope: string;
+    interpretation: string;
+  };
 }
 
 /** 新建/编辑热点标注请求体 */

@@ -363,6 +363,17 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 			},
 			Content: contextAnnotation.Content,
 		})
+		if note := contextAnnotation.Reconstruction; note != nil {
+			content := "资料适用范围：" + note.ReferenceScope + "\n项目复原说明：" + note.Interpretation
+			evidence = append(evidence, evidenceItem{
+				Source: Source{
+					Type: "复原说明", Title: "复原说明 · " + contextAnnotation.Title,
+					Publisher: "非遗华裳项目组", URL: fmt.Sprintf("/detail/%d?annotation=%d", contextAnnotation.GarmentID, contextAnnotation.ID),
+					Snippet: content, GarmentID: contextAnnotation.GarmentID,
+				},
+				Content: content,
+			})
+		}
 	}
 	directEvidenceCount := len(evidence)
 
