@@ -308,6 +308,23 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 			queryGarment = g
 		}
 	}
+	if isReconstructionQuestion(message) {
+		toolStart := time.Now()
+		annotation, err := s.reconstructionAnnotation(ctx, message, queryGarment, contextAnnotation)
+		if err != nil {
+			return err
+		}
+		if annotation != nil && annotation.Reconstruction != nil {
+			sources := reconstructionSources(annotation)
+			if err := s.emitEvidenceTrace(emit, nil, []evidenceItem{
+				{Source: sources[0], Content: sources[0].Snippet},
+				{Source: sources[1], Content: sources[1].Snippet},
+			}); err != nil {
+				return err
+			}
+			return s.answerFromSources(ctx, sources, "get_reconstruction", conversationID, sessionHash, messageID, start, toolStart, emit)
+		}
+	}
 	if contextAnnotation == nil || namedGarment != nil {
 		if facts := garmentFacts(message, queryGarment); facts != "" {
 			source := Source{

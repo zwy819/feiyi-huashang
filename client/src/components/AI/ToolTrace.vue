@@ -45,6 +45,7 @@ function toolLabel(name: string): string {
     case 'get_garment_detail': return '查看馆藏档案'
     case 'resolve_spatial_context': return '定位当前热点'
     case 'get_annotations': return '查找 3D 热点'
+    case "get_reconstruction": return "查询数字复原依据";
     case 'find_similar': return '寻找相似馆藏'
     case 'get_statistics': return '查询馆藏统计'
     default: return name
@@ -55,6 +56,7 @@ function toolIcon(name: string): IconName {
   switch (name) {
     case "get_statistics": return "chart";
     case "get_annotations": return "tag";
+    case "get_reconstruction": return "tag";
     case "find_similar": return "similar";
     default: return "search";
   }

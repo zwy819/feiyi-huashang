@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"log"
+	"strings"
 	"time"
 )
 
@@ -21,20 +22,30 @@ func (s *Service) answerStatistics(ctx context.Context, dimension, mode string, 
 }
 
 func (s *Service) answerFromSource(ctx context.Context, source Source, toolName, conversationID, sessionHash, messageID string, start, toolStart time.Time, emit EmitFunc) error {
-	if err := s.emitTool(emit, toolName, source.Snippet, toolStart); err != nil {
+	return s.answerFromSources(ctx, []Source{source}, toolName, conversationID, sessionHash, messageID, start, toolStart, emit)
+}
+
+func (s *Service) answerFromSources(ctx context.Context, sources []Source, toolName, conversationID, sessionHash, messageID string, start, toolStart time.Time, emit EmitFunc) error {
+	paragraphs := make([]string, 0, len(sources))
+	usedSources := make([]string, 0, len(sources))
+	for _, source := range sources {
+		paragraphs = append(paragraphs, source.Snippet+"["+source.ID+"]")
+		usedSources = append(usedSources, source.ID)
+	}
+	if err := s.emitTool(emit, toolName, sources[0].Snippet, toolStart); err != nil {
 		return err
 	}
-	if err := emit("sources", []Source{source}); err != nil {
+	if err := emit("sources", sources); err != nil {
 		return err
 	}
-	answer := source.Snippet + "[" + source.ID + "]"
+	answer := strings.Join(paragraphs, "\n\n")
 	if err := streamText(emit, answer); err != nil {
 		return err
 	}
 	latency := time.Since(start).Milliseconds()
 	if err := emit("done", map[string]any{
 		"conversation_id": conversationID, "message_id": messageID, "content": answer,
-		"usage": Usage{}, "latency_ms": latency, "sources_used": []string{source.ID},
+		"usage": Usage{}, "latency_ms": latency, "sources_used": usedSources,
 	}); err != nil {
 		return err
 	}
