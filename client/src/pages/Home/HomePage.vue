@@ -13,50 +13,12 @@
           <h1 class="mb-4 font-serif text-4xl font-bold tracking-wide md:text-6xl">
             非遗华裳
           </h1>
-          <p class="text-lg md:text-xl text-mogao-leadwhite-300 mb-8 max-w-2xl mx-auto leading-relaxed">
-            以数字技术重现千年织造智慧，探索中国非物质文化遗产服饰的纹样之美、工艺之精、文化之魂
+          <p class="mb-6 max-w-lg text-base leading-relaxed text-mogao-leadwhite-200 md:text-xl">
+            在 3D 展厅近看中国非遗服饰的纹样与工艺，跟着织语查阅展品背后的馆藏资料。
           </p>
-          <div class="flex flex-wrap gap-4">
-            <router-link to="/explore" class="btn-mogao-primary !bg-mogao-gold !text-mogao-lapis-900 hover:!bg-mogao-gold-400">
-              浏览服饰库
-            </router-link>
-            <router-link to="/statistics" class="btn-mogao-secondary !border-mogao-leadwhite-300 !text-mogao-leadwhite-100 hover:!bg-white/10">
-              查看地理分布
-            </router-link>
-          </div>
-
-          <!-- AI 导览提问框 -->
-          <form class="mt-7 max-w-2xl" @submit.prevent="askAi">
-            <div class="flex items-center gap-2 rounded-full border border-white/20 bg-white/10 p-1.5 pl-4 backdrop-blur-sm focus-within:border-mogao-gold-400">
-              <span class="font-serif text-mogao-gold-300">织</span>
-              <input
-                v-model="aiQuestion"
-                maxlength="200"
-                class="min-w-0 flex-1 bg-transparent text-sm text-white placeholder:text-mogao-leadwhite-300/70 focus:outline-none"
-                placeholder="问织语：想找一件适合秋天婚礼的刺绣服饰…"
-                aria-label="向织语提问"
-              />
-              <button
-                type="submit"
-                class="shrink-0 rounded-full bg-mogao-gold px-4 py-2 text-xs font-semibold text-mogao-lapis-900 hover:bg-mogao-gold-400 disabled:opacity-50"
-                :disabled="!aiQuestion.trim() || isStreaming"
-              >
-                {{ isStreaming ? "回答中…" : "问织语" }}
-              </button>
-            </div>
-            <div class="mt-3 flex flex-wrap gap-2">
-              <button
-                v-for="example in aiExamples"
-                :key="example"
-                type="button"
-                class="rounded-full border border-white/15 px-3 py-1.5 text-[11px] text-mogao-leadwhite-200 enabled:hover:border-mogao-gold-400 enabled:hover:text-white disabled:opacity-50 transition-colors"
-                :disabled="isStreaming"
-                @click="askExample(example)"
-              >
-                {{ example }}
-              </button>
-            </div>
-          </form>
+          <router-link to="/explore" class="btn-mogao-primary inline-flex items-center gap-2 !bg-mogao-gold !text-mogao-lapis-900 hover:!bg-mogao-gold-400">
+            开始观展 <AppIcon name="arrowRight" />
+          </router-link>
         </div>
         <div class="overflow-hidden rounded-2xl border border-white/20 bg-mogao-lapis-900/60">
           <div class="relative aspect-[4/3] overflow-hidden bg-mogao-ochre-100">
@@ -65,7 +27,11 @@
               :model-path="modelPath"
               :auto-rotate="true"
               class="absolute inset-0 !h-full"
-            />
+            >
+              <template #fallback>
+                <GarmentCover :name="featuredGarmentName" :image="featuredGarment?.image_url" priority class="h-full" />
+              </template>
+            </ModelViewer>
             <GarmentCover
               v-else
               :name="featuredGarmentName"
@@ -79,10 +45,32 @@
               <h2 class="font-serif text-xl font-semibold">{{ featuredGarmentName }}</h2>
               <p class="text-xs text-mogao-leadwhite-300">贵州 · 蜡染与刺绣</p>
             </div>
-            <button type="button" class="btn-mogao-primary !bg-mogao-gold !text-mogao-lapis-900" @click="showModel = !showModel">
+            <button type="button" class="btn-mogao-secondary !border-white/30 !text-white hover:!bg-white/10" @click="showModel = !showModel">
               {{ showModel ? "查看封面" : "查看 3D" }}
             </button>
           </div>
+          <form class="border-t border-white/15 px-4 pb-4 pt-3" @submit.prevent="askAi">
+            <div class="flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 p-1 pl-3 focus-within:border-mogao-gold-400">
+              <input
+                v-model="aiQuestion"
+                maxlength="200"
+                class="min-w-0 flex-1 bg-transparent text-sm text-white placeholder:text-mogao-leadwhite-300 focus:outline-none"
+                placeholder="想了解这件服饰的哪一处？"
+                aria-label="向织语提问"
+              />
+              <button
+                type="submit"
+                class="min-h-9 shrink-0 rounded-lg px-3 text-sm font-medium text-mogao-gold-200 hover:bg-white/10 disabled:opacity-50"
+                :disabled="!aiQuestion.trim() || isStreaming"
+              >{{ isStreaming ? "回答中…" : "问织语" }}</button>
+            </div>
+            <button
+              type="button"
+              class="mt-2 rounded text-left text-xs leading-relaxed text-mogao-gold-200 underline underline-offset-4 hover:text-white disabled:opacity-50"
+              :disabled="isStreaming"
+              @click="askExample"
+            >{{ featuredQuestion }}</button>
+          </form>
         </div>
       </div>
     </section>
@@ -260,22 +248,19 @@ const dailyModelPath = computed(() => {
   return garment?.model_id ? `/api/models/${garment.model_id}/file` : garment?.model_url?.trim();
 });
 
-const aiExamples: string[] = [
-  '秋天婚礼，想要刺绣元素',
-  '苗族百褶裙为什么有这么多褶？',
-  '哪个省的馆藏最多？',
-]
+const featuredQuestion = "苗族百褶裙的蜡染纹样在哪里？";
 
 function askAi(): void {
   const question = aiQuestion.value.trim()
   if (!question || isStreaming.value) return
   aiQuestion.value = ''
-  ai.open({ page: 'home' })
+  const garment = featuredGarment.value;
+  ai.open(garment ? { page: "home", garment_id: garment.id, garment_name: garment.name } : { page: "home" });
   void ai.ask(question)
 }
 
-function askExample(example: string): void {
-  aiQuestion.value = example
+function askExample(): void {
+  aiQuestion.value = featuredQuestion;
   askAi()
 }
 
