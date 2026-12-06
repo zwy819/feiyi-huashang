@@ -45,3 +45,25 @@ func garmentFacts(question string, garment *model.Garment) string {
 	}
 	return garment.Name + "的馆藏档案记载，" + strings.Join(facts, "；") + "。"
 }
+
+func isCatalogListRequest(question string, filters FilterSet) bool {
+	if filters.Empty() {
+		return false
+	}
+	question = strings.Trim(question, " 　？?。")
+	question = strings.TrimLeft(strings.TrimPrefix(question, "请问"), "，, 　")
+	for _, filter := range []string{filters.Province, filters.Ethnic, filters.Craft, filters.Dynasty} {
+		if filter != "" {
+			question = strings.Replace(question, filter, "", 1)
+		}
+	}
+	for _, prefix := range []string{"省", "的"} {
+		question = strings.TrimPrefix(question, prefix)
+	}
+	switch question {
+	case "有哪些馆藏", "馆藏有哪些", "服饰有哪些", "有哪些服饰", "有哪些藏品", "馆藏服饰有哪些":
+		return true
+	default:
+		return false
+	}
+}

@@ -271,6 +271,25 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 
 	filters, filterErr := s.toolbox.ExtractFilters(ctx, message)
 	statsIntent := statsDimension(message)
+	if filterErr == nil && isCatalogListRequest(message, filters) {
+		toolStart := time.Now()
+		items, err := s.toolbox.SearchGarments(ctx, filters, "", 8)
+		if err != nil {
+			return err
+		}
+		summary := "本馆未找到符合条件的服饰。筛选条件：" + filters.Summary() + "。"
+		if len(items) > 0 {
+			summary = "本馆筛选结果（最多列出 8 件）：" + garmentListSummary(items) + "。"
+		}
+		source := Source{
+			ID: "S1", Type: "馆藏检索", Title: "馆藏检索 · " + filters.Summary(),
+			Publisher: "非遗华裳馆藏", URL: "/explore", Snippet: summary,
+		}
+		if err := s.emitEvidenceTrace(emit, nil, []evidenceItem{{Source: source, Content: summary}}); err != nil {
+			return err
+		}
+		return s.answerFromSource(ctx, source, "search_garments", conversationID, sessionHash, messageID, start, toolStart, emit)
+	}
 	var earlierQuestions []string
 	if contextGarment == nil && filters.Empty() && refersToGarment(message) {
 		for i := len(history) - 1; i > 0 && history[i].Role == "assistant" && history[i-1].Role == "user"; i -= 2 {
