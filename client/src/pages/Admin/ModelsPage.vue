@@ -111,9 +111,14 @@
             <td class="px-4 py-3 font-medium">{{ model.original_name }}</td>
             <td class="px-4 py-3 text-mogao-lapis-700/60">{{ formatFileSize(model.file_size) }}</td>
             <td class="px-4 py-3">
-              <span v-if="model.garment_name" class="text-mogao-malachite-600">
-                {{ model.garment_name }}
-              </span>
+              <router-link
+                v-if="model.garment_id"
+                :to="`/admin/garments/${model.garment_id}/edit`"
+                class="inline-flex items-baseline gap-1 text-mogao-malachite-600 hover:text-mogao-cinnabar-500 transition-colors"
+              >
+                <span class="underline underline-offset-2">{{ model.garment_name || `服饰 #${model.garment_id}` }}</span>
+                <span aria-hidden="true">↗</span>
+              </router-link>
               <span v-else class="text-mogao-lapis-700/40">未关联</span>
             </td>
             <td class="px-4 py-3 text-mogao-lapis-700/60">{{ model.created_at }}</td>
