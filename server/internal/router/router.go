@@ -155,6 +155,7 @@ func SetupRouter(
 			aiGroup.GET("/status", aiHandler.Status)
 			aiGroup.POST("/chat", aiHandler.Chat)
 			aiGroup.POST("/compare", aiHandler.CompareGarments)
+			aiGroup.POST("/study-diagnosis", aiHandler.DiagnoseStudyAnswer)
 			aiGroup.POST("/vision-search", aiHandler.VisionSearch)
 			aiGroup.POST("/transcribe", aiHandler.Transcribe)
 			aiGroup.POST("/feedback", aiHandler.Feedback)

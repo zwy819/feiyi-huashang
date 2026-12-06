@@ -119,6 +119,35 @@ func (h *AIHandler) CompareGarments(c *gin.Context) {
 	c.JSON(http.StatusOK, model.Response{Code: 0, Data: rows})
 }
 
+func (h *AIHandler) DiagnoseStudyAnswer(c *gin.Context) {
+	c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, 4096)
+	var req struct {
+		Answer string `json:"answer"`
+	}
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, model.ErrorResponse(40001, "请求格式不正确"))
+		return
+	}
+	diagnosis, err := h.service.DiagnoseStudyAnswer(c.Request.Context(), c.ClientIP(), req.Answer)
+	if err != nil {
+		var chatErr *ai.ChatError
+		if errors.As(err, &chatErr) {
+			status := http.StatusBadRequest
+			switch chatErr.Code {
+			case 42901, 42902:
+				status = http.StatusTooManyRequests
+			case 50301:
+				status = http.StatusServiceUnavailable
+			}
+			c.JSON(status, model.ErrorResponse(chatErr.Code, chatErr.Message))
+			return
+		}
+		c.JSON(http.StatusBadGateway, model.ErrorResponse(50201, "暂时无法分析观察，可以重试或选择下方的判断"))
+		return
+	}
+	c.JSON(http.StatusOK, model.Response{Code: 0, Data: gin.H{"diagnosis": diagnosis}})
+}
+
 // VisionSearch 接收拍照识衣的 data URL，返回视觉属性与 Top5 馆藏候选。
 func (h *AIHandler) VisionSearch(c *gin.Context) {
 	if !h.service.Available() {

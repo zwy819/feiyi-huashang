@@ -184,6 +184,10 @@
               </div>
             </Transition>
           </div>
+          <StudyStation
+            v-if="studyProgress?.garmentId === garment.id" :key="studyProgress.stage" :progress="studyProgress" :annotations="annotations"
+            class="mt-3" @focus="focusAnnotationID" @update="studyProgress = $event"
+          />
           <section v-if="annotations.length" class="mt-3 rounded-xl border border-mogao-ochre-200 bg-white p-4">
             <h2 class="text-sm font-semibold text-mogao-lapis-800">馆藏讲解点</h2>
             <div class="mt-2 flex flex-wrap gap-2">
@@ -335,6 +339,7 @@ import { useRoute, useRouter, type RouteLocationNormalizedLoaded, type Router } 
 import { garmentAPI, favoriteAPI, annotationAPI } from '@/services/api'
 import ModelViewer from '@/components/3D/ModelViewer.vue'
 import TourControls from "@/components/3D/TourControls.vue";
+import StudyStation from "@/components/3D/StudyStation.vue";
 import ShareCardModal from '@/components/3D/ShareCardModal.vue'
 import Skeleton from '@/components/Common/Skeleton.vue'
 import GarmentCover from "@/components/Common/GarmentCover.vue";
@@ -347,6 +352,7 @@ import type { FavoriteCheckResult } from '@/types/favorite'
 import type { Annotation } from '@/types/annotation'
 import type { AiChatContext } from "@/types/ai";
 import type { TourPlan, TourStop } from '@/services/tour'
+import { readStudyProgress, type StudyProgress } from "@/services/studyTour";
 
 const route: RouteLocationNormalizedLoaded = useRoute()
 const router: Router = useRouter()
@@ -378,6 +384,11 @@ const favoriteLabel = computed(() => {
 });
 const annotations: Ref<Annotation[]> = ref([])
 const activeAnnotation: Ref<Annotation | null> = ref(null)
+const studyProgress = ref<StudyProgress | null>(null);
+watch([() => route.query.study, () => route.params.id], ([stage, id]) => {
+  const progress = stage ? readStudyProgress() : null;
+  studyProgress.value = progress && progress.stage === stage && progress.garmentId === Number(id) ? progress : null;
+}, { immediate: true });
 
 // 3D 导览
 const modelReady: Ref<boolean> = ref(false)

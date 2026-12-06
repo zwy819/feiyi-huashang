@@ -8,6 +8,9 @@
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <router-link to="/compare" class="btn-mogao-secondary text-sm">3D 对比导览</router-link>
+        <button type="button" class="btn-mogao-secondary text-sm" :disabled="studyLoading" @click="startStudy">
+          {{ studyLoading ? "正在准备…" : "研学路线" }}
+        </button>
         <button
           type="button"
           @click="pickPhoto"
@@ -27,6 +30,7 @@
         </button>
       </div>
     </div>
+    <p v-if="studyError" role="alert" class="mb-4 text-sm text-mogao-cinnabar">{{ studyError }}</p>
     <input ref="photoInput" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" @change="onPhotoChange" />
     <input ref="closeUpInput" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" @change="onPhotoChange($event, true)" />
 
@@ -342,6 +346,7 @@ import { exploreScrollTop } from "@/router";
 import { garmentAPI } from '@/services/api'
 import { aiAPI } from '@/services/ai'
 import { tourAPI, visitTourStop, type TourPlan } from "@/services/tour";
+import { loadStudyStation, readStudyProgress, saveStudyProgress, studyLocation } from "@/services/studyTour";
 import { useDebounce } from '@/composables'
 import { useAiChat } from "@/composables/useAiChat";
 import Card from '@/components/Common/Card.vue'
@@ -367,6 +372,26 @@ onBeforeUnmount(() => {
 
 const route = useRoute();
 const router = useRouter();
+const studyLoading = ref(false);
+const studyError = ref("");
+const studyRequest = new AbortController();
+onBeforeUnmount(() => studyRequest.abort());
+
+async function startStudy() {
+  if (studyLoading.value) return;
+  studyLoading.value = true;
+  studyError.value = "";
+  try {
+    const progress = readStudyProgress() ?? await loadStudyStation("diagnosis", studyRequest.signal);
+    if (studyRequest.signal.aborted) return;
+    saveStudyProgress(progress);
+    await router.push(studyLocation(progress));
+  } catch (cause) {
+    if (!studyRequest.signal.aborted) studyError.value = cause instanceof Error ? cause.message : "无法开始研学路线";
+  } finally {
+    studyLoading.value = false;
+  }
+}
 const page = computed({
   get() {
     const value = Number(queryValue("page"));
