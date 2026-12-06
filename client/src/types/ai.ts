@@ -72,6 +72,7 @@ export interface AiVisionCandidate {
   model_id?: number
   score: number
   reason: string
+  visible_matches?: string[];
 }
 
 export interface AiVisionResult {

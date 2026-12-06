@@ -178,13 +178,12 @@
               <h3 class="font-semibold text-mogao-lapis-800">模型推测</h3>
               <p class="mt-1">{{ visionAttributes.join(" · ") }}</p>
             </section>
-            <p class="text-xs text-mogao-ochre-700">识别用时 {{ visionResult.latency_ms }} 毫秒</p>
           </template>
           <p v-else-if="!photoError" class="text-mogao-lapis-700">确认后将图片发送给百炼识别。</p>
           <div class="flex flex-wrap gap-2">
             <button v-if="photoPreview && !photoLoading && !visionResult" type="button" class="btn-mogao-primary text-xs" @click="identifyPhoto">确认识别</button>
             <button type="button" class="btn-mogao-secondary text-xs" @click="pickPhoto">重拍或换图</button>
-            <button v-if="visionResult && !visionCandidates.length" type="button" class="btn-mogao-secondary text-xs" @click="filterManually">手动筛选</button>
+            <button v-if="visionResult" type="button" class="btn-mogao-secondary text-xs" @click="filterManually">手动筛选</button>
           </div>
         </div>
       </div>
@@ -197,7 +196,15 @@
             <div class="space-y-2 p-3 text-xs">
               <h4 class="font-serif text-sm font-semibold text-mogao-lapis-800">{{ item.name }}</h4>
               <p class="text-mogao-ochre-700">{{ item.ethnic }} · {{ item.craft }} · {{ item.province }}</p>
-              <p class="text-mogao-lapis-700">{{ item.reason }}</p>
+              <div v-if="item.visible_matches?.length">
+                <p class="font-medium text-mogao-lapis-800">照片与档案共有的特征</p>
+                <ul class="mt-1 flex flex-wrap gap-1">
+                  <li v-for="feature in item.visible_matches" :key="feature" class="rounded-full bg-mogao-malachite-50 px-2 py-1 text-mogao-malachite-800">
+                    {{ feature }}
+                  </li>
+                </ul>
+              </div>
+              <p v-if="item.reason" class="text-mogao-lapis-700">{{ item.reason }}</p>
               <button type="button" class="btn-mogao-secondary text-xs" @click="openCandidate(item.garment_id, item.name)">查看详情并追问</button>
               <label class="flex items-center gap-2">
                 <input v-model="compareIds" type="checkbox" :value="item.garment_id" :disabled="compareIds.length === 2 && !compareIds.includes(item.garment_id)" />
