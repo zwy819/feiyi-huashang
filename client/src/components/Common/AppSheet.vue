@@ -20,6 +20,7 @@
         >
           <section
             :class="[contentClass, { 'sheet-slide-panel': slide, 'sheet-slide-panel-docked': slide && dockTarget }]"
+            :style="contentStyle"
             :data-streaming="streaming"
             :inert="slide && !open"
           >
@@ -34,11 +35,13 @@
 
 <script setup lang="ts">
 import { DialogContent, DialogOverlay, DialogRoot, DialogTitle } from "reka-ui";
+import type { CSSProperties } from "vue";
 
 const props = withDefaults(defineProps<{
   open: boolean;
   title: string;
   contentClass: string;
+  contentStyle?: CSSProperties;
   slide?: boolean;
   dockTarget?: HTMLElement | null;
   zIndex?: number;

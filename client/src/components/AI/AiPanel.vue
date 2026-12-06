@@ -5,32 +5,30 @@
     title="织语 AI 导览"
     :streaming="isStreaming ? 'true' : 'false'"
     :content-class="panelClasses"
+    :content-style="panelStyle"
     slide
     @close="close"
     @focus-open.prevent
     @focus-close.prevent
   >
-          <header class="relative overflow-hidden bg-mogao-lapis-900 text-white px-5 pt-5 pb-4">
-            <div class="absolute -right-10 -top-12 w-40 h-40 rounded-full bg-mogao-gold/20 blur-2xl" />
+          <header class="relative shrink-0 overflow-hidden bg-mogao-lapis-900 px-4 pb-3 pt-3 text-white sm:px-5">
             <div class="relative flex items-start justify-between gap-3">
-              <div>
+              <div class="min-w-0">
                 <div class="flex items-center gap-2">
-                  <span class="w-8 h-8 rounded-full bg-mogao-cinnabar flex items-center justify-center font-serif text-sm">织</span>
-                  <div>
-                    <h2 class="font-serif text-lg font-bold tracking-wide">织语 · AI 导览</h2>
-                  </div>
-                </div>
-                <div class="mt-3 flex flex-wrap items-center gap-2 text-[11px] text-mogao-leadwhite-300">
-                  <span class="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1">
-                    <span class="w-1.5 h-1.5 rounded-full" :class="statusDotClass" />
+                  <h2 class="font-serif text-base font-bold tracking-wide">织语 · AI 导览</h2>
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2 py-1 text-[11px] text-mogao-leadwhite-200">
+                    <span class="h-1.5 w-1.5 shrink-0 rounded-full" :class="statusDotClass" />
                     {{ statusText }}
                   </span>
-                  <span v-if="status?.enabled && status.configured && status.agent_enabled && !status.mock_mode">Agent 已启用</span>
-                  <span class="rounded-full bg-white/10 px-2.5 py-1">{{ contextLabel }}</span>
                 </div>
+                <p class="mt-2 break-words text-sm font-medium">{{ contextLabel }}</p>
+                <p v-if="context.annotation_title" class="mt-0.5 text-xs leading-relaxed text-mogao-gold-200">
+                  当前讲解点 · {{ context.annotation_title }}
+                </p>
               </div>
               <button
-                class="p-2 rounded-full text-mogao-leadwhite-300 hover:text-white hover:bg-white/10 transition-colors"
+                ref="closeButton"
+                class="min-h-9 min-w-9 shrink-0 rounded-full p-2 text-mogao-leadwhite-300 transition-colors hover:bg-white/10 hover:text-white"
                 aria-label="关闭 AI 导览"
                 @click="close"
               >
@@ -41,8 +39,9 @@
 
           <div
             ref="scrollEl"
-            class="flex-1 overflow-y-auto px-4 py-5 space-y-5"
-            aria-live="polite"
+            class="flex-1 space-y-5 overflow-y-auto overscroll-contain px-4 py-4"
+            role="region"
+            aria-label="织语问答记录"
             @scroll="onScroll"
           >
             <section v-if="messages.length === 0" class="pt-4">
@@ -83,7 +82,13 @@
             />
           </div>
 
-          <footer class="border-t border-mogao-ochre-200 bg-white/80 px-4 pt-3 pb-4">
+          <footer class="relative shrink-0 border-t border-mogao-ochre-200 bg-white/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
+            <button
+              v-if="messages.length && !follow"
+              type="button"
+              class="absolute -top-10 right-4 rounded-full border border-mogao-ochre-200 bg-white px-3 py-1.5 text-xs font-medium text-mogao-lapis-800 shadow-sm"
+              @click="follow = true; scrollToBottom()"
+            >回到最新回答</button>
             <div v-if="status?.asr_enabled" class="mb-2 flex flex-wrap items-center gap-2 text-xs text-mogao-ochre-700">
               <button v-if="audioSupported && audioState === 'idle'" type="button" class="btn-mogao-secondary text-xs" :disabled="isStreaming" @click="startRecording">录音提问</button>
               <button v-if="audioState === 'recording'" type="button" class="btn-mogao-primary text-xs" @click="stopRecording">停止并转写</button>
@@ -138,7 +143,7 @@
 
 <script setup lang="ts">
 import AppIcon from "@/components/Common/AppIcon.vue";
-import { computed, nextTick, ref, watch } from "vue";
+import { computed, nextTick, onMounted, onUnmounted, ref, watch, type CSSProperties } from "vue";
 import { useRoute, useRouter } from 'vue-router'
 import MessageBubble from './MessageBubble.vue'
 import SourceDrawer from './SourceDrawer.vue'
@@ -179,14 +184,35 @@ watch(prefilledQuestion, value => {
   prefilledQuestion.value = "";
 }, { immediate: true });
 const inputRef = ref<HTMLTextAreaElement | null>(null)
+const closeButton = ref<HTMLButtonElement | null>(null);
 const scrollEl = ref<HTMLElement | null>(null)
 const follow = ref(true)
 let scrollPosition = 0;
+const viewport = window.visualViewport;
+const touchInput = window.matchMedia("(pointer: coarse)");
+const panelStyle = ref<CSSProperties>();
+function fitKeyboard(): void {
+  const inset = viewport && touchInput.matches
+    ? Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop)
+    : 0;
+  panelStyle.value = inset > 80 && viewport ? {
+    "--ai-sheet-bottom": `${inset}px`,
+    "--ai-sheet-height": `${viewport.height}px`,
+  } : undefined;
+}
+onMounted(() => {
+  viewport?.addEventListener("resize", fitKeyboard);
+  viewport?.addEventListener("scroll", fitKeyboard);
+});
+onUnmounted(() => {
+  viewport?.removeEventListener("resize", fitKeyboard);
+  viewport?.removeEventListener("scroll", fitKeyboard);
+});
 const panelClasses = computed(() => [
   "flex min-h-0 min-w-0 flex-col overflow-hidden bg-mogao-leadwhite-50",
   props.dockTarget
     ? "h-[var(--detail-ai-height)] rounded-xl border border-mogao-ochre-200 shadow-sm"
-    : "absolute inset-x-0 bottom-0 h-[64dvh] rounded-t-2xl shadow-2xl md:inset-y-0 md:left-auto md:h-full md:w-[460px] md:rounded-none",
+    : "absolute inset-x-0 bottom-[var(--ai-sheet-bottom,0px)] h-[min(64dvh,var(--ai-sheet-height,64dvh))] rounded-t-2xl shadow-2xl md:inset-y-0 md:left-auto md:h-full md:w-[460px] md:rounded-none",
 ].join(" "));
 
 const drawerOpen = ref(false)
@@ -198,7 +224,7 @@ const statusText = computed(() => {
   if (!status.value) return '连接中…'
   if (!status.value.enabled || !status.value.configured) return status.value.message;
   if (status.value.mock_mode) return '演示模式'
-  return status.value.model || '已连接';
+  return "导览可用";
 })
 const statusDotClass = computed(() => {
   if (!status.value) return 'bg-mogao-ochre-300'
@@ -207,10 +233,7 @@ const statusDotClass = computed(() => {
   return "bg-mogao-malachite-400";
 })
 const contextLabel = computed(() => {
-  if (context.value.garment_name) {
-    return [context.value.garment_name, context.value.annotation_title].filter(Boolean).join(" · ");
-  }
-  if (context.value.annotation_id) return "当前 3D 热点";
+  if (context.value.garment_name) return context.value.garment_name;
   if (context.value.page === 'detail') return '当前服饰上下文'
   if (context.value.page === 'statistics') return '馆藏统计上下文'
   return '全馆导览'
@@ -227,9 +250,9 @@ function submit(): void {
   if (!value || isStreaming.value) return
   if (audioState.value !== "idle") cancelRecording();
   draft.value = ''
-  void ask(value).finally(() => {
-    if (isOpen.value && !drawerOpen.value) void nextTick(() => inputRef.value?.focus({ preventScroll: true }));
-  });
+  if (touchInput.matches) inputRef.value?.blur();
+  else inputRef.value?.focus({ preventScroll: true });
+  void ask(value);
 }
 
 function submitSuggestion(value: string): void {
@@ -328,7 +351,7 @@ watch(isOpen, async value => {
   if (value) {
     await nextTick();
     if (scrollEl.value) scrollEl.value.scrollTop = scrollPosition;
-    inputRef.value?.focus({ preventScroll: true });
+    (touchInput.matches ? closeButton.value : inputRef.value)?.focus({ preventScroll: true });
   } else {
     scrollPosition = scrollEl.value?.scrollTop ?? 0;
     drawerOpen.value = false;

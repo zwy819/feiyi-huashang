@@ -11,7 +11,7 @@
       <div class="flex items-center gap-2 mb-2">
         <span class="w-6 h-6 rounded-full bg-mogao-cinnabar text-white text-[11px] flex items-center justify-center font-serif">织</span>
         <span class="text-xs font-semibold text-mogao-lapis-700">织语</span>
-        <span v-if="message.phase" class="text-[11px] text-mogao-ochre-600">
+        <span v-if="message.phase" role="status" class="text-[11px] text-mogao-ochre-600">
           {{ phaseLabels[message.phase] }}
         </span>
       </div>
