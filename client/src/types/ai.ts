@@ -81,6 +81,13 @@ export interface AiVisionResult {
   candidates: AiVisionCandidate[]
   model: string
   latency_ms: number
+  follow_up?: string;
+  refinement?: {
+    observed: string[];
+    matches?: string[];
+    previous: string;
+    current: string;
+  };
 }
 
 export interface AiChatContext {

@@ -28,6 +28,7 @@
       </div>
     </div>
     <input ref="photoInput" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" @change="onPhotoChange" />
+    <input ref="closeUpInput" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" @change="onPhotoChange($event, true)" />
 
     <!-- 搜索 + 筛选栏 -->
     <div class="card-mogao p-4 mb-8">
@@ -182,12 +183,35 @@
           </template>
           <p v-else-if="!photoError" class="text-mogao-lapis-700">确认后将图片发送给百炼识别。</p>
           <div class="flex flex-wrap gap-2">
-            <button v-if="photoPreview && !photoLoading && !visionResult" type="button" class="btn-mogao-primary text-xs" @click="identifyPhoto">确认识别</button>
+            <button v-if="photoPreview && !photoLoading && !visionResult" type="button" class="btn-mogao-primary text-xs" @click="identifyPhoto()">确认识别</button>
             <button type="button" class="btn-mogao-secondary text-xs" @click="pickPhoto">重拍或换图</button>
             <button v-if="visionResult" type="button" class="btn-mogao-secondary text-xs" @click="filterManually">手动筛选</button>
           </div>
         </div>
       </div>
+
+      <section v-if="visionResult?.follow_up || closeUpPreview || visionResult?.refinement" class="mt-4 space-y-2 rounded-xl border border-mogao-ochre-200 bg-white p-4 text-sm">
+        <h3 class="font-semibold text-mogao-lapis-800">补拍区分相近馆藏</h3>
+        <p v-if="visionResult?.follow_up">{{ visionResult.follow_up }}</p>
+        <img v-if="closeUpPreview" :src="closeUpPreview" alt="本地预览的补拍照片" class="h-32 w-full rounded-lg object-contain" />
+        <div v-if="visionResult?.follow_up" class="flex flex-wrap gap-2">
+          <button type="button" class="btn-mogao-secondary text-xs" :disabled="photoLoading || photoPreparing" @click="closeUpInput?.click()">
+            {{ closeUpPreview ? "更换补拍照片" : "选择补拍照片" }}
+          </button>
+          <button v-if="closeUpPreview" type="button" class="btn-mogao-primary text-xs" :disabled="photoLoading || photoPreparing" @click="identifyPhoto(true)">
+            确认识别补拍
+          </button>
+        </div>
+        <div v-if="visionResult?.refinement" class="space-y-1" aria-live="polite">
+          <p v-if="visionResult.refinement.observed?.length">补拍可见：{{ visionResult.refinement.observed.join("、") }}</p>
+          <p v-if="visionResult.refinement.previous !== visionResult.refinement.current">
+            首选由「{{ visionResult.refinement.previous }}」调整为「{{ visionResult.refinement.current }}」。
+          </p>
+          <p v-else>首选仍为「{{ visionResult.refinement.current }}」。</p>
+          <p v-if="visionResult.refinement.matches?.length">首选与补拍新增的相符特征：{{ visionResult.refinement.matches.join("、") }}。</p>
+          <p v-else>补拍未提供与首选档案相符的新增特征。</p>
+        </div>
+      </section>
 
       <section v-if="visionCandidates.length" class="mt-5">
         <h3 class="text-sm font-semibold text-mogao-lapis-800">馆藏候选</h3>
@@ -374,11 +398,13 @@ const totalPages: ComputedRef<number> = computed(() => Math.ceil(total.value / 1
 
 const ai = useAiChat();
 const photoInput = ref<HTMLInputElement | null>(null)
+const closeUpInput = ref<HTMLInputElement | null>(null);
 const photoOpen = ref(false)
 const photoPreparing = ref(false);
 const photoLoading = ref(false)
 const photoError = ref('')
 const photoPreview = ref('')
+const closeUpPreview = ref("");
 const visionResult = ref<AiVisionResult | null>(null)
 const compareIds = ref<number[]>([]);
 const visionCandidates = computed(() => visionResult.value?.candidates?.slice(0, 3) ?? []);
@@ -454,7 +480,7 @@ function encodePhoto(canvas: HTMLCanvasElement, type: "image/jpeg" | "image/png"
   });
 }
 
-async function onPhotoChange(event: Event): Promise<void> {
+async function onPhotoChange(event: Event, closeUp = false): Promise<void> {
   const input = event.target as HTMLInputElement
   const file = input.files?.[0]
   input.value = ''
@@ -465,10 +491,13 @@ async function onPhotoChange(event: Event): Promise<void> {
   photoOpen.value = true;
   photoPreparing.value = false;
   photoLoading.value = false;
-  photoPreview.value = "";
   photoError.value = "";
-  visionResult.value = null;
-  compareIds.value = [];
+  closeUpPreview.value = "";
+  if (!closeUp) {
+    photoPreview.value = "";
+    visionResult.value = null;
+    compareIds.value = [];
+  }
   if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
     photoError.value = '请选择图片文件（JPG/PNG/WebP）。'
     return
@@ -481,7 +510,10 @@ async function onPhotoChange(event: Event): Promise<void> {
   photoPreparing.value = true;
   try {
     const preview = await preparePhoto(file);
-    if (selection === photoSelection) photoPreview.value = preview;
+    if (selection === photoSelection) {
+      if (closeUp) closeUpPreview.value = preview;
+      else photoPreview.value = preview;
+    }
   } catch {
     if (selection === photoSelection) photoError.value = "无法读取图片，请换图重试。";
   } finally {
@@ -489,15 +521,20 @@ async function onPhotoChange(event: Event): Promise<void> {
   }
 }
 
-async function identifyPhoto(): Promise<void> {
-  if (!photoPreview.value || photoRequest) return;
+async function identifyPhoto(closeUp = false): Promise<void> {
+  const preview = closeUp ? closeUpPreview.value : photoPreview.value;
+  const original = closeUp ? visionResult.value?.attributes : undefined;
+  if (!preview || photoRequest || (closeUp && !original)) return;
   const request = new AbortController();
   photoRequest = request;
   photoLoading.value = true;
   photoError.value = "";
   try {
-    const result = await aiAPI.visionSearch(photoPreview.value, request.signal);
-    if (photoRequest === request) visionResult.value = result;
+    const result = await aiAPI.visionSearch(preview, request.signal, original);
+    if (photoRequest === request) {
+      visionResult.value = result;
+      compareIds.value = [];
+    }
   } catch (error) {
     if (photoRequest === request) photoError.value = error instanceof Error ? error.message : "图片识别失败，请重试。";
   } finally {
@@ -516,6 +553,7 @@ function closePhoto(): void {
   photoPreparing.value = false;
   photoLoading.value = false;
   photoPreview.value = "";
+  closeUpPreview.value = "";
   visionResult.value = null;
 }
 

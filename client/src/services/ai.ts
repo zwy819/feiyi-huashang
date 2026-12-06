@@ -117,11 +117,11 @@ export const aiAPI = {
     if (!response.ok) throw await parseError(response)
   },
 
-  async visionSearch(image: string, signal?: AbortSignal): Promise<AiVisionResult> {
+  async visionSearch(image: string, signal?: AbortSignal, original?: AiVisionResult["attributes"]): Promise<AiVisionResult> {
     const response = await fetch('/api/ai/vision-search', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ image }),
+      body: JSON.stringify({ image, original }),
       signal,
     })
     if (!response.ok) throw await parseError(response)

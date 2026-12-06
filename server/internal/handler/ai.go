@@ -88,7 +88,8 @@ func (h *AIHandler) Reindex(c *gin.Context) {
 }
 
 type visionSearchRequest struct {
-	Image string `json:"image"`
+	Image    string               `json:"image"`
+	Original *ai.VisualAttributes `json:"original"`
 }
 
 func (h *AIHandler) CompareGarments(c *gin.Context) {
@@ -130,7 +131,7 @@ func (h *AIHandler) VisionSearch(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, model.ErrorResponse(40001, "请求格式不正确"))
 		return
 	}
-	result, err := h.service.VisualSearch(c.Request.Context(), c.ClientIP(), req.Image)
+	result, err := h.service.VisualSearch(c.Request.Context(), c.ClientIP(), req.Image, req.Original)
 	if err != nil {
 		if chatErr, ok := err.(*ai.ChatError); ok {
 			status := http.StatusBadRequest
