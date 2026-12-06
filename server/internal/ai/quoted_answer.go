@@ -7,9 +7,9 @@ import (
 	"unicode/utf8"
 )
 
-var supportedLine = regexp.MustCompile(`^(.+?)\s*\[\[(S[0-9]+):([^\]]+)\]\]\s*$`)
+var supportedLine = regexp.MustCompile(`^\[\[(S[0-9]+):([^\]]+)\]\]$`)
 
-// quoteStream emits complete statements once their excerpts match this turn's evidence.
+// quoteStream only publishes excerpts found verbatim in this turn's evidence.
 type quoteStream struct {
 	evidence []evidenceItem
 	cited    []evidenceItem
@@ -45,19 +45,24 @@ func (q *quoteStream) addLine(line string) error {
 	if match == nil || len(q.cited) >= 6 {
 		return nil
 	}
-	statement, excerpt := strings.TrimSpace(match[1]), strings.TrimSpace(match[3])
-	if count := utf8.RuneCountInString(excerpt); count < 6 || count > 180 || strings.Contains(statement, "[[") {
+	excerpt := strings.TrimSpace(match[2])
+	if count := utf8.RuneCountInString(excerpt); count < 6 || count > 180 {
 		return nil
 	}
+	for _, item := range q.cited {
+		if strings.TrimRight(item.Source.Snippet, "。！？") == strings.TrimRight(excerpt, "。！？") {
+			return nil
+		}
+	}
 	for _, item := range q.evidence {
-		if item.Source.ID != match[2] || !strings.Contains(item.Content, excerpt) {
+		if item.Source.ID != match[1] || !strings.Contains(item.Content, excerpt) {
 			continue
 		}
 		item.Source.ID = fmt.Sprintf("S%d", len(q.cited)+1)
 		item.Source.Snippet = excerpt
 		item.Source.Verbatim = true
 		q.cited = append(q.cited, item)
-		statement += "[" + item.Source.ID + "]"
+		statement := excerpt + "[" + item.Source.ID + "]"
 		q.text = append(q.text, statement)
 		if err := q.emit("sources", q.sources()); err != nil {
 			return err

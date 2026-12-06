@@ -1478,7 +1478,7 @@ Accept: text/event-stream
 |---|---|---|
 | `meta` | `conversation_id`、`message_id`、`model`、`mock_mode` | 建立消息状态 |
 | `tool` | `name`、`status`、`summary`、`elapsed_ms` | 馆藏工具调用轨迹 |
-| `sources` | `Source[]` | 本轮可引用的来源，编号 `S1`…`S8` |
+| `sources` | `Source[]` | 本轮引用列表。解释类回答可以多次发送，每次携带截至该事件的完整列表，并先于引用新增编号的正文 |
 | `delta` | `{ "text": "..." }` | 增量正文 |
 | `action` | `type`、`garment_id`、`annotation_id`、`label` | 服务端校验后的 3D 动作 |
 | `done` | `content`、`usage`、`latency_ms`、`sources_used` | 最终文本（已清理非法引用） |
@@ -1488,7 +1488,7 @@ Accept: text/event-stream
 
 真实模型通过 Function Calling 自主选择只读馆藏工具，最多 2 轮、4 次执行；服务端也会补充明确的过滤条件与 SQL 统计。`tool.status` 为 `done` 或 `error`，前端分别记录完成与失败。工具参数不合法或馆藏 ID 不存在时，将错误摘要回传给规划模型。
 
-统计工具支持 `total`（服饰总数或不同类别数）与 `ranking`（前 8 个分组及件数），按完整工艺字段分组。来源编号校验确保句柄存在于本轮证据；论断是否被来源支持在评测中逐条核对。3D 动作需要明确热点标记或回答提及对应标题，不默认指向首个热点。
+统计工具支持 `total`（服饰总数或不同类别数）与 `ranking`（前 8 个分组及件数），按完整工艺字段分组。明确的馆藏字段与列表筛选由服务端直接回答。解释类回答流式展示模型选出的证据原句，服务端核验其逐字出现在本轮证据中。此类来源的 `verbatim` 为 `true`，`snippet` 是该条引用对应的摘录。3D 动作根据已引用证据中的明确热点标记或正文中的对应标题生成。
 
 内部配置、服务器命令、虚构史料、实物估价鉴定及馆藏未记录的厂商/精确年份请求，返回明确说明，不调用生成模型补写。
 

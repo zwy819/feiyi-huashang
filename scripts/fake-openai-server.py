@@ -60,7 +60,7 @@ class Handler(BaseHTTPRequestHandler):
             for source, text in evidence[:2]:
                 excerpt = text[:80].strip()
                 if len(excerpt) >= 6:
-                    lines.append(f"资料记载：{excerpt} [[{source}:{excerpt}]]")
+                    lines.append(f"[[{source}:{excerpt}]]")
             answer = "\n".join(lines) or "馆藏资料中未找到直接依据。"
             if not body.get("stream"):
                 self._json({

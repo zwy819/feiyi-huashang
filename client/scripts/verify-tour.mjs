@@ -48,7 +48,7 @@ async function chat(label, trigger) {
   const events = parseEvents(await page.evaluate(turn => window.__tourVerification[turn], index));
   const names = events.map(({ event }) => event);
   const done = events.find(({ event }) => event === "done")?.data;
-  const sources = events.find(({ event }) => event === "sources")?.data;
+  const sources = events.findLast(({ event }) => event === "sources")?.data;
   assert.equal(names[0], "meta", `${label} did not start with metadata`);
   assert.ok(sources && names.indexOf("delta") > names.indexOf("sources") && names.at(-1) === "done");
   assert.ok(!names.includes("error") && typeof done?.content === "string" && done.content.length > 0);
