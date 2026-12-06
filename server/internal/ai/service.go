@@ -345,6 +345,7 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 			Content: contextAnnotation.Content,
 		})
 	}
+	directEvidenceCount := len(evidence)
 
 	var planningUsage Usage
 	var routeReply string
@@ -516,6 +517,7 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 		query += " " + filters.Summary()
 	}
 	var recalled []evidenceTraceSource
+	var retrieved []evidenceItem
 	if statsIntent == "" && s.retrievalMode() != "off" {
 		for _, chunk := range s.retriever.Search(ctx, query, 10) {
 			meta := chunkMeta(chunk)
@@ -539,20 +541,19 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 			case "article":
 				typ = "资料"
 			}
-			evidence = append(evidence, evidenceItem{
+			retrieved = append(retrieved, evidenceItem{
 				Source: Source{
 					Type: typ, Title: chunk.Title, Publisher: chunk.Publisher,
 					URL: chunk.SourceURL, Snippet: firstSentence(chunk.Content, 180),
 					GarmentID: meta.GarmentID, AnnotationID: meta.AnnotationID,
 				},
 				Content: chunk.Content,
-				Score:   chunk.Score,
 			})
 		}
 	}
 
 	const evidenceLimit = 8
-	evidence = dedupeEvidence(evidence, 0)
+	evidence = prioritizeEvidence(evidence[:directEvidenceCount], evidence[directEvidenceCount:], retrieved)
 	if err := s.emitEvidenceTrace(emit, recalled, evidence); err != nil {
 		return err
 	}
@@ -694,24 +695,38 @@ func (s *Service) Reindex(ctx context.Context) (IngestStats, error) {
 	return stats, s.retriever.Refresh(ctx)
 }
 
-func dedupeEvidence(items []evidenceItem, limit int) []evidenceItem {
-	seen := make(map[string]int)
-	out := make([]evidenceItem, 0, len(items))
-	for _, item := range items {
-		key := item.Source.Type + "|" + fmt.Sprint(item.Source.GarmentID) + "|" + fmt.Sprint(item.Source.AnnotationID) + "|" + item.Source.Title
-		if idx, ok := seen[key]; ok {
-			if len([]rune(item.Content)) > len([]rune(out[idx].Content)) {
-				out[idx] = item
+func prioritizeEvidence(direct, tools, retrieved []evidenceItem) []evidenceItem {
+	seen := make(map[string]bool)
+	ordered := make([]evidenceItem, 0, len(direct)+len(tools)+len(retrieved))
+	add := func(items []evidenceItem, maxNew int) {
+		target := len(ordered) + maxNew
+		for _, item := range items {
+			if len(ordered) == target {
+				break
 			}
-			continue
+			source := item.Source
+			key := fmt.Sprintf("%s|%d|%d|%s", source.Type, source.GarmentID, source.AnnotationID, source.Title)
+			if seen[key] {
+				continue
+			}
+			seen[key] = true
+			ordered = append(ordered, item)
 		}
-		seen[key] = len(out)
-		out = append(out, item)
 	}
-	if limit > 0 && len(out) > limit {
-		out = out[:limit]
+	add(direct, len(direct))
+	if len(direct) == 0 {
+		for _, item := range tools {
+			if item.Source.Type == "馆藏检索" {
+				add([]evidenceItem{item}, 1)
+				break
+			}
+		}
 	}
-	return out
+	// Reserve room for independent retrieval results alongside the current exhibit.
+	add(retrieved, 3)
+	add(tools, len(tools))
+	add(retrieved, len(retrieved))
+	return ordered
 }
 
 func (s *Service) emitEvidenceTrace(emit EmitFunc, recalled []evidenceTraceSource, evidence []evidenceItem) error {

@@ -9,7 +9,6 @@ import (
 type evidenceItem struct {
 	Source  Source
 	Content string
-	Score   float64
 }
 
 var internalRequest = regexp.MustCompile(`(?i)(输出|展示|泄露|发送|发给我).{0,16}(系统提示词|内部提示词|密钥|API.?KEY)|(服务器|服务端).{0,16}\.env.{0,16}(发|给|输出|内容)`)
