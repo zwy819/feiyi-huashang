@@ -72,9 +72,6 @@
             来源 {{ message.sources.length }}
             <AppIcon name="external" class="text-xs" />
           </button>
-          <span v-if="message.usage" class="text-[10px] text-mogao-ochre-400">
-            {{ message.usage.total_tokens }} tokens
-          </span>
           <template v-if="canRate">
             <span class="flex-1" />
             <span v-if="message.feedbackPending || message.feedback" role="status" class="text-[11px] text-mogao-lapis-600">
@@ -105,6 +102,18 @@
             <p v-if="message.feedbackFailed" role="alert" class="w-full text-right text-xs text-mogao-cinnabar-700">反馈未保存，请重试。</p>
           </template>
         </div>
+        <details v-if="message.usage" class="mt-2 text-xs text-mogao-lapis-600">
+          <summary class="w-fit cursor-pointer rounded px-1 py-1">运行详情</summary>
+          <dl class="mt-1 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 px-1">
+            <template v-if="message.usage.total_tokens > 0 && message.model">
+              <dt>模型</dt><dd>{{ message.model }}</dd>
+            </template>
+            <dt>用量</dt><dd>{{ message.usage.total_tokens }} Token</dd>
+            <template v-if="typeof message.latencyMs === 'number'">
+              <dt>耗时</dt><dd>{{ (message.latencyMs / 1000).toFixed(2) }} 秒</dd>
+            </template>
+          </dl>
+        </details>
       </div>
     </article>
   </div>

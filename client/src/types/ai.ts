@@ -7,6 +7,7 @@ export interface AiSource {
   publisher?: string
   url?: string
   snippet: string
+  verbatim?: boolean;
   garment_id?: number
   annotation_id?: number
 }
@@ -133,6 +134,8 @@ export interface AiMessage {
   feedbackPending?: boolean;
   feedbackFailed?: boolean;
   usage?: AiUsage
+  model?: string;
+  latencyMs?: number;
 }
 
 export interface AiDoneEvent {

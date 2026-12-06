@@ -136,6 +136,7 @@ async function runRequest(request: AiChatRequest, current: AiMessage, routeKey?:
           if (!isCurrent()) return;
           current.phase = "connected";
           if (typeof data.message_id === "string") current.serverMessageId = data.message_id;
+          if (typeof data.model === "string") current.model = data.model;
         },
         onSources: sources => {
           if (!isCurrent()) return;
@@ -169,6 +170,10 @@ async function runRequest(request: AiChatRequest, current: AiMessage, routeKey?:
           current.content = done.content;
           current.serverMessageId = done.message_id;
           current.usage = done.usage;
+          current.latencyMs = done.latency_ms;
+          if (Array.isArray(done.sources_used)) {
+            current.sources = current.sources.filter(source => done.sources_used.includes(source.id));
+          }
           current.phase = "completed";
           requests.delete(id);
         },
