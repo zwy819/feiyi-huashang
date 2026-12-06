@@ -56,9 +56,15 @@
       class="absolute inset-0 flex items-center justify-center pointer-events-none z-10"
     >
       <div v-if="$slots.fallback" class="absolute inset-0"><slot name="fallback" /></div>
-      <div role="status" class="relative flex flex-col items-center gap-2 rounded-xl bg-mogao-leadwhite-50/95 p-3">
-        <div class="w-8 h-8 border-2 border-mogao-cinnabar border-t-transparent rounded-full animate-spin" />
-        <span class="text-xs text-mogao-ochre-600 whitespace-nowrap">加载模型中…</span>
+      <div class="relative flex min-w-32 flex-col items-center gap-2 rounded-xl bg-mogao-leadwhite-50/95 p-3">
+        <span role="status" class="whitespace-nowrap text-xs text-mogao-lapis-700">
+          {{ modelProgress === "parsing" ? "正在解析模型…" : "正在下载模型…" }}
+        </span>
+        <template v-if="typeof modelProgress === 'number'">
+          <progress :value="modelProgress" max="100" aria-label="模型下载进度" class="h-2 w-full accent-mogao-cinnabar" />
+          <span class="text-xs tabular-nums text-mogao-lapis-700" aria-hidden="true">{{ modelProgress }}%</span>
+        </template>
+        <div v-else class="h-6 w-6 rounded-full border-2 border-mogao-cinnabar border-t-transparent motion-safe:animate-spin" aria-hidden="true" />
       </div>
     </div>
 
@@ -112,6 +118,8 @@
         v-for="bg in BACKGROUND_OPTIONS"
         :key="bg.value"
         @click="currentBg = bg.value"
+        :aria-label="bg.label"
+        :aria-pressed="currentBg === bg.value"
         :title="bg.label"
         class="w-7 h-7 rounded-full border-2 transition-all duration-200 hover:scale-115 flex-shrink-0"
         :class="currentBg === bg.value
@@ -209,6 +217,7 @@ const BACKGROUND_OPTIONS: BgTheme[] = [
 
 const containerRef: Ref<HTMLElement | null> = ref(null)
 const loading: Ref<boolean> = ref(true)
+const modelProgress = ref<number | "parsing" | null>(null);
 const loadError: Ref<string | null> = ref(null)
 const webglLost: Ref<boolean> = ref(false)
 const currentBg: Ref<string> = ref(props.background)
@@ -526,6 +535,7 @@ function loadModelIntoScene(url: string): void {
   }
 
   loading.value = true
+  modelProgress.value = null;
   loadError.value = null
 
   modelCleanup = loadModel(
@@ -573,8 +583,7 @@ function loadModelIntoScene(url: string): void {
       syncRendering()
       emit('model-ready')
     },
-    // onProgress (not used for now)
-    undefined,
+    progress => { modelProgress.value = progress; },
     // onError
     (msg: string) => {
       loading.value = false

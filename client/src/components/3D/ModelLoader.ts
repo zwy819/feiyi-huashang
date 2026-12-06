@@ -35,7 +35,7 @@ export function disposeModel(model: Group): void {
 export function loadModel(
   url: string,
   onLoad: (scene: Group) => void,
-  onProgress?: (percent: number) => void,
+  onProgress?: (progress: number | "parsing") => void,
   onError?: (message: string) => void,
 ): () => void {
   if (!url) return () => {};
@@ -60,7 +60,7 @@ export function loadModel(
         const progress = new TransformStream<Uint8Array, Uint8Array>({
           transform(chunk, controller) {
             loaded += chunk.byteLength;
-            if (!signal.aborted) onProgress(Math.min(100, Math.round(loaded / total * 1000) / 10));
+            if (!signal.aborted) onProgress(Math.min(100, Math.floor(loaded / total * 100)));
             controller.enqueue(chunk);
           },
         });
@@ -70,6 +70,7 @@ export function loadModel(
       }
       if (signal.aborted) return;
 
+      onProgress?.("parsing");
       const base = LoaderUtils.extractUrlBase(url);
       ({ scene } = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(data, base));
     } catch (error: unknown) {
