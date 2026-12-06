@@ -13,19 +13,30 @@ type KnowledgeStore struct {
 	db *sql.DB
 }
 
+const currentKnowledgeDocument = `d.status = 'active' AND CASE d.source_type
+	WHEN 'garment' THEN EXISTS (
+		SELECT 1 FROM garments g WHERE g.id = substr(d.doc_key, length('garment:') + 1)
+	)
+	WHEN 'annotation' THEN EXISTS (
+		SELECT 1 FROM annotations a JOIN garments g ON g.id = a.garment_id
+		WHERE a.id = substr(d.doc_key, length('annotation:') + 1)
+	)
+	ELSE 1 END`
+
 func NewKnowledgeStore(db *sql.DB) *KnowledgeStore {
 	return &KnowledgeStore{db: db}
 }
 
 func (s *KnowledgeStore) CountDocuments(ctx context.Context) (int, error) {
 	var n int
-	err := s.db.QueryRowContext(ctx, `SELECT COUNT(*) FROM knowledge_documents WHERE status='active'`).Scan(&n)
+	err := s.db.QueryRowContext(ctx, `SELECT COUNT(*) FROM knowledge_documents d WHERE `+currentKnowledgeDocument).Scan(&n)
 	return n, err
 }
 
 func (s *KnowledgeStore) CountChunks(ctx context.Context) (int, error) {
 	var n int
-	err := s.db.QueryRowContext(ctx, `SELECT COUNT(*) FROM knowledge_chunks`).Scan(&n)
+	err := s.db.QueryRowContext(ctx, `SELECT COUNT(*) FROM knowledge_chunks c
+		JOIN knowledge_documents d ON d.id = c.document_id WHERE `+currentKnowledgeDocument).Scan(&n)
 	return n, err
 }
 
@@ -115,7 +126,7 @@ func (s *KnowledgeStore) LoadChunks(ctx context.Context) ([]RetrievedChunk, erro
 		       d.title, d.source_type, d.source_url, d.publisher, d.license
 		FROM knowledge_chunks c
 		JOIN knowledge_documents d ON d.id = c.document_id
-		WHERE d.status = 'active'
+		WHERE `+currentKnowledgeDocument+`
 		ORDER BY c.document_id, c.chunk_index`)
 	if err != nil {
 		return nil, err
