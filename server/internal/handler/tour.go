@@ -1,6 +1,7 @@
 package handler
 
 import (
+	"errors"
 	"net/http"
 	"strings"
 
@@ -32,6 +33,10 @@ func (h *TourHandler) Plan(c *gin.Context) {
 		req.Query = string([]rune(req.Query)[:200])
 	}
 	plan, err := h.service.Plan(c.Request.Context(), strings.TrimSpace(req.Query))
+	if errors.Is(err, tour.ErrTime) || errors.Is(err, tour.ErrInvalidBudget) || errors.Is(err, tour.ErrNoMatch) {
+		c.JSON(http.StatusBadRequest, model.ErrorResponse(40001, err.Error()))
+		return
+	}
 	if err != nil {
 		c.JSON(http.StatusBadGateway, model.ErrorResponse(50203, "路线生成失败，请稍后重试"))
 		return

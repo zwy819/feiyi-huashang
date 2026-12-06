@@ -46,6 +46,8 @@ type ActiveRoute struct {
 const (
 	maxStops       = 5
 	minStopMinutes = 4
+	defaultMinutes = 40
+	maxMinutes     = 120
 )
 
 var (
@@ -63,11 +65,11 @@ func NewService(db *sql.DB) *Service {
 	return &Service{db: db}
 }
 
-var minutesRE = regexp.MustCompile(`(\d{1,3})\s*分钟`)
+var minutesRE = regexp.MustCompile(`(-?\d+)\s*分钟`)
 
 var interestWords = []string{
 	"刺绣", "银饰", "蜡染", "织锦", "挑花", "缂丝", "扎染", "印花",
-	"苗", "藏", "彝", "傣", "侗", "壮", "满", "回", "土家", "朝鲜",
+	"苗族", "藏族", "彝族", "傣族", "侗族", "壮族", "满族", "回族", "土家族", "朝鲜族",
 }
 
 func (s *Service) Plan(ctx context.Context, query string) (Plan, error) {
@@ -75,11 +77,18 @@ func (s *Service) Plan(ctx context.Context, query string) (Plan, error) {
 	if query == "" {
 		query = "我有40分钟，想看最有代表性的非遗服饰"
 	}
-	minutes := 40
+	minutes := defaultMinutes
 	if match := minutesRE.FindStringSubmatch(query); len(match) == 2 {
-		if value, err := strconv.Atoi(match[1]); err == nil && value >= 10 && value <= 120 {
-			minutes = value
+		var err error
+		minutes, err = strconv.Atoi(match[1])
+		if err != nil || minutes > maxMinutes {
+			return Plan{}, ErrInvalidBudget
 		}
+	} else if strings.Contains(query, "半小时") {
+		minutes = 30
+	}
+	if minutes < minStopMinutes {
+		return Plan{}, ErrTime
 	}
 	interests := make([]string, 0, 4)
 	for _, word := range interestWords {
@@ -87,12 +96,12 @@ func (s *Service) Plan(ctx context.Context, query string) (Plan, error) {
 			interests = append(interests, word)
 		}
 	}
-	return s.plan(ctx, minutes, interests, nil, nil, maxStops, false, strings.Contains(query, "代表性"))
+	return s.plan(ctx, minutes, interests, nil, nil, maxStops)
 }
 
 // PlanVisit uses explicit preferences and only returns stations the visitor can still take.
 func (s *Service) PlanVisit(ctx context.Context, minutes int, interests, exclusions []string, active *ActiveRoute) (Plan, error) {
-	if minutes < 0 || minutes > 120 {
+	if minutes < 0 || minutes > maxMinutes {
 		return Plan{}, ErrInvalidBudget
 	}
 	excludeGarments := make(map[int64]bool)
@@ -100,7 +109,7 @@ func (s *Service) PlanVisit(ctx context.Context, minutes int, interests, exclusi
 	if active != nil {
 		if len(active.Stops) == 0 || len(active.Stops) > maxStops ||
 			active.Completed < 0 || active.Completed >= len(active.Stops) ||
-			active.RemainingMinutes < 0 || active.RemainingMinutes > 120 {
+			active.RemainingMinutes < 0 || active.RemainingMinutes > maxMinutes {
 			return Plan{}, ErrRouteChanged
 		}
 		for i, stop := range active.Stops {
@@ -123,21 +132,20 @@ func (s *Service) PlanVisit(ctx context.Context, minutes int, interests, exclusi
 			minutes = active.RemainingMinutes
 		}
 	} else if minutes == 0 {
-		minutes = 40
+		minutes = defaultMinutes
 	}
 	if minutes < minStopMinutes {
 		return Plan{}, ErrTime
 	}
-	return s.plan(ctx, minutes, interests, exclusions, excludeGarments, limit, true, len(interests) == 0)
+	return s.plan(ctx, minutes, interests, exclusions, excludeGarments, limit)
 }
 
-func (s *Service) plan(ctx context.Context, minutes int, interests, exclusions []string, excludeGarments map[int64]bool, limit int, strict, representative bool) (Plan, error) {
+func (s *Service) plan(ctx context.Context, minutes int, interests, exclusions []string, excludeGarments map[int64]bool, limit int) (Plan, error) {
 	rows, err := s.db.QueryContext(ctx,
-		`SELECT g.id, g.name, g.ethnic, g.craft, g.province, COALESCE(g.image_url, ''), g.description, g.model_id, a.id, a.title
-		FROM garments g JOIN annotations a ON a.id = (
-			SELECT id FROM annotations WHERE garment_id = g.id ORDER BY sort_order, id LIMIT 1
-		)
-		ORDER BY g.id`)
+		`SELECT g.id, g.name, g.ethnic, g.craft, g.province, COALESCE(g.image_url, ''), g.description, g.model_id,
+			a.id, a.title, a.content
+		FROM garments g JOIN annotations a ON a.garment_id = g.id
+		ORDER BY g.id, a.sort_order, a.id`)
 	if err != nil {
 		return Plan{}, err
 	}
@@ -160,34 +168,45 @@ func (s *Service) plan(ctx context.Context, minutes int, interests, exclusions [
 	var candidates []candidate
 	for rows.Next() {
 		var c candidate
-		if err := rows.Scan(&c.id, &c.name, &c.ethnic, &c.craft, &c.province, &c.imageURL, &c.description, &c.modelID, &c.annotation, &c.title); err != nil {
+		var annotationContent string
+		if err := rows.Scan(&c.id, &c.name, &c.ethnic, &c.craft, &c.province, &c.imageURL, &c.description, &c.modelID, &c.annotation, &c.title, &annotationContent); err != nil {
 			return Plan{}, err
 		}
 		if excludeGarments[c.id] {
 			continue
 		}
 		searchText := strings.Join([]string{c.name, c.ethnic, c.craft, c.province, c.description}, " ")
-		if containsInterest(searchText, exclusions) {
+		hotspotText := c.title + " " + annotationContent
+		if containsInterest(searchText+" "+hotspotText, exclusions) {
 			continue
 		}
 		for _, interest := range interests {
-			if strings.Contains(searchText, interest) {
+			matchesHotspot := strings.Contains(hotspotText, interest)
+			if matchesHotspot || strings.Contains(searchText, interest) {
 				c.score += 5
+				if matchesHotspot {
+					c.score += 2
+				}
 				if c.match == "" {
 					c.match = interest
 				}
 			}
 		}
-		if strict && len(interests) > 0 && c.match == "" {
+		if len(interests) > 0 && c.match == "" {
 			continue
 		}
 		if c.modelID.Valid {
 			c.score += 1
 		}
-		if c.score == 0 && representative {
+		if c.score == 0 {
 			c.score = 1
 		}
-		candidates = append(candidates, c)
+		last := len(candidates) - 1
+		if last < 0 || candidates[last].id != c.id {
+			candidates = append(candidates, c)
+		} else if c.score > candidates[last].score {
+			candidates[last] = c
+		}
 	}
 	if err := rows.Err(); err != nil {
 		return Plan{}, err
