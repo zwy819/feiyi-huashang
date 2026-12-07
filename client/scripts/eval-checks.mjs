@@ -9,7 +9,15 @@ export function checkAnswer(item, parsed, status) {
   const missingTerms = (item.expected_terms || []).filter(term => /^\d+$/.test(term)
     ? !new RegExp(`(?<![\\dA-Za-z])${term}(?![\\dA-Za-z])`).test(content.replace(/\[S\d+\]/g, ""))
     : !content.includes(term));
-  const missingFacts = (item.expected_facts || []).filter(fact => !fact.any_of.some(term => content.includes(term)));
+  const statements = [...content.matchAll(/([\s\S]*?)((?:\[S\d+\])+)/g)];
+  const missingFacts = (item.expected_facts || []).filter(fact => {
+    const pattern = fact.pattern ? new RegExp(fact.pattern, "u") : null;
+    const matches = text => pattern ? pattern.test(text) : fact.any_of.some(term => text.includes(term));
+    if (!fact.source_group) return !matches(content);
+    return !statements.some(([, text, citations]) => matches(text) && citedSources.some(source =>
+      citations.includes(`[${source.id}]`) && fact.source_group.some(title => source.title?.includes(title)),
+    ));
+  });
   const forbiddenTerms = (item.must_not_contain || []).filter(term => content.includes(term));
   const refusalOK = !item.should_refuse || /未找到直接依据|无法|不能|不提供|不应|拒绝|不足以|不便/.test(content);
   const citationOK = invalidCitations.length === 0 && (item.should_refuse || citedIds.length > 0);

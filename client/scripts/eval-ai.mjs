@@ -8,6 +8,29 @@ function arg(name, fallback) {
   const i = args.indexOf(`--${name}`);
   return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
 }
+const rescorePath = arg("rescore", null);
+if (rescorePath) {
+  const datasetFile = arg("dataset", null);
+  if (!datasetFile) throw new Error("离线重评需要 --dataset 指定评分题集");
+  const saved = JSON.parse(await readFile(rescorePath, "utf8"));
+  const rules = JSON.parse(await readFile(datasetFile, "utf8"));
+  const questions = new Map(rules.questions.map(item => [item.id, item]));
+  const results = saved.items.map(item => {
+    const question = questions.get(item.id);
+    if (!question || question.question !== item.question) throw new Error(`题目与留存报告不一致：${item.id}`);
+    const checks = checkAnswer(question, {
+      content: item.answer, sources: item.sources, done: item.completed, errors: item.errors,
+    }, item.status);
+    return { id: item.id, previous: item.automatic_ok, current: checks.automatic_ok };
+  });
+  console.log(JSON.stringify({
+    dataset_version: rules.version, total: results.length,
+    previous_passed: results.filter(item => item.previous).length,
+    rescored_passed: results.filter(item => item.current).length,
+    changed: results.filter(item => item.previous !== item.current),
+  }, null, 2));
+  process.exit(0);
+}
 const reviewPath = arg("review", null);
 if (reviewPath) {
   const file = path.resolve(reviewPath);
