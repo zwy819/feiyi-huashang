@@ -103,7 +103,7 @@ pnpm eval:vision --allow-live --manifest ../docs/vision-clear-manifest.json --ou
 ```json
 {
   "samples": [
-    { "id": "clear-01", "image": "photos/clear-01.jpg", "condition": "clear", "garment_ids": [163] },
+    { "id": "clear-01", "image": "photos/clear-01.jpg", "close_up": "photos/clear-01-hem.jpg", "condition": "clear", "garment_ids": [163] },
     { "id": "occluded-01", "image": "photos/occluded-01.jpg", "condition": "occluded", "garment_ids": [163] },
     { "id": "detail-01", "image": "photos/detail-01.webp", "condition": "detail", "garment_ids": [163] },
     { "id": "other-01", "image": "photos/other-01.png", "condition": "out_of_catalog", "garment_ids": [] }
@@ -118,3 +118,5 @@ pnpm eval:vision --allow-live --manifest vision-labels.json --out vision-report.
 ```
 
 报告按整体和图片类型记录成功数、Top-1、Top-3、馆藏外误推、耗时 P95 与逐图候选 ID。Top-1 和 Top-3 的分母是所有馆藏内样本，失败请求计作未命中。馆藏外误推的分母是成功返回的馆藏外样本，同时保留馆藏外总量用于判断覆盖率。默认每两张图间隔 6.5 秒。
+
+同一件服饰的全身照与局部照可用 `close_up` 配对。脚本将首次提取的属性交给补拍接口，从全馆重新匹配，分别记录两次返回的候选和新增细节。`paired_top3_recovered / paired_initial_top3_misses` 衡量首轮未进前三的已知展品中有多少在补拍后找回。补拍请求失败计为未找回，馆藏外样本单列误推数和完成数。

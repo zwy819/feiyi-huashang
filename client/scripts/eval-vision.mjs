@@ -33,25 +33,26 @@ for (const sample of samples) {
   }
   seen.add(sample.id);
 }
-const imagePaths = samples.map(sample => path.resolve(path.dirname(manifest), sample.image));
-await Promise.all(imagePaths.map(async (image, index) => {
-  const info = await stat(image);
-  if (!info.isFile() || !info.size || info.size > 8 * 1024 * 1024) {
-    throw new Error(`图片大小需为 1 B 至 8 MiB（${samples[index].id}）`);
+for (const sample of samples) {
+  for (const file of [sample.image, sample.close_up].filter(value => value !== undefined)) {
+    if (typeof file !== "string" || !Object.hasOwn(mimeType, path.extname(file).toLowerCase())) {
+      throw new Error(`图片格式无效（${sample.id}）`);
+    }
+    const info = await stat(path.resolve(path.dirname(manifest), file));
+    if (!info.isFile() || !info.size || info.size > 8 * 1024 * 1024) throw new Error(`图片大小需为 1 B 至 8 MiB（${sample.id}）`);
   }
-}));
+}
 
 const status = await fetch(new URL("/api/ai/status", values.url), { signal: AbortSignal.timeout(10000) });
 const { data: ai } = await status.json();
 if (!status.ok || !ai?.configured || ai.mock_mode) throw new Error("拍照识衣需要已配置的真实 AI 服务");
 
 const report = { started_at: new Date().toISOString(), total: samples.length, items: [] };
-for (const [index, sample] of samples.entries()) {
-  const blob = await readFile(imagePaths[index]);
-  const type = mimeType[path.extname(sample.image).toLowerCase()];
+async function identify(file, original) {
+  const blob = await readFile(path.resolve(path.dirname(manifest), file));
+  const type = mimeType[path.extname(file).toLowerCase()];
   const started = performance.now();
   const item = {
-    id: sample.id, condition: sample.condition, garment_ids: sample.garment_ids,
     image_bytes: blob.length, candidate_ids: [], status: null, model: null, latency_ms: null,
     request_ms: null, error: null,
   };
@@ -59,7 +60,7 @@ for (const [index, sample] of samples.entries()) {
     const reply = await fetch(new URL("/api/ai/vision-search", values.url), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ image: `data:${type};base64,${blob.toString("base64")}` }),
+      body: JSON.stringify({ image: `data:${type};base64,${blob.toString("base64")}`, original }),
       signal: AbortSignal.timeout(90000),
     });
     item.status = reply.status;
@@ -72,6 +73,8 @@ for (const [index, sample] of samples.entries()) {
         item.error = "invalid_response";
       } else {
         item.candidate_ids = data.candidates.map(candidate => candidate.garment_id);
+        item.attributes = data.attributes;
+        if (data.refinement) item.refinement = data.refinement;
         item.model = data.model ?? null;
         item.latency_ms = data.latency_ms ?? null;
       }
@@ -80,6 +83,19 @@ for (const [index, sample] of samples.entries()) {
     item.error = error.name === "TimeoutError" ? "timeout" : "request_failed";
   }
   item.request_ms = Math.round(performance.now() - started);
+  return item;
+}
+for (const [index, sample] of samples.entries()) {
+  const initial = await identify(sample.image);
+  const item = { id: sample.id, condition: sample.condition, garment_ids: sample.garment_ids, ...initial };
+  if (sample.close_up) {
+    if (initial.error || !initial.attributes) {
+      item.close_up = { candidate_ids: [], error: "initial_response_unavailable" };
+    } else {
+      if (delay) await new Promise(resolve => setTimeout(resolve, delay));
+      item.close_up = await identify(sample.close_up, initial.attributes);
+    }
+  }
   report.items.push(item);
   await writeFile(values.out, JSON.stringify(report, null, 2) + "\n", "utf8");
   if (delay && index < samples.length - 1) await new Promise(resolve => setTimeout(resolve, delay));
@@ -92,6 +108,10 @@ function summarize(items) {
   const latencies = completed.map(item => item.request_ms).sort((a, b) => a - b);
   const hits = limit => known.filter(item =>
     !item.error && item.candidate_ids.slice(0, limit).some(id => item.garment_ids.includes(id))).length;
+  const pairs = items.filter(item => item.close_up);
+  const hasTarget = (item, ids) => ids.slice(0, 3).some(id => item.garment_ids.includes(id));
+  const missed = pairs.filter(item => item.garment_ids.length && !item.error && !hasTarget(item, item.candidate_ids));
+  const outside = pairs.filter(item => !item.garment_ids.length && !item.close_up.error);
   return {
     total: items.length,
     succeeded: completed.length,
@@ -101,6 +121,12 @@ function summarize(items) {
     out_of_catalog_samples: items.length - known.length,
     out_of_catalog_completed: unknown.length,
     out_of_catalog_false_recommendations: unknown.filter(item => item.candidate_ids.length > 0).length,
+    paired_samples: pairs.length,
+    paired_completed: pairs.filter(item => !item.close_up.error).length,
+    paired_initial_top3_misses: missed.length,
+    paired_top3_recovered: missed.filter(item => !item.close_up.error && hasTarget(item, item.close_up.candidate_ids)).length,
+    paired_out_of_catalog_completed: outside.length,
+    paired_out_of_catalog_false_recommendations: outside.filter(item => item.close_up.candidate_ids.length).length,
     request_p95_ms: latencies.length ? latencies[Math.ceil(latencies.length * 0.95) - 1] : null,
   };
 }
@@ -112,4 +138,4 @@ report.by_condition = Object.fromEntries(conditions.map(condition => [
 ]));
 await writeFile(values.out, JSON.stringify(report, null, 2) + "\n", "utf8");
 console.log(JSON.stringify(report.summary, null, 2));
-if (report.summary.succeeded !== report.total) process.exitCode = 1;
+if (report.summary.succeeded !== report.total || report.summary.paired_completed !== report.summary.paired_samples) process.exitCode = 1;

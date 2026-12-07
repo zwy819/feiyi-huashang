@@ -34,6 +34,7 @@ type VisualCandidate struct {
 	Score          float64  `json:"score"`
 	Reason         string   `json:"reason"`
 	VisibleMatches []string `json:"visible_matches,omitempty"`
+	newMatches     []string
 }
 
 type VisualSearchResult struct {
@@ -91,9 +92,6 @@ func (s *Service) VisualSearch(ctx context.Context, ip, imageDataURL string, ori
 			return nil, err
 		}
 		guide := visualFollowUp(previous)
-		if guide == "" {
-			return nil, &ChatError{Code: 40002, Message: "请先识别一张有相近候选的服饰照片"}
-		}
 		prompt = `只分析同一件服饰的局部补拍。` + guide +
 			`只记录局部照片中能直接看到的细节。最多四条 visible，每条为短语；keywords 只填出现在 visible 中的局部结构或纹样短词。不要从局部推断民族、工艺或年代。看不清就留空。只输出 JSON：{"visible":[],"keywords":[]}`
 	}
@@ -146,7 +144,7 @@ func (s *Service) VisualSearch(ctx context.Context, ip, imageDataURL string, ori
 
 func visualFollowUp(candidates []VisualCandidate) string {
 	if len(candidates) < 2 || candidates[1].Score < candidates[0].Score*0.7 {
-		return ""
+		return "可补拍衣襟、裙摆或接缝，保留纹样的完整边缘，再从全馆比对。"
 	}
 	first, second := candidates[0], candidates[1]
 	if first.Pattern != "" && second.Pattern != "" && first.Pattern != second.Pattern {
@@ -159,39 +157,17 @@ func visualFollowUp(candidates []VisualCandidate) string {
 }
 
 func (s *Service) refineVisualCandidates(ctx context.Context, original, closeUp VisualAttributes, candidates []VisualCandidate) ([]VisualCandidate, VisualRefinement, error) {
-	refinement := VisualRefinement{
-		Observed: append([]string{}, closeUp.Visible...), Previous: candidates[0].Name,
+	refinement := VisualRefinement{Observed: closeUp.Visible}
+	if len(candidates) > 0 {
+		refinement.Previous = candidates[0].Name
 	}
-	originalText := strings.Join(append(append([]string{}, original.Visible...), original.Keywords...), " ")
-	newTerms := make([]string, 0, len(closeUp.Keywords))
-	for _, term := range closeUp.Keywords {
-		term = strings.TrimSpace(term)
-		if len([]rune(term)) >= 2 && !strings.Contains(visualAliases.Replace(originalText), visualAliases.Replace(term)) {
-			newTerms = append(newTerms, term)
-		}
+	local := VisualAttributes{Visible: closeUp.Visible, Keywords: closeUp.Keywords}
+	ranked, err := s.rankPhotos(ctx, original, &local)
+	if err == nil && len(ranked) > 0 {
+		refinement.Current = ranked[0].Name
+		refinement.Matches = ranked[0].newMatches
 	}
-	closeUp = VisualAttributes{Visible: closeUp.Visible, Keywords: newTerms}
-	matchesByID := make(map[int64][]string)
-	for i := range candidates {
-		item := &candidates[i]
-		garment, err := s.toolbox.GetGarment(ctx, item.GarmentID)
-		if err != nil {
-			return nil, refinement, err
-		}
-		// Each added point must come from a new, visible term matched by the scorer.
-		_, _, matches := visualScore(closeUp, *item, garment.Material, garment.Pattern, garment.Description)
-		for _, match := range matches {
-			if !strings.Contains(visualAliases.Replace(originalText), visualAliases.Replace(match)) {
-				matchesByID[item.GarmentID] = append(matchesByID[item.GarmentID], match)
-				item.Score += 2.5
-			}
-		}
-		item.VisibleMatches = append(item.VisibleMatches, matchesByID[item.GarmentID]...)
-	}
-	sort.SliceStable(candidates, func(i, j int) bool { return candidates[i].Score > candidates[j].Score })
-	refinement.Current = candidates[0].Name
-	refinement.Matches = matchesByID[candidates[0].GarmentID]
-	return candidates, refinement, nil
+	return ranked, refinement, err
 }
 
 func parseVisualAttributes(raw string) (VisualAttributes, error) {
@@ -218,6 +194,10 @@ func parseVisualAttributes(raw string) (VisualAttributes, error) {
 }
 
 func (s *Service) rankVisualCandidates(ctx context.Context, attrs VisualAttributes) ([]VisualCandidate, error) {
+	return s.rankPhotos(ctx, attrs, nil)
+}
+
+func (s *Service) rankPhotos(ctx context.Context, attrs VisualAttributes, closeUp *VisualAttributes) ([]VisualCandidate, error) {
 	rows, err := s.db.QueryContext(ctx,
 		`SELECT id, name, dynasty, ethnic, craft, material, pattern, province, description, image_url, model_id FROM garments`)
 	if err != nil {
@@ -226,9 +206,7 @@ func (s *Service) rankVisualCandidates(ctx context.Context, attrs VisualAttribut
 	defer rows.Close()
 
 	out := make([]VisualCandidate, 0)
-	if attrs.Ethnic == "" && attrs.Craft == "" && attrs.Pattern == "" && len(attrs.Keywords) == 0 && len(attrs.Visible) == 0 {
-		return out, nil
-	}
+	originalText := visualAliases.Replace(strings.Join(attrs.Visible, " ") + " " + strings.Join(attrs.Keywords, " "))
 	for rows.Next() {
 		var item VisualCandidate
 		var material, description string
@@ -241,6 +219,16 @@ func (s *Service) rankVisualCandidates(ctx context.Context, attrs VisualAttribut
 			item.ModelID = &modelID.Int64
 		}
 		score, reasons, visible := visualScore(attrs, item, material, item.Pattern, description)
+		if closeUp != nil {
+			_, _, details := visualScore(*closeUp, item, material, item.Pattern, description)
+			for _, detail := range details {
+				if !strings.Contains(originalText, detail) {
+					score += 2.5
+					item.newMatches = append(item.newMatches, detail)
+					visible = append(visible, detail)
+				}
+			}
+		}
 		if score < minVisualMatch {
 			continue
 		}

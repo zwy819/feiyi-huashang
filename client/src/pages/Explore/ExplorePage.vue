@@ -195,7 +195,7 @@
       </div>
 
       <section v-if="visionResult?.follow_up || closeUpPreview || visionResult?.refinement" class="mt-4 space-y-2 rounded-xl border border-mogao-ochre-200 bg-white p-4 text-sm">
-        <h3 class="font-semibold text-mogao-lapis-800">补拍区分相近馆藏</h3>
+        <h3 class="font-semibold text-mogao-lapis-800">用局部补拍核对馆藏</h3>
         <p v-if="visionResult?.follow_up">{{ visionResult.follow_up }}</p>
         <img v-if="closeUpPreview" :src="closeUpPreview" alt="本地预览的补拍照片" class="h-32 w-full rounded-lg object-contain" />
         <div v-if="visionResult?.follow_up" class="flex flex-wrap gap-2">
@@ -208,12 +208,14 @@
         </div>
         <div v-if="visionResult?.refinement" class="space-y-1" aria-live="polite">
           <p v-if="visionResult.refinement.observed?.length">补拍可见：{{ visionResult.refinement.observed.join("、") }}</p>
-          <p v-if="visionResult.refinement.previous !== visionResult.refinement.current">
+          <p v-if="!visionResult.refinement.current">两张照片仍缺少能对应馆藏的细节。</p>
+          <p v-else-if="!visionResult.refinement.previous">补拍后找到候选「{{ visionResult.refinement.current }}」。</p>
+          <p v-else-if="visionResult.refinement.previous !== visionResult.refinement.current">
             首选由「{{ visionResult.refinement.previous }}」调整为「{{ visionResult.refinement.current }}」。
           </p>
           <p v-else>首选仍为「{{ visionResult.refinement.current }}」。</p>
           <p v-if="visionResult.refinement.matches?.length">首选与补拍新增的相符特征：{{ visionResult.refinement.matches.join("、") }}。</p>
-          <p v-else>补拍未提供与首选档案相符的新增特征。</p>
+          <p v-else-if="visionResult.refinement.current">补拍未提供与首选档案相符的新增特征。</p>
         </div>
       </section>
 
