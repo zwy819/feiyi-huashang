@@ -569,7 +569,7 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 		for _, chunk := range s.retriever.Search(ctx, query, 10) {
 			meta := chunkMeta(chunk)
 			if s.cfg.AIEvidenceTrace {
-				recalled = append(recalled, evidenceTraceSource{Title: chunk.Title, GarmentID: meta.GarmentID, AnnotationID: meta.AnnotationID})
+				recalled = append(recalled, evidenceTraceSource{Title: chunk.Title, GarmentID: meta.GarmentID, AnnotationID: meta.AnnotationID, VectorHit: chunk.Vector > 0})
 			}
 			// A named/context garment should not get another garment's 3D
 			// annotations injected into the answer.

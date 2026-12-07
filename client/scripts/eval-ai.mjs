@@ -1,5 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { createHash } from "node:crypto";
 import { checkAnswer } from "./eval-checks.mjs";
 
 const args = process.argv.slice(2);
@@ -42,8 +43,11 @@ if (expectedMode && service.retrieval_mode !== expectedMode) {
 if (requireTrace && !service.evidence_trace) {
   throw new Error("证据诊断需要服务端设置 AI_EVIDENCE_TRACE=true");
 }
-const dataset = JSON.parse(await readFile(new URL("../../server/knowledge/eval/questions.json", import.meta.url), "utf8"));
+const datasetFile = arg("dataset", null);
+const datasetText = await readFile(datasetFile ?? new URL("../../server/knowledge/eval/questions.json", import.meta.url), "utf8");
+const dataset = JSON.parse(datasetText);
 const questions = limit > 0 ? dataset.questions.slice(offset, offset + limit) : dataset.questions.slice(offset);
+if (!questions.length) throw new Error("选定的题目范围为空");
 
 function parseSSE(text) {
   const result = { sources: [], content: "", action: null, errors: [], done: null, tools: [] };
@@ -72,10 +76,14 @@ function parseSSE(text) {
 const report = {
   started_at: new Date().toISOString(),
   dataset_version: dataset.version,
+  dataset_sha256: createHash("sha256").update(datasetText).digest("hex"),
   offset,
   base_url: baseURL,
   configured_model: service.model,
   retrieval_mode: service.retrieval_mode,
+  agent_enabled: service.agent_enabled,
+  embedding_model: service.embedding_model,
+  indexed_chunks: service.chunks,
   evidence_trace_enabled: service.evidence_trace ?? false,
   mock_mode: service.mock_mode,
   total: questions.length,
@@ -136,6 +144,8 @@ for (const item of questions) {
     model: parsed.model || null,
     mock_mode: parsed.mock_mode ?? null,
     usage: parsed.done?.usage || null,
+    used_model: !service.mock_mode && (parsed.done?.usage?.total_tokens ?? 0) > 0,
+    vector_evidence: parsed.evidence_trace ? parsed.evidence_trace.recalled.some(source => source.vector_hit) : null,
     completed: !!parsed.done,
     answer: parsed.content,
     sources: parsed.sources,
@@ -157,6 +167,8 @@ for (const item of questions) {
 report.finished_at = new Date().toISOString();
 report.automatic_passed = report.items.filter(item => item.automatic_ok).length;
 report.automatic_rate = report.total ? report.automatic_passed / report.total : 0;
+report.model_cases = report.items.filter(item => item.used_model).length;
+report.vector_evidence_cases = report.items.filter(item => item.vector_evidence).length;
 const evidenceCases = report.items.filter(item => item.evidence_hit !== null);
 report.evidence_hits = evidenceCases.filter(item => item.evidence_hit).length;
 report.evidence_cases = evidenceCases.length;

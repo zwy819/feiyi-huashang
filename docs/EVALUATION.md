@@ -39,6 +39,14 @@ pnpm eval:ai --review ../docs/evaluation-current.json
 
 ## 检索对照
 
+`server/knowledge/eval/explanations.json` 包含 20 道工艺解释和比较题。每题给出参考答案、必要事实和来源，跨资料题须同时引用两侧。三轮使用同一份馆藏数据库快照和相同的 Agent 设置。下列命令在 `client/` 执行，分别重启为 `off`、`bm25`、`hybrid` 并更换 `--retrieval`、`--out`。服务端开启 `AI_EVIDENCE_TRACE=true`。
+
+```powershell
+pnpm eval:ai --dataset ../server/knowledge/eval/explanations.json --retrieval bm25 --evidence-trace --allow-live --delay 6500 --out explanations-bm25.json
+```
+
+报告保留题集 SHA-256、模型、Agent、索引块数、逐题首段等待、实际引用和复核栏。`model_cases` 单列非 Mock 且有模型用量的题数，`vector_evidence_cases` 单列召回中有向量命中的题数，可检查混合模式是否退回关键词检索。自动检查衡量事实词和目标来源；逐题复核另记录出处是否支持回答及是否答到题意。
+
 保持同一工作空间、模型、Agent 设置、馆藏与题集。分别以 `AI_RETRIEVAL_MODE=off`、`bm25`、`hybrid` 重启后端。`off` 关闭知识库块检索，保留直接查询馆藏和统计的业务工具。`bm25` 使用关键词索引，`hybrid` 允许对同模型、同维度的向量融合排序。
 
 评测脚本先读取 `/api/ai/status`，校验 `--retrieval` 与服务器一致。经确认可以产生外部调用费用时，添加 `--allow-live`。每种模式单独输出报告。

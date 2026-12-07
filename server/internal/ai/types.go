@@ -79,6 +79,7 @@ type Status struct {
 
 type evidenceTraceSource struct {
 	Title        string `json:"title"`
+	VectorHit    bool   `json:"vector_hit,omitempty"`
 	GarmentID    int64  `json:"garment_id,omitempty"`
 	AnnotationID int64  `json:"annotation_id,omitempty"`
 }
