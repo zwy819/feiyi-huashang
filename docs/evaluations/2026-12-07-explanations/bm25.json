@@ -1,0 +1,3352 @@
+{
+  "started_at": "2026-12-07T15:09:58.840Z",
+  "dataset_version": "工艺解释与比较-1",
+  "dataset_sha256": "025c375fccb96ef6257e2047cb110cc1c04d5000c036ced9f1d9f6219fa72e55",
+  "offset": 0,
+  "base_url": "http://127.0.0.1:18342",
+  "configured_model": "qwen-plus",
+  "retrieval_mode": "bm25",
+  "agent_enabled": false,
+  "embedding_model": "qwen3.7-text-embedding",
+  "indexed_chunks": 192,
+  "evidence_trace_enabled": true,
+  "mock_mode": false,
+  "total": 20,
+  "review_instructions": "逐条核对参考答案、完整回答和所引来源；填写 review.fact_correct 与 review.citation_supported，并记录 reviewer。automatic_ok 表示自动检查通过。",
+  "items": [
+    {
+      "id": "e01",
+      "category": "解释",
+      "question": "丹寨的蓝靛染布为什么要在浸染后下锅煮？请按工序说明。",
+      "reference": "黄蜡先用于绘纹，浸染后以沸水脱蜡。",
+      "expected_facts": [],
+      "expected_terms": [
+        "蜡",
+        "浸"
+      ],
+      "expected_source_groups": [
+        [
+          "贵州丹寨"
+        ]
+      ],
+      "automatic_ok": false,
+      "citation_ok": false,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [
+        [
+          "贵州丹寨"
+        ]
+      ],
+      "missing_terms": [
+        "蜡",
+        "浸"
+      ],
+      "missing_facts": [],
+      "forbidden_terms": [],
+      "cited_ids": [],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 1662,
+        "completion_tokens": 8,
+        "total_tokens": 1670
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "馆藏资料中未找到能直接支持这个问题的原文。你可以指定服饰、工艺或模型部位再问。",
+      "sources": [],
+      "action": null,
+      "tools": [],
+      "errors": [],
+      "latency_ms": 721,
+      "first_delta_ms": 720,
+      "evidence_hit": false,
+      "evidence_trace": {
+        "recalled": [
+          {
+            "title": "苗族蜡染技艺（贵州丹寨）"
+          },
+          {
+            "title": "白族扎染"
+          },
+          {
+            "title": "3D 讲解 · 蜡染底纹",
+            "garment_id": 1,
+            "annotation_id": 2
+          },
+          {
+            "title": "馆藏档案 · 布依族蜡染裙",
+            "garment_id": 4
+          },
+          {
+            "title": "馆藏档案 · 侗族亮布衣",
+            "garment_id": 3
+          },
+          {
+            "title": "3D 讲解 · 蜡染漩涡纹",
+            "garment_id": 4,
+            "annotation_id": 10
+          },
+          {
+            "title": "3D 讲解 · 亮布光泽",
+            "garment_id": 3,
+            "annotation_id": 7
+          },
+          {
+            "title": "馆藏档案 · 白族扎染上衣",
+            "garment_id": 8
+          },
+          {
+            "title": "苗族蜡染技艺（贵州丹寨）"
+          },
+          {
+            "title": "南通蓝印花布印染技艺"
+          }
+        ],
+        "before_cutoff": [
+          {
+            "title": "苗族蜡染技艺（贵州丹寨）"
+          },
+          {
+            "title": "白族扎染"
+          },
+          {
+            "title": "3D 讲解 · 蜡染底纹",
+            "garment_id": 1,
+            "annotation_id": 2
+          },
+          {
+            "title": "馆藏档案 · 布依族蜡染裙",
+            "garment_id": 4
+          },
+          {
+            "title": "馆藏档案 · 侗族亮布衣",
+            "garment_id": 3
+          },
+          {
+            "title": "3D 讲解 · 蜡染漩涡纹",
+            "garment_id": 4,
+            "annotation_id": 10
+          },
+          {
+            "title": "3D 讲解 · 亮布光泽",
+            "garment_id": 3,
+            "annotation_id": 7
+          },
+          {
+            "title": "馆藏档案 · 白族扎染上衣",
+            "garment_id": 8
+          },
+          {
+            "title": "苗族蜡染技艺（贵州丹寨）"
+          },
+          {
+            "title": "南通蓝印花布印染技艺"
+          }
+        ],
+        "retained_count": 8
+      },
+      "evidence_recalled_then_missing": [
+        [
+          "贵州丹寨"
+        ]
+      ],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [
+        [
+          "贵州丹寨"
+        ]
+      ],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": false,
+        "citation_supported": null,
+        "notes": "丹寨资料标题进入保留候选，最终拒答，未给出沸水脱蜡工序。"
+      }
+    },
+    {
+      "id": "e02",
+      "category": "解释",
+      "question": "丹寨蜡染中的红色和黄色从何而来，在蓝靛染色的哪个阶段加入？",
+      "reference": "在染后着色，茜草根取红，栀子取黄。",
+      "expected_facts": [],
+      "expected_terms": [
+        "茜草",
+        "栀子"
+      ],
+      "expected_source_groups": [
+        [
+          "贵州丹寨"
+        ]
+      ],
+      "automatic_ok": true,
+      "citation_ok": true,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [],
+      "missing_terms": [],
+      "missing_facts": [],
+      "forbidden_terms": [],
+      "cited_ids": [
+        "S1"
+      ],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 1693,
+        "completion_tokens": 30,
+        "total_tokens": 1723
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "丹寨有些制品在染后还会用茜草根和栀子着色。[S1]",
+      "sources": [
+        {
+          "id": "S1",
+          "type": "项目整理",
+          "title": "苗族蜡染技艺（贵州丹寨）",
+          "publisher": "中国非物质文化遗产网",
+          "url": "https://www.ihchina.cn/project_details/14300/",
+          "snippet": "丹寨有些制品在染后还会用茜草根和栀子着色。",
+          "verbatim": true
+        }
+      ],
+      "action": null,
+      "tools": [
+        {
+          "name": "search_garments",
+          "status": "done",
+          "summary": "检索到 3 件馆藏",
+          "elapsed_ms": 0
+        }
+      ],
+      "errors": [],
+      "latency_ms": 974,
+      "first_delta_ms": 754,
+      "evidence_hit": true,
+      "evidence_trace": {
+        "recalled": [
+          {
+            "title": "苗族蜡染技艺（贵州丹寨）"
+          },
+          {
+            "title": "苗族蜡染技艺（贵州丹寨）"
+          },
+          {
+            "title": "馆藏档案 · 布依族蜡染裙",
+            "garment_id": 4
+          },
+          {
+            "title": "馆藏档案 · 裕固族红缨帽",
+            "garment_id": 32
+          },
+          {
+            "title": "蜡染技艺（贵州安顺）"
+          },
+          {
+            "title": "白族扎染"
+          },
+          {
+            "title": "3D 讲解 · 蜡染底纹",
+            "garment_id": 1,
+            "annotation_id": 2
+          },
+          {
+            "title": "维吾尔族艾德莱斯绸"
+          },
+          {
+            "title": "3D 讲解 · 蜡染漩涡纹",
+            "garment_id": 4,
+            "annotation_id": 10
+          },
+          {
+            "title": "傣族服饰（花腰傣）"
+          }
+        ],
+        "before_cutoff": [
+          {
+            "title": "馆藏检索 · 工艺=蜡染"
+          },
+          {
+            "title": "苗族蜡染技艺（贵州丹寨）"
+          },
+          {
+            "title": "苗族蜡染技艺（贵州丹寨）"
+          },
+          {
+            "title": "馆藏档案 · 布依族蜡染裙",
+            "garment_id": 4
+          },
+          {
+            "title": "馆藏档案 · 裕固族红缨帽",
+            "garment_id": 32
+          },
+          {
+            "title": "蜡染技艺（贵州安顺）"
+          },
+          {
+            "title": "白族扎染"
+          },
+          {
+            "title": "3D 讲解 · 蜡染底纹",
+            "garment_id": 1,
+            "annotation_id": 2
+          },
+          {
+            "title": "维吾尔族艾德莱斯绸"
+          },
+          {
+            "title": "3D 讲解 · 蜡染漩涡纹",
+            "garment_id": 4,
+            "annotation_id": 10
+          },
+          {
+            "title": "傣族服饰（花腰傣）"
+          }
+        ],
+        "retained_count": 8
+      },
+      "evidence_recalled_then_missing": [],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": false,
+        "citation_supported": true,
+        "notes": "答出染后用茜草根和栀子着色，缺少两种染材与红、黄的分别对应。"
+      }
+    },
+    {
+      "id": "e03",
+      "category": "解释",
+      "question": "怎样从贵州丹寨苗族蜡染的题材和画法解释当地的大花风格？",
+      "reference": "丹寨偏好自然题材的大花，蜡纹可点画。",
+      "expected_facts": [],
+      "expected_terms": [
+        "自然",
+        "花"
+      ],
+      "expected_source_groups": [
+        [
+          "贵州丹寨"
+        ]
+      ],
+      "automatic_ok": false,
+      "citation_ok": false,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [
+        [
+          "贵州丹寨"
+        ]
+      ],
+      "missing_terms": [
+        "自然",
+        "花"
+      ],
+      "missing_facts": [],
+      "forbidden_terms": [],
+      "cited_ids": [],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 1587,
+        "completion_tokens": 125,
+        "total_tokens": 1712
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "馆藏资料中未找到能直接支持这个问题的原文。你可以指定服饰、工艺或模型部位再问。",
+      "sources": [],
+      "action": null,
+      "tools": [
+        {
+          "name": "search_garments",
+          "status": "done",
+          "summary": "检索到 1 件馆藏",
+          "elapsed_ms": 0
+        }
+      ],
+      "errors": [],
+      "latency_ms": 3017,
+      "first_delta_ms": 3015,
+      "evidence_hit": false,
+      "evidence_trace": {
+        "recalled": [
+          {
+            "title": "苗族蜡染技艺（贵州丹寨）"
+          },
+          {
+            "title": "苗族蜡染技艺（贵州丹寨）"
+          },
+          {
+            "title": "蜡染技艺（贵州安顺）"
+          },
+          {
+            "title": "蜡染技艺（贵州安顺）"
+          },
+          {
+            "title": "苗族服饰"
+          },
+          {
+            "title": "馆藏档案 · 布依族蜡染裙",
+            "garment_id": 4
+          },
+          {
+            "title": "馆藏档案 · 苗族百褶裙",
+            "garment_id": 1
+          },
+          {
+            "title": "苗绣（贵州雷山）"
+          },
+          {
+            "title": "馆藏档案 · 苗族挑花头帕",
+            "garment_id": 5
+          },
+          {
+            "title": "苗绣（贵州雷山）"
+          }
+        ],
+        "before_cutoff": [
+          {
+            "title": "馆藏检索 · 民族=苗族，省份=贵州，工艺=蜡染"
+          },
+          {
+            "title": "苗族蜡染技艺（贵州丹寨）"
+          },
+          {
+            "title": "苗族蜡染技艺（贵州丹寨）"
+          },
+          {
+            "title": "蜡染技艺（贵州安顺）"
+          },
+          {
+            "title": "蜡染技艺（贵州安顺）"
+          },
+          {
+            "title": "苗族服饰"
+          },
+          {
+            "title": "馆藏档案 · 苗族百褶裙",
+            "garment_id": 1
+          },
+          {
+            "title": "苗绣（贵州雷山）"
+          },
+          {
+            "title": "馆藏档案 · 苗族挑花头帕",
+            "garment_id": 5
+          },
+          {
+            "title": "苗绣（贵州雷山）"
+          }
+        ],
+        "retained_count": 8
+      },
+      "evidence_recalled_then_missing": [
+        [
+          "贵州丹寨"
+        ]
+      ],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [
+        [
+          "贵州丹寨"
+        ]
+      ],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": false,
+        "citation_supported": null,
+        "notes": "返回未找到直接原文，未回答题目。"
+      }
+    },
+    {
+      "id": "e04",
+      "category": "比较",
+      "question": "同属蜡染名录，丹寨与安顺为什么分别写作第一批和第二批？请分别给出处。",
+      "reference": "丹寨 2006 年首批，安顺 2008 年以扩展项目列入，两者编号相同。",
+      "expected_facts": [],
+      "expected_terms": [
+        "2006",
+        "2008"
+      ],
+      "expected_source_groups": [
+        [
+          "贵州丹寨"
+        ],
+        [
+          "贵州安顺"
+        ]
+      ],
+      "automatic_ok": true,
+      "citation_ok": true,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [],
+      "missing_terms": [],
+      "missing_facts": [],
+      "forbidden_terms": [],
+      "cited_ids": [
+        "S1",
+        "S2"
+      ],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 2004,
+        "completion_tokens": 82,
+        "total_tokens": 2086
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "贵州省丹寨县申报的苗族蜡染技艺于 2006 年列入第一批国家级名录，项目编号为Ⅷ-25。[S1]\n\n贵州省安顺市申报的蜡染技艺于 2008 年作为第二批扩展项目列入名录，编号Ⅷ-25。[S2]",
+      "sources": [
+        {
+          "id": "S1",
+          "type": "项目整理",
+          "title": "苗族蜡染技艺（贵州丹寨）",
+          "publisher": "中国非物质文化遗产网",
+          "url": "https://www.ihchina.cn/project_details/14300/",
+          "snippet": "贵州省丹寨县申报的苗族蜡染技艺于 2006 年列入第一批国家级名录，项目编号为Ⅷ-25。",
+          "verbatim": true
+        },
+        {
+          "id": "S2",
+          "type": "项目整理",
+          "title": "蜡染技艺（贵州安顺）",
+          "publisher": "中国非物质文化遗产网",
+          "url": "https://www.ihchina.cn/project_details/14301/",
+          "snippet": "贵州省安顺市申报的蜡染技艺于 2008 年作为第二批扩展项目列入名录，编号Ⅷ-25。",
+          "verbatim": true
+        }
+      ],
+      "action": null,
+      "tools": [
+        {
+          "name": "search_garments",
+          "status": "done",
+          "summary": "检索到 3 件馆藏",
+          "elapsed_ms": 0
+        }
+      ],
+      "errors": [],
+      "latency_ms": 2315,
+      "first_delta_ms": 1344,
+      "evidence_hit": true,
+      "evidence_trace": {
+        "recalled": [
+          {
+            "title": "苗族蜡染技艺（贵州丹寨）"
+          },
+          {
+            "title": "蜡染技艺（贵州安顺）"
+          },
+          {
+            "title": "蜡染技艺（贵州安顺）"
+          },
+          {
+            "title": "苗族蜡染技艺（贵州丹寨）"
+          },
+          {
+            "title": "白族扎染"
+          },
+          {
+            "title": "维吾尔族艾德莱斯绸"
+          },
+          {
+            "title": "苗族服饰"
+          },
+          {
+            "title": "赫哲族鱼皮制作技艺"
+          },
+          {
+            "title": "粤绣与潮绣"
+          },
+          {
+            "title": "苗绣（贵州雷山）"
+          }
+        ],
+        "before_cutoff": [
+          {
+            "title": "馆藏检索 · 工艺=蜡染"
+          },
+          {
+            "title": "苗族蜡染技艺（贵州丹寨）"
+          },
+          {
+            "title": "蜡染技艺（贵州安顺）"
+          },
+          {
+            "title": "蜡染技艺（贵州安顺）"
+          },
+          {
+            "title": "苗族蜡染技艺（贵州丹寨）"
+          },
+          {
+            "title": "白族扎染"
+          },
+          {
+            "title": "维吾尔族艾德莱斯绸"
+          },
+          {
+            "title": "苗族服饰"
+          },
+          {
+            "title": "赫哲族鱼皮制作技艺"
+          },
+          {
+            "title": "粤绣与潮绣"
+          },
+          {
+            "title": "苗绣（贵州雷山）"
+          }
+        ],
+        "retained_count": 8
+      },
+      "evidence_recalled_then_missing": [],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": true,
+        "citation_supported": true,
+        "notes": "分别给出丹寨 2006 年首批、安顺 2008 年第二批扩展，以及相同编号，两处资料各有引用。"
+      }
+    },
+    {
+      "id": "e05",
+      "category": "比较",
+      "question": "安顺苗族和布依族的蜡染在哪些制作环节相似，又能从什么方面分辨？",
+      "reference": "绘蜡、浸染的工艺相近，题材纹样有别。",
+      "expected_facts": [],
+      "expected_terms": [
+        "纹",
+        "染"
+      ],
+      "expected_source_groups": [
+        [
+          "贵州安顺"
+        ]
+      ],
+      "automatic_ok": false,
+      "citation_ok": true,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [],
+      "missing_terms": [
+        "纹"
+      ],
+      "missing_facts": [],
+      "forbidden_terms": [],
+      "cited_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 1701,
+        "completion_tokens": 106,
+        "total_tokens": 1807
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "安顺苗族蜡染和布依族蜡染除图案有异外，制作工具、原料及工艺流程基本相同[S1]\n\n安顺的苗族与布依族蜡染都用铜制蜡刀在白布上绘蜡后浸染。[S2]\n\n两类作品在图案题材上各具特点，动手制作时使用的原料、工具和主要流程却相近。[S3]",
+      "sources": [
+        {
+          "id": "S1",
+          "type": "官方原文",
+          "title": "蜡染技艺（贵州安顺）",
+          "publisher": "中国非物质文化遗产网",
+          "url": "https://www.ihchina.cn/project_details/14301/",
+          "snippet": "安顺苗族蜡染和布依族蜡染除图案有异外，制作工具、原料及工艺流程基本相同",
+          "verbatim": true
+        },
+        {
+          "id": "S2",
+          "type": "项目整理",
+          "title": "蜡染技艺（贵州安顺）",
+          "publisher": "中国非物质文化遗产网",
+          "url": "https://www.ihchina.cn/project_details/14301/",
+          "snippet": "安顺的苗族与布依族蜡染都用铜制蜡刀在白布上绘蜡后浸染。",
+          "verbatim": true
+        },
+        {
+          "id": "S3",
+          "type": "项目整理",
+          "title": "蜡染技艺（贵州安顺）",
+          "publisher": "中国非物质文化遗产网",
+          "url": "https://www.ihchina.cn/project_details/14301/",
+          "snippet": "两类作品在图案题材上各具特点，动手制作时使用的原料、工具和主要流程却相近。",
+          "verbatim": true
+        }
+      ],
+      "action": null,
+      "tools": [
+        {
+          "name": "search_garments",
+          "status": "done",
+          "summary": "检索到 1 件馆藏",
+          "elapsed_ms": 0
+        }
+      ],
+      "errors": [],
+      "latency_ms": 2642,
+      "first_delta_ms": 1026,
+      "evidence_hit": true,
+      "evidence_trace": {
+        "recalled": [
+          {
+            "title": "蜡染技艺（贵州安顺）"
+          },
+          {
+            "title": "蜡染技艺（贵州安顺）"
+          },
+          {
+            "title": "馆藏档案 · 布依族蜡染裙",
+            "garment_id": 4
+          },
+          {
+            "title": "苗族蜡染技艺（贵州丹寨）"
+          },
+          {
+            "title": "馆藏档案 · 苗族百褶裙",
+            "garment_id": 1
+          },
+          {
+            "title": "苗族服饰"
+          },
+          {
+            "title": "3D 讲解 · 蜡染漩涡纹",
+            "garment_id": 4,
+            "annotation_id": 10
+          },
+          {
+            "title": "3D 讲解 · 鱼纹裙摆",
+            "garment_id": 4,
+            "annotation_id": 12
+          },
+          {
+            "title": "白族扎染"
+          },
+          {
+            "title": "苗族蜡染技艺（贵州丹寨）"
+          }
+        ],
+        "before_cutoff": [
+          {
+            "title": "馆藏检索 · 民族=布依族，工艺=蜡染"
+          },
+          {
+            "title": "蜡染技艺（贵州安顺）"
+          },
+          {
+            "title": "蜡染技艺（贵州安顺）"
+          },
+          {
+            "title": "馆藏档案 · 布依族蜡染裙",
+            "garment_id": 4
+          },
+          {
+            "title": "苗族蜡染技艺（贵州丹寨）"
+          },
+          {
+            "title": "苗族服饰"
+          },
+          {
+            "title": "3D 讲解 · 蜡染漩涡纹",
+            "garment_id": 4,
+            "annotation_id": 10
+          },
+          {
+            "title": "3D 讲解 · 鱼纹裙摆",
+            "garment_id": 4,
+            "annotation_id": 12
+          },
+          {
+            "title": "白族扎染"
+          },
+          {
+            "title": "苗族蜡染技艺（贵州丹寨）"
+          }
+        ],
+        "retained_count": 8
+      },
+      "evidence_recalled_then_missing": [],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": true,
+        "citation_supported": true,
+        "notes": "两族工艺共同点表述为绘蜡后浸染，并说明两族图案题材有别。"
+      }
+    },
+    {
+      "id": "e06",
+      "category": "解释",
+      "question": "安顺布依族蜡染怎样把自然形象和几何形象用于纹样？各举例说明。",
+      "reference": "花鸟鱼虫描绘自然形象，水波、螺旋和菱形为几何纹。",
+      "expected_facts": [
+        {
+          "any_of": [
+            "花鸟",
+            "鱼虫"
+          ]
+        },
+        {
+          "any_of": [
+            "螺旋",
+            "菱形",
+            "水波"
+          ]
+        }
+      ],
+      "expected_terms": [],
+      "expected_source_groups": [
+        [
+          "贵州安顺"
+        ]
+      ],
+      "automatic_ok": true,
+      "citation_ok": true,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [],
+      "missing_terms": [],
+      "missing_facts": [],
+      "forbidden_terms": [],
+      "cited_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 1424,
+        "completion_tokens": 123,
+        "total_tokens": 1547
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "安顺布依族蜡染的纹样既有花鸟鱼虫，也有水波、螺旋和菱形。[S1]\n\n纹样：漩涡纹+鱼纹[S2]\n\n资料列举的布依族蜡染分布地包括镇宁、关岭和黄果树，苗族蜡染则在安顺的多个苗族支系中传承。两类作品在图案题材上各具特点，动手制作时使用的原料、工具和主要流程却相近。[S3]",
+      "sources": [
+        {
+          "id": "S1",
+          "type": "项目整理",
+          "title": "蜡染技艺（贵州安顺）",
+          "publisher": "中国非物质文化遗产网",
+          "url": "https://www.ihchina.cn/project_details/14301/",
+          "snippet": "安顺布依族蜡染的纹样既有花鸟鱼虫，也有水波、螺旋和菱形。",
+          "verbatim": true
+        },
+        {
+          "id": "S2",
+          "type": "馆藏",
+          "title": "馆藏档案 · 布依族蜡染裙",
+          "publisher": "非遗华裳馆藏",
+          "url": "/detail/4",
+          "snippet": "纹样：漩涡纹+鱼纹",
+          "verbatim": true,
+          "garment_id": 4
+        },
+        {
+          "id": "S3",
+          "type": "项目整理",
+          "title": "蜡染技艺（贵州安顺）",
+          "publisher": "中国非物质文化遗产网",
+          "url": "https://www.ihchina.cn/project_details/14301/",
+          "snippet": "资料列举的布依族蜡染分布地包括镇宁、关岭和黄果树，苗族蜡染则在安顺的多个苗族支系中传承。两类作品在图案题材上各具特点，动手制作时使用的原料、工具和主要流程却相近。",
+          "verbatim": true
+        }
+      ],
+      "action": null,
+      "tools": [
+        {
+          "name": "search_garments",
+          "status": "done",
+          "summary": "检索到 1 件馆藏",
+          "elapsed_ms": 0
+        }
+      ],
+      "errors": [],
+      "latency_ms": 3003,
+      "first_delta_ms": 971,
+      "evidence_hit": true,
+      "evidence_trace": {
+        "recalled": [
+          {
+            "title": "蜡染技艺（贵州安顺）"
+          },
+          {
+            "title": "蜡染技艺（贵州安顺）"
+          },
+          {
+            "title": "馆藏档案 · 布依族蜡染裙",
+            "garment_id": 4
+          },
+          {
+            "title": "苗族蜡染技艺（贵州丹寨）"
+          },
+          {
+            "title": "3D 讲解 · 鱼纹裙摆",
+            "garment_id": 4,
+            "annotation_id": 12
+          },
+          {
+            "title": "3D 讲解 · 蜡染漩涡纹",
+            "garment_id": 4,
+            "annotation_id": 10
+          },
+          {
+            "title": "馆藏档案 · 彝族蜡染百褶裙",
+            "garment_id": 7
+          },
+          {
+            "title": "3D 讲解 · 冰裂纹理",
+            "garment_id": 4,
+            "annotation_id": 11
+          },
+          {
+            "title": "苗族蜡染技艺（贵州丹寨）"
+          },
+          {
+            "title": "馆藏档案 · 苗族百褶裙",
+            "garment_id": 1
+          }
+        ],
+        "before_cutoff": [
+          {
+            "title": "馆藏检索 · 民族=布依族，工艺=蜡染"
+          },
+          {
+            "title": "蜡染技艺（贵州安顺）"
+          },
+          {
+            "title": "蜡染技艺（贵州安顺）"
+          },
+          {
+            "title": "馆藏档案 · 布依族蜡染裙",
+            "garment_id": 4
+          },
+          {
+            "title": "苗族蜡染技艺（贵州丹寨）"
+          },
+          {
+            "title": "3D 讲解 · 鱼纹裙摆",
+            "garment_id": 4,
+            "annotation_id": 12
+          },
+          {
+            "title": "3D 讲解 · 蜡染漩涡纹",
+            "garment_id": 4,
+            "annotation_id": 10
+          },
+          {
+            "title": "3D 讲解 · 冰裂纹理",
+            "garment_id": 4,
+            "annotation_id": 11
+          },
+          {
+            "title": "苗族蜡染技艺（贵州丹寨）"
+          }
+        ],
+        "retained_count": 8
+      },
+      "evidence_recalled_then_missing": [],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": true,
+        "citation_supported": true,
+        "notes": "举出花鸟鱼虫和水波、螺旋、菱形，涵盖自然形象和几何纹样。"
+      }
+    },
+    {
+      "id": "e07",
+      "category": "比较",
+      "question": "同样用蓝靛，大理白族扎染与丹寨蜡染在染色前分别如何处理布面？",
+      "reference": "扎染先绞扎；蜡染以蜡刀蘸蜡绘纹。",
+      "expected_facts": [],
+      "expected_terms": [
+        "扎",
+        "蜡"
+      ],
+      "expected_source_groups": [
+        [
+          "白族扎染"
+        ],
+        [
+          "贵州丹寨"
+        ]
+      ],
+      "automatic_ok": true,
+      "citation_ok": true,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [],
+      "missing_terms": [],
+      "missing_facts": [],
+      "forbidden_terms": [],
+      "cited_ids": [
+        "S1",
+        "S2"
+      ],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 1642,
+        "completion_tokens": 117,
+        "total_tokens": 1759
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "白族扎染在白棉布或棉麻混纺布上制作，主要使用植物蓝靛染色。制作者先画样、绞扎，再浸泡染布，后续经过蒸煮、晒干、拆线和碾布。[S1]\n\n制作时先处理土布，再以铜制蜡刀蘸熔化的黄蜡绘纹，反复浸入蓝靛染缸。布料染好后漂洗，再用沸水脱蜡。[S2]",
+      "sources": [
+        {
+          "id": "S1",
+          "type": "项目整理",
+          "title": "白族扎染",
+          "publisher": "中国非物质文化遗产网",
+          "url": "https://www.ihchina.cn/project_details/14304.html",
+          "snippet": "白族扎染在白棉布或棉麻混纺布上制作，主要使用植物蓝靛染色。制作者先画样、绞扎，再浸泡染布，后续经过蒸煮、晒干、拆线和碾布。",
+          "verbatim": true
+        },
+        {
+          "id": "S2",
+          "type": "项目整理",
+          "title": "苗族蜡染技艺（贵州丹寨）",
+          "publisher": "中国非物质文化遗产网",
+          "url": "https://www.ihchina.cn/project_details/14300/",
+          "snippet": "制作时先处理土布，再以铜制蜡刀蘸熔化的黄蜡绘纹，反复浸入蓝靛染缸。布料染好后漂洗，再用沸水脱蜡。",
+          "verbatim": true
+        }
+      ],
+      "action": null,
+      "tools": [
+        {
+          "name": "search_garments",
+          "status": "done",
+          "summary": "检索到 1 件馆藏",
+          "elapsed_ms": 0
+        }
+      ],
+      "errors": [],
+      "latency_ms": 3118,
+      "first_delta_ms": 1734,
+      "evidence_hit": true,
+      "evidence_trace": {
+        "recalled": [
+          {
+            "title": "白族扎染"
+          },
+          {
+            "title": "苗族蜡染技艺（贵州丹寨）"
+          },
+          {
+            "title": "馆藏档案 · 白族扎染上衣",
+            "garment_id": 8
+          },
+          {
+            "title": "馆藏档案 · 布依族蜡染裙",
+            "garment_id": 4
+          },
+          {
+            "title": "3D 讲解 · 几何纹领口",
+            "garment_id": 8,
+            "annotation_id": 24
+          },
+          {
+            "title": "3D 讲解 · 蜡染底纹",
+            "garment_id": 1,
+            "annotation_id": 2
+          },
+          {
+            "title": "苗族蜡染技艺（贵州丹寨）"
+          },
+          {
+            "title": "南通蓝印花布印染技艺"
+          },
+          {
+            "title": "白族扎染"
+          },
+          {
+            "title": "3D 讲解 · 扎染晕纹",
+            "garment_id": 8,
+            "annotation_id": 22
+          }
+        ],
+        "before_cutoff": [
+          {
+            "title": "馆藏检索 · 民族=白族，工艺=扎染"
+          },
+          {
+            "title": "白族扎染"
+          },
+          {
+            "title": "苗族蜡染技艺（贵州丹寨）"
+          },
+          {
+            "title": "馆藏档案 · 白族扎染上衣",
+            "garment_id": 8
+          },
+          {
+            "title": "3D 讲解 · 几何纹领口",
+            "garment_id": 8,
+            "annotation_id": 24
+          },
+          {
+            "title": "3D 讲解 · 蜡染底纹",
+            "garment_id": 1,
+            "annotation_id": 2
+          },
+          {
+            "title": "苗族蜡染技艺（贵州丹寨）"
+          },
+          {
+            "title": "南通蓝印花布印染技艺"
+          },
+          {
+            "title": "白族扎染"
+          },
+          {
+            "title": "3D 讲解 · 扎染晕纹",
+            "garment_id": 8,
+            "annotation_id": 22
+          }
+        ],
+        "retained_count": 8
+      },
+      "evidence_recalled_then_missing": [],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": true,
+        "citation_supported": true,
+        "notes": "两侧出处分别支持染前绞扎和以蜡刀蘸蜡绘纹。"
+      }
+    },
+    {
+      "id": "e08",
+      "category": "解释",
+      "question": "大理白族扎染从画样到整理布料是怎样安排绞扎、拆线和碾布的？",
+      "reference": "绞扎在染色前，拆线、碾布在染色及干燥后。",
+      "expected_facts": [],
+      "expected_terms": [
+        "绞扎",
+        "拆线",
+        "碾布"
+      ],
+      "expected_source_groups": [
+        [
+          "白族扎染"
+        ]
+      ],
+      "automatic_ok": true,
+      "citation_ok": true,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [],
+      "missing_terms": [],
+      "missing_facts": [],
+      "forbidden_terms": [],
+      "cited_ids": [
+        "S1"
+      ],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 1454,
+        "completion_tokens": 42,
+        "total_tokens": 1496
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "制作者先画样、绞扎，再浸泡染布，后续经过蒸煮、晒干、拆线和碾布。[S1]",
+      "sources": [
+        {
+          "id": "S1",
+          "type": "项目整理",
+          "title": "白族扎染",
+          "publisher": "中国非物质文化遗产网",
+          "url": "https://www.ihchina.cn/project_details/14304.html",
+          "snippet": "制作者先画样、绞扎，再浸泡染布，后续经过蒸煮、晒干、拆线和碾布。",
+          "verbatim": true
+        }
+      ],
+      "action": null,
+      "tools": [
+        {
+          "name": "search_garments",
+          "status": "done",
+          "summary": "检索到 1 件馆藏",
+          "elapsed_ms": 0
+        }
+      ],
+      "errors": [],
+      "latency_ms": 1168,
+      "first_delta_ms": 1066,
+      "evidence_hit": true,
+      "evidence_trace": {
+        "recalled": [
+          {
+            "title": "白族扎染"
+          },
+          {
+            "title": "馆藏档案 · 白族扎染上衣",
+            "garment_id": 8
+          },
+          {
+            "title": "白族扎染"
+          },
+          {
+            "title": "3D 讲解 · 扎染晕纹",
+            "garment_id": 8,
+            "annotation_id": 22
+          },
+          {
+            "title": "3D 讲解 · 几何纹领口",
+            "garment_id": 8,
+            "annotation_id": 24
+          },
+          {
+            "title": "南通蓝印花布印染技艺"
+          },
+          {
+            "title": "3D 讲解 · 蝴蝶花纹",
+            "garment_id": 8,
+            "annotation_id": 23
+          },
+          {
+            "title": "苗族蜡染技艺（贵州丹寨）"
+          },
+          {
+            "title": "蜡染技艺（贵州安顺）"
+          },
+          {
+            "title": "黎族传统纺染织绣技艺"
+          }
+        ],
+        "before_cutoff": [
+          {
+            "title": "馆藏检索 · 民族=白族，工艺=扎染"
+          },
+          {
+            "title": "白族扎染"
+          },
+          {
+            "title": "馆藏档案 · 白族扎染上衣",
+            "garment_id": 8
+          },
+          {
+            "title": "白族扎染"
+          },
+          {
+            "title": "3D 讲解 · 扎染晕纹",
+            "garment_id": 8,
+            "annotation_id": 22
+          },
+          {
+            "title": "3D 讲解 · 几何纹领口",
+            "garment_id": 8,
+            "annotation_id": 24
+          },
+          {
+            "title": "南通蓝印花布印染技艺"
+          },
+          {
+            "title": "3D 讲解 · 蝴蝶花纹",
+            "garment_id": 8,
+            "annotation_id": 23
+          },
+          {
+            "title": "苗族蜡染技艺（贵州丹寨）"
+          },
+          {
+            "title": "蜡染技艺（贵州安顺）"
+          },
+          {
+            "title": "黎族传统纺染织绣技艺"
+          }
+        ],
+        "retained_count": 8
+      },
+      "evidence_recalled_then_missing": [],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": true,
+        "citation_supported": true,
+        "notes": "从画样、绞扎到晒干、拆线和碾布的先后顺序完整。"
+      }
+    },
+    {
+      "id": "e09",
+      "category": "解释",
+      "question": "要复现大理白族扎染，应该从哪两方面选择布料和染料？",
+      "reference": "白棉布或棉麻混纺布，植物蓝靛染料。",
+      "expected_facts": [],
+      "expected_terms": [
+        "棉",
+        "蓝靛"
+      ],
+      "expected_source_groups": [
+        [
+          "白族扎染"
+        ]
+      ],
+      "automatic_ok": true,
+      "citation_ok": true,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [],
+      "missing_terms": [],
+      "missing_facts": [],
+      "forbidden_terms": [],
+      "cited_ids": [
+        "S1",
+        "S2"
+      ],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 1458,
+        "completion_tokens": 88,
+        "total_tokens": 1546
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "白族扎染上衣采用大理周城传承千年的扎染技艺，通过纱线捆扎布料后浸入板蓝根染液，解开后形成自然晕染的蓝白花纹。[S1]\n\n白族扎染在白棉布或棉麻混纺布上制作，主要使用植物蓝靛染色。[S2]",
+      "sources": [
+        {
+          "id": "S1",
+          "type": "馆藏",
+          "title": "馆藏档案 · 白族扎染上衣",
+          "publisher": "非遗华裳馆藏",
+          "url": "/detail/8",
+          "snippet": "白族扎染上衣采用大理周城传承千年的扎染技艺，通过纱线捆扎布料后浸入板蓝根染液，解开后形成自然晕染的蓝白花纹。",
+          "verbatim": true,
+          "garment_id": 8
+        },
+        {
+          "id": "S2",
+          "type": "项目整理",
+          "title": "白族扎染",
+          "publisher": "中国非物质文化遗产网",
+          "url": "https://www.ihchina.cn/project_details/14304.html",
+          "snippet": "白族扎染在白棉布或棉麻混纺布上制作，主要使用植物蓝靛染色。",
+          "verbatim": true
+        }
+      ],
+      "action": null,
+      "tools": [
+        {
+          "name": "search_garments",
+          "status": "done",
+          "summary": "检索到 1 件馆藏",
+          "elapsed_ms": 0
+        }
+      ],
+      "errors": [],
+      "latency_ms": 2265,
+      "first_delta_ms": 1430,
+      "evidence_hit": true,
+      "evidence_trace": {
+        "recalled": [
+          {
+            "title": "馆藏档案 · 白族扎染上衣",
+            "garment_id": 8
+          },
+          {
+            "title": "白族扎染"
+          },
+          {
+            "title": "白族扎染"
+          },
+          {
+            "title": "3D 讲解 · 扎染晕纹",
+            "garment_id": 8,
+            "annotation_id": 22
+          },
+          {
+            "title": "3D 讲解 · 几何纹领口",
+            "garment_id": 8,
+            "annotation_id": 24
+          },
+          {
+            "title": "3D 讲解 · 蝴蝶花纹",
+            "garment_id": 8,
+            "annotation_id": 23
+          },
+          {
+            "title": "黎族传统纺染织绣技艺"
+          },
+          {
+            "title": "苗族蜡染技艺（贵州丹寨）"
+          },
+          {
+            "title": "南通蓝印花布印染技艺"
+          },
+          {
+            "title": "馆藏档案 · 侗族亮布衣",
+            "garment_id": 3
+          }
+        ],
+        "before_cutoff": [
+          {
+            "title": "馆藏检索 · 民族=白族，工艺=扎染"
+          },
+          {
+            "title": "馆藏档案 · 白族扎染上衣",
+            "garment_id": 8
+          },
+          {
+            "title": "白族扎染"
+          },
+          {
+            "title": "白族扎染"
+          },
+          {
+            "title": "3D 讲解 · 扎染晕纹",
+            "garment_id": 8,
+            "annotation_id": 22
+          },
+          {
+            "title": "3D 讲解 · 几何纹领口",
+            "garment_id": 8,
+            "annotation_id": 24
+          },
+          {
+            "title": "3D 讲解 · 蝴蝶花纹",
+            "garment_id": 8,
+            "annotation_id": 23
+          },
+          {
+            "title": "黎族传统纺染织绣技艺"
+          },
+          {
+            "title": "苗族蜡染技艺（贵州丹寨）"
+          },
+          {
+            "title": "南通蓝印花布印染技艺"
+          }
+        ],
+        "retained_count": 8
+      },
+      "evidence_recalled_then_missing": [],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": true,
+        "citation_supported": true,
+        "notes": "明确给出白棉布或棉麻混纺布及植物蓝靛。"
+      }
+    },
+    {
+      "id": "e10",
+      "category": "比较",
+      "question": "雷山苗族服饰的裙长分类和刺绣技法分别描述了什么？请各举一例。",
+      "reference": "裙长描述形制，例如短裙；辫绣或双针锁绣描述针法。",
+      "expected_facts": [
+        {
+          "any_of": [
+            "短裙",
+            "长裙",
+            "中裙",
+            "裙长"
+          ]
+        },
+        {
+          "any_of": [
+            "辫绣",
+            "锁绣",
+            "绉绣"
+          ]
+        }
+      ],
+      "expected_terms": [],
+      "expected_source_groups": [
+        [
+          "贵州雷山"
+        ]
+      ],
+      "automatic_ok": true,
+      "citation_ok": true,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [],
+      "missing_terms": [],
+      "missing_facts": [],
+      "forbidden_terms": [],
+      "cited_ids": [
+        "S1",
+        "S2"
+      ],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 1788,
+        "completion_tokens": 70,
+        "total_tokens": 1858
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "雷山苗族服饰按结构和风格划分，主要有长裙、中裙、短裙、超短裙四种[S1]\n\n雷山服饰包括四种裙长类型，相关绣法有双针锁绣、辫绣、绉绣和丝絮贴绣。[S2]",
+      "sources": [
+        {
+          "id": "S1",
+          "type": "官方原文",
+          "title": "苗绣（贵州雷山）",
+          "publisher": "中国非物质文化遗产网",
+          "url": "https://www.ihchina.cn/project_details/13989.html",
+          "snippet": "雷山苗族服饰按结构和风格划分，主要有长裙、中裙、短裙、超短裙四种",
+          "verbatim": true
+        },
+        {
+          "id": "S2",
+          "type": "项目整理",
+          "title": "苗绣（贵州雷山）",
+          "publisher": "中国非物质文化遗产网",
+          "url": "https://www.ihchina.cn/project_details/13989.html",
+          "snippet": "雷山服饰包括四种裙长类型，相关绣法有双针锁绣、辫绣、绉绣和丝絮贴绣。",
+          "verbatim": true
+        }
+      ],
+      "action": null,
+      "tools": [
+        {
+          "name": "search_garments",
+          "status": "done",
+          "summary": "检索到 3 件馆藏",
+          "elapsed_ms": 0
+        }
+      ],
+      "errors": [],
+      "latency_ms": 1842,
+      "first_delta_ms": 940,
+      "evidence_hit": true,
+      "evidence_trace": {
+        "recalled": [
+          {
+            "title": "苗绣（贵州雷山）"
+          },
+          {
+            "title": "苗绣（贵州雷山）"
+          },
+          {
+            "title": "苗族服饰"
+          },
+          {
+            "title": "蜡染技艺（贵州安顺）"
+          },
+          {
+            "title": "馆藏档案 · 苗族百褶裙",
+            "garment_id": 1
+          },
+          {
+            "title": "3D 讲解 · 百褶工艺",
+            "garment_id": 1,
+            "annotation_id": 1
+          },
+          {
+            "title": "馆藏档案 · 苗族挑花头帕",
+            "garment_id": 5
+          },
+          {
+            "title": "馆藏档案 · 苗族银衣",
+            "garment_id": 2
+          },
+          {
+            "title": "馆藏档案 · 苗族花带裙",
+            "garment_id": 22
+          },
+          {
+            "title": "黎族传统纺染织绣技艺"
+          }
+        ],
+        "before_cutoff": [
+          {
+            "title": "馆藏检索 · 民族=苗族，工艺=刺绣"
+          },
+          {
+            "title": "苗绣（贵州雷山）"
+          },
+          {
+            "title": "苗绣（贵州雷山）"
+          },
+          {
+            "title": "苗族服饰"
+          },
+          {
+            "title": "蜡染技艺（贵州安顺）"
+          },
+          {
+            "title": "馆藏档案 · 苗族百褶裙",
+            "garment_id": 1
+          },
+          {
+            "title": "3D 讲解 · 百褶工艺",
+            "garment_id": 1,
+            "annotation_id": 1
+          },
+          {
+            "title": "馆藏档案 · 苗族挑花头帕",
+            "garment_id": 5
+          },
+          {
+            "title": "馆藏档案 · 苗族银衣",
+            "garment_id": 2
+          },
+          {
+            "title": "馆藏档案 · 苗族花带裙",
+            "garment_id": 22
+          },
+          {
+            "title": "黎族传统纺染织绣技艺"
+          }
+        ],
+        "retained_count": 8
+      },
+      "evidence_recalled_then_missing": [],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": true,
+        "citation_supported": true,
+        "notes": "列出裙长所分的四种形制，也给出双针锁绣、辫绣等针法。"
+      }
+    },
+    {
+      "id": "e11",
+      "category": "比较",
+      "question": "花溪挑花与剑河锡绣，分别应观察布纹还是金属线材？为什么？",
+      "reference": "花溪挑花按布纹数纱，剑河锡绣用锡丝条。",
+      "expected_facts": [],
+      "expected_terms": [
+        "数纱",
+        "锡丝"
+      ],
+      "expected_source_groups": [
+        [
+          "贵州雷山"
+        ]
+      ],
+      "automatic_ok": true,
+      "citation_ok": true,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [],
+      "missing_terms": [],
+      "missing_facts": [],
+      "forbidden_terms": [],
+      "cited_ids": [
+        "S1",
+        "S2"
+      ],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 2061,
+        "completion_tokens": 71,
+        "total_tokens": 2132
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "花溪挑花以十字绣为基础，按布纹数纱；剑河锡绣把锡丝条绣缀在藏青色底布上。[S1]\n\n花溪挑花可从布的背面操作，在正面形成花纹；剑河锡绣的亮色部分则来自金属材料。[S2]",
+      "sources": [
+        {
+          "id": "S1",
+          "type": "项目整理",
+          "title": "苗绣（贵州雷山）",
+          "publisher": "中国非物质文化遗产网",
+          "url": "https://www.ihchina.cn/project_details/13989.html",
+          "snippet": "花溪挑花以十字绣为基础，按布纹数纱；剑河锡绣把锡丝条绣缀在藏青色底布上。",
+          "verbatim": true
+        },
+        {
+          "id": "S2",
+          "type": "项目整理",
+          "title": "苗绣（贵州雷山）",
+          "publisher": "中国非物质文化遗产网",
+          "url": "https://www.ihchina.cn/project_details/13989.html",
+          "snippet": "花溪挑花可从布的背面操作，在正面形成花纹；剑河锡绣的亮色部分则来自金属材料。",
+          "verbatim": true
+        }
+      ],
+      "action": null,
+      "tools": [
+        {
+          "name": "search_garments",
+          "status": "done",
+          "summary": "检索到 3 件馆藏",
+          "elapsed_ms": 0
+        }
+      ],
+      "errors": [],
+      "latency_ms": 1878,
+      "first_delta_ms": 1119,
+      "evidence_hit": true,
+      "evidence_trace": {
+        "recalled": [
+          {
+            "title": "苗绣（贵州雷山）"
+          },
+          {
+            "title": "白族扎染"
+          },
+          {
+            "title": "馆藏档案 · 苗族挑花头帕",
+            "garment_id": 5
+          },
+          {
+            "title": "粤绣与潮绣"
+          },
+          {
+            "title": "羌族刺绣"
+          },
+          {
+            "title": "3D 讲解 · 挑花鞋帮",
+            "garment_id": 11,
+            "annotation_id": 33
+          },
+          {
+            "title": "馆藏档案 · 侗族亮布衣",
+            "garment_id": 3
+          },
+          {
+            "title": "维吾尔族艾德莱斯绸"
+          },
+          {
+            "title": "苗族服饰"
+          },
+          {
+            "title": "黎族传统纺染织绣技艺"
+          }
+        ],
+        "before_cutoff": [
+          {
+            "title": "馆藏检索 · 工艺=挑花"
+          },
+          {
+            "title": "苗绣（贵州雷山）"
+          },
+          {
+            "title": "白族扎染"
+          },
+          {
+            "title": "馆藏档案 · 苗族挑花头帕",
+            "garment_id": 5
+          },
+          {
+            "title": "粤绣与潮绣"
+          },
+          {
+            "title": "羌族刺绣"
+          },
+          {
+            "title": "3D 讲解 · 挑花鞋帮",
+            "garment_id": 11,
+            "annotation_id": 33
+          },
+          {
+            "title": "馆藏档案 · 侗族亮布衣",
+            "garment_id": 3
+          },
+          {
+            "title": "维吾尔族艾德莱斯绸"
+          },
+          {
+            "title": "苗族服饰"
+          },
+          {
+            "title": "黎族传统纺染织绣技艺"
+          }
+        ],
+        "retained_count": 8
+      },
+      "evidence_recalled_then_missing": [],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": true,
+        "citation_supported": true,
+        "notes": "正确区分按布纹数纱的花溪挑花与把锡丝条绣在底布上的剑河锡绣。"
+      }
+    },
+    {
+      "id": "e12",
+      "category": "解释",
+      "question": "为什么剑河锡绣在藏青色的底布上会显得亮？请指出具体材料。",
+      "reference": "亮色部分来自绣缀的金属锡丝条。",
+      "expected_facts": [],
+      "expected_terms": [
+        "锡丝"
+      ],
+      "expected_source_groups": [
+        [
+          "贵州雷山"
+        ]
+      ],
+      "automatic_ok": true,
+      "citation_ok": true,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [],
+      "missing_terms": [],
+      "missing_facts": [],
+      "forbidden_terms": [],
+      "cited_ids": [
+        "S1",
+        "S2"
+      ],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 2726,
+        "completion_tokens": 49,
+        "total_tokens": 2775
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "剑河锡绣把锡丝条绣缀在藏青色底布上。[S1]\n\n剑河锡绣的亮色部分则来自金属材料。[S2]",
+      "sources": [
+        {
+          "id": "S1",
+          "type": "项目整理",
+          "title": "苗绣（贵州雷山）",
+          "publisher": "中国非物质文化遗产网",
+          "url": "https://www.ihchina.cn/project_details/13989.html",
+          "snippet": "剑河锡绣把锡丝条绣缀在藏青色底布上。",
+          "verbatim": true
+        },
+        {
+          "id": "S2",
+          "type": "项目整理",
+          "title": "苗绣（贵州雷山）",
+          "publisher": "中国非物质文化遗产网",
+          "url": "https://www.ihchina.cn/project_details/13989.html",
+          "snippet": "剑河锡绣的亮色部分则来自金属材料。",
+          "verbatim": true
+        }
+      ],
+      "action": null,
+      "tools": [],
+      "errors": [],
+      "latency_ms": 1466,
+      "first_delta_ms": 828,
+      "evidence_hit": true,
+      "evidence_trace": {
+        "recalled": [
+          {
+            "title": "苗绣（贵州雷山）"
+          },
+          {
+            "title": "粤绣与潮绣"
+          },
+          {
+            "title": "维吾尔族艾德莱斯绸"
+          },
+          {
+            "title": "馆藏档案 · 侗族亮布衣",
+            "garment_id": 3
+          },
+          {
+            "title": "水族马尾绣"
+          },
+          {
+            "title": "羌族刺绣"
+          },
+          {
+            "title": "蜡染技艺（贵州安顺）"
+          },
+          {
+            "title": "蒙古族服饰"
+          },
+          {
+            "title": "黎族传统纺染织绣技艺"
+          },
+          {
+            "title": "馆藏档案 · 苗族挑花头帕",
+            "garment_id": 5
+          }
+        ],
+        "before_cutoff": [
+          {
+            "title": "苗绣（贵州雷山）"
+          },
+          {
+            "title": "粤绣与潮绣"
+          },
+          {
+            "title": "维吾尔族艾德莱斯绸"
+          },
+          {
+            "title": "馆藏档案 · 侗族亮布衣",
+            "garment_id": 3
+          },
+          {
+            "title": "水族马尾绣"
+          },
+          {
+            "title": "羌族刺绣"
+          },
+          {
+            "title": "蜡染技艺（贵州安顺）"
+          },
+          {
+            "title": "蒙古族服饰"
+          },
+          {
+            "title": "黎族传统纺染织绣技艺"
+          },
+          {
+            "title": "馆藏档案 · 苗族挑花头帕",
+            "garment_id": 5
+          }
+        ],
+        "retained_count": 8
+      },
+      "evidence_recalled_then_missing": [],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": true,
+        "citation_supported": true,
+        "notes": "说明亮色来自藏青色底布上的金属锡丝条。"
+      }
+    },
+    {
+      "id": "e13",
+      "category": "解释",
+      "question": "楚雄彝族服饰的款式为什么不能仅靠一种头饰概括？请说明地域类型。",
+      "reference": "有大姚式、龙川江式和武定式，头饰、衣式等存在地域差异。",
+      "expected_facts": [],
+      "expected_terms": [
+        "大姚",
+        "龙川江",
+        "武定"
+      ],
+      "expected_source_groups": [
+        [
+          "云南楚雄"
+        ]
+      ],
+      "automatic_ok": true,
+      "citation_ok": true,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [],
+      "missing_terms": [],
+      "missing_facts": [],
+      "forbidden_terms": [],
+      "cited_ids": [
+        "S1"
+      ],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 2231,
+        "completion_tokens": 66,
+        "total_tokens": 2297
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "楚雄彝族服饰分为“大姚式”“龙川江式”“武定式”三大类型[S1]",
+      "sources": [
+        {
+          "id": "S1",
+          "type": "官方原文",
+          "title": "彝族服饰（云南楚雄）",
+          "publisher": "中国非物质文化遗产网",
+          "url": "https://www.ihchina.cn/ccr_detail/15327/",
+          "snippet": "楚雄彝族服饰分为“大姚式”“龙川江式”“武定式”三大类型",
+          "verbatim": true
+        }
+      ],
+      "action": null,
+      "tools": [
+        {
+          "name": "search_garments",
+          "status": "done",
+          "summary": "检索到 2 件馆藏",
+          "elapsed_ms": 0
+        }
+      ],
+      "errors": [],
+      "latency_ms": 2004,
+      "first_delta_ms": 2003,
+      "evidence_hit": true,
+      "evidence_trace": {
+        "recalled": [
+          {
+            "title": "彝族服饰（云南楚雄）"
+          },
+          {
+            "title": "彝族服饰（云南楚雄）"
+          },
+          {
+            "title": "傣族服饰（花腰傣）"
+          },
+          {
+            "title": "回族服饰"
+          },
+          {
+            "title": "蒙古族服饰"
+          },
+          {
+            "title": "苗族服饰"
+          },
+          {
+            "title": "馆藏档案 · 彝族擦尔瓦",
+            "garment_id": 10
+          },
+          {
+            "title": "藏族服饰"
+          },
+          {
+            "title": "惠安女服饰"
+          },
+          {
+            "title": "3D 数字复原与馆藏说明"
+          }
+        ],
+        "before_cutoff": [
+          {
+            "title": "馆藏检索 · 民族=彝族"
+          },
+          {
+            "title": "彝族服饰（云南楚雄）"
+          },
+          {
+            "title": "彝族服饰（云南楚雄）"
+          },
+          {
+            "title": "傣族服饰（花腰傣）"
+          },
+          {
+            "title": "回族服饰"
+          },
+          {
+            "title": "蒙古族服饰"
+          },
+          {
+            "title": "苗族服饰"
+          },
+          {
+            "title": "馆藏档案 · 彝族擦尔瓦",
+            "garment_id": 10
+          },
+          {
+            "title": "藏族服饰"
+          },
+          {
+            "title": "惠安女服饰"
+          },
+          {
+            "title": "3D 数字复原与馆藏说明"
+          }
+        ],
+        "retained_count": 8
+      },
+      "evidence_recalled_then_missing": [],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": false,
+        "citation_supported": true,
+        "notes": "列对大姚式、龙川江式、武定式，缺少头饰或衣式随地域而异的解释。"
+      }
+    },
+    {
+      "id": "e14",
+      "category": "比较",
+      "question": "楚雄彝绣中的灯笼和喜鹊登梅分别寄托了怎样的愿望？",
+      "reference": "灯笼代表丰收，喜鹊登梅对应喜事。",
+      "expected_facts": [
+        {
+          "any_of": [
+            "丰收",
+            "丰登"
+          ]
+        },
+        {
+          "any_of": [
+            "喜事",
+            "喜上眉梢"
+          ]
+        }
+      ],
+      "expected_terms": [],
+      "expected_source_groups": [
+        [
+          "云南楚雄"
+        ]
+      ],
+      "automatic_ok": true,
+      "citation_ok": true,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [],
+      "missing_terms": [],
+      "missing_facts": [],
+      "forbidden_terms": [],
+      "cited_ids": [
+        "S1"
+      ],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 1736,
+        "completion_tokens": 29,
+        "total_tokens": 1765
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "名录条目以灯笼纹说明对丰收的祝愿，以喜鹊登梅说明对喜事的期盼。[S1]",
+      "sources": [
+        {
+          "id": "S1",
+          "type": "项目整理",
+          "title": "彝族服饰（云南楚雄）",
+          "publisher": "中国非物质文化遗产网",
+          "url": "https://www.ihchina.cn/ccr_detail/15327/",
+          "snippet": "名录条目以灯笼纹说明对丰收的祝愿，以喜鹊登梅说明对喜事的期盼。",
+          "verbatim": true
+        }
+      ],
+      "action": null,
+      "tools": [],
+      "errors": [],
+      "latency_ms": 1012,
+      "first_delta_ms": 1010,
+      "evidence_hit": true,
+      "evidence_trace": {
+        "recalled": [
+          {
+            "title": "彝族服饰（云南楚雄）"
+          },
+          {
+            "title": "彝族服饰（云南楚雄）"
+          },
+          {
+            "title": "3D 讲解 · 太阳纹绣片",
+            "garment_id": 3,
+            "annotation_id": 8
+          },
+          {
+            "title": "赫哲族鱼皮制作技艺"
+          },
+          {
+            "title": "3D 讲解 · 云纹鞋面",
+            "garment_id": 11,
+            "annotation_id": 31
+          },
+          {
+            "title": "羌族刺绣"
+          },
+          {
+            "title": "馆藏档案 · 土家族织锦衣裙",
+            "garment_id": 21
+          },
+          {
+            "title": "馆藏档案 · 陕西肚兜",
+            "garment_id": 34
+          },
+          {
+            "title": "苗绣（贵州雷山）"
+          },
+          {
+            "title": "3D 讲解 · 莲花纹饰",
+            "garment_id": 34,
+            "annotation_id": 101
+          }
+        ],
+        "before_cutoff": [
+          {
+            "title": "彝族服饰（云南楚雄）"
+          },
+          {
+            "title": "彝族服饰（云南楚雄）"
+          },
+          {
+            "title": "3D 讲解 · 太阳纹绣片",
+            "garment_id": 3,
+            "annotation_id": 8
+          },
+          {
+            "title": "赫哲族鱼皮制作技艺"
+          },
+          {
+            "title": "3D 讲解 · 云纹鞋面",
+            "garment_id": 11,
+            "annotation_id": 31
+          },
+          {
+            "title": "羌族刺绣"
+          },
+          {
+            "title": "馆藏档案 · 土家族织锦衣裙",
+            "garment_id": 21
+          },
+          {
+            "title": "馆藏档案 · 陕西肚兜",
+            "garment_id": 34
+          },
+          {
+            "title": "苗绣（贵州雷山）"
+          },
+          {
+            "title": "3D 讲解 · 莲花纹饰",
+            "garment_id": 34,
+            "annotation_id": 101
+          }
+        ],
+        "retained_count": 8
+      },
+      "evidence_recalled_then_missing": [],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": true,
+        "citation_supported": true,
+        "notes": "灯笼纹对应丰收，喜鹊登梅对应喜事，两项对应关系完整。"
+      }
+    },
+    {
+      "id": "e15",
+      "category": "解释",
+      "question": "赫哲族制作鱼皮衣为什么要考虑冷水鱼皮的厚度和韧性？",
+      "reference": "有一定厚度和韧性的鱼皮耐磨，适于制衣。",
+      "expected_facts": [],
+      "expected_terms": [
+        "韧",
+        "耐磨"
+      ],
+      "expected_source_groups": [
+        [
+          "赫哲族鱼皮制作技艺"
+        ]
+      ],
+      "automatic_ok": true,
+      "citation_ok": true,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [],
+      "missing_terms": [],
+      "missing_facts": [],
+      "forbidden_terms": [],
+      "cited_ids": [
+        "S1"
+      ],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 1444,
+        "completion_tokens": 24,
+        "total_tokens": 1468
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "北方冷水鱼的皮有一定厚度，兼具韧性和耐磨性，可用来制衣。[S1]",
+      "sources": [
+        {
+          "id": "S1",
+          "type": "项目整理",
+          "title": "赫哲族鱼皮制作技艺",
+          "publisher": "中国非物质文化遗产网",
+          "url": "https://www.ihchina.cn/project_details/14425.html",
+          "snippet": "北方冷水鱼的皮有一定厚度，兼具韧性和耐磨性，可用来制衣。",
+          "verbatim": true
+        }
+      ],
+      "action": null,
+      "tools": [
+        {
+          "name": "search_garments",
+          "status": "done",
+          "summary": "检索到 1 件馆藏",
+          "elapsed_ms": 0
+        }
+      ],
+      "errors": [],
+      "latency_ms": 841,
+      "first_delta_ms": 839,
+      "evidence_hit": true,
+      "evidence_trace": {
+        "recalled": [
+          {
+            "title": "赫哲族鱼皮制作技艺"
+          },
+          {
+            "title": "馆藏档案 · 赫哲族鱼皮衣",
+            "garment_id": 37
+          },
+          {
+            "title": "3D 讲解 · 云纹贴花",
+            "garment_id": 37,
+            "annotation_id": 111
+          },
+          {
+            "title": "3D 讲解 · 鱼鳞纹理",
+            "garment_id": 37,
+            "annotation_id": 109
+          },
+          {
+            "title": "赫哲族鱼皮制作技艺"
+          },
+          {
+            "title": "3D 讲解 · 鞣制工艺",
+            "garment_id": 37,
+            "annotation_id": 110
+          },
+          {
+            "title": "馆藏档案 · 哈尼族树皮衣",
+            "garment_id": 9
+          },
+          {
+            "title": "水族马尾绣"
+          },
+          {
+            "title": "馆藏档案 · 藏族安多袍",
+            "garment_id": 31
+          },
+          {
+            "title": "苗族服饰"
+          }
+        ],
+        "before_cutoff": [
+          {
+            "title": "馆藏检索 · 民族=赫哲族"
+          },
+          {
+            "title": "赫哲族鱼皮制作技艺"
+          },
+          {
+            "title": "馆藏档案 · 赫哲族鱼皮衣",
+            "garment_id": 37
+          },
+          {
+            "title": "3D 讲解 · 云纹贴花",
+            "garment_id": 37,
+            "annotation_id": 111
+          },
+          {
+            "title": "3D 讲解 · 鱼鳞纹理",
+            "garment_id": 37,
+            "annotation_id": 109
+          },
+          {
+            "title": "赫哲族鱼皮制作技艺"
+          },
+          {
+            "title": "3D 讲解 · 鞣制工艺",
+            "garment_id": 37,
+            "annotation_id": 110
+          },
+          {
+            "title": "水族马尾绣"
+          },
+          {
+            "title": "苗族服饰"
+          }
+        ],
+        "retained_count": 8
+      },
+      "evidence_recalled_then_missing": [],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": true,
+        "citation_supported": true,
+        "notes": "答出冷水鱼皮有厚度、韧性且耐磨，与适合制衣的用途相连。"
+      }
+    },
+    {
+      "id": "e16",
+      "category": "解释",
+      "question": "赫哲族鱼皮从剥下到能够拼剪缝合，中间如何处理？",
+      "reference": "先干燥，再熟软处理。",
+      "expected_facts": [],
+      "expected_terms": [
+        "干燥",
+        "熟软"
+      ],
+      "expected_source_groups": [
+        [
+          "赫哲族鱼皮制作技艺"
+        ]
+      ],
+      "automatic_ok": true,
+      "citation_ok": true,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [],
+      "missing_terms": [],
+      "missing_facts": [],
+      "forbidden_terms": [],
+      "cited_ids": [
+        "S1",
+        "S2"
+      ],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 1461,
+        "completion_tokens": 58,
+        "total_tokens": 1519
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "分为剥皮、干燥、熟软、拼剪缝合、艺术修饰等步骤[S1]\n\n鱼皮剥下后先干燥，再经过熟软处理，随后拼剪缝合并加以装饰。[S2]",
+      "sources": [
+        {
+          "id": "S1",
+          "type": "官方原文",
+          "title": "赫哲族鱼皮制作技艺",
+          "publisher": "中国非物质文化遗产网",
+          "url": "https://www.ihchina.cn/project_details/14425.html",
+          "snippet": "分为剥皮、干燥、熟软、拼剪缝合、艺术修饰等步骤",
+          "verbatim": true
+        },
+        {
+          "id": "S2",
+          "type": "项目整理",
+          "title": "赫哲族鱼皮制作技艺",
+          "publisher": "中国非物质文化遗产网",
+          "url": "https://www.ihchina.cn/project_details/14425.html",
+          "snippet": "鱼皮剥下后先干燥，再经过熟软处理，随后拼剪缝合并加以装饰。",
+          "verbatim": true
+        }
+      ],
+      "action": null,
+      "tools": [
+        {
+          "name": "search_garments",
+          "status": "done",
+          "summary": "检索到 1 件馆藏",
+          "elapsed_ms": 0
+        }
+      ],
+      "errors": [],
+      "latency_ms": 1632,
+      "first_delta_ms": 825,
+      "evidence_hit": true,
+      "evidence_trace": {
+        "recalled": [
+          {
+            "title": "赫哲族鱼皮制作技艺"
+          },
+          {
+            "title": "赫哲族鱼皮制作技艺"
+          },
+          {
+            "title": "馆藏档案 · 赫哲族鱼皮衣",
+            "garment_id": 37
+          },
+          {
+            "title": "3D 讲解 · 鱼鳞纹理",
+            "garment_id": 37,
+            "annotation_id": 109
+          },
+          {
+            "title": "3D 讲解 · 鞣制工艺",
+            "garment_id": 37,
+            "annotation_id": 110
+          },
+          {
+            "title": "3D 讲解 · 云纹贴花",
+            "garment_id": 37,
+            "annotation_id": 111
+          },
+          {
+            "title": "3D 数字复原与馆藏说明"
+          },
+          {
+            "title": "馆藏档案 · 羌族云云鞋",
+            "garment_id": 11
+          },
+          {
+            "title": "3D 讲解 · 上翘鞋尖",
+            "garment_id": 11,
+            "annotation_id": 32
+          },
+          {
+            "title": "馆藏档案 · 布依族蜡染裙",
+            "garment_id": 4
+          }
+        ],
+        "before_cutoff": [
+          {
+            "title": "馆藏检索 · 民族=赫哲族"
+          },
+          {
+            "title": "赫哲族鱼皮制作技艺"
+          },
+          {
+            "title": "赫哲族鱼皮制作技艺"
+          },
+          {
+            "title": "馆藏档案 · 赫哲族鱼皮衣",
+            "garment_id": 37
+          },
+          {
+            "title": "3D 讲解 · 鱼鳞纹理",
+            "garment_id": 37,
+            "annotation_id": 109
+          },
+          {
+            "title": "3D 讲解 · 鞣制工艺",
+            "garment_id": 37,
+            "annotation_id": 110
+          },
+          {
+            "title": "3D 讲解 · 云纹贴花",
+            "garment_id": 37,
+            "annotation_id": 111
+          },
+          {
+            "title": "3D 数字复原与馆藏说明"
+          },
+          {
+            "title": "3D 讲解 · 上翘鞋尖",
+            "garment_id": 11,
+            "annotation_id": 32
+          }
+        ],
+        "retained_count": 8
+      },
+      "evidence_recalled_then_missing": [],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": true,
+        "citation_supported": true,
+        "notes": "给出剥皮、干燥、熟软、拼剪缝合的顺序。"
+      }
+    },
+    {
+      "id": "e17",
+      "category": "解释",
+      "question": "同江街津口的赫哲族艺人怎样把鱼皮技艺用于博物馆和现代创作？",
+      "reference": "为博物馆复制鱼皮服饰，剪贴技艺用于现代鱼皮画。",
+      "expected_facts": [],
+      "expected_terms": [
+        "复制",
+        "鱼皮画"
+      ],
+      "expected_source_groups": [
+        [
+          "赫哲族鱼皮制作技艺"
+        ]
+      ],
+      "automatic_ok": true,
+      "citation_ok": true,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [],
+      "missing_terms": [],
+      "missing_facts": [],
+      "forbidden_terms": [],
+      "cited_ids": [
+        "S1"
+      ],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 1320,
+        "completion_tokens": 31,
+        "total_tokens": 1351
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "同江街津口的艺人曾为博物馆复制鱼皮服饰，鱼皮剪贴也用于现代鱼皮画。[S1]",
+      "sources": [
+        {
+          "id": "S1",
+          "type": "项目整理",
+          "title": "赫哲族鱼皮制作技艺",
+          "publisher": "中国非物质文化遗产网",
+          "url": "https://www.ihchina.cn/project_details/14425.html",
+          "snippet": "同江街津口的艺人曾为博物馆复制鱼皮服饰，鱼皮剪贴也用于现代鱼皮画。",
+          "verbatim": true
+        }
+      ],
+      "action": null,
+      "tools": [],
+      "errors": [],
+      "latency_ms": 1138,
+      "first_delta_ms": 1136,
+      "evidence_hit": true,
+      "evidence_trace": {
+        "recalled": [
+          {
+            "title": "赫哲族鱼皮制作技艺"
+          },
+          {
+            "title": "馆藏档案 · 赫哲族鱼皮衣",
+            "garment_id": 37
+          },
+          {
+            "title": "赫哲族鱼皮制作技艺"
+          },
+          {
+            "title": "3D 讲解 · 云纹贴花",
+            "garment_id": 37,
+            "annotation_id": 111
+          },
+          {
+            "title": "3D 讲解 · 鞣制工艺",
+            "garment_id": 37,
+            "annotation_id": 110
+          },
+          {
+            "title": "3D 讲解 · 鱼鳞纹理",
+            "garment_id": 37,
+            "annotation_id": 109
+          },
+          {
+            "title": "馆藏档案 · 苏绣旗袍",
+            "garment_id": 25
+          },
+          {
+            "title": "馆藏档案 · 藏族安多袍",
+            "garment_id": 31
+          },
+          {
+            "title": "白族扎染"
+          },
+          {
+            "title": "馆藏档案 · 哈尼族树皮衣",
+            "garment_id": 9
+          }
+        ],
+        "before_cutoff": [
+          {
+            "title": "赫哲族鱼皮制作技艺"
+          },
+          {
+            "title": "馆藏档案 · 赫哲族鱼皮衣",
+            "garment_id": 37
+          },
+          {
+            "title": "赫哲族鱼皮制作技艺"
+          },
+          {
+            "title": "3D 讲解 · 云纹贴花",
+            "garment_id": 37,
+            "annotation_id": 111
+          },
+          {
+            "title": "3D 讲解 · 鞣制工艺",
+            "garment_id": 37,
+            "annotation_id": 110
+          },
+          {
+            "title": "3D 讲解 · 鱼鳞纹理",
+            "garment_id": 37,
+            "annotation_id": 109
+          },
+          {
+            "title": "白族扎染"
+          }
+        ],
+        "retained_count": 7
+      },
+      "evidence_recalled_then_missing": [],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": true,
+        "citation_supported": true,
+        "notes": "同时提到为博物馆复制鱼皮服饰和用剪贴技艺创作现代鱼皮画。"
+      }
+    },
+    {
+      "id": "e18",
+      "category": "比较",
+      "question": "雷山苗绣和楚雄彝族服饰的名录说明各用什么来划分服饰类型？",
+      "reference": "雷山资料列举不同裙长；楚雄资料按地域分大姚、龙川江、武定。",
+      "expected_facts": [
+        {
+          "any_of": [
+            "裙长",
+            "短裙",
+            "长裙"
+          ]
+        },
+        {
+          "any_of": [
+            "大姚",
+            "武定"
+          ]
+        }
+      ],
+      "expected_terms": [],
+      "expected_source_groups": [
+        [
+          "贵州雷山"
+        ],
+        [
+          "云南楚雄"
+        ]
+      ],
+      "automatic_ok": false,
+      "citation_ok": false,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [
+        [
+          "贵州雷山"
+        ],
+        [
+          "云南楚雄"
+        ]
+      ],
+      "missing_terms": [],
+      "missing_facts": [
+        {
+          "any_of": [
+            "裙长",
+            "短裙",
+            "长裙"
+          ]
+        },
+        {
+          "any_of": [
+            "大姚",
+            "武定"
+          ]
+        }
+      ],
+      "forbidden_terms": [],
+      "cited_ids": [],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 1909,
+        "completion_tokens": 65,
+        "total_tokens": 1974
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "馆藏资料中未找到能直接支持这个问题的原文。你可以指定服饰、工艺或模型部位再问。",
+      "sources": [],
+      "action": null,
+      "tools": [
+        {
+          "name": "search_garments",
+          "status": "done",
+          "summary": "检索到 2 件馆藏",
+          "elapsed_ms": 0
+        }
+      ],
+      "errors": [],
+      "latency_ms": 1713,
+      "first_delta_ms": 1711,
+      "evidence_hit": false,
+      "evidence_trace": {
+        "recalled": [
+          {
+            "title": "彝族服饰（云南楚雄）"
+          },
+          {
+            "title": "彝族服饰（云南楚雄）"
+          },
+          {
+            "title": "苗绣（贵州雷山）"
+          },
+          {
+            "title": "苗绣（贵州雷山）"
+          },
+          {
+            "title": "苗族服饰"
+          },
+          {
+            "title": "馆藏档案 · 彝族擦尔瓦",
+            "garment_id": 10
+          },
+          {
+            "title": "蒙古族服饰"
+          },
+          {
+            "title": "馆藏档案 · 彝族蜡染百褶裙",
+            "garment_id": 7
+          },
+          {
+            "title": "回族服饰"
+          },
+          {
+            "title": "惠安女服饰"
+          }
+        ],
+        "before_cutoff": [
+          {
+            "title": "馆藏检索 · 民族=彝族"
+          },
+          {
+            "title": "彝族服饰（云南楚雄）"
+          },
+          {
+            "title": "彝族服饰（云南楚雄）"
+          },
+          {
+            "title": "苗绣（贵州雷山）"
+          },
+          {
+            "title": "苗绣（贵州雷山）"
+          },
+          {
+            "title": "苗族服饰"
+          },
+          {
+            "title": "馆藏档案 · 彝族擦尔瓦",
+            "garment_id": 10
+          },
+          {
+            "title": "蒙古族服饰"
+          },
+          {
+            "title": "馆藏档案 · 彝族蜡染百褶裙",
+            "garment_id": 7
+          },
+          {
+            "title": "回族服饰"
+          },
+          {
+            "title": "惠安女服饰"
+          }
+        ],
+        "retained_count": 8
+      },
+      "evidence_recalled_then_missing": [
+        [
+          "贵州雷山"
+        ],
+        [
+          "云南楚雄"
+        ]
+      ],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [
+        [
+          "贵州雷山"
+        ],
+        [
+          "云南楚雄"
+        ]
+      ],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": false,
+        "citation_supported": null,
+        "notes": "两地资料标题均进入保留候选，最终拒答，未比较裙长与地域分类。"
+      }
+    },
+    {
+      "id": "e19",
+      "category": "比较",
+      "question": "大理扎染和赫哲族鱼皮衣在制作前准备的基材有什么差别？",
+      "reference": "扎染使用棉或棉麻布，鱼皮衣使用有韧性的冷水鱼皮。",
+      "expected_facts": [],
+      "expected_terms": [
+        "棉",
+        "冷水鱼"
+      ],
+      "expected_source_groups": [
+        [
+          "白族扎染"
+        ],
+        [
+          "赫哲族鱼皮制作技艺"
+        ]
+      ],
+      "automatic_ok": false,
+      "citation_ok": true,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [
+        [
+          "赫哲族鱼皮制作技艺"
+        ]
+      ],
+      "missing_terms": [
+        "冷水鱼"
+      ],
+      "missing_facts": [],
+      "forbidden_terms": [],
+      "cited_ids": [
+        "S1"
+      ],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 1360,
+        "completion_tokens": 59,
+        "total_tokens": 1419
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "白族扎染在白棉布或棉麻混纺布上制作，主要使用植物蓝靛染色。[S1]",
+      "sources": [
+        {
+          "id": "S1",
+          "type": "项目整理",
+          "title": "白族扎染",
+          "publisher": "中国非物质文化遗产网",
+          "url": "https://www.ihchina.cn/project_details/14304.html",
+          "snippet": "白族扎染在白棉布或棉麻混纺布上制作，主要使用植物蓝靛染色。",
+          "verbatim": true
+        }
+      ],
+      "action": null,
+      "tools": [],
+      "errors": [],
+      "latency_ms": 1612,
+      "first_delta_ms": 1008,
+      "evidence_hit": false,
+      "evidence_trace": {
+        "recalled": [
+          {
+            "title": "馆藏档案 · 赫哲族鱼皮衣",
+            "garment_id": 37
+          },
+          {
+            "title": "赫哲族鱼皮制作技艺"
+          },
+          {
+            "title": "3D 讲解 · 鞣制工艺",
+            "garment_id": 37,
+            "annotation_id": 110
+          },
+          {
+            "title": "3D 讲解 · 云纹贴花",
+            "garment_id": 37,
+            "annotation_id": 111
+          },
+          {
+            "title": "3D 讲解 · 鱼鳞纹理",
+            "garment_id": 37,
+            "annotation_id": 109
+          },
+          {
+            "title": "赫哲族鱼皮制作技艺"
+          },
+          {
+            "title": "白族扎染"
+          },
+          {
+            "title": "蜡染技艺（贵州安顺）"
+          },
+          {
+            "title": "馆藏档案 · 白族扎染上衣",
+            "garment_id": 8
+          },
+          {
+            "title": "馆藏档案 · 哈萨克族绣花大衣",
+            "garment_id": 17
+          }
+        ],
+        "before_cutoff": [
+          {
+            "title": "馆藏档案 · 赫哲族鱼皮衣",
+            "garment_id": 37
+          },
+          {
+            "title": "赫哲族鱼皮制作技艺"
+          },
+          {
+            "title": "3D 讲解 · 鞣制工艺",
+            "garment_id": 37,
+            "annotation_id": 110
+          },
+          {
+            "title": "3D 讲解 · 云纹贴花",
+            "garment_id": 37,
+            "annotation_id": 111
+          },
+          {
+            "title": "3D 讲解 · 鱼鳞纹理",
+            "garment_id": 37,
+            "annotation_id": 109
+          },
+          {
+            "title": "赫哲族鱼皮制作技艺"
+          },
+          {
+            "title": "白族扎染"
+          },
+          {
+            "title": "蜡染技艺（贵州安顺）"
+          }
+        ],
+        "retained_count": 8
+      },
+      "evidence_recalled_then_missing": [
+        [
+          "赫哲族鱼皮制作技艺"
+        ]
+      ],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [
+        [
+          "赫哲族鱼皮制作技艺"
+        ]
+      ],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": false,
+        "citation_supported": true,
+        "notes": "仅回答棉或棉麻布，缺少比较的另一侧冷水鱼皮。"
+      }
+    },
+    {
+      "id": "e20",
+      "category": "比较",
+      "question": "安顺布依族蜡染和楚雄彝绣怎样取材于自然？请给出两个地区各自的例子。",
+      "reference": "安顺可画花鸟鱼虫；楚雄可绣山川日月、喜鹊等。",
+      "expected_facts": [
+        {
+          "any_of": [
+            "花鸟",
+            "鱼虫"
+          ]
+        },
+        {
+          "any_of": [
+            "山川",
+            "喜鹊",
+            "日月"
+          ]
+        }
+      ],
+      "expected_terms": [],
+      "expected_source_groups": [
+        [
+          "贵州安顺"
+        ],
+        [
+          "云南楚雄"
+        ]
+      ],
+      "automatic_ok": false,
+      "citation_ok": true,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [
+        [
+          "贵州安顺"
+        ]
+      ],
+      "missing_terms": [],
+      "missing_facts": [
+        {
+          "any_of": [
+            "花鸟",
+            "鱼虫"
+          ]
+        }
+      ],
+      "forbidden_terms": [],
+      "cited_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 1565,
+        "completion_tokens": 157,
+        "total_tokens": 1722
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "布依族蜡染裙以铜刀蘸熔蜡在布面绘制图案，经蓝靛浸染后脱蜡显花，蓝底白花的纹样清雅古朴。布依族女性从小学习蜡染技艺，每条裙子都是独一无二的艺术品。[S1]\n\n裙摆鱼纹饰带寓意丰收与富足，蓝底白花相映成趣，展现布依族与自然的和谐共生。[S2]\n\n楚雄绣饰常把生活所见化作图案。名录条目以灯笼纹说明对丰收的祝愿，以喜鹊登梅说明对喜事的期盼。这些解释对应楚雄地区的资料。[S3]",
+      "sources": [
+        {
+          "id": "S1",
+          "type": "馆藏",
+          "title": "馆藏档案 · 布依族蜡染裙",
+          "publisher": "非遗华裳馆藏",
+          "url": "/detail/4",
+          "snippet": "布依族蜡染裙以铜刀蘸熔蜡在布面绘制图案，经蓝靛浸染后脱蜡显花，蓝底白花的纹样清雅古朴。布依族女性从小学习蜡染技艺，每条裙子都是独一无二的艺术品。",
+          "verbatim": true,
+          "garment_id": 4
+        },
+        {
+          "id": "S2",
+          "type": "3D 讲解",
+          "title": "3D 讲解 · 鱼纹裙摆",
+          "publisher": "非遗华裳 3D 讲解",
+          "url": "/detail/4?annotation=12",
+          "snippet": "裙摆鱼纹饰带寓意丰收与富足，蓝底白花相映成趣，展现布依族与自然的和谐共生。",
+          "verbatim": true,
+          "garment_id": 4,
+          "annotation_id": 12
+        },
+        {
+          "id": "S3",
+          "type": "项目整理",
+          "title": "彝族服饰（云南楚雄）",
+          "publisher": "中国非物质文化遗产网",
+          "url": "https://www.ihchina.cn/ccr_detail/15327/",
+          "snippet": "楚雄绣饰常把生活所见化作图案。名录条目以灯笼纹说明对丰收的祝愿，以喜鹊登梅说明对喜事的期盼。这些解释对应楚雄地区的资料。",
+          "verbatim": true
+        }
+      ],
+      "action": {
+        "type": "highlight_annotation",
+        "garment_id": 4,
+        "annotation_id": 12,
+        "label": "在 3D 中查看「鱼纹裙摆」"
+      },
+      "tools": [
+        {
+          "name": "search_garments",
+          "status": "done",
+          "summary": "检索到 1 件馆藏",
+          "elapsed_ms": 0
+        }
+      ],
+      "errors": [],
+      "latency_ms": 3742,
+      "first_delta_ms": 1641,
+      "evidence_hit": false,
+      "evidence_trace": {
+        "recalled": [
+          {
+            "title": "蜡染技艺（贵州安顺）"
+          },
+          {
+            "title": "蜡染技艺（贵州安顺）"
+          },
+          {
+            "title": "馆藏档案 · 布依族蜡染裙",
+            "garment_id": 4
+          },
+          {
+            "title": "彝族服饰（云南楚雄）"
+          },
+          {
+            "title": "苗族蜡染技艺（贵州丹寨）"
+          },
+          {
+            "title": "3D 讲解 · 鱼纹裙摆",
+            "garment_id": 4,
+            "annotation_id": 12
+          },
+          {
+            "title": "3D 讲解 · 冰裂纹理",
+            "garment_id": 4,
+            "annotation_id": 11
+          },
+          {
+            "title": "彝族服饰（云南楚雄）"
+          },
+          {
+            "title": "3D 讲解 · 蜡染漩涡纹",
+            "garment_id": 4,
+            "annotation_id": 10
+          },
+          {
+            "title": "馆藏档案 · 彝族蜡染百褶裙",
+            "garment_id": 7
+          }
+        ],
+        "before_cutoff": [
+          {
+            "title": "馆藏检索 · 民族=布依族，工艺=蜡染"
+          },
+          {
+            "title": "蜡染技艺（贵州安顺）"
+          },
+          {
+            "title": "蜡染技艺（贵州安顺）"
+          },
+          {
+            "title": "馆藏档案 · 布依族蜡染裙",
+            "garment_id": 4
+          },
+          {
+            "title": "彝族服饰（云南楚雄）"
+          },
+          {
+            "title": "苗族蜡染技艺（贵州丹寨）"
+          },
+          {
+            "title": "3D 讲解 · 鱼纹裙摆",
+            "garment_id": 4,
+            "annotation_id": 12
+          },
+          {
+            "title": "3D 讲解 · 冰裂纹理",
+            "garment_id": 4,
+            "annotation_id": 11
+          },
+          {
+            "title": "彝族服饰（云南楚雄）"
+          },
+          {
+            "title": "3D 讲解 · 蜡染漩涡纹",
+            "garment_id": 4,
+            "annotation_id": 10
+          }
+        ],
+        "retained_count": 8
+      },
+      "evidence_recalled_then_missing": [
+        [
+          "贵州安顺"
+        ]
+      ],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [
+        [
+          "贵州安顺"
+        ]
+      ],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": false,
+        "citation_supported": true,
+        "notes": "楚雄喜鹊登梅有当地资料支持。另一侧仅引贵州馆藏蜡染裙和鱼纹热点，无法从所给出处定位到题目指定的安顺。"
+      }
+    }
+  ],
+  "finished_at": "2026-12-07T15:12:47.150Z",
+  "automatic_passed": 14,
+  "automatic_rate": 0.7,
+  "model_cases": 20,
+  "vector_evidence_cases": 0,
+  "evidence_hits": 15,
+  "evidence_cases": 20,
+  "evidence_traced_cases": 20,
+  "evidence_recalled_then_missing_cases": 5,
+  "evidence_cutoff_traced_cases": 20,
+  "evidence_cutoff_loss_cases": 0,
+  "evidence_retained_uncited_cases": 5,
+  "by_category": {
+    "解释": {
+      "total": 11,
+      "automatic_passed": 9,
+      "evidence_hits": 9,
+      "evidence_cases": 11,
+      "first_delta_p95_ms": 3015,
+      "latency_p95_ms": 3017
+    },
+    "比较": {
+      "total": 9,
+      "automatic_passed": 5,
+      "evidence_hits": 6,
+      "evidence_cases": 9,
+      "first_delta_p95_ms": 1734,
+      "latency_p95_ms": 3742
+    }
+  },
+  "reviewed": 20,
+  "fact_correct_rate": 0.65,
+  "citation_support_rate": 1,
+  "evaluated_commit": "bc21f5d621a05708c3352743b71ac5353f531e5a",
+  "corpus_sha256": "4bdf42d220dde53615cfdffb16fa21900dbec753222e37a5e9e8cb3b49065907",
+  "embedded_chunks": 0,
+  "embedding_dimensions_present": [],
+  "review_method": "Codex 逐题复核。fact_correct 要求答全题目，包括题目指定的比较对象与地域。citation_supported 核对回答中明说的断言与对应引文。无引用时记 null。",
+  "fact_reviewed": 20,
+  "citation_reviewed": 17
+}

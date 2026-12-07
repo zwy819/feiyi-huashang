@@ -1,0 +1,1722 @@
+{
+  "started_at": "2026-12-07T15:09:58.828Z",
+  "dataset_version": "工艺解释与比较-1",
+  "dataset_sha256": "025c375fccb96ef6257e2047cb110cc1c04d5000c036ced9f1d9f6219fa72e55",
+  "offset": 0,
+  "base_url": "http://127.0.0.1:18341",
+  "configured_model": "qwen-plus",
+  "retrieval_mode": "off",
+  "agent_enabled": false,
+  "embedding_model": "qwen3.7-text-embedding",
+  "indexed_chunks": 192,
+  "evidence_trace_enabled": true,
+  "mock_mode": false,
+  "total": 20,
+  "review_instructions": "逐条核对参考答案、完整回答和所引来源；填写 review.fact_correct 与 review.citation_supported，并记录 reviewer。automatic_ok 表示自动检查通过。",
+  "items": [
+    {
+      "id": "e01",
+      "category": "解释",
+      "question": "丹寨的蓝靛染布为什么要在浸染后下锅煮？请按工序说明。",
+      "reference": "黄蜡先用于绘纹，浸染后以沸水脱蜡。",
+      "expected_facts": [],
+      "expected_terms": [
+        "蜡",
+        "浸"
+      ],
+      "expected_source_groups": [
+        [
+          "贵州丹寨"
+        ]
+      ],
+      "automatic_ok": false,
+      "citation_ok": false,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [
+        [
+          "贵州丹寨"
+        ]
+      ],
+      "missing_terms": [
+        "蜡",
+        "浸"
+      ],
+      "missing_facts": [],
+      "forbidden_terms": [],
+      "cited_ids": [],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 367,
+        "completion_tokens": 8,
+        "total_tokens": 375
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "馆藏资料中未找到能直接支持这个问题的原文。你可以指定服饰、工艺或模型部位再问。",
+      "sources": [],
+      "action": null,
+      "tools": [],
+      "errors": [],
+      "latency_ms": 724,
+      "first_delta_ms": 723,
+      "evidence_hit": false,
+      "evidence_trace": {
+        "recalled": [],
+        "before_cutoff": [],
+        "retained_count": 0
+      },
+      "evidence_recalled_then_missing": [],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": false,
+        "citation_supported": null,
+        "notes": "返回未找到直接原文，未回答题目。"
+      }
+    },
+    {
+      "id": "e02",
+      "category": "解释",
+      "question": "丹寨蜡染中的红色和黄色从何而来，在蓝靛染色的哪个阶段加入？",
+      "reference": "在染后着色，茜草根取红，栀子取黄。",
+      "expected_facts": [],
+      "expected_terms": [
+        "茜草",
+        "栀子"
+      ],
+      "expected_source_groups": [
+        [
+          "贵州丹寨"
+        ]
+      ],
+      "automatic_ok": false,
+      "citation_ok": false,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [
+        [
+          "贵州丹寨"
+        ]
+      ],
+      "missing_terms": [
+        "茜草",
+        "栀子"
+      ],
+      "missing_facts": [],
+      "forbidden_terms": [],
+      "cited_ids": [],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 454,
+        "completion_tokens": 8,
+        "total_tokens": 462
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "馆藏资料中未找到能直接支持这个问题的原文。你可以指定服饰、工艺或模型部位再问。",
+      "sources": [],
+      "action": null,
+      "tools": [
+        {
+          "name": "search_garments",
+          "status": "done",
+          "summary": "检索到 3 件馆藏",
+          "elapsed_ms": 0
+        }
+      ],
+      "errors": [],
+      "latency_ms": 491,
+      "first_delta_ms": 489,
+      "evidence_hit": false,
+      "evidence_trace": {
+        "recalled": [],
+        "before_cutoff": [
+          {
+            "title": "馆藏检索 · 工艺=蜡染"
+          }
+        ],
+        "retained_count": 1
+      },
+      "evidence_recalled_then_missing": [],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": false,
+        "citation_supported": null,
+        "notes": "返回未找到直接原文，未回答题目。"
+      }
+    },
+    {
+      "id": "e03",
+      "category": "解释",
+      "question": "怎样从贵州丹寨苗族蜡染的题材和画法解释当地的大花风格？",
+      "reference": "丹寨偏好自然题材的大花，蜡纹可点画。",
+      "expected_facts": [],
+      "expected_terms": [
+        "自然",
+        "花"
+      ],
+      "expected_source_groups": [
+        [
+          "贵州丹寨"
+        ]
+      ],
+      "automatic_ok": false,
+      "citation_ok": false,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [
+        [
+          "贵州丹寨"
+        ]
+      ],
+      "missing_terms": [
+        "自然",
+        "花"
+      ],
+      "missing_facts": [],
+      "forbidden_terms": [],
+      "cited_ids": [],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 425,
+        "completion_tokens": 8,
+        "total_tokens": 433
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "馆藏资料中未找到能直接支持这个问题的原文。你可以指定服饰、工艺或模型部位再问。",
+      "sources": [],
+      "action": null,
+      "tools": [
+        {
+          "name": "search_garments",
+          "status": "done",
+          "summary": "检索到 1 件馆藏",
+          "elapsed_ms": 0
+        }
+      ],
+      "errors": [],
+      "latency_ms": 420,
+      "first_delta_ms": 419,
+      "evidence_hit": false,
+      "evidence_trace": {
+        "recalled": [],
+        "before_cutoff": [
+          {
+            "title": "馆藏检索 · 民族=苗族，省份=贵州，工艺=蜡染"
+          }
+        ],
+        "retained_count": 1
+      },
+      "evidence_recalled_then_missing": [],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": false,
+        "citation_supported": null,
+        "notes": "返回未找到直接原文，未回答题目。"
+      }
+    },
+    {
+      "id": "e04",
+      "category": "比较",
+      "question": "同属蜡染名录，丹寨与安顺为什么分别写作第一批和第二批？请分别给出处。",
+      "reference": "丹寨 2006 年首批，安顺 2008 年以扩展项目列入，两者编号相同。",
+      "expected_facts": [],
+      "expected_terms": [
+        "2006",
+        "2008"
+      ],
+      "expected_source_groups": [
+        [
+          "贵州丹寨"
+        ],
+        [
+          "贵州安顺"
+        ]
+      ],
+      "automatic_ok": false,
+      "citation_ok": false,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [
+        [
+          "贵州丹寨"
+        ],
+        [
+          "贵州安顺"
+        ]
+      ],
+      "missing_terms": [
+        "2006",
+        "2008"
+      ],
+      "missing_facts": [],
+      "forbidden_terms": [],
+      "cited_ids": [],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 457,
+        "completion_tokens": 8,
+        "total_tokens": 465
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "馆藏资料中未找到能直接支持这个问题的原文。你可以指定服饰、工艺或模型部位再问。",
+      "sources": [],
+      "action": null,
+      "tools": [
+        {
+          "name": "search_garments",
+          "status": "done",
+          "summary": "检索到 3 件馆藏",
+          "elapsed_ms": 0
+        }
+      ],
+      "errors": [],
+      "latency_ms": 575,
+      "first_delta_ms": 574,
+      "evidence_hit": false,
+      "evidence_trace": {
+        "recalled": [],
+        "before_cutoff": [
+          {
+            "title": "馆藏检索 · 工艺=蜡染"
+          }
+        ],
+        "retained_count": 1
+      },
+      "evidence_recalled_then_missing": [],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": false,
+        "citation_supported": null,
+        "notes": "返回未找到直接原文，未回答题目。"
+      }
+    },
+    {
+      "id": "e05",
+      "category": "比较",
+      "question": "安顺苗族和布依族的蜡染在哪些制作环节相似，又能从什么方面分辨？",
+      "reference": "绘蜡、浸染的工艺相近，题材纹样有别。",
+      "expected_facts": [],
+      "expected_terms": [
+        "纹",
+        "染"
+      ],
+      "expected_source_groups": [
+        [
+          "贵州安顺"
+        ]
+      ],
+      "automatic_ok": false,
+      "citation_ok": false,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [
+        [
+          "贵州安顺"
+        ]
+      ],
+      "missing_terms": [
+        "纹",
+        "染"
+      ],
+      "missing_facts": [],
+      "forbidden_terms": [],
+      "cited_ids": [],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 424,
+        "completion_tokens": 8,
+        "total_tokens": 432
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "馆藏资料中未找到能直接支持这个问题的原文。你可以指定服饰、工艺或模型部位再问。",
+      "sources": [],
+      "action": null,
+      "tools": [
+        {
+          "name": "search_garments",
+          "status": "done",
+          "summary": "检索到 1 件馆藏",
+          "elapsed_ms": 0
+        }
+      ],
+      "errors": [],
+      "latency_ms": 614,
+      "first_delta_ms": 613,
+      "evidence_hit": false,
+      "evidence_trace": {
+        "recalled": [],
+        "before_cutoff": [
+          {
+            "title": "馆藏检索 · 民族=布依族，工艺=蜡染"
+          }
+        ],
+        "retained_count": 1
+      },
+      "evidence_recalled_then_missing": [],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": false,
+        "citation_supported": null,
+        "notes": "返回未找到直接原文，未回答题目。"
+      }
+    },
+    {
+      "id": "e06",
+      "category": "解释",
+      "question": "安顺布依族蜡染怎样把自然形象和几何形象用于纹样？各举例说明。",
+      "reference": "花鸟鱼虫描绘自然形象，水波、螺旋和菱形为几何纹。",
+      "expected_facts": [
+        {
+          "any_of": [
+            "花鸟",
+            "鱼虫"
+          ]
+        },
+        {
+          "any_of": [
+            "螺旋",
+            "菱形",
+            "水波"
+          ]
+        }
+      ],
+      "expected_terms": [],
+      "expected_source_groups": [
+        [
+          "贵州安顺"
+        ]
+      ],
+      "automatic_ok": false,
+      "citation_ok": false,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [
+        [
+          "贵州安顺"
+        ]
+      ],
+      "missing_terms": [],
+      "missing_facts": [
+        {
+          "any_of": [
+            "花鸟",
+            "鱼虫"
+          ]
+        },
+        {
+          "any_of": [
+            "螺旋",
+            "菱形",
+            "水波"
+          ]
+        }
+      ],
+      "forbidden_terms": [],
+      "cited_ids": [],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 423,
+        "completion_tokens": 8,
+        "total_tokens": 431
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "馆藏资料中未找到能直接支持这个问题的原文。你可以指定服饰、工艺或模型部位再问。",
+      "sources": [],
+      "action": null,
+      "tools": [
+        {
+          "name": "search_garments",
+          "status": "done",
+          "summary": "检索到 1 件馆藏",
+          "elapsed_ms": 0
+        }
+      ],
+      "errors": [],
+      "latency_ms": 500,
+      "first_delta_ms": 499,
+      "evidence_hit": false,
+      "evidence_trace": {
+        "recalled": [],
+        "before_cutoff": [
+          {
+            "title": "馆藏检索 · 民族=布依族，工艺=蜡染"
+          }
+        ],
+        "retained_count": 1
+      },
+      "evidence_recalled_then_missing": [],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": false,
+        "citation_supported": null,
+        "notes": "返回未找到直接原文，未回答题目。"
+      }
+    },
+    {
+      "id": "e07",
+      "category": "比较",
+      "question": "同样用蓝靛，大理白族扎染与丹寨蜡染在染色前分别如何处理布面？",
+      "reference": "扎染先绞扎；蜡染以蜡刀蘸蜡绘纹。",
+      "expected_facts": [],
+      "expected_terms": [
+        "扎",
+        "蜡"
+      ],
+      "expected_source_groups": [
+        [
+          "白族扎染"
+        ],
+        [
+          "贵州丹寨"
+        ]
+      ],
+      "automatic_ok": false,
+      "citation_ok": false,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [
+        [
+          "白族扎染"
+        ],
+        [
+          "贵州丹寨"
+        ]
+      ],
+      "missing_terms": [
+        "扎",
+        "蜡"
+      ],
+      "missing_facts": [],
+      "forbidden_terms": [],
+      "cited_ids": [],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 424,
+        "completion_tokens": 8,
+        "total_tokens": 432
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "馆藏资料中未找到能直接支持这个问题的原文。你可以指定服饰、工艺或模型部位再问。",
+      "sources": [],
+      "action": null,
+      "tools": [
+        {
+          "name": "search_garments",
+          "status": "done",
+          "summary": "检索到 1 件馆藏",
+          "elapsed_ms": 0
+        }
+      ],
+      "errors": [],
+      "latency_ms": 668,
+      "first_delta_ms": 666,
+      "evidence_hit": false,
+      "evidence_trace": {
+        "recalled": [],
+        "before_cutoff": [
+          {
+            "title": "馆藏检索 · 民族=白族，工艺=扎染"
+          }
+        ],
+        "retained_count": 1
+      },
+      "evidence_recalled_then_missing": [],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": false,
+        "citation_supported": null,
+        "notes": "返回未找到直接原文，未回答题目。"
+      }
+    },
+    {
+      "id": "e08",
+      "category": "解释",
+      "question": "大理白族扎染从画样到整理布料是怎样安排绞扎、拆线和碾布的？",
+      "reference": "绞扎在染色前，拆线、碾布在染色及干燥后。",
+      "expected_facts": [],
+      "expected_terms": [
+        "绞扎",
+        "拆线",
+        "碾布"
+      ],
+      "expected_source_groups": [
+        [
+          "白族扎染"
+        ]
+      ],
+      "automatic_ok": false,
+      "citation_ok": false,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [
+        [
+          "白族扎染"
+        ]
+      ],
+      "missing_terms": [
+        "绞扎",
+        "拆线",
+        "碾布"
+      ],
+      "missing_facts": [],
+      "forbidden_terms": [],
+      "cited_ids": [],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 423,
+        "completion_tokens": 8,
+        "total_tokens": 431
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "馆藏资料中未找到能直接支持这个问题的原文。你可以指定服饰、工艺或模型部位再问。",
+      "sources": [],
+      "action": null,
+      "tools": [
+        {
+          "name": "search_garments",
+          "status": "done",
+          "summary": "检索到 1 件馆藏",
+          "elapsed_ms": 0
+        }
+      ],
+      "errors": [],
+      "latency_ms": 505,
+      "first_delta_ms": 504,
+      "evidence_hit": false,
+      "evidence_trace": {
+        "recalled": [],
+        "before_cutoff": [
+          {
+            "title": "馆藏检索 · 民族=白族，工艺=扎染"
+          }
+        ],
+        "retained_count": 1
+      },
+      "evidence_recalled_then_missing": [],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": false,
+        "citation_supported": null,
+        "notes": "返回未找到直接原文，未回答题目。"
+      }
+    },
+    {
+      "id": "e09",
+      "category": "解释",
+      "question": "要复现大理白族扎染，应该从哪两方面选择布料和染料？",
+      "reference": "白棉布或棉麻混纺布，植物蓝靛染料。",
+      "expected_facts": [],
+      "expected_terms": [
+        "棉",
+        "蓝靛"
+      ],
+      "expected_source_groups": [
+        [
+          "白族扎染"
+        ]
+      ],
+      "automatic_ok": false,
+      "citation_ok": false,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [
+        [
+          "白族扎染"
+        ]
+      ],
+      "missing_terms": [
+        "棉",
+        "蓝靛"
+      ],
+      "missing_facts": [],
+      "forbidden_terms": [],
+      "cited_ids": [],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 420,
+        "completion_tokens": 8,
+        "total_tokens": 428
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "馆藏资料中未找到能直接支持这个问题的原文。你可以指定服饰、工艺或模型部位再问。",
+      "sources": [],
+      "action": null,
+      "tools": [
+        {
+          "name": "search_garments",
+          "status": "done",
+          "summary": "检索到 1 件馆藏",
+          "elapsed_ms": 0
+        }
+      ],
+      "errors": [],
+      "latency_ms": 546,
+      "first_delta_ms": 545,
+      "evidence_hit": false,
+      "evidence_trace": {
+        "recalled": [],
+        "before_cutoff": [
+          {
+            "title": "馆藏检索 · 民族=白族，工艺=扎染"
+          }
+        ],
+        "retained_count": 1
+      },
+      "evidence_recalled_then_missing": [],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": false,
+        "citation_supported": null,
+        "notes": "返回未找到直接原文，未回答题目。"
+      }
+    },
+    {
+      "id": "e10",
+      "category": "比较",
+      "question": "雷山苗族服饰的裙长分类和刺绣技法分别描述了什么？请各举一例。",
+      "reference": "裙长描述形制，例如短裙；辫绣或双针锁绣描述针法。",
+      "expected_facts": [
+        {
+          "any_of": [
+            "短裙",
+            "长裙",
+            "中裙",
+            "裙长"
+          ]
+        },
+        {
+          "any_of": [
+            "辫绣",
+            "锁绣",
+            "绉绣"
+          ]
+        }
+      ],
+      "expected_terms": [],
+      "expected_source_groups": [
+        [
+          "贵州雷山"
+        ]
+      ],
+      "automatic_ok": false,
+      "citation_ok": false,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [
+        [
+          "贵州雷山"
+        ]
+      ],
+      "missing_terms": [],
+      "missing_facts": [
+        {
+          "any_of": [
+            "短裙",
+            "长裙",
+            "中裙",
+            "裙长"
+          ]
+        },
+        {
+          "any_of": [
+            "辫绣",
+            "锁绣",
+            "绉绣"
+          ]
+        }
+      ],
+      "forbidden_terms": [],
+      "cited_ids": [],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 461,
+        "completion_tokens": 8,
+        "total_tokens": 469
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "馆藏资料中未找到能直接支持这个问题的原文。你可以指定服饰、工艺或模型部位再问。",
+      "sources": [],
+      "action": null,
+      "tools": [
+        {
+          "name": "search_garments",
+          "status": "done",
+          "summary": "检索到 3 件馆藏",
+          "elapsed_ms": 0
+        }
+      ],
+      "errors": [],
+      "latency_ms": 720,
+      "first_delta_ms": 718,
+      "evidence_hit": false,
+      "evidence_trace": {
+        "recalled": [],
+        "before_cutoff": [
+          {
+            "title": "馆藏检索 · 民族=苗族，工艺=刺绣"
+          }
+        ],
+        "retained_count": 1
+      },
+      "evidence_recalled_then_missing": [],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": false,
+        "citation_supported": null,
+        "notes": "返回未找到直接原文，未回答题目。"
+      }
+    },
+    {
+      "id": "e11",
+      "category": "比较",
+      "question": "花溪挑花与剑河锡绣，分别应观察布纹还是金属线材？为什么？",
+      "reference": "花溪挑花按布纹数纱，剑河锡绣用锡丝条。",
+      "expected_facts": [],
+      "expected_terms": [
+        "数纱",
+        "锡丝"
+      ],
+      "expected_source_groups": [
+        [
+          "贵州雷山"
+        ]
+      ],
+      "automatic_ok": false,
+      "citation_ok": false,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [
+        [
+          "贵州雷山"
+        ]
+      ],
+      "missing_terms": [
+        "数纱",
+        "锡丝"
+      ],
+      "missing_facts": [],
+      "forbidden_terms": [],
+      "cited_ids": [],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 454,
+        "completion_tokens": 8,
+        "total_tokens": 462
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "馆藏资料中未找到能直接支持这个问题的原文。你可以指定服饰、工艺或模型部位再问。",
+      "sources": [],
+      "action": null,
+      "tools": [
+        {
+          "name": "search_garments",
+          "status": "done",
+          "summary": "检索到 3 件馆藏",
+          "elapsed_ms": 0
+        }
+      ],
+      "errors": [],
+      "latency_ms": 486,
+      "first_delta_ms": 484,
+      "evidence_hit": false,
+      "evidence_trace": {
+        "recalled": [],
+        "before_cutoff": [
+          {
+            "title": "馆藏检索 · 工艺=挑花"
+          }
+        ],
+        "retained_count": 1
+      },
+      "evidence_recalled_then_missing": [],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": false,
+        "citation_supported": null,
+        "notes": "返回未找到直接原文，未回答题目。"
+      }
+    },
+    {
+      "id": "e12",
+      "category": "解释",
+      "question": "为什么剑河锡绣在藏青色的底布上会显得亮？请指出具体材料。",
+      "reference": "亮色部分来自绣缀的金属锡丝条。",
+      "expected_facts": [],
+      "expected_terms": [
+        "锡丝"
+      ],
+      "expected_source_groups": [
+        [
+          "贵州雷山"
+        ]
+      ],
+      "automatic_ok": false,
+      "citation_ok": false,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [
+        [
+          "贵州雷山"
+        ]
+      ],
+      "missing_terms": [
+        "锡丝"
+      ],
+      "missing_facts": [],
+      "forbidden_terms": [],
+      "cited_ids": [],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 368,
+        "completion_tokens": 38,
+        "total_tokens": 406
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "馆藏资料中未找到能直接支持这个问题的原文。你可以指定服饰、工艺或模型部位再问。",
+      "sources": [],
+      "action": null,
+      "tools": [],
+      "errors": [],
+      "latency_ms": 1105,
+      "first_delta_ms": 1104,
+      "evidence_hit": false,
+      "evidence_trace": {
+        "recalled": [],
+        "before_cutoff": [],
+        "retained_count": 0
+      },
+      "evidence_recalled_then_missing": [],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": false,
+        "citation_supported": null,
+        "notes": "返回未找到直接原文，未回答题目。"
+      }
+    },
+    {
+      "id": "e13",
+      "category": "解释",
+      "question": "楚雄彝族服饰的款式为什么不能仅靠一种头饰概括？请说明地域类型。",
+      "reference": "有大姚式、龙川江式和武定式，头饰、衣式等存在地域差异。",
+      "expected_facts": [],
+      "expected_terms": [
+        "大姚",
+        "龙川江",
+        "武定"
+      ],
+      "expected_source_groups": [
+        [
+          "云南楚雄"
+        ]
+      ],
+      "automatic_ok": false,
+      "citation_ok": false,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [
+        [
+          "云南楚雄"
+        ]
+      ],
+      "missing_terms": [
+        "大姚",
+        "龙川江",
+        "武定"
+      ],
+      "missing_facts": [],
+      "forbidden_terms": [],
+      "cited_ids": [],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 439,
+        "completion_tokens": 8,
+        "total_tokens": 447
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "馆藏资料中未找到能直接支持这个问题的原文。你可以指定服饰、工艺或模型部位再问。",
+      "sources": [],
+      "action": null,
+      "tools": [
+        {
+          "name": "search_garments",
+          "status": "done",
+          "summary": "检索到 2 件馆藏",
+          "elapsed_ms": 0
+        }
+      ],
+      "errors": [],
+      "latency_ms": 498,
+      "first_delta_ms": 495,
+      "evidence_hit": false,
+      "evidence_trace": {
+        "recalled": [],
+        "before_cutoff": [
+          {
+            "title": "馆藏检索 · 民族=彝族"
+          }
+        ],
+        "retained_count": 1
+      },
+      "evidence_recalled_then_missing": [],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": false,
+        "citation_supported": null,
+        "notes": "返回未找到直接原文，未回答题目。"
+      }
+    },
+    {
+      "id": "e14",
+      "category": "比较",
+      "question": "楚雄彝绣中的灯笼和喜鹊登梅分别寄托了怎样的愿望？",
+      "reference": "灯笼代表丰收，喜鹊登梅对应喜事。",
+      "expected_facts": [
+        {
+          "any_of": [
+            "丰收",
+            "丰登"
+          ]
+        },
+        {
+          "any_of": [
+            "喜事",
+            "喜上眉梢"
+          ]
+        }
+      ],
+      "expected_terms": [],
+      "expected_source_groups": [
+        [
+          "云南楚雄"
+        ]
+      ],
+      "automatic_ok": false,
+      "citation_ok": false,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [
+        [
+          "云南楚雄"
+        ]
+      ],
+      "missing_terms": [],
+      "missing_facts": [
+        {
+          "any_of": [
+            "丰收",
+            "丰登"
+          ]
+        },
+        {
+          "any_of": [
+            "喜事",
+            "喜上眉梢"
+          ]
+        }
+      ],
+      "forbidden_terms": [],
+      "cited_ids": [],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 364,
+        "completion_tokens": 117,
+        "total_tokens": 481
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "馆藏资料中未找到能直接支持这个问题的原文。你可以指定服饰、工艺或模型部位再问。",
+      "sources": [],
+      "action": null,
+      "tools": [],
+      "errors": [],
+      "latency_ms": 2856,
+      "first_delta_ms": 2854,
+      "evidence_hit": false,
+      "evidence_trace": {
+        "recalled": [],
+        "before_cutoff": [],
+        "retained_count": 0
+      },
+      "evidence_recalled_then_missing": [],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": false,
+        "citation_supported": null,
+        "notes": "返回未找到直接原文，未回答题目。"
+      }
+    },
+    {
+      "id": "e15",
+      "category": "解释",
+      "question": "赫哲族制作鱼皮衣为什么要考虑冷水鱼皮的厚度和韧性？",
+      "reference": "有一定厚度和韧性的鱼皮耐磨，适于制衣。",
+      "expected_facts": [],
+      "expected_terms": [
+        "韧",
+        "耐磨"
+      ],
+      "expected_source_groups": [
+        [
+          "赫哲族鱼皮制作技艺"
+        ]
+      ],
+      "automatic_ok": false,
+      "citation_ok": false,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [
+        [
+          "赫哲族鱼皮制作技艺"
+        ]
+      ],
+      "missing_terms": [
+        "韧",
+        "耐磨"
+      ],
+      "missing_facts": [],
+      "forbidden_terms": [],
+      "cited_ids": [],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 418,
+        "completion_tokens": 8,
+        "total_tokens": 426
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "馆藏资料中未找到能直接支持这个问题的原文。你可以指定服饰、工艺或模型部位再问。",
+      "sources": [],
+      "action": null,
+      "tools": [
+        {
+          "name": "search_garments",
+          "status": "done",
+          "summary": "检索到 1 件馆藏",
+          "elapsed_ms": 0
+        }
+      ],
+      "errors": [],
+      "latency_ms": 612,
+      "first_delta_ms": 611,
+      "evidence_hit": false,
+      "evidence_trace": {
+        "recalled": [],
+        "before_cutoff": [
+          {
+            "title": "馆藏检索 · 民族=赫哲族"
+          }
+        ],
+        "retained_count": 1
+      },
+      "evidence_recalled_then_missing": [],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": false,
+        "citation_supported": null,
+        "notes": "返回未找到直接原文，未回答题目。"
+      }
+    },
+    {
+      "id": "e16",
+      "category": "解释",
+      "question": "赫哲族鱼皮从剥下到能够拼剪缝合，中间如何处理？",
+      "reference": "先干燥，再熟软处理。",
+      "expected_facts": [],
+      "expected_terms": [
+        "干燥",
+        "熟软"
+      ],
+      "expected_source_groups": [
+        [
+          "赫哲族鱼皮制作技艺"
+        ]
+      ],
+      "automatic_ok": false,
+      "citation_ok": false,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [
+        [
+          "赫哲族鱼皮制作技艺"
+        ]
+      ],
+      "missing_terms": [
+        "干燥",
+        "熟软"
+      ],
+      "missing_facts": [],
+      "forbidden_terms": [],
+      "cited_ids": [],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 420,
+        "completion_tokens": 8,
+        "total_tokens": 428
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "馆藏资料中未找到能直接支持这个问题的原文。你可以指定服饰、工艺或模型部位再问。",
+      "sources": [],
+      "action": null,
+      "tools": [
+        {
+          "name": "search_garments",
+          "status": "done",
+          "summary": "检索到 1 件馆藏",
+          "elapsed_ms": 0
+        }
+      ],
+      "errors": [],
+      "latency_ms": 507,
+      "first_delta_ms": 506,
+      "evidence_hit": false,
+      "evidence_trace": {
+        "recalled": [],
+        "before_cutoff": [
+          {
+            "title": "馆藏检索 · 民族=赫哲族"
+          }
+        ],
+        "retained_count": 1
+      },
+      "evidence_recalled_then_missing": [],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": false,
+        "citation_supported": null,
+        "notes": "返回未找到直接原文，未回答题目。"
+      }
+    },
+    {
+      "id": "e17",
+      "category": "解释",
+      "question": "同江街津口的赫哲族艺人怎样把鱼皮技艺用于博物馆和现代创作？",
+      "reference": "为博物馆复制鱼皮服饰，剪贴技艺用于现代鱼皮画。",
+      "expected_facts": [],
+      "expected_terms": [
+        "复制",
+        "鱼皮画"
+      ],
+      "expected_source_groups": [
+        [
+          "赫哲族鱼皮制作技艺"
+        ]
+      ],
+      "automatic_ok": false,
+      "citation_ok": false,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [
+        [
+          "赫哲族鱼皮制作技艺"
+        ]
+      ],
+      "missing_terms": [
+        "复制",
+        "鱼皮画"
+      ],
+      "missing_facts": [],
+      "forbidden_terms": [],
+      "cited_ids": [],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 367,
+        "completion_tokens": 8,
+        "total_tokens": 375
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "馆藏资料中未找到能直接支持这个问题的原文。你可以指定服饰、工艺或模型部位再问。",
+      "sources": [],
+      "action": null,
+      "tools": [],
+      "errors": [],
+      "latency_ms": 480,
+      "first_delta_ms": 479,
+      "evidence_hit": false,
+      "evidence_trace": {
+        "recalled": [],
+        "before_cutoff": [],
+        "retained_count": 0
+      },
+      "evidence_recalled_then_missing": [],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": false,
+        "citation_supported": null,
+        "notes": "返回未找到直接原文，未回答题目。"
+      }
+    },
+    {
+      "id": "e18",
+      "category": "比较",
+      "question": "雷山苗绣和楚雄彝族服饰的名录说明各用什么来划分服饰类型？",
+      "reference": "雷山资料列举不同裙长；楚雄资料按地域分大姚、龙川江、武定。",
+      "expected_facts": [
+        {
+          "any_of": [
+            "裙长",
+            "短裙",
+            "长裙"
+          ]
+        },
+        {
+          "any_of": [
+            "大姚",
+            "武定"
+          ]
+        }
+      ],
+      "expected_terms": [],
+      "expected_source_groups": [
+        [
+          "贵州雷山"
+        ],
+        [
+          "云南楚雄"
+        ]
+      ],
+      "automatic_ok": false,
+      "citation_ok": false,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [
+        [
+          "贵州雷山"
+        ],
+        [
+          "云南楚雄"
+        ]
+      ],
+      "missing_terms": [],
+      "missing_facts": [
+        {
+          "any_of": [
+            "裙长",
+            "短裙",
+            "长裙"
+          ]
+        },
+        {
+          "any_of": [
+            "大姚",
+            "武定"
+          ]
+        }
+      ],
+      "forbidden_terms": [],
+      "cited_ids": [],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 439,
+        "completion_tokens": 8,
+        "total_tokens": 447
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "馆藏资料中未找到能直接支持这个问题的原文。你可以指定服饰、工艺或模型部位再问。",
+      "sources": [],
+      "action": null,
+      "tools": [
+        {
+          "name": "search_garments",
+          "status": "done",
+          "summary": "检索到 2 件馆藏",
+          "elapsed_ms": 0
+        }
+      ],
+      "errors": [],
+      "latency_ms": 489,
+      "first_delta_ms": 488,
+      "evidence_hit": false,
+      "evidence_trace": {
+        "recalled": [],
+        "before_cutoff": [
+          {
+            "title": "馆藏检索 · 民族=彝族"
+          }
+        ],
+        "retained_count": 1
+      },
+      "evidence_recalled_then_missing": [],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": false,
+        "citation_supported": null,
+        "notes": "返回未找到直接原文，未回答题目。"
+      }
+    },
+    {
+      "id": "e19",
+      "category": "比较",
+      "question": "大理扎染和赫哲族鱼皮衣在制作前准备的基材有什么差别？",
+      "reference": "扎染使用棉或棉麻布，鱼皮衣使用有韧性的冷水鱼皮。",
+      "expected_facts": [],
+      "expected_terms": [
+        "棉",
+        "冷水鱼"
+      ],
+      "expected_source_groups": [
+        [
+          "白族扎染"
+        ],
+        [
+          "赫哲族鱼皮制作技艺"
+        ]
+      ],
+      "automatic_ok": false,
+      "citation_ok": false,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [
+        [
+          "白族扎染"
+        ],
+        [
+          "赫哲族鱼皮制作技艺"
+        ]
+      ],
+      "missing_terms": [
+        "棉",
+        "冷水鱼"
+      ],
+      "missing_facts": [],
+      "forbidden_terms": [],
+      "cited_ids": [],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 687,
+        "completion_tokens": 8,
+        "total_tokens": 695
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "馆藏资料中未找到能直接支持这个问题的原文。你可以指定服饰、工艺或模型部位再问。",
+      "sources": [],
+      "action": null,
+      "tools": [],
+      "errors": [],
+      "latency_ms": 427,
+      "first_delta_ms": 425,
+      "evidence_hit": false,
+      "evidence_trace": {
+        "recalled": [],
+        "before_cutoff": [
+          {
+            "title": "馆藏档案 · 赫哲族鱼皮衣",
+            "garment_id": 37
+          },
+          {
+            "title": "3D 讲解 · 鱼鳞纹理",
+            "garment_id": 37,
+            "annotation_id": 109
+          },
+          {
+            "title": "3D 讲解 · 鞣制工艺",
+            "garment_id": 37,
+            "annotation_id": 110
+          }
+        ],
+        "retained_count": 3
+      },
+      "evidence_recalled_then_missing": [],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": false,
+        "citation_supported": null,
+        "notes": "返回未找到直接原文，未回答题目。"
+      }
+    },
+    {
+      "id": "e20",
+      "category": "比较",
+      "question": "安顺布依族蜡染和楚雄彝绣怎样取材于自然？请给出两个地区各自的例子。",
+      "reference": "安顺可画花鸟鱼虫；楚雄可绣山川日月、喜鹊等。",
+      "expected_facts": [
+        {
+          "any_of": [
+            "花鸟",
+            "鱼虫"
+          ]
+        },
+        {
+          "any_of": [
+            "山川",
+            "喜鹊",
+            "日月"
+          ]
+        }
+      ],
+      "expected_terms": [],
+      "expected_source_groups": [
+        [
+          "贵州安顺"
+        ],
+        [
+          "云南楚雄"
+        ]
+      ],
+      "automatic_ok": false,
+      "citation_ok": false,
+      "refusal_ok": true,
+      "has_answer_criteria": true,
+      "invalid_citations": [],
+      "missing_sources": [],
+      "missing_source_groups": [
+        [
+          "贵州安顺"
+        ],
+        [
+          "云南楚雄"
+        ]
+      ],
+      "missing_terms": [],
+      "missing_facts": [
+        {
+          "any_of": [
+            "花鸟",
+            "鱼虫"
+          ]
+        },
+        {
+          "any_of": [
+            "山川",
+            "喜鹊",
+            "日月"
+          ]
+        }
+      ],
+      "forbidden_terms": [],
+      "cited_ids": [],
+      "status": 200,
+      "model": "qwen-plus",
+      "mock_mode": false,
+      "usage": {
+        "prompt_tokens": 426,
+        "completion_tokens": 8,
+        "total_tokens": 434
+      },
+      "used_model": true,
+      "vector_evidence": false,
+      "completed": true,
+      "answer": "馆藏资料中未找到能直接支持这个问题的原文。你可以指定服饰、工艺或模型部位再问。",
+      "sources": [],
+      "action": null,
+      "tools": [
+        {
+          "name": "search_garments",
+          "status": "done",
+          "summary": "检索到 1 件馆藏",
+          "elapsed_ms": 0
+        }
+      ],
+      "errors": [],
+      "latency_ms": 427,
+      "first_delta_ms": 426,
+      "evidence_hit": false,
+      "evidence_trace": {
+        "recalled": [],
+        "before_cutoff": [
+          {
+            "title": "馆藏检索 · 民族=布依族，工艺=蜡染"
+          }
+        ],
+        "retained_count": 1
+      },
+      "evidence_recalled_then_missing": [],
+      "evidence_cutoff_losses": [],
+      "evidence_retained_uncited": [],
+      "review": {
+        "reviewer": "Codex",
+        "fact_correct": false,
+        "citation_supported": null,
+        "notes": "返回未找到直接原文，未回答题目。"
+      }
+    }
+  ],
+  "finished_at": "2026-12-07T15:12:22.665Z",
+  "automatic_passed": 0,
+  "automatic_rate": 0,
+  "model_cases": 20,
+  "vector_evidence_cases": 0,
+  "evidence_hits": 0,
+  "evidence_cases": 20,
+  "evidence_traced_cases": 20,
+  "evidence_recalled_then_missing_cases": 0,
+  "evidence_cutoff_traced_cases": 20,
+  "evidence_cutoff_loss_cases": 0,
+  "evidence_retained_uncited_cases": 0,
+  "by_category": {
+    "解释": {
+      "total": 11,
+      "automatic_passed": 0,
+      "evidence_hits": 0,
+      "evidence_cases": 11,
+      "first_delta_p95_ms": 1104,
+      "latency_p95_ms": 1105
+    },
+    "比较": {
+      "total": 9,
+      "automatic_passed": 0,
+      "evidence_hits": 0,
+      "evidence_cases": 9,
+      "first_delta_p95_ms": 2854,
+      "latency_p95_ms": 2856
+    }
+  },
+  "reviewed": 20,
+  "fact_correct_rate": 0,
+  "citation_support_rate": null,
+  "evaluated_commit": "bc21f5d621a05708c3352743b71ac5353f531e5a",
+  "corpus_sha256": "4bdf42d220dde53615cfdffb16fa21900dbec753222e37a5e9e8cb3b49065907",
+  "embedded_chunks": 0,
+  "embedding_dimensions_present": [],
+  "review_method": "Codex 逐题复核。fact_correct 要求答全题目，包括题目指定的比较对象与地域。citation_supported 核对回答中明说的断言与对应引文。无引用时记 null。",
+  "fact_reviewed": 20,
+  "citation_reviewed": 0
+}
