@@ -201,6 +201,14 @@ func (ing *Ingestor) collectDocuments(ctx context.Context) ([]KnowledgeDocument,
 			Checksum:   checksum(article.Title + "\n" + article.SourceURL + "\n" + content),
 			Status:     "active",
 		})
+		if article.OfficialExcerpt != "" {
+			docs = append(docs, KnowledgeDocument{
+				DocKey: "official:" + article.Slug, Title: article.Title,
+				SourceType: "official_excerpt", Publisher: article.Publisher, SourceURL: article.SourceURL,
+				License: article.License, Content: article.OfficialExcerpt, Status: "active",
+				Checksum: checksum(article.Title + "\n" + article.SourceURL + "\n" + article.OfficialExcerpt),
+			})
+		}
 	}
 
 	garments, _, err := ing.garmentStore.List(ctx, model.GarmentQueryParams{Page: 1, Limit: 1000})

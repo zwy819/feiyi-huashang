@@ -40,15 +40,15 @@
                 <span class="text-[11px] px-2 py-0.5 rounded-full bg-mogao-ochre-100 text-mogao-ochre-700">{{ source.type }}</span>
               </div>
               <blockquote v-if="source.verbatim" class="mt-3 border-l-2 border-mogao-gold-400 pl-3">
-                <p class="text-xs font-medium text-mogao-lapis-700">资料原句</p>
+                <p class="text-xs font-medium text-mogao-lapis-700">{{ source.type }}摘录</p>
                 <p class="mt-1 text-sm leading-relaxed text-mogao-lapis-800">{{ source.snippet }}</p>
               </blockquote>
               <p v-else class="mt-3 text-sm leading-relaxed text-mogao-lapis-800">{{ source.snippet }}</p>
               <h3 class="mt-3 font-serif text-sm font-semibold text-mogao-lapis-800">{{ source.title }}</h3>
-              <p v-if="source.publisher" class="mt-0.5 text-xs text-mogao-lapis-600">{{ source.publisher }}</p>
+              <p v-if="source.publisher" class="mt-0.5 text-xs text-mogao-lapis-600">{{ source.type === "项目整理" ? "整理依据：" : "" }}{{ source.publisher }}</p>
               <div class="mt-2 flex flex-wrap items-center gap-3 text-xs text-mogao-cinnabar">
                 <a v-if="source.url && isExternal(source.url)" :href="source.url" target="_blank" rel="noopener noreferrer">
-                  打开原文 <AppIcon name="external" />
+                  {{ source.type === "项目整理" ? "核对整理依据" : "打开原文" }} <AppIcon name="external" />
                 </a>
                 <RouterLink v-else-if="source.url?.startsWith('/') && !source.annotation_id" :to="source.url" @click="$emit('close')">
                   {{ source.type === "统计" ? "查看馆藏统计" : "查看馆藏" }} →

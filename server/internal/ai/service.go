@@ -586,7 +586,9 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 			case "annotation":
 				typ = "3D 讲解"
 			case "article":
-				typ = "资料"
+				typ = "项目整理"
+			case "official_excerpt":
+				typ = "官方原文"
 			}
 			retrieved = append(retrieved, evidenceItem{
 				Source: Source{

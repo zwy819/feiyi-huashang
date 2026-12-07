@@ -8,14 +8,15 @@ import (
 )
 
 type Article struct {
-	Slug      string
-	Title     string
-	Publisher string
-	SourceURL string
-	License   string
-	Accessed  string
-	Tags      string
-	Content   string
+	Slug            string
+	Title           string
+	Publisher       string
+	SourceURL       string
+	License         string
+	Accessed        string
+	Tags            string
+	Content         string
+	OfficialExcerpt string
 }
 
 // LoadArticles reads the small, human-curated knowledge base shipped with the
@@ -89,6 +90,8 @@ func ParseArticle(raw string) (Article, error) {
 			article.Accessed = value
 		case "tags":
 			article.Tags = value
+		case "official_excerpt":
+			article.OfficialExcerpt = value
 		}
 	}
 	return article, nil
