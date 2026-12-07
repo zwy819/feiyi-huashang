@@ -19,6 +19,9 @@
           <router-link to="/explore" class="btn-mogao-primary inline-flex items-center gap-2 !bg-mogao-gold !text-mogao-lapis-900 hover:!bg-mogao-gold-400">
             开始观展 <AppIcon name="arrowRight" />
           </router-link>
+          <router-link to="/compare" class="ml-4 inline-flex min-h-11 items-center text-sm font-medium text-mogao-gold-200 underline underline-offset-4">
+            比较两件百褶裙的裙摆
+          </router-link>
         </div>
         <div class="overflow-hidden rounded-2xl border border-white/20 bg-mogao-lapis-900/60">
           <div class="relative aspect-[4/3] overflow-hidden bg-mogao-ochre-100">

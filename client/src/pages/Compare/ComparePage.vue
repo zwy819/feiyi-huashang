@@ -3,6 +3,12 @@
     <router-link to="/explore" class="text-sm text-mogao-cinnabar">返回服饰浏览</router-link>
     <h1 class="mb-4 mt-3 font-serif text-3xl font-bold text-mogao-lapis-800">3D 对比导览</h1>
     <form class="card-mogao mb-5 space-y-3 p-4" @submit.prevent="compare">
+      <div class="flex flex-wrap gap-2" aria-label="馆藏对比示例">
+        <button v-for="pair in availablePairs" :key="pair.label" type="button" class="btn-mogao-secondary text-xs"
+          :aria-pressed="ids[0] === pair.ids[0] && ids[1] === pair.ids[1]" @click="choosePair(pair.ids)">
+          {{ pair.label }}
+        </button>
+      </div>
       <div class="grid gap-3 sm:grid-cols-2">
         <label v-for="(id, side) in ids" :key="side" class="grid gap-1 text-sm">
           {{ side === 0 ? "左侧展品" : "右侧展品" }}
@@ -27,6 +33,7 @@
     <p v-if="loading" role="status" class="my-4 text-sm">正在载入两件展品…</p>
     <p v-if="error" role="alert" class="my-4 text-sm text-mogao-cinnabar">{{ error }}</p>
     <p v-if="rows?.length === 0" role="status" class="my-4 text-sm">两件展品均未找到可以回答该问题的直接馆藏依据。</p>
+    <p v-if="selected" class="mb-2 text-sm font-medium">{{ rows ? "AI 选取的馆藏热点" : "馆藏对照示例" }} · {{ selected.dimension }}</p>
     <div v-if="rows?.length" class="mb-4 flex flex-wrap gap-2" aria-label="对比维度">
       <button
         v-for="row in rows" :key="row.dimension" type="button"
@@ -91,6 +98,15 @@ const question = ref(examples[0]);
 const route = useRoute();
 const router = useRouter();
 const catalog = ref<Garment[]>([]);
+const pairs = [
+  { label: "百褶裙的裙摆", names: ["苗族百褶裙", "彝族蜡染百褶裙"], titles: ["裙摆刺绣", "贴布绣饰"] },
+  { label: "蜡染与扎染的纹路", names: ["布依族蜡染裙", "白族扎染上衣"], titles: ["冰裂纹理", "扎染晕纹"] },
+  { label: "袍身与围裙的条纹", names: ["藏族氆氇袍", "藏族邦典围裙"], titles: ["几何条纹", "彩虹条纹"] },
+];
+const availablePairs = computed(() => pairs.flatMap(pair => {
+  const ids = pair.names.map(name => catalog.value.find(item => item.name === name)?.id);
+  return ids[0] && ids[1] ? [{ ...pair, ids: [ids[0], ids[1]] }] : [];
+}));
 const ids = computed(() => {
   const items = catalog.value;
   if (items.length < 2) return [];
@@ -106,7 +122,10 @@ function resize() { compact.value = narrow.matches; }
 function changeExhibit(side: number, event: Event) {
   const next = [...ids.value];
   next[side] = Number((event.target as HTMLSelectElement).value);
-  void router.replace({ query: { left: next[0], right: next[1] } });
+  choosePair(next);
+}
+function choosePair(pair: number[]) {
+  void router.replace({ query: { left: pair[0], right: pair[1] } });
 }
 const garments = ref<{ garment: Garment; annotations: Annotation[] }[]>([]);
 const viewers: (InstanceType<typeof ModelViewer> | null)[] = [];
@@ -151,7 +170,16 @@ watch(ids, async (pair, _, onCleanup) => {
       const { data: annotations } = await annotationAPI.listByGarment(id, request.signal);
       return { garment, annotations };
     }));
-    if (!request.signal.aborted) garments.value = items;
+    if (request.signal.aborted) return;
+    garments.value = items;
+    const sample = availablePairs.value.find(entry => entry.ids[0] === pair[0] && entry.ids[1] === pair[1]);
+    if (sample) {
+      const evidence = items.map(({ garment, annotations }, side) => {
+        const hotspot = annotations.find(item => item.title === sample.titles[side] && item.content.trim());
+        return hotspot ? { garment_id: garment.id, annotation_id: hotspot.id, title: hotspot.title, excerpt: hotspot.content } : null;
+      });
+      if (evidence.some(Boolean)) selected.value = { dimension: sample.label, evidence: [evidence[0], evidence[1]] };
+    }
   } catch (cause) {
     if (!request.signal.aborted) error.value = cause instanceof Error ? cause.message : "展品载入失败";
   } finally {
