@@ -7,7 +7,7 @@
         <p class="mt-2 text-sm text-mogao-ochre-500">浏览非遗服饰数据库，探索千年衣冠之美</p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <router-link to="/compare" class="btn-mogao-secondary text-sm">3D 对比导览</router-link>
+        <router-link to="/compare" class="btn-mogao-secondary text-sm">对比两件展品的做法</router-link>
         <button type="button" class="btn-mogao-secondary text-sm" :disabled="studyLoading" @click="startStudy">
           {{ studyLoading ? "正在准备…" : "研学路线" }}
         </button>
@@ -243,6 +243,9 @@
           </article>
         </div>
         <div v-if="compared.length === 2" class="mt-4 overflow-x-auto">
+          <router-link :to="{ name: 'Compare', query: { left: compared[0].garment_id, right: compared[1].garment_id } }" class="btn-mogao-primary mb-3 inline-block text-sm">
+            在 3D 中对比这两件展品
+          </router-link>
           <table class="w-full text-left text-xs">
             <caption class="mb-2 text-left font-semibold text-mogao-lapis-800">馆藏档案对照</caption>
             <thead><tr><th scope="col">属性</th><th v-for="item in compared" :key="item.garment_id" scope="col">{{ item.name }}</th></tr></thead>

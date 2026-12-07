@@ -3,7 +3,15 @@
     <router-link to="/explore" class="text-sm text-mogao-cinnabar">返回服饰浏览</router-link>
     <h1 class="mb-4 mt-3 font-serif text-3xl font-bold text-mogao-lapis-800">3D 对比导览</h1>
     <form class="card-mogao mb-5 space-y-3 p-4" @submit.prevent="compare">
-      <label for="comparison-question" class="block text-sm font-medium">想对比这两件百褶裙的什么细节？</label>
+      <div class="grid gap-3 sm:grid-cols-2">
+        <label v-for="(id, side) in ids" :key="side" class="grid gap-1 text-sm">
+          {{ side === 0 ? "左侧展品" : "右侧展品" }}
+          <select :value="id" class="min-w-0 rounded border border-mogao-ochre-200 p-2" @change="changeExhibit(side, $event)">
+            <option v-for="item in catalog" :key="item.id" :value="item.id" :disabled="item.id === ids[1 - side]">{{ item.name }}</option>
+          </select>
+        </label>
+      </div>
+      <label for="comparison-question" class="block text-sm font-medium">想比较哪一处细节？</label>
       <div class="flex flex-wrap gap-2">
         <button v-for="example in examples" :key="example" type="button" class="btn-mogao-secondary text-xs" @click="question = example">
           {{ example }}
@@ -30,8 +38,15 @@
       </button>
       <button type="button" class="btn-mogao-secondary" @click="focusBoth">定位两侧热点</button>
     </div>
+    <div v-if="compact && garments.length" class="sticky top-16 z-10 mb-3 space-y-1 rounded-lg bg-mogao-leadwhite-50 p-2 shadow-sm">
+      <p v-if="selected" class="text-sm font-semibold">正在对比 · {{ selected.dimension }}</p>
+      <div class="flex gap-2">
+        <button v-for="({ garment }, side) in garments" :key="garment.id" type="button" :aria-pressed="activeSide === side" :class="activeSide === side ? 'btn-mogao-primary' : 'btn-mogao-secondary'" class="min-w-0 flex-1 text-xs" @click="activeSide = side">{{ garment.name }}</button>
+      </div>
+    </div>
     <div class="grid gap-4 md:grid-cols-2">
-      <article v-for="({ garment, annotations }, side) in garments" :key="garment.id" class="card-mogao min-w-0 overflow-hidden">
+      <template v-for="({ garment, annotations }, side) in garments" :key="garment.id">
+      <article v-if="!compact || activeSide === side" class="card-mogao min-w-0 overflow-hidden">
         <h2 class="px-4 py-3 font-serif text-xl font-semibold">{{ garment.name }}</h2>
         <ModelViewer
           :ref="viewer => setViewer(side, viewer)"
@@ -56,12 +71,14 @@
           <p v-else>馆藏资料暂未记载。</p>
         </div>
       </article>
+      </template>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, type ComponentPublicInstance } from "vue";
+import { computed, onMounted, onUnmounted, ref, watch, type ComponentPublicInstance } from "vue";
+import { useRoute, useRouter } from "vue-router";
 import ModelViewer from "@/components/3D/ModelViewer.vue";
 import GarmentCover from "@/components/Common/GarmentCover.vue";
 import { annotationAPI, garmentAPI } from "@/services/api";
@@ -69,8 +86,28 @@ import { aiAPI, type ComparisonRow } from "@/services/ai";
 import type { Garment } from "@/types/garment";
 import type { Annotation } from "@/types/annotation";
 
-const examples = ["两件裙子的底纹有什么区别？", "两件裙子的褶皱有什么特点？", "两件裙子的裙摆装饰有什么不同？"];
-const question = ref(examples[2]);
+const examples = ["两件展品的纹样是怎样做成的？", "两件展品的边缘装饰有什么不同？", "哪些细节能看出用料的区别？"];
+const question = ref(examples[0]);
+const route = useRoute();
+const router = useRouter();
+const catalog = ref<Garment[]>([]);
+const ids = computed(() => {
+  const items = catalog.value;
+  if (items.length < 2) return [];
+  const preferred = (key: string, name: string) => items.find(item => item.id === Number(route.query[key])) ?? items.find(item => item.name === name);
+  const left = preferred("left", "苗族百褶裙") ?? items[0];
+  const right = preferred("right", "彝族蜡染百褶裙");
+  return [left.id, (right && right.id !== left.id ? right : items.find(item => item.id !== left.id)!).id];
+});
+const narrow = window.matchMedia("(max-width: 767px)");
+const compact = ref(narrow.matches);
+const activeSide = ref(0);
+function resize() { compact.value = narrow.matches; }
+function changeExhibit(side: number, event: Event) {
+  const next = [...ids.value];
+  next[side] = Number((event.target as HTMLSelectElement).value);
+  void router.replace({ query: { left: next[0], right: next[1] } });
+}
 const garments = ref<{ garment: Garment; annotations: Annotation[] }[]>([]);
 const viewers: (InstanceType<typeof ModelViewer> | null)[] = [];
 const rows = ref<ComparisonRow[]>();
@@ -81,21 +118,51 @@ const error = ref("");
 const controller = new AbortController();
 
 onMounted(async () => {
+  narrow.addEventListener("change", resize);
   try {
-    garments.value = await Promise.all(["苗族百褶裙", "彝族蜡染百褶裙"].map(async name => {
-      const { data } = await garmentAPI.list({ search: name }, controller.signal);
-      const garment = data.items.find(item => item.name === name);
-      if (!garment) throw new Error(`馆藏暂缺${name}`);
-      const { data: annotations } = await annotationAPI.listByGarment(garment.id, controller.signal);
-      return { garment, annotations };
-    }));
+    const items: Garment[] = [];
+    for (let page = 1; ; page++) {
+      const { data } = await garmentAPI.list({ page, limit: 100 }, controller.signal);
+      items.push(...data.items);
+      if (!data.items.length || items.length >= data.total) break;
+    }
+    if (items.length < 2) throw new Error("至少需要两件馆藏才能对比");
+    catalog.value = items;
   } catch (cause) {
     if (!controller.signal.aborted) error.value = cause instanceof Error ? cause.message : "展品载入失败";
-  } finally {
     loading.value = false;
   }
 });
-onUnmounted(() => controller.abort());
+let comparison: AbortController | undefined;
+watch(ids, async (pair, _, onCleanup) => {
+  comparison?.abort();
+  asking.value = false;
+  const request = new AbortController();
+  onCleanup(() => request.abort());
+  rows.value = undefined;
+  selected.value = undefined;
+  garments.value = [];
+  error.value = "";
+  activeSide.value = 0;
+  loading.value = true;
+  try {
+    const items = await Promise.all(pair.map(async id => {
+      const garment = catalog.value.find(item => item.id === id)!;
+      const { data: annotations } = await annotationAPI.listByGarment(id, request.signal);
+      return { garment, annotations };
+    }));
+    if (!request.signal.aborted) garments.value = items;
+  } catch (cause) {
+    if (!request.signal.aborted) error.value = cause instanceof Error ? cause.message : "展品载入失败";
+  } finally {
+    if (!request.signal.aborted) loading.value = false;
+  }
+});
+onUnmounted(() => {
+  narrow.removeEventListener("change", resize);
+  controller.abort();
+  comparison?.abort();
+});
 
 function setViewer(side: number, viewer: Element | ComponentPublicInstance | null) {
   viewers[side] = viewer as InstanceType<typeof ModelViewer> | null;
@@ -121,13 +188,19 @@ async function compare() {
   if (asking.value || garments.value.length !== 2 || !question.value.trim()) return;
   asking.value = true;
   error.value = "";
+  rows.value = undefined;
+  selected.value = undefined;
+  const request = new AbortController();
+  comparison = request;
   try {
-    rows.value = await aiAPI.compareGarments(question.value.trim(), garments.value.map(item => item.garment.id), controller.signal);
+    const result = await aiAPI.compareGarments(question.value.trim(), ids.value, request.signal);
+    if (request.signal.aborted) return;
+    rows.value = result;
     selectRow(rows.value[0]);
   } catch (cause) {
-    if (!controller.signal.aborted) error.value = cause instanceof Error ? cause.message : "对比暂时不可用";
+    if (!request.signal.aborted) error.value = cause instanceof Error ? cause.message : "对比暂时不可用";
   } finally {
-    asking.value = false;
+    if (!request.signal.aborted) asking.value = false;
   }
 }
 </script>
