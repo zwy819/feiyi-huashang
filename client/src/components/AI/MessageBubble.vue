@@ -138,8 +138,12 @@ const emit = defineEmits<{
   (e: "apply-tour", message: AiMessage): void;
 }>()
 
-const sourceIds = computed(() => new Set(props.message.sources.map(source => source.id)));
-const rendered = computed(() => renderAiMarkdown(props.message.content, sourceIds.value));
+const citationTitles = computed(() => {
+  const excerpts = props.message.sources.filter(source => source.verbatim);
+  const showTitles = new Set(excerpts.map(source => source.title)).size > 1;
+  return new Map(props.message.sources.map(source => [source.id, showTitles && source.verbatim ? source.title : ""]));
+});
+const rendered = computed(() => renderAiMarkdown(props.message.content, citationTitles.value));
 const canRate = computed(() =>
   props.message.phase === "completed" && !!props.message.serverMessageId && !!props.message.content.trim(),
 );
@@ -213,7 +217,8 @@ function onContentClick(event: MouseEvent): void {
   align-items: center;
   justify-content: center;
   min-width: 1.35rem;
-  height: 1.15rem;
+  min-height: 1.35rem;
+  max-width: 100%;
   margin: 0 0.12rem;
   padding: 0 0.22rem;
   border-radius: 999px;
@@ -222,7 +227,8 @@ function onContentClick(event: MouseEvent): void {
   color: #8a5a1f;
   font-size: 0.65rem;
   font-weight: 700;
-  line-height: 1;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
   vertical-align: 0.12rem;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease;

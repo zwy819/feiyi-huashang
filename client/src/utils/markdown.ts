@@ -5,7 +5,7 @@
  * tags is added. This avoids pulling a full Markdown + DOM sanitizer bundle into
  * the initial page while keeping citations clickable.
  */
-export function renderAiMarkdown(input: string, sourceIds: ReadonlySet<string>): string {
+export function renderAiMarkdown(input: string, citationTitles: ReadonlyMap<string, string>): string {
   const source = (input || '').replace(/\r\n/g, '\n')
   const lines = source.split('\n')
   const html: string[] = []
@@ -28,7 +28,7 @@ export function renderAiMarkdown(input: string, sourceIds: ReadonlySet<string>):
     const heading = line.match(/^(#{1,3})\s+(.+)$/)
     if (heading) {
       closeList()
-      html.push(`<h3>${inline(heading[2], sourceIds)}</h3>`)
+      html.push(`<h3>${inline(heading[2], citationTitles)}</h3>`)
       continue
     }
 
@@ -39,7 +39,7 @@ export function renderAiMarkdown(input: string, sourceIds: ReadonlySet<string>):
         list = 'ul'
         html.push('<ul>')
       }
-      html.push(`<li>${inline(bullet[1], sourceIds)}</li>`)
+      html.push(`<li>${inline(bullet[1], citationTitles)}</li>`)
       continue
     }
 
@@ -50,25 +50,27 @@ export function renderAiMarkdown(input: string, sourceIds: ReadonlySet<string>):
         list = 'ol'
         html.push('<ol>')
       }
-      html.push(`<li>${inline(ordered[1], sourceIds)}</li>`)
+      html.push(`<li>${inline(ordered[1], citationTitles)}</li>`)
       continue
     }
 
     closeList()
-    html.push(`<p>${inline(line, sourceIds)}</p>`)
+    html.push(`<p>${inline(line, citationTitles)}</p>`)
   }
   closeList()
   return html.join('')
 }
 
-function inline(text: string, sourceIds: ReadonlySet<string>): string {
+function inline(text: string, citationTitles: ReadonlyMap<string, string>): string {
   let value = escapeHtml(text)
   value = value.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
   value = value.replace(/`([^`]+)`/g, '<code>$1</code>')
   value = value.replace(/\[[ \t]*S(\d+)[ \t]*\]|【[ \t]*S(\d+)[ \t]*】/g, (match, square, fullWidth) => {
     const id = `S${square ?? fullWidth}`;
-    if (!sourceIds.has(id)) return match;
-    return `<button type="button" class="ai-cite" data-cite="${id}" aria-label="查看来源 ${id}">${id}</button>`;
+    const title = citationTitles.get(id);
+    if (title === undefined) return match;
+    const label = title ? `${id} · ${escapeHtml(title)}` : id;
+    return `<button type="button" class="ai-cite" data-cite="${id}" aria-label="查看来源 ${label}">${label}</button>`;
   });
   return value
 }

@@ -171,7 +171,7 @@ try {
   const cited = hotspot.sources.find(source => source.garment_id === first.garment_id
     && source.annotation_id === first.annotation_id && hotspot.done.sources_used.includes(source.id));
   assert.ok(cited, "the answer did not cite the current hotspot");
-  await dialog.getByRole("button", { name: `查看来源 ${cited.id}`, exact: true }).last().click();
+  await dialog.getByRole("button", { name: new RegExp(`^查看来源 ${cited.id}(?: ·|$)`) }).last().click();
   const article = sourceDrawer.getByRole("article").filter({ has: page.getByRole("heading", { name: cited.title, exact: true }) });
   await article.getByRole("button", { name: "在模型上查看" }).click();
   await sourceDrawer.waitFor({ state: "hidden" });
