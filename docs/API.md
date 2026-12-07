@@ -1525,3 +1525,15 @@ Authorization: Bearer <admin-token>
 | `50201` | 200/502 | 上游模型失败或超时 |
 | `50301` | 503 | AI 未配置（无 Key 且未开启演示模式） |
 | `50401` | 200/504 | 上游模型超时 |
+
+### 12.6 双展品工艺对照
+
+`POST /api/ai/compare` 接收 JSON。`garment_ids` 按左右顺序传入两个不同馆藏的正整数 ID，`question` 为 1–180 字的对比问题。
+
+返回的 `data` 是按维度排列的数组。每项包含 `dimension` 和长度为 2 的 `evidence`。左右元素分别对应请求中的展品，包含 `garment_id`、`annotation_id`、`title` 和 `excerpt`。某侧缺少可核对的热点时该侧为 `null`。真实模型最多返回三个维度，服务端校验每个热点的归属。
+
+### 12.7 拍照识衣与补拍
+
+`POST /api/ai/vision-search` 接收 JSON。首轮传入 `image`，值为照片的 `data:image/...` URL。返回 `attributes`、最多五项 `candidates`、`model`、`latency_ms` 和补拍提示 `follow_up`。
+
+补拍时将 `image` 换为同件服饰的局部照片，并把首轮返回的整个 `attributes` 对象作为 `original` 传回。服务端结合新增的可见细节重新检索全馆。即使首轮候选为空也可补拍。返回的 `refinement` 含观察到的细节 `observed`、匹配依据 `matches`（若有）以及补拍前后的首选名称 `previous`、`current`。
