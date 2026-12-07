@@ -4,18 +4,18 @@ import (
 	"fmt"
 	"regexp"
 	"strings"
-	"unicode/utf8"
 )
 
-var supportedLine = regexp.MustCompile(`^\[\[(S[0-9]+):([^\]]+)\]\]$`)
+var passageReference = regexp.MustCompile(`\[\[S[0-9]+\.[0-9]+\]\]`)
 
 // quoteStream only publishes excerpts found verbatim in this turn's evidence.
 type quoteStream struct {
-	evidence []evidenceItem
+	passages map[string]evidenceItem
 	cited    []evidenceItem
 	text     []string
 	pending  string
 	emit     EmitFunc
+	partial  bool
 }
 
 func (q *quoteStream) sources() []Source {
@@ -41,33 +41,39 @@ func (q *quoteStream) write(delta string) error {
 }
 
 func (q *quoteStream) addLine(line string) error {
-	match := supportedLine.FindStringSubmatch(strings.TrimSpace(line))
-	if match == nil || len(q.cited) >= 6 {
+	if strings.TrimSpace(line) == "[[PARTIAL]]" {
+		q.partial = true
 		return nil
 	}
-	excerpt := strings.TrimSpace(match[2])
-	if count := utf8.RuneCountInString(excerpt); count < 6 || count > 180 {
-		return nil
-	}
-	for _, item := range q.cited {
-		if strings.TrimRight(item.Source.Snippet, "。！？") == strings.TrimRight(excerpt, "。！？") {
-			return nil
+	for _, ref := range passageReference.FindAllString(line, -1) {
+		item, ok := q.passages[ref]
+		if !ok || len(q.cited) >= 6 {
+			continue
 		}
-	}
-	for _, item := range q.evidence {
-		if item.Source.ID != match[1] || !strings.Contains(item.Content, excerpt) {
+		if q.alreadyCited(item) {
 			continue
 		}
 		item.Source.ID = fmt.Sprintf("S%d", len(q.cited)+1)
-		item.Source.Snippet = excerpt
 		item.Source.Verbatim = true
 		q.cited = append(q.cited, item)
-		statement := excerpt + "[" + item.Source.ID + "]"
+		statement := item.Source.Snippet + "[" + item.Source.ID + "]"
 		q.text = append(q.text, statement)
 		if err := q.emit("sources", q.sources()); err != nil {
 			return err
 		}
-		return q.emit("delta", map[string]string{"text": statement + "\n\n"})
+		if err := q.emit("delta", map[string]string{"text": statement + "\n\n"}); err != nil {
+			return err
+		}
 	}
 	return nil
+}
+
+func (q *quoteStream) alreadyCited(item evidenceItem) bool {
+	for _, previous := range q.cited {
+		if previous.Source.URL == item.Source.URL && previous.Source.Title == item.Source.Title &&
+			strings.TrimRight(previous.Source.Snippet, "。！？") == strings.TrimRight(item.Source.Snippet, "。！？") {
+			return true
+		}
+	}
+	return false
 }

@@ -634,7 +634,7 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 	if contextAnnotation != nil {
 		annotationForPrompt = contextAnnotation.Title
 	}
-	userPrompt := buildUserPrompt(message, req.Context, evidence, garmentName(contextGarment), annotationForPrompt)
+	userPrompt, passages := buildUserPrompt(message, req.Context, evidence, garmentName(contextGarment), annotationForPrompt)
 	messages := buildMessages(systemPrompt(), userPrompt, history)
 
 	var (
@@ -650,7 +650,7 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 			return err
 		}
 	} else {
-		quotes := quoteStream{evidence: evidence, emit: emit}
+		quotes := quoteStream{passages: passages, emit: emit}
 		var modelText string
 		modelText, usage, err = s.provider.ChatStream(ctx, messages, quotes.write)
 		outputLimited = errors.Is(err, errChatOutputLimit)
@@ -681,7 +681,14 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 			if err := streamText(emit, answer); err != nil {
 				return err
 			}
-		} else if _, highlightID := stripHighlight(modelText); highlightID > 0 {
+		} else if quotes.partial && !outputLimited {
+			const partial = "现有出处只覆盖了问题中的部分内容。"
+			answer += "\n\n" + partial
+			if err := streamText(emit, partial); err != nil {
+				return err
+			}
+		}
+		if _, highlightID := stripHighlight(modelText); len(sources) > 0 && highlightID > 0 {
 			answer += fmt.Sprintf("\n[[HIGHLIGHT:%d]]", highlightID)
 		}
 	}

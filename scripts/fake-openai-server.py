@@ -55,13 +55,8 @@ class Handler(BaseHTTPRequestHandler):
         if self.path.endswith("/chat/completions"):
             messages = body.get("messages") or []
             prompt = messages[-1].get("content", "") if messages else ""
-            evidence = re.findall(r"(?m)^\[(S\d+)\] 类型：[^\n]+\n([^\n]+)", prompt)
-            lines = []
-            for source, text in evidence[:2]:
-                excerpt = text[:80].strip()
-                if len(excerpt) >= 6:
-                    lines.append(f"[[{source}:{excerpt}]]")
-            answer = "\n".join(lines) or "馆藏资料中未找到直接依据。"
+            first_passages = re.findall(r"(?m)^(\[\[S\d+\.1\]\]) ", prompt)
+            answer = "\n".join(first_passages[:2]) or "NONE"
             if not body.get("stream"):
                 self._json({
                     "choices": [{"message": {"content": answer}, "finish_reason": "stop"}],
