@@ -14,6 +14,7 @@ export interface StudyProgress {
   annotationId: number;
   answer?: number;
   diagnosis?: number;
+  transferJudgment?: { craft: string; clue: string };
 }
 
 const storageKey = "feiyi-study-tour";

@@ -41,7 +41,8 @@ wideScreen.addEventListener("change", onResize);
 onUnmounted(() => wideScreen.removeEventListener("change", onResize));
 const dockTarget = computed(() => isWide.value && route.path.startsWith("/detail/") ? detailPanel.value : null);
 
-const visible = computed(() => !route.path.startsWith('/admin') && route.path !== '/login')
+const visible = computed(() => !route.path.startsWith("/admin") && route.path !== "/login"
+  && !(route.name === "Detail" && route.query.study === "transfer" && !detailPanel.value));
 watch(visible, value => {
   if (!value) close();
 });

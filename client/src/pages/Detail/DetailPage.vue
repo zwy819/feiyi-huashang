@@ -6,7 +6,7 @@
       <span>/</span>
       <router-link to="/explore" class="hover:text-mogao-cinnabar">服饰浏览</router-link>
       <span>/</span>
-      <span class="text-mogao-lapis-700">{{ garment?.name }}</span>
+      <span class="text-mogao-lapis-700">{{ blindStudy ? "研学观察" : garment?.name }}</span>
     </nav>
 
     <!-- 加载中 -->
@@ -25,6 +25,15 @@
           <button type="button" class="btn-mogao-primary" @click="loadDetail(String(route.params.id))">重新加载</button>
           <router-link to="/explore" class="btn-mogao-secondary">返回浏览</router-link>
         </div>
+      </div>
+
+      <div v-else-if="blindStudy && studyProgress" key="study-observation" class="mx-auto max-w-3xl space-y-4">
+        <ModelViewer v-if="garment.id === studyProgress.garmentId && modelPath" ref="viewerRef" :model-path="modelPath"
+          :annotations="blindHotspots" :auto-rotate="false" :tour-mode="true" :show-background-picker="false"
+          class="!h-[clamp(260px,70vw,420px)]" @model-ready="onModelReady">
+          <template #fallback><GarmentCover name="研学观察展品" :image="garment.image_url" class="h-full" /></template>
+        </ModelViewer>
+        <StudyStation :progress="studyProgress" :annotations="[]" @update="studyProgress = $event" />
       </div>
 
       <!-- 详情内容 -->
@@ -302,7 +311,7 @@
     />
 
     <!-- 相似馆藏推荐 -->
-    <div v-if="garment && recommends.length > 0" class="mt-12">
+    <div v-if="!blindStudy && garment && recommends.length > 0" class="mt-12">
       <h2 class="title-mogao font-serif text-xl font-bold text-mogao-lapis-800 mb-6">
         相似馆藏推荐
       </h2>
@@ -328,7 +337,7 @@
     </div>
 
     <!-- 评论区 -->
-    <CommentSection v-if="garment" :key="garment.id" :garment-id="garment.id" />
+    <CommentSection v-if="garment && !blindStudy" :key="garment.id" :garment-id="garment.id" />
   </div>
 </template>
 
@@ -385,6 +394,9 @@ const favoriteLabel = computed(() => {
 const annotations: Ref<Annotation[]> = ref([])
 const activeAnnotation: Ref<Annotation | null> = ref(null)
 const studyProgress = ref<StudyProgress | null>(null);
+const blindStudy = computed(() => studyProgress.value?.stage === "transfer" && studyProgress.value.answer === undefined);
+const blindHotspots = computed(() => annotations.value.filter(item => item.id === studyProgress.value?.annotationId)
+  .map(item => ({ ...item, title: "裙身观察点", content: "" })));
 watch([() => route.query.study, () => route.params.id], ([stage, id]) => {
   const progress = stage ? readStudyProgress() : null;
   studyProgress.value = progress && progress.stage === stage && progress.garmentId === Number(id) ? progress : null;
@@ -636,7 +648,7 @@ function openAi(): void {
 }
 
 function detailAiContext(): AiChatContext | undefined {
-  if (!garment.value || Number(route.params.id) !== garment.value.id) return;
+  if (blindStudy.value || !garment.value || Number(route.params.id) !== garment.value.id) return;
   const camera = viewerRef.value?.getCameraState?.();
   return {
     page: "detail",

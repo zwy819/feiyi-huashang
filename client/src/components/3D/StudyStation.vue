@@ -5,7 +5,7 @@
       <button type="button" class="text-xs underline" @click="exit">退出研学</button>
     </header>
     <p class="font-medium">{{ stageLabel }}</p>
-    <div class="flex flex-wrap gap-2">
+    <div v-if="progress.stage !== 'transfer' || progress.answer !== undefined" class="flex flex-wrap gap-2">
       <button
         v-for="hotspot in hotspots" :key="hotspot.id" type="button" class="btn-mogao-secondary text-xs"
         @click="$emit('focus', hotspot.id)"
@@ -26,12 +26,23 @@
         {{ pending ? "正在分析…" : "请 AI 分析我的观察" }}
       </button>
     </form>
-    <fieldset v-if="choices.length && progress.answer === undefined" class="space-y-2">
-      <legend class="mb-2 font-medium">{{ question }}</legend>
-      <button v-for="(choice, index) in choices" :key="choice" type="button" class="btn-mogao-secondary block w-full text-left" :disabled="pending" @click="answer(index)">
+    <fieldset v-if="progress.stage === 'diagnosis' && progress.answer === undefined" class="space-y-2">
+      <legend class="mb-2 font-medium">裙身的火焰纹和裙摆的彩色几何纹分别怎样做成？</legend>
+      <button v-for="(choice, index) in studyChoices" :key="choice" type="button" class="btn-mogao-secondary block w-full text-left" :disabled="pending" @click="answer(index)">
         {{ choice }}
       </button>
     </fieldset>
+    <form v-if="progress.stage === 'transfer' && progress.answer === undefined" class="grid gap-3" @submit.prevent="submitJudgment">
+      <p class="rounded bg-mogao-ochre-50 p-3">观察记录：裙身呈蓝白漩涡纹。制作时，匠人用铜刀在布上画线，再把布放入蓝靛染缸。</p>
+      <label class="grid gap-1">你判断用了哪种工艺？
+        <select v-model="craft" required class="rounded border p-2"><option value="" disabled>选择工艺</option><option>贴布绣</option><option>蜡染</option><option>扎染</option></select>
+      </label>
+      <label class="grid gap-1">哪一条线索最能支持你的判断？
+        <select v-model="clue" required class="rounded border p-2"><option value="" disabled>选择线索</option><option v-for="option in clues" :key="option">{{ option }}</option></select>
+      </label>
+      <button type="submit" class="btn-mogao-primary justify-self-start" :disabled="!craft || !clue">提交并查看出处</button>
+    </form>
+    <p v-if="progress.transferJudgment">你的判断：{{ progress.transferJudgment.craft }}。选择的线索：{{ progress.transferJudgment.clue }}。</p>
     <div v-if="feedback" aria-live="polite" class="rounded-lg bg-mogao-ochre-50 p-3">{{ feedback }}</div>
     <p v-if="error" role="alert" class="text-mogao-cinnabar">{{ error }}</p>
     <button
@@ -56,6 +67,9 @@ const router = useRouter();
 const pending = ref(false);
 const error = ref("");
 const observation = ref("");
+const craft = ref("");
+const clue = ref("");
+const clues = ["纹样呈漩涡形", "染色前用铜刀在布上绘纹", "底色和花纹一蓝一白"];
 const controller = new AbortController();
 onBeforeUnmount(() => controller.abort());
 
@@ -72,20 +86,8 @@ const instruction = computed(() => ({
   diagnosis: "打开裙身和裙摆的热点，分别观察纹样所在的位置。",
   applique: "打开贴布绣饰，找出另加的彩色布片与裙身底布的边界。",
   batik: "打开蜡染底纹，按绘蜡、浸染、脱蜡的顺序找出生成纹样的步骤。",
-  transfer: "观察布依族蜡染裙的漩涡纹，试着从制作线索判断这件新展品的工艺。",
+  transfer: props.progress.answer === undefined ? "观察裙身局部，结合制作记录，分别选择工艺和依据。" : "对照馆藏展签和热点原文，核对你的判断。",
 })[props.progress.stage]);
-const question = computed(() => props.progress.stage === "diagnosis"
-  ? "裙身的火焰纹和裙摆的彩色几何纹分别怎样做成？"
-  : "漩涡纹用了什么工艺？哪条观察支持你的判断？");
-const choices = computed(() => {
-  if (props.progress.stage === "diagnosis") return studyChoices;
-  if (props.progress.stage === "transfer") return [
-    "蜡染。馆藏讲解记录了铜刀蘸蜡绘纹、蓝靛浸染、脱蜡显花。",
-    "贴布绣。蓝底白花说明图案由白色布片拼缝而成。",
-    "蜡染。判断依据是图案呈漩涡形。",
-  ];
-  return [];
-});
 const feedback = computed(() => {
   const { stage, answer: selected, diagnosis } = props.progress;
   if (stage === "diagnosis" && selected !== undefined) return studyFeedback[selected];
@@ -105,6 +107,17 @@ const nextStage = computed<StudyStage | undefined>(() => {
 function answer(index: number) {
   error.value = "";
   const updated = { ...props.progress, answer: index };
+  saveStudyProgress(updated);
+  emit("update", updated);
+}
+
+function submitJudgment() {
+  if (!craft.value || !clue.value || props.progress.answer !== undefined) return;
+  const updated = {
+    ...props.progress,
+    answer: craft.value === "蜡染" && clue.value === clues[1] ? 0 : 1,
+    transferJudgment: { craft: craft.value, clue: clue.value },
+  };
   saveStudyProgress(updated);
   emit("update", updated);
 }
