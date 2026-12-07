@@ -85,8 +85,9 @@ type evidenceTraceSource struct {
 }
 
 type evidenceTrace struct {
-	Recalled     []evidenceTraceSource `json:"recalled"`
-	BeforeCutoff []evidenceTraceSource `json:"before_cutoff"`
+	Recalled      []evidenceTraceSource `json:"recalled"`
+	BeforeCutoff  []evidenceTraceSource `json:"before_cutoff"`
+	RetainedCount int                   `json:"retained_count"`
 }
 
 type KnowledgeDocument struct {

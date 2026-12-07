@@ -601,7 +601,6 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 		}
 	}
 
-	const evidenceLimit = 8
 	evidence = prioritizeEvidence(evidence[:directEvidenceCount], evidence[directEvidenceCount:], retrieved)
 	if err := s.emitEvidenceTrace(emit, recalled, evidence); err != nil {
 		return err
@@ -802,6 +801,8 @@ func prioritizeEvidence(direct, tools, retrieved []evidenceItem) []evidenceItem 
 	return ordered
 }
 
+const evidenceLimit = 8
+
 func (s *Service) emitEvidenceTrace(emit EmitFunc, recalled []evidenceTraceSource, evidence []evidenceItem) error {
 	if !s.cfg.AIEvidenceTrace {
 		return nil
@@ -809,7 +810,10 @@ func (s *Service) emitEvidenceTrace(emit EmitFunc, recalled []evidenceTraceSourc
 	if recalled == nil {
 		recalled = []evidenceTraceSource{}
 	}
-	trace := evidenceTrace{Recalled: recalled, BeforeCutoff: make([]evidenceTraceSource, 0, len(evidence))}
+	trace := evidenceTrace{
+		Recalled: recalled, BeforeCutoff: make([]evidenceTraceSource, 0, len(evidence)),
+		RetainedCount: min(len(evidence), evidenceLimit),
+	}
 	for _, item := range evidence {
 		trace.BeforeCutoff = append(trace.BeforeCutoff, evidenceTraceSource{
 			Title: item.Source.Title, GarmentID: item.Source.GarmentID, AnnotationID: item.Source.AnnotationID,

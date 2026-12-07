@@ -128,9 +128,13 @@ for (const item of questions) {
     sources.some(source => group.some(title => source.title?.includes(title))),
   );
   const finalHits = findGroups(parsed.sources);
-  const recalledHits = parsed.evidence_trace ? findGroups(parsed.evidence_trace.recalled) : null;
-  const preCutoffHits = parsed.evidence_trace ? findGroups(parsed.evidence_trace.before_cutoff) : null;
-  const lostGroups = hits => hits ? groups.filter((_, i) => hits[i] && !finalHits[i]) : [];
+  const trace = parsed.evidence_trace;
+  const recalledHits = trace ? findGroups(trace.recalled) : null;
+  const preCutoffHits = trace ? findGroups(trace.before_cutoff) : null;
+  const retainedHits = Number.isInteger(trace?.retained_count)
+    ? findGroups(trace.before_cutoff.slice(0, trace.retained_count)) : null;
+  const citedHits = findGroups(parsed.sources.filter(source => checks.cited_ids.includes(source.id)));
+  const lostGroups = (before, after) => before && after ? groups.filter((_, i) => before[i] && !after[i]) : null;
   report.items.push({
     id: item.id,
     category: item.category,
@@ -156,8 +160,9 @@ for (const item of questions) {
     first_delta_ms: parsed.first_delta_ms ?? null,
     evidence_hit: groups.length ? finalHits.every(Boolean) : null,
     evidence_trace: parsed.evidence_trace ?? null,
-    evidence_recalled_then_missing: lostGroups(recalledHits),
-    evidence_cutoff_losses: lostGroups(preCutoffHits),
+    evidence_recalled_then_missing: lostGroups(recalledHits, finalHits),
+    evidence_cutoff_losses: lostGroups(preCutoffHits, retainedHits),
+    evidence_retained_uncited: parsed.done ? lostGroups(retainedHits, citedHits) : null,
     review: { reviewer: "", fact_correct: null, citation_supported: null, notes: "" },
   });
   console.log(`${checks.automatic_ok ? "AUTO_PASS" : "AUTO_FAIL"} ${item.id} ${item.category} (${Date.now() - started}ms)`);
@@ -174,8 +179,11 @@ report.evidence_hits = evidenceCases.filter(item => item.evidence_hit).length;
 report.evidence_cases = evidenceCases.length;
 const tracedCases = evidenceCases.filter(item => item.evidence_trace);
 report.evidence_traced_cases = tracedCases.length;
-report.evidence_recalled_then_missing_cases = tracedCases.filter(item => item.evidence_recalled_then_missing.length).length;
-report.evidence_cutoff_loss_cases = tracedCases.filter(item => item.evidence_cutoff_losses.length).length;
+report.evidence_recalled_then_missing_cases = tracedCases.filter(item => item.evidence_recalled_then_missing?.length).length;
+const cutoffCases = tracedCases.filter(item => item.evidence_cutoff_losses !== null);
+report.evidence_cutoff_traced_cases = cutoffCases.length;
+report.evidence_cutoff_loss_cases = cutoffCases.filter(item => item.evidence_cutoff_losses.length).length;
+report.evidence_retained_uncited_cases = cutoffCases.filter(item => item.evidence_retained_uncited?.length).length;
 report.by_category = Object.fromEntries([...new Set(report.items.map(item => item.category))].map(category => {
   const items = report.items.filter(item => item.category === category);
   const hits = items.filter(item => item.evidence_hit !== null);
