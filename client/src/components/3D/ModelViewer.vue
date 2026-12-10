@@ -81,7 +81,7 @@
           'hotspot-dot--active': activeAnnotationId === spot.annotation.id,
           'hotspot-dot--dim': activeAnnotationId !== null && activeAnnotationId !== spot.annotation.id,
         }"
-        :style="{ left: `${spot.x}px`, top: `${spot.y}px`, opacity: spot.visible ? undefined : 0.3 }"
+        :style="{ translate: `${spot.x}px ${spot.y}px`, opacity: spot.visible ? undefined : 0.3 }"
         :title="spot.annotation.title"
         :aria-label="`讲解点：${spot.annotation.title}`"
         :disabled="!spot.visible"
@@ -243,7 +243,8 @@ let resizeObserver: ResizeObserver | null = null
 let intersectionObserver: IntersectionObserver | null = null;
 let inViewport = true;
 let pausedAt: number | null = null;
-let lastHotspotUpdate = -Infinity;
+let lastOcclusionCheck = -Infinity;
+let lastRotationFrame: number | null = null;
 
 // 模型空间信息 / 镜头导览状态
 const modelCenter = new THREE.Vector3()
@@ -312,6 +313,7 @@ function updateCameraFlight(now: number): void {
   const eased = easeInOutCubic(progress)
   camera.position.lerpVectors(cameraFlight.startPosition, cameraFlight.endPosition, eased)
   controls.target.lerpVectors(cameraFlight.startTarget, cameraFlight.endTarget, eased)
+  camera.lookAt(controls.target);
 
   if (progress >= 1) {
     const autoRotateAfter = cameraFlight.autoRotateAfter
@@ -493,15 +495,15 @@ function initScene(): void {
 
 function animate(now: number): void {
   updateCameraFlight(now);
-  const autoRotating = controls?.autoRotate === true;
-  if (autoRotating) controls?.update();
+  const autoRotating = !!currentModel && controls?.autoRotate === true;
+  if (autoRotating) controls?.update((now - (lastRotationFrame ?? now)) / 1000);
+  lastRotationFrame = autoRotating ? now : null;
   if (renderer && scene && camera) renderer.render(scene, camera);
-  if (!autoRotating || now - lastHotspotUpdate >= 50) {
-    updateHotspots();
-    lastHotspotUpdate = now;
-  }
+  const checkOcclusion = !autoRotating || now - lastOcclusionCheck >= 50;
+  updateHotspots(checkOcclusion);
+  if (checkOcclusion) lastOcclusionCheck = now;
   animationId = null;
-  if (cameraFlight || controls?.autoRotate) syncRendering();
+  if (cameraFlight || autoRotating) syncRendering();
 }
 
 function syncRendering(): void {
@@ -509,6 +511,7 @@ function syncRendering(): void {
   if (!inViewport || document.hidden || webglLost.value) {
     if (animationId !== null) cancelAnimationFrame(animationId);
     animationId = null;
+    lastRotationFrame = null;
     pausedAt ??= now;
     return;
   }
@@ -578,7 +581,7 @@ function loadModelIntoScene(url: string): void {
       }
 
       if (renderer) renderer.shadowMap.needsUpdate = true;
-      lastHotspotUpdate = -Infinity;
+      lastOcclusionCheck = -Infinity;
       loading.value = false
       syncRendering()
       emit('model-ready')
@@ -851,6 +854,8 @@ defineExpose({ capture, focusAnnotation, resetView, setAutoRotate, isReady, getC
 <style scoped>
 .hotspot-dot {
   position: absolute;
+  top: 0;
+  left: 0;
   transform: translate(-50%, -50%);
   width: 26px;
   height: 26px;

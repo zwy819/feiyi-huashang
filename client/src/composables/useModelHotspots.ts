@@ -1,5 +1,6 @@
 import { computed, ref, watch } from "vue";
-import { Raycaster, Vector3, type Group, type PerspectiveCamera, type WebGLRenderer } from "three";
+import { Mesh, Raycaster, Vector2, Vector3, type Group, type PerspectiveCamera, type WebGLRenderer } from "three";
+import { acceleratedRaycast, MeshBVH } from "three-mesh-bvh";
 import type { Annotation } from "@/types/annotation";
 
 interface HotspotScreen {
@@ -27,7 +28,10 @@ export function useModelHotspots(
   const point = new Vector3();
   const projected = new Vector3();
   const direction = new Vector3();
+  const viewport = new Vector2();
+  const indexedModels = new WeakSet<Group>();
   const raycaster = new Raycaster();
+  raycaster.firstHitOnly = true;
 
   watch(annotations, list => {
     screens.value = list.map(annotation => ({ annotation, x: 0, y: 0, visible: false }));
@@ -36,25 +40,36 @@ export function useModelHotspots(
     }
   }, { immediate: true });
 
-  function updateHotspots(): void {
+  function updateHotspots(checkOcclusion: boolean): void {
     if (!hotspotsActive.value || !showAnnotations.value) return;
     const { renderer, camera, currentModel } = sceneState();
     if (!renderer || !camera || !currentModel) return;
-    const { clientWidth: width, clientHeight: height } = renderer.domElement;
+    if (!indexedModels.has(currentModel)) {
+      currentModel.traverse(mesh => {
+        // 蒙皮、变形和自定义拾取继续使用模型自身的相交算法。
+        if (!(mesh instanceof Mesh) || mesh.raycast !== Mesh.prototype.raycast || mesh.geometry.morphAttributes.position?.length) return;
+        mesh.geometry.boundsTree ??= new MeshBVH(mesh.geometry, { indirect: true });
+        mesh.raycast = acceleratedRaycast;
+      });
+      indexedModels.add(currentModel);
+      checkOcclusion = true;
+    }
+    renderer.getSize(viewport);
     for (const spot of screens.value) {
       point.set(spot.annotation.position_x, spot.annotation.position_y, spot.annotation.position_z);
-      const distance = point.distanceTo(camera.position);
       projected.copy(point).project(camera);
       if (projected.z < -1 || projected.z > 1 || Math.abs(projected.x) > 1.1 || Math.abs(projected.y) > 1.1) {
         spot.visible = false;
         continue;
       }
-      direction.copy(point).sub(camera.position).normalize();
-      raycaster.set(camera.position, direction);
-      raycaster.far = Math.max(distance - 0.05, 0.01);
-      spot.visible = raycaster.intersectObject(currentModel, true).length === 0;
-      spot.x = (projected.x * 0.5 + 0.5) * width;
-      spot.y = (-projected.y * 0.5 + 0.5) * height;
+      if (checkOcclusion) {
+        direction.copy(point).sub(camera.position);
+        raycaster.far = Math.max(direction.length() - 0.05, 0.01);
+        raycaster.set(camera.position, direction.normalize());
+        spot.visible = raycaster.intersectObject(currentModel, true).length === 0;
+      }
+      spot.x = (projected.x * 0.5 + 0.5) * viewport.width;
+      spot.y = (-projected.y * 0.5 + 0.5) * viewport.height;
     }
   }
 
