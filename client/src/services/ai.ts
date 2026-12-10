@@ -46,6 +46,21 @@ async function parseError(response: Response): Promise<AiRequestError> {
 }
 
 export const aiAPI = {
+  async tryOn(garmentId: number, photo: Blob, signal: AbortSignal): Promise<Blob> {
+    const response = await fetch(`/api/garments/${garmentId}/try-on`, {
+      method: "POST",
+      headers: { "Content-Type": "image/jpeg", Accept: "image/png" },
+      body: photo,
+      signal,
+    });
+    if (!response.ok) throw await parseError(response);
+    const image = await response.blob();
+    if (image.type !== "image/png" || !image.size) {
+      throw new AiRequestError("试衣服务未返回照片，请稍后再试");
+    }
+    return image;
+  },
+
   async getStatus(): Promise<AiStatus> {
     const response = await fetch("/api/ai/status", {
       headers: { Accept: "application/json" },

@@ -8,6 +8,7 @@ import (
 	"nonlegacy-garment-3d/server/internal/handler"
 	"nonlegacy-garment-3d/server/internal/middleware"
 	"nonlegacy-garment-3d/server/internal/model"
+	"nonlegacy-garment-3d/server/internal/portable"
 	"nonlegacy-garment-3d/server/internal/service"
 	"nonlegacy-garment-3d/server/internal/tour"
 	"nonlegacy-garment-3d/server/internal/tts"
@@ -68,6 +69,8 @@ func SetupRouter(
 	aiHandler := handler.NewAIHandler(aiService)
 	ttsHandler := handler.NewTTSHandler(ttsService)
 	tourHandler := handler.NewTourHandler(tourService)
+	tryOnService := service.NewTryOnService(cfg.TryOnURL(), cfg.AIAPIKey, cfg.AITryOnModel)
+	tryOnHandler := handler.NewTryOnHandler(garmentStore, portable.WebFiles(), tryOnService)
 
 	// --- Public Routes ---
 	api := r.Group("/api")
@@ -96,6 +99,7 @@ func SetupRouter(
 			garments.GET("/:id", garmentHandler.GetByID)
 			garments.GET("/:id/recommend", garmentHandler.GetRecommendChain)
 			garments.GET("/:id/annotations", annotationHandler.ListByGarment)
+			garments.POST("/:id/try-on", tryOnHandler.Generate)
 		}
 
 		// Daily

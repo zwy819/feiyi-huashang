@@ -186,8 +186,13 @@ func Seed(db *sql.DB) error {
 	return nil
 }
 
-func Mount(r *gin.Engine) {
+func WebFiles() fs.FS {
 	web, _ := fs.Sub(assets, "assets/web")
+	return web
+}
+
+func Mount(r *gin.Engine) {
+	web := WebFiles()
 	files := http.FileServer(http.FS(web))
 	r.NoRoute(func(c *gin.Context) {
 		if (c.Request.Method != http.MethodGet && c.Request.Method != http.MethodHead) || c.Request.URL.Path == "/api" || strings.HasPrefix(c.Request.URL.Path, "/api/") {

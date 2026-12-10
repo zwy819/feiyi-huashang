@@ -44,6 +44,9 @@ type Config struct {
 	AIMockMode         bool
 	AIRequestTimeout   time.Duration
 
+	AITryOnEnabled bool
+	AITryOnModel   string
+
 	// Natural voice narration via Qwen-TTS. Audio is cached locally so repeat
 	// plays do not call the model again.
 	AITTSEnabled  bool
@@ -90,6 +93,9 @@ func Load() *Config {
 		AIMockMode:         getEnvBool("AI_MOCK_MODE", false),
 		AIRequestTimeout:   getEnvDuration("AI_REQUEST_TIMEOUT", 60*time.Second),
 
+		AITryOnEnabled: getEnvBool("AI_TRY_ON_ENABLED", true),
+		AITryOnModel:   getEnv("AI_TRY_ON_MODEL", "qwen-image-3.0"),
+
 		AITTSEnabled:  getEnvBool("AI_TTS_ENABLED", true),
 		AITTSModel:    getEnv("AI_TTS_MODEL", "qwen3-tts-flash"),
 		AITTSVoice:    getEnv("AI_TTS_VOICE", DefaultTTSVoice),
@@ -103,6 +109,23 @@ func Load() *Config {
 		cfg.DashScopeAPIKey = cfg.AIAPIKey
 	}
 	return cfg
+}
+
+func (c *Config) TryOnURL() string {
+	if !c.AIEnabled || !c.AITryOnEnabled || c.AIMockMode || c.AIAPIKey == "" {
+		return ""
+	}
+	base, err := url.Parse(c.AIBaseURL)
+	if err != nil || base.Scheme != "https" || base.User != nil || base.Port() != "" ||
+		base.Path != "/compatible-mode/v1" || base.RawQuery != "" || base.Fragment != "" {
+		return ""
+	}
+	host := strings.ToLower(base.Hostname())
+	if host != "dashscope.aliyuncs.com" && host != "dashscope-intl.aliyuncs.com" &&
+		!(strings.HasSuffix(host, ".maas.aliyuncs.com") && bailianWorkspaceHost.MatchString(host)) {
+		return ""
+	}
+	return c.AIBaseURL + "/images/generations"
 }
 
 func bailianSystemOneURL(baseURL string) string {

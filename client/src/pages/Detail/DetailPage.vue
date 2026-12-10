@@ -254,6 +254,8 @@
               </div>
             </div>
 
+            <TryOn v-if="garment.image_url?.startsWith('/covers/')" :key="garment.id" :garment="garment" />
+
             <!-- 属性列表 -->
             <dl class="grid grid-cols-2 gap-3 text-sm">
               <div v-for="[label, value] in attributes" :key="label">
@@ -350,6 +352,7 @@ import ModelViewer from '@/components/3D/ModelViewer.vue'
 import TourControls from "@/components/3D/TourControls.vue";
 import StudyStation from "@/components/3D/StudyStation.vue";
 import ShareCardModal from '@/components/3D/ShareCardModal.vue'
+import TryOn from "@/components/AI/TryOn.vue";
 import Skeleton from '@/components/Common/Skeleton.vue'
 import GarmentCover from "@/components/Common/GarmentCover.vue";
 import CommentSection from '@/components/Comments/CommentSection.vue'
