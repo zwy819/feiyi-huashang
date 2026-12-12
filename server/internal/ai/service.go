@@ -711,8 +711,7 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 			if err := streamText(emit, answer); err != nil {
 				return err
 			}
-		} else if quotes.partial && !outputLimited {
-			const partial = "现有出处只覆盖了问题中的部分内容。"
+		} else if partial := quotes.coverageNotice(message, pair); partial != "" && !outputLimited {
 			answer += "\n\n" + partial
 			if err := streamText(emit, partial); err != nil {
 				return err

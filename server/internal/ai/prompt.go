@@ -65,6 +65,9 @@ func buildUserPrompt(
 	if ctx.Comparison != nil {
 		fmt.Fprintln(&b, ctx.Comparison.description())
 	}
+	if asksMaterial(message) {
+		b.WriteString("问题涉及用料。逐一核对每个对象的原材料及原文提到的材料特性，优先选明确写出原料的句子。只有工艺名或制作步骤时，不能推断基材。\n")
+	}
 	if ctx.Camera != nil {
 		fmt.Fprintf(&b, "当前相机：position=(%.2f, %.2f, %.2f)，target=(%.2f, %.2f, %.2f)，fov=%.0f\n",
 			ctx.Camera.Position[0], ctx.Camera.Position[1], ctx.Camera.Position[2],

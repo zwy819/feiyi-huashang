@@ -26,6 +26,29 @@ func (q *quoteStream) sources() []Source {
 	return sources
 }
 
+func (q *quoteStream) coverageNotice(question string, pair *ComparisonContext) string {
+	if pair != nil && containsAny(question, []string{"两件", "两侧", "分别", "相比", "区别", "不同", "差别", "一样"}) {
+		var covered [2]bool
+		for _, item := range q.cited {
+			for side, id := range pair.GarmentIDs {
+				if item.Source.GarmentID == id {
+					covered[side] = true
+				}
+			}
+		}
+		if covered[0] != covered[1] {
+			if covered[0] {
+				return "本次引文只覆盖左侧展品，缺少右侧展品的直接依据。"
+			}
+			return "本次引文只覆盖右侧展品，缺少左侧展品的直接依据。"
+		}
+	}
+	if q.partial {
+		return "现有出处只覆盖了问题中的部分内容。"
+	}
+	return ""
+}
+
 func (q *quoteStream) write(delta string) error {
 	q.pending += delta
 	for {
