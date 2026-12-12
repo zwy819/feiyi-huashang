@@ -25,7 +25,7 @@ func backfillGarmentCovers(db *sql.DB) error {
 		return nil
 	}
 
-	covers, err := seed.GarmentCovers()
+	covers, err := seed.Catalog()
 	if err != nil {
 		return err
 	}

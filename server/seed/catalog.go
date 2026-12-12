@@ -3,19 +3,20 @@ package seed
 import (
 	_ "embed"
 	"encoding/json"
+
+	"nonlegacy-garment-3d/server/internal/model"
 )
 
 //go:embed catalog.json
 var catalogJSON []byte
 
-type GarmentCover struct {
-	Name        string `json:"name"`
-	Description string `json:"description"`
-	ImageURL    string `json:"image_url"`
+type Exhibit struct {
+	model.Garment
+	ModelFile string `json:"model_file"`
 }
 
-func GarmentCovers() ([]GarmentCover, error) {
-	var covers []GarmentCover
-	err := json.Unmarshal(catalogJSON, &covers)
-	return covers, err
+func Catalog() ([]Exhibit, error) {
+	var exhibits []Exhibit
+	err := json.Unmarshal(catalogJSON, &exhibits)
+	return exhibits, err
 }
