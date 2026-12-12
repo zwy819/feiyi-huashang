@@ -17,6 +17,7 @@ const isStreaming = ref(false)
 const status = ref<AiStatus | null>(null)
 const context = ref<AiChatContext>({ page: 'home' })
 const detailPanel = shallowRef<HTMLElement | null>(null);
+const homePrompt = shallowRef<HTMLElement | null>(null);
 const activeAction = ref<AiAction | null>(null)
 const actionTick = ref(0)
 
@@ -284,6 +285,7 @@ export function useAiChat() {
     status,
     context,
     detailPanel,
+    homePrompt,
     activeAction,
     actionTick,
     suggestions,

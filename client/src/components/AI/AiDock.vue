@@ -3,6 +3,8 @@
     <Transition name="dock">
       <button
         v-if="!isOpen"
+        ref="trigger"
+        :class="{ 'invisible pointer-events-none': coversPrompt }"
         class="fixed right-4 bottom-5 z-50 group flex items-center gap-2 rounded-full bg-mogao-cinnabar px-4 py-3 text-white shadow-mogao-lg hover:bg-mogao-cinnabar-600 transition-all"
         aria-label="打开织语 AI 导览"
         @click="open()"
@@ -25,7 +27,30 @@ import { useRoute } from 'vue-router'
 import { useAiChat } from '@/composables/useAiChat'
 
 const AiPanel = defineAsyncComponent(() => import('./AiPanel.vue'))
-const { isOpen, open, close, setContext, detailPanel } = useAiChat();
+const { isOpen, open, close, setContext, detailPanel, homePrompt } = useAiChat();
+const trigger = shallowRef<HTMLButtonElement | null>(null);
+const coversPrompt = ref(false);
+watch([trigger, homePrompt], ([button, form], _, onCleanup) => {
+  coversPrompt.value = false;
+  if (!button || !form) return;
+  const checkOverlap = () => {
+    const dock = button.getBoundingClientRect();
+    const prompt = form.getBoundingClientRect();
+    coversPrompt.value = dock.left < prompt.right && dock.right > prompt.left
+      && dock.top < prompt.bottom && dock.bottom > prompt.top;
+  };
+  const observer = new ResizeObserver(checkOverlap);
+  observer.observe(form);
+  observer.observe(button);
+  window.addEventListener("scroll", checkOverlap, { passive: true });
+  window.addEventListener("resize", checkOverlap);
+  checkOverlap();
+  onCleanup(() => {
+    observer.disconnect();
+    window.removeEventListener("scroll", checkOverlap);
+    window.removeEventListener("resize", checkOverlap);
+  });
+}, { flush: "post" });
 const panelLoaded = ref(isOpen.value);
 const panelTrigger = shallowRef<HTMLElement | null>(null);
 watch(isOpen, value => {

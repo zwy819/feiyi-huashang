@@ -52,7 +52,7 @@
               {{ showModel ? "查看封面" : "查看 3D" }}
             </button>
           </div>
-          <form class="border-t border-white/15 px-4 pb-4 pt-3" @submit.prevent="askAi">
+          <form ref="homePrompt" class="border-t border-white/15 px-4 pb-4 pt-3" @submit.prevent="askAi">
             <div class="flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 p-1 pl-3 focus-within:border-mogao-gold-400">
               <input
                 v-model="aiQuestion"
@@ -239,7 +239,7 @@ const dailyError = ref(false);
 let dailyRequest: AbortController | null = null;
 const aiQuestion: Ref<string> = ref('')
 const ai = useAiChat();
-const { isStreaming } = ai;
+const { isStreaming, homePrompt } = ai;
 const ModelViewer = defineAsyncComponent(() => import("@/components/3D/ModelViewer.vue"));
 const showModel = ref(false);
 const featuredGarmentName = "苗族百褶裙";
