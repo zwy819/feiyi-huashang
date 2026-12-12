@@ -80,7 +80,7 @@ jobs:
             await page.goto(`${base}/explore`);
             const search = page.getByRole("textbox", { name: "搜索服饰名称", exact: true });
             await search.fill("苗族百褶裙");
-            const garment = page.getByRole("link", { name: /^苗族百褶裙 清代/ });
+            const garment = page.getByRole("link").filter({ has: page.getByText("苗族百褶裙", { exact: true }) });
             await garment.waitFor();
             await page.getByLabel("按朝代筛选", { exact: true }).selectOption("清");
             await page.getByLabel("按民族筛选", { exact: true }).selectOption("苗族");
@@ -95,16 +95,27 @@ jobs:
             await page.waitForFunction(() => document.querySelector('[role="dialog"][data-streaming="false"] [data-cite]'), null, { timeout: 30000 });
             const sources = dialog.getByRole("button", { name: /来源\s*\d+/ }).first();
             await sources.click();
-            await page.getByText("回答来源", { exact: true }).waitFor();
+            await page.getByRole("dialog", { name: "回答来源", exact: true }).waitFor();
             await page.screenshot({ path: "test-results/browser-sources.png" });
 
             await page.setViewportSize({ width: 390, height: 844 });
             await page.goto(base);
             await page.getByRole("button", { name: "打开织语 AI 导览", exact: true }).click();
             await dialog.waitFor();
+            await dialog.getByRole("textbox", { name: "输入你的问题" }).click();
             const box = await dialog.boundingBox();
-            assert.ok(box && box.width >= 389 && box.height >= 843, "Mobile AI panel must fill the viewport");
+            assert.ok(box && box.x >= 0 && box.x + box.width <= 390 && box.y > 0 && box.height < 844 * 0.75 && box.y + box.height <= 845, "Mobile chat should fit the screen and leave the exhibit visible");
             await page.screenshot({ path: "test-results/browser-mobile.png" });
+            await dialog.getByRole("button", { name: "关闭 AI 导览" }).click();
+            await dialog.waitFor({ state: "hidden" });
+
+            await page.setViewportSize({ width: 360, height: 740 });
+            await page.getByRole("textbox", { name: "向织语提问" }).fill("这件服饰用了哪些工艺？");
+            const [question] = await Promise.all([
+              page.waitForRequest(request => new URL(request.url()).pathname === "/api/ai/chat"),
+              page.getByRole("button", { name: "问织语", exact: true }).click(),
+            ]);
+            assert.equal(question.postDataJSON().context.garment_name, "苗族百褶裙");
 
             await page.setViewportSize({ width: 320, height: 844 });
             await page.goto(`${base}/explore`);
