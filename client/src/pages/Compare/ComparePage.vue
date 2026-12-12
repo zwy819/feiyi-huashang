@@ -71,6 +71,7 @@
           :annotations="annotations" :auto-rotate="false" :show-background-picker="false"
           class="!h-[320px]"
           @model-ready="focusSide(side)"
+          @hotspot-click="focused[side] = $event.id"
         >
           <template #fallback>
             <GarmentCover :name="garment.name" :image="garment.image_url" class="h-full" />
@@ -97,6 +98,7 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, watch, type ComponentPublicInstance } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import ModelViewer from "@/components/3D/ModelViewer.vue";
+import { useAiChat } from "@/composables/useAiChat";
 import GarmentCover from "@/components/Common/GarmentCover.vue";
 import { annotationAPI, garmentAPI } from "@/services/api";
 import { aiAPI, type ComparisonRow } from "@/services/ai";
@@ -152,6 +154,34 @@ const loading = ref(true);
 const asking = ref(false);
 const error = ref("");
 const controller = new AbortController();
+const chat = useAiChat();
+const focused = ref<[number, number]>([0, 0]);
+
+watch([garments, selected, () => [...focused.value]], () => {
+  const [left, right] = garments.value;
+  if (!left || !right) return;
+  chat.setContext({
+    page: "compare",
+    garment_name: `${left.garment.name} × ${right.garment.name}`,
+    comparison: {
+      garment_ids: [left.garment.id, right.garment.id],
+      annotation_ids: [...focused.value],
+      dimension: selected.value?.dimension,
+    },
+  });
+}, { flush: "post" });
+
+watch(chat.actionTick, async () => {
+  const action = chat.activeAction.value;
+  if (!action?.annotation_id) return;
+  const side = garments.value.findIndex(item => item.garment.id === action.garment_id);
+  if (side < 0 || !garments.value[side].annotations.some(item => item.id === action.annotation_id)) return;
+  activeSide.value = side;
+  focused.value[side] = action.annotation_id;
+  await nextTick();
+  viewers[side]?.focusAnnotation(action.annotation_id);
+  results.value?.scrollIntoView({ block: "start" });
+});
 
 onMounted(async () => {
   narrow.addEventListener("change", resize);
@@ -176,6 +206,7 @@ function clearComparison() {
   asking.value = false;
   rows.value = undefined;
   selected.value = undefined;
+  focused.value = [0, 0];
   error.value = "";
 }
 watch(question, () => {
@@ -205,7 +236,7 @@ watch(ids, async (pair, _, onCleanup) => {
         const hotspot = annotations.find(item => item.title === sample.titles[side] && item.content.trim());
         return hotspot ? { garment_id: garment.id, annotation_id: hotspot.id, title: hotspot.title, excerpt: hotspot.content } : null;
       });
-      if (evidence.some(Boolean)) selected.value = { dimension: sample.label, evidence: [evidence[0], evidence[1]] };
+      if (evidence.some(Boolean)) selectRow({ dimension: sample.label, evidence: [evidence[0], evidence[1]] });
     }
   } catch (cause) {
     if (!request.signal.aborted) error.value = cause instanceof Error ? cause.message : "展品载入失败";
@@ -224,12 +255,13 @@ function setViewer(side: number, viewer: Element | ComponentPublicInstance | nul
 }
 
 function focusSide(side: number) {
-  const evidence = selected.value?.evidence[side];
-  if (evidence?.annotation_id) viewers[side]?.focusAnnotation(evidence.annotation_id);
+  const id = focused.value[side] || selected.value?.evidence[side]?.annotation_id;
+  if (id) viewers[side]?.focusAnnotation(id);
   else viewers[side]?.resetView(false);
 }
 
 function focusBoth() {
+  focused.value = [selected.value?.evidence[0]?.annotation_id ?? 0, selected.value?.evidence[1]?.annotation_id ?? 0];
   focusSide(0);
   focusSide(1);
 }

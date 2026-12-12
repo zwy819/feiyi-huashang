@@ -97,6 +97,11 @@ export interface AiChatContext {
   camera?: AiCameraState
   garment_name?: string;
   annotation_title?: string;
+  comparison?: {
+    garment_ids: [number, number];
+    annotation_ids: [number, number];
+    dimension?: string;
+  };
   tour?: TourContext;
 }
 
@@ -134,6 +139,7 @@ export interface AiMessage {
   action?: AiAction
   tourPreview?: TourPreview;
   tourProgressKey?: string;
+  comparisonKey?: string;
   phase?: AiChatPhase
   error?: string
   retryable?: boolean

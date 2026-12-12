@@ -47,6 +47,7 @@ function toolLabel(name: string): string {
     case 'get_annotations': return '查找 3D 热点'
     case "get_reconstruction": return "查询数字复原依据";
     case "plan_tour": return "规划参观路线";
+    case "compare_garments": return "核对两侧馆藏";
     case 'find_similar': return '寻找相似馆藏'
     case 'get_statistics': return '查询馆藏统计'
     default: return name

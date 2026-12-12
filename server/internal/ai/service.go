@@ -234,6 +234,34 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 		return nil
 	}
 	toolCalls := 0
+	evidence := make([]evidenceItem, 0, 10)
+	pair := req.Context.Comparison
+	if pair != nil {
+		if req.Context.Page != "compare" || req.Context.GarmentID != 0 || req.Context.AnnotationID != 0 {
+			return &ChatError{Code: 40001, Message: "请在对比页重新选择两件服饰"}
+		}
+		toolStart := time.Now()
+		items, direct, err := s.comparisonEvidence(ctx, pair, message)
+		if err != nil {
+			return err
+		}
+		if direct {
+			sources := make([]Source, len(items))
+			for index := range items {
+				items[index].Source.ID = fmt.Sprintf("S%d", index+1)
+				sources[index] = items[index].Source
+			}
+			if err := s.emitEvidenceTrace(emit, nil, items); err != nil {
+				return err
+			}
+			return s.answerFromSources(ctx, sources, "compare_garments", conversationID, sessionHash, messageID, start, toolStart, emit)
+		}
+		evidence = append(evidence, items...)
+		toolCalls++
+		if err := s.emitTool(emit, "compare_garments", "已核对左右两件展品及选中热点", toolStart); err != nil {
+			return err
+		}
+	}
 	var contextGarment *model.Garment
 	var contextAnnotation *model.Annotation
 
@@ -325,7 +353,7 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 			return s.answerFromSources(ctx, sources, "get_reconstruction", conversationID, sessionHash, messageID, start, toolStart, emit)
 		}
 	}
-	if contextAnnotation == nil || namedGarment != nil {
+	if pair == nil && (contextAnnotation == nil || namedGarment != nil) {
 		if facts := garmentFacts(message, queryGarment); facts != "" {
 			source := Source{
 				ID: "S1", Type: "馆藏", Title: "馆藏档案 · " + queryGarment.Name,
@@ -347,8 +375,6 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 			return s.answerStatistics(ctx, statsIntent, mode, filters, conversationID, sessionHash, messageID, start, emit)
 		}
 	}
-
-	evidence := make([]evidenceItem, 0, 10)
 
 	evidenceGarments := []*model.Garment{contextGarment}
 	if namedGarment != nil && queryGarment != nil && (contextGarment == nil || queryGarment.ID != contextGarment.ID) {
@@ -569,6 +595,9 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 	if statsIntent == "" && s.retrievalMode() != "off" {
 		for _, chunk := range s.retriever.Search(ctx, query, 10) {
 			meta := chunkMeta(chunk)
+			if pair != nil && meta.GarmentID > 0 && meta.GarmentID != pair.GarmentIDs[0] && meta.GarmentID != pair.GarmentIDs[1] {
+				continue
+			}
 			if s.cfg.AIEvidenceTrace {
 				recalled = append(recalled, evidenceTraceSource{Title: chunk.Title, GarmentID: meta.GarmentID, AnnotationID: meta.AnnotationID, VectorHit: chunk.Vector > 0})
 			}

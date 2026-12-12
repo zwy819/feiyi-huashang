@@ -144,6 +144,9 @@ func (s *Service) collectAgentEvidence(ctx context.Context, req ChatRequest, his
 		messages = append(messages, toolMessage{Role: turn.Role, Content: turn.Content})
 	}
 	input := fmt.Sprintf("问题：%s\n页面：%s；服饰ID：%d；热点ID：%d", req.Message, req.Context.Page, req.Context.GarmentID, req.Context.AnnotationID)
+	if req.Context.Comparison != nil {
+		input += "\n" + req.Context.Comparison.description()
+	}
 	if route := req.Context.Tour; route != nil {
 		input += fmt.Sprintf("\n当前路线已有 %d/%d 站完成，可用时间 %d 分钟。", route.Completed, len(route.Stops), route.RemainingMinutes)
 	}

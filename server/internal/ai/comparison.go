@@ -16,6 +16,17 @@ type ComparisonRequest struct {
 	GarmentIDs [2]int64 `json:"garment_ids"`
 }
 
+type ComparisonContext struct {
+	GarmentIDs    [2]int64 `json:"garment_ids"`
+	AnnotationIDs [2]int64 `json:"annotation_ids"`
+	Dimension     string   `json:"dimension,omitempty"`
+}
+
+func (pair ComparisonContext) description() string {
+	return fmt.Sprintf("对比左侧服饰 ID %d，热点 ID %d；右侧服饰 ID %d，热点 ID %d。0 表示未选择热点。当前对比维度 %q。",
+		pair.GarmentIDs[0], pair.AnnotationIDs[0], pair.GarmentIDs[1], pair.AnnotationIDs[1], pair.Dimension)
+}
+
 type ComparisonEvidence struct {
 	GarmentID    int64  `json:"garment_id"`
 	AnnotationID int64  `json:"annotation_id,omitempty"`
@@ -48,6 +59,72 @@ func (s *Service) comparisonGarments(ctx context.Context, ids [2]int64) ([2]*mod
 
 func asksMaterial(question string) bool {
 	return containsAny(question, []string{"用料", "材质", "材料", "面料", "布料", "什么料子"})
+}
+
+func (s *Service) comparisonEvidence(ctx context.Context, pair *ComparisonContext, question string) ([]evidenceItem, bool, error) {
+	if len([]rune(pair.Dimension)) > 24 {
+		return nil, false, &ChatError{Code: 40001, Message: "请重新选择对比维度"}
+	}
+	garments, err := s.comparisonGarments(ctx, pair.GarmentIDs)
+	if err != nil {
+		return nil, false, err
+	}
+	material := asksMaterial(question)
+	craft := containsAny(question, []string{"什么工艺", "哪些工艺", "工艺一样", "工艺有何不同"})
+	if containsAny(question, []string{"哪个", "哪件", "哪一件", "哪边"}) {
+		for _, garment := range garments {
+			for _, term := range strings.Split(garment.Material, "+") {
+				material = material || (term != "" && strings.Contains(question, term))
+			}
+			for _, term := range strings.Split(garment.Craft, "+") {
+				craft = craft || (term != "" && strings.Contains(question, term))
+			}
+		}
+	}
+	direct := (material || craft) && !containsAny(question, []string{"为什么", "如何", "怎么", "路线", "哪里", "哪处"})
+	var hotspots, archives []evidenceItem
+	for side, garment := range garments {
+		label := [2]string{"左侧", "右侧"}[side] + "「" + garment.Name + "」"
+		if id := pair.AnnotationIDs[side]; id != 0 {
+			annotation, err := s.toolbox.annotationStore.GetByID(id)
+			if err == sql.ErrNoRows || (err == nil && annotation.GarmentID != garment.ID) {
+				return nil, false, &ChatError{Code: 40001, Message: "热点与当前展品不匹配，请重新选择"}
+			}
+			if err != nil {
+				return nil, false, err
+			}
+			hotspots = append(hotspots, evidenceItem{
+				Source: Source{
+					Type: "3D 讲解", Title: label + " · " + annotation.Title, Publisher: "非遗华裳 3D 讲解",
+					URL: fmt.Sprintf("/detail/%d?annotation=%d", garment.ID, id), GarmentID: garment.ID, AnnotationID: id,
+					Snippet: label + " · " + annotation.Title + "，" + firstSentence(annotation.Content, 140),
+				},
+				Content: annotation.Content,
+			})
+		}
+		content := garmentDocument(*garment)
+		if direct {
+			var facts []string
+			if material {
+				facts = append(facts, "材质："+emptyAs(garment.Material, "档案未记载"))
+			}
+			if craft {
+				facts = append(facts, "工艺："+emptyAs(garment.Craft, "档案未记载"))
+			}
+			content = label + "的" + strings.Join(facts, "，") + "。"
+		}
+		archives = append(archives, evidenceItem{
+			Source: Source{
+				Type: "馆藏", Title: "馆藏档案 · " + label, Publisher: "非遗华裳馆藏",
+				URL: fmt.Sprintf("/detail/%d", garment.ID), GarmentID: garment.ID, Snippet: firstSentence(content, 180),
+			},
+			Content: content,
+		})
+	}
+	if direct {
+		return archives, true, nil
+	}
+	return append(hotspots, archives...), false, nil
 }
 
 func (s *Service) CompareGarments(ctx context.Context, clientKey string, req ComparisonRequest) ([]ComparisonRow, error) {

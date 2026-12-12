@@ -304,7 +304,7 @@ function handleAction(action: AiAction): void {
   if (!action.garment_id) return
   drawerOpen.value = false;
   if (action.type === 'highlight_annotation' && action.annotation_id) {
-    if (route.path === `/detail/${action.garment_id}`) {
+    if (route.path === `/detail/${action.garment_id}` || context.value.comparison?.garment_ids.includes(action.garment_id)) {
       focusAction(action)
       if (!props.dockTarget) close();
       return

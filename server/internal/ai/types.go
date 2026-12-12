@@ -37,11 +37,12 @@ type CameraState struct {
 // ChatContext is the page context supplied by the client. IDs are optional and
 // always re-checked against the database before they are used.
 type ChatContext struct {
-	Page         string            `json:"page,omitempty"`
-	GarmentID    int64             `json:"garment_id,omitempty"`
-	AnnotationID int64             `json:"annotation_id,omitempty"`
-	Camera       *CameraState      `json:"camera,omitempty"`
-	Tour         *tour.ActiveRoute `json:"tour,omitempty"`
+	Page         string             `json:"page,omitempty"`
+	GarmentID    int64              `json:"garment_id,omitempty"`
+	AnnotationID int64              `json:"annotation_id,omitempty"`
+	Camera       *CameraState       `json:"camera,omitempty"`
+	Tour         *tour.ActiveRoute  `json:"tour,omitempty"`
+	Comparison   *ComparisonContext `json:"comparison,omitempty"`
 }
 
 type ChatTurn struct {

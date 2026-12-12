@@ -16,6 +16,8 @@ const prefilledQuestion = ref("");
 const isStreaming = ref(false)
 const status = ref<AiStatus | null>(null)
 const context = ref<AiChatContext>({ page: 'home' })
+const comparisonKey = computed(() => context.value.comparison?.garment_ids.join("/"));
+const visibleMessages = computed(() => messages.value.filter(message => message.comparisonKey === comparisonKey.value));
 const detailPanel = shallowRef<HTMLElement | null>(null);
 const homePrompt = shallowRef<HTMLElement | null>(null);
 const activeAction = ref<AiAction | null>(null)
@@ -60,6 +62,7 @@ function close(): void {
 }
 
 function setContext(nextContext: AiChatContext): void {
+  if (comparisonKey.value !== nextContext.comparison?.garment_ids.join("/")) stop();
   context.value = { ...nextContext }
 }
 
@@ -71,6 +74,7 @@ function makeMessage(role: AiMessage['role'], content: string): AiMessage {
   return {
     id: `${role}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
     role,
+    comparisonKey: comparisonKey.value,
     content,
     sources: [],
     tools: [],
@@ -83,7 +87,7 @@ function historyForRequest(): AiChatTurn[] {
   const maxMessageLength = 1200;
   let remainingCharacters = 5000;
   const turns: [AiChatTurn, AiChatTurn][] = [];
-  const conversation = messages.value;
+  const conversation = visibleMessages.value;
   for (let index = conversation.length - 1; index > 0 && turns.length < maxTurns; index -= 2) {
     const answer = conversation[index];
     const question = conversation[index - 1];
@@ -220,8 +224,8 @@ function stop(): void {
 
 function clear(): void {
   if (isStreaming.value) stop()
-  requests.clear();
-  messages.value = []
+  for (const message of visibleMessages.value) requests.delete(message.id);
+  messages.value = messages.value.filter(message => message.comparisonKey !== comparisonKey.value);
   activeAction.value = null
 }
 
@@ -256,6 +260,9 @@ function focusAction(action: AiAction): void {
 }
 
 const suggestions = computed<string[]>(() => {
+  if (context.value.comparison) {
+    return ["这两件的用料一样吗？", "分别用了什么工艺？", "两侧热点的纹样有什么不同？"];
+  }
   if (context.value.page === 'detail') {
     const adjusting = context.value.page === "detail" && context.value.garment_id && readTourProgress();
     return [
@@ -278,7 +285,7 @@ const suggestions = computed<string[]>(() => {
 
 export function useAiChat() {
   return {
-    messages,
+    messages: visibleMessages,
     isOpen,
     prefilledQuestion,
     isStreaming,
