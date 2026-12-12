@@ -58,7 +58,28 @@ func (s *Service) comparisonGarments(ctx context.Context, ids [2]int64) ([2]*mod
 }
 
 func asksMaterial(question string) bool {
-	return containsAny(question, []string{"用料", "材质", "材料", "面料", "布料", "什么料子"})
+	return containsAny(question, []string{"用料", "材质", "材料", "面料", "布料", "什么料子", "基材"})
+}
+
+func comparisonTerms(question string) (string, []string) {
+	switch {
+	case containsAny(question, []string{"纹样", "纹路", "花纹", "图案", "晕染", "裂纹"}):
+		if containsAny(question, []string{"边缘", "过渡", "晕染", "裂纹"}) {
+			return "纹样边缘", []string{"冰裂", "龟裂", "裂纹", "晕纹", "晕染", "过渡", "轮廓"}
+		}
+		return "纹样与工艺", []string{"纹", "图案", "花样", "绘", "绣", "浸染", "织入", "捆扎"}
+	case containsAny(question, []string{"边缘", "裙摆", "包边", "下摆"}):
+		return "边缘装饰", []string{"包边", "镶边", "滚边", "下摆", "裙摆", "袖口", "领口", "边饰", "收口"}
+	case containsAny(question, []string{"寓意", "象征", "含义"}):
+		return "文化寓意", []string{"寓意", "象征", "代表", "寄托", "祝福"}
+	}
+	var terms []string
+	for _, term := range uniqueTerms(question) {
+		if len([]rune(term)) == 2 && !containsAny(term, []string{"这两", "两件", "展品", "什么", "不同", "服饰"}) {
+			terms = append(terms, term)
+		}
+	}
+	return "相关热点", terms
 }
 
 func (s *Service) comparisonEvidence(ctx context.Context, pair *ComparisonContext, question string) ([]evidenceItem, bool, error) {
@@ -185,12 +206,39 @@ func (s *Service) CompareGarments(ctx context.Context, clientKey string, req Com
 		}
 	}
 	if s.cfg.AIMockMode {
-		for side, exhibit := range exhibits {
+		dimension, terms := comparisonTerms(question)
+		var named []string
+		for _, exhibit := range exhibits {
 			for _, item := range exhibit.Hotspots {
-				row := ComparisonRow{Dimension: exhibit.Name + " · " + item.Title}
-				row.Evidence[side] = evidence[side][item.AnnotationID]
-				result = append(result, row)
+				if item.Title != "" && strings.Contains(question, item.Title) {
+					named = append(named, item.Title)
+				}
 			}
+		}
+		if len(named) > 0 {
+			dimension, terms = "指定热点", named
+		}
+		row := ComparisonRow{Dimension: dimension}
+		for side, exhibit := range exhibits {
+			best := 0
+			for _, item := range exhibit.Hotspots {
+				score := 0
+				for _, term := range terms {
+					if strings.Contains(item.Title, term) {
+						score += 2
+					}
+					if strings.Contains(item.Excerpt, term) {
+						score++
+					}
+				}
+				if score > best {
+					row.Evidence[side] = evidence[side][item.AnnotationID]
+					best = score
+				}
+			}
+		}
+		if row.Evidence[0] != nil || row.Evidence[1] != nil {
+			result = append(result, row)
 		}
 		return result, nil
 	}
