@@ -199,7 +199,9 @@ func (s *Service) rankVisualCandidates(ctx context.Context, attrs VisualAttribut
 
 func (s *Service) rankPhotos(ctx context.Context, attrs VisualAttributes, closeUp *VisualAttributes) ([]VisualCandidate, error) {
 	rows, err := s.db.QueryContext(ctx,
-		`SELECT id, name, dynasty, ethnic, craft, material, pattern, province, description, image_url, model_id FROM garments`)
+		`SELECT g.id, g.name, g.dynasty, g.ethnic, g.craft, g.material, g.pattern, g.province, g.description,
+			g.image_url, g.model_id, COALESCE(group_concat(a.title || ' ' || a.content, ' '), '')
+		FROM garments g LEFT JOIN annotations a ON a.garment_id = g.id GROUP BY g.id`)
 	if err != nil {
 		return nil, err
 	}
@@ -207,18 +209,28 @@ func (s *Service) rankPhotos(ctx context.Context, attrs VisualAttributes, closeU
 
 	out := make([]VisualCandidate, 0)
 	originalText := visualAliases.Replace(strings.Join(attrs.Visible, " ") + " " + strings.Join(attrs.Keywords, " "))
+	observed := uniqueTerms(visualAliases.Replace(strings.Join(attrs.Visible, " ")))
+	matches := make(map[string][]int)
 	for rows.Next() {
 		var item VisualCandidate
-		var material, description string
+		var material, description, hotspots string
 		var modelID sql.NullInt64
 		if err := rows.Scan(&item.GarmentID, &item.Name, &item.Dynasty, &item.Ethnic, &item.Craft,
-			&material, &item.Pattern, &item.Province, &description, &item.ImageURL, &modelID); err != nil {
+			&material, &item.Pattern, &item.Province, &description, &item.ImageURL, &modelID, &hotspots); err != nil {
 			return nil, err
 		}
 		if modelID.Valid {
 			item.ModelID = &modelID.Int64
 		}
 		score, reasons, visible := visualScore(attrs, item, material, item.Pattern, description)
+		if len(attrs.Keywords) > 0 {
+			archive := visualAliases.Replace(strings.Join([]string{item.Name, material, item.Pattern, description, hotspots}, " "))
+			for _, term := range observed {
+				if len([]rune(term)) == 2 && strings.Contains(archive, term) {
+					matches[term] = append(matches[term], len(out))
+				}
+			}
+		}
 		if closeUp != nil {
 			_, _, details := visualScore(*closeUp, item, material, item.Pattern, description)
 			for _, detail := range details {
@@ -229,9 +241,6 @@ func (s *Service) rankPhotos(ctx context.Context, attrs VisualAttributes, closeU
 				}
 			}
 		}
-		if score < minVisualMatch {
-			continue
-		}
 		item.Score = score
 		item.Reason = strings.Join(reasons, "；")
 		item.VisibleMatches = visible
@@ -240,6 +249,29 @@ func (s *Service) rankPhotos(ctx context.Context, attrs VisualAttributes, closeU
 	if err := rows.Err(); err != nil {
 		return nil, err
 	}
+
+	bonus := make([]float64, len(out))
+	for _, term := range observed {
+		indices := matches[term]
+		if len(indices) > max(1, len(out)/5) {
+			continue
+		}
+		for _, index := range indices {
+			bonus[index] += 1 / float64(len(indices))
+		}
+	}
+	ranked := out[:0]
+	for index, item := range out {
+		item.Score += min(3, bonus[index])
+		if item.Score < minVisualMatch {
+			continue
+		}
+		if bonus[index] > 0 && item.Reason == "" && len(item.VisibleMatches) == 0 {
+			item.Reason = "可见特征与馆藏档案或热点讲解有相近表述"
+		}
+		ranked = append(ranked, item)
+	}
+	out = ranked
 
 	sort.SliceStable(out, func(i, j int) bool {
 		if out[i].Score == out[j].Score {
