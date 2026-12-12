@@ -476,24 +476,22 @@ function pickPhoto(): void {
 
 async function preparePhoto(file: File): Promise<string> {
   const image = await createImageBitmap(file, { imageOrientation: "from-image" });
-  let upload: Blob = file;
+  let upload: Blob;
   try {
     const scale = Math.min(1, 1600 / Math.max(image.width, image.height));
-    if (scale < 1 || file.size > 1024 * 1024) {
-      const canvas = document.createElement("canvas");
-      canvas.width = Math.max(1, Math.round(image.width * scale));
-      canvas.height = Math.max(1, Math.round(image.height * scale));
-      const context = canvas.getContext("2d", { alpha: false });
-      if (!context) throw new Error("无法处理图片");
-      context.fillStyle = "#fff";
-      context.fillRect(0, 0, canvas.width, canvas.height);
-      context.imageSmoothingQuality = "high";
-      context.drawImage(image, 0, 0, canvas.width, canvas.height);
-      upload = await encodePhoto(canvas, "image/jpeg");
-      if (file.type === "image/png" && upload.size > file.size) {
-        const png = await encodePhoto(canvas, "image/png");
-        if (png.size < upload.size) upload = png;
-      }
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(image.width * scale));
+    canvas.height = Math.max(1, Math.round(image.height * scale));
+    const context = canvas.getContext("2d", { alpha: false });
+    if (!context) throw new Error("无法处理图片");
+    context.fillStyle = "#fff";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.imageSmoothingQuality = "high";
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    upload = await encodePhoto(canvas, "image/jpeg");
+    if (file.type === "image/png" && upload.size > file.size) {
+      const png = await encodePhoto(canvas, "image/png");
+      if (png.size < upload.size) upload = png;
     }
   } finally {
     image.close();
@@ -605,11 +603,16 @@ function filterManually(): void {
 }
 
 async function openCandidate(garmentID: number, name: string): Promise<void> {
-  const observed = visionResult.value?.attributes.visible?.slice(0, 4).join("、")
-    || visionResult.value?.attributes.description || "";
+  const attributes = visionResult.value?.attributes;
+  const observed = (attributes?.visible?.slice(0, 4).join("、") || attributes?.description || "").slice(0, 180);
+  const details = visionResult.value?.refinement?.observed?.slice(0, 4).join("、").slice(0, 180);
   closePhoto();
   await router.push(`/detail/${garmentID}`);
-  ai.prefilledQuestion.value = `${observed ? `照片中可见${observed}。` : ""}图中服饰为什么像「${name}」？馆藏资料证实了哪些工艺，3D 模型上应重点看哪处纹样？`.slice(0, 500);
+  ai.prefilledQuestion.value = [
+    observed ? `照片中可见${observed}。` : "",
+    details ? `补拍可见${details}。` : "",
+    `图中服饰为什么像「${name}」？馆藏资料证实了哪些工艺，3D 模型上应重点看哪处纹样？`,
+  ].join("").slice(0, 500);
   ai.open();
 }
 
