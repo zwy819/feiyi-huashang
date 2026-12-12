@@ -1,39 +1,47 @@
 <template>
   <div class="page-container">
     <router-link to="/explore" class="text-sm text-mogao-cinnabar">返回服饰浏览</router-link>
-    <h1 class="mb-4 mt-3 font-serif text-3xl font-bold text-mogao-lapis-800">3D 对比导览</h1>
-    <form class="card-mogao mb-5 space-y-3 p-4" @submit.prevent="compare">
-      <div class="flex flex-wrap gap-2" aria-label="馆藏对比示例">
-        <button v-for="pair in availablePairs" :key="pair.label" type="button" class="btn-mogao-secondary text-xs"
-          :aria-pressed="ids[0] === pair.ids[0] && ids[1] === pair.ids[1]" @click="choosePair(pair.ids)">
-          {{ pair.label }}
-        </button>
-      </div>
-      <div class="grid gap-3 sm:grid-cols-2">
-        <label v-for="(id, side) in ids" :key="side" class="grid gap-1 text-sm">
-          {{ side === 0 ? "左侧展品" : "右侧展品" }}
-          <select :value="id" class="min-w-0 rounded border border-mogao-ochre-200 p-2" @change="changeExhibit(side, $event)">
-            <option v-for="item in catalog" :key="item.id" :value="item.id" :disabled="item.id === ids[1 - side]">{{ item.name }}</option>
-          </select>
-        </label>
+    <div class="mb-3 mt-2 flex items-center justify-between gap-2">
+      <h1 class="font-serif text-xl font-bold text-mogao-lapis-800 md:text-3xl">3D 对比导览</h1>
+      <button v-if="compact" type="button" class="btn-mogao-secondary text-xs" :aria-expanded="optionsOpen" aria-controls="comparison-options" @click="optionsOpen = !optionsOpen">
+        {{ optionsOpen ? "收起选项" : "更换对比" }}
+      </button>
+    </div>
+    <form class="card-mogao mb-3 space-y-3 p-3 md:mb-5 md:p-4" @submit.prevent="compare">
+      <div id="comparison-options" v-show="!compact || optionsOpen" class="space-y-3">
+        <div class="flex flex-wrap gap-2" aria-label="馆藏对比示例">
+          <button v-for="pair in availablePairs" :key="pair.label" type="button" class="btn-mogao-secondary text-xs"
+            :aria-pressed="ids[0] === pair.ids[0] && ids[1] === pair.ids[1]" @click="choosePair(pair.ids)">
+            {{ pair.label }}
+          </button>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <label v-for="(id, side) in ids" :key="side" class="grid gap-1 text-sm">
+            {{ side === 0 ? "左侧展品" : "右侧展品" }}
+            <select :value="id" class="min-w-0 rounded border border-mogao-ochre-200 p-2" @change="changeExhibit(side, $event)">
+              <option v-for="item in catalog" :key="item.id" :value="item.id" :disabled="item.id === ids[1 - side]">{{ item.name }}</option>
+            </select>
+          </label>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button v-for="example in examples" :key="example" type="button" class="btn-mogao-secondary text-xs" @click="question = example; optionsOpen = false">
+            {{ example }}
+          </button>
+        </div>
       </div>
       <label for="comparison-question" class="block text-sm font-medium">想比较哪一处细节？</label>
-      <div class="flex flex-wrap gap-2">
-        <button v-for="example in examples" :key="example" type="button" class="btn-mogao-secondary text-xs" @click="question = example">
-          {{ example }}
-        </button>
-      </div>
-      <div class="flex flex-wrap gap-2">
-        <input id="comparison-question" v-model="question" maxlength="180" required class="min-w-52 flex-1 rounded border border-mogao-ochre-200 px-3 py-2 text-sm" />
+      <div class="flex flex-col gap-2 sm:flex-row">
+        <input id="comparison-question" v-model="question" maxlength="180" required class="min-w-0 flex-1 rounded border border-mogao-ochre-200 px-3 py-2 text-sm" />
         <button type="submit" class="btn-mogao-primary text-sm" :disabled="loading || asking || garments.length !== 2 || !question.trim()">
           {{ asking ? "正在查找两侧证据…" : "用 AI 对比" }}
         </button>
       </div>
     </form>
+    <div ref="results" class="scroll-mt-20"></div>
     <p v-if="loading" role="status" class="my-4 text-sm">正在载入两件展品…</p>
     <p v-if="error" role="alert" class="my-4 text-sm text-mogao-cinnabar">{{ error }}</p>
     <p v-if="rows?.length === 0" role="status" class="my-4 text-sm">两件展品均未找到可以回答该问题的直接馆藏依据。</p>
-    <p v-if="selected" class="mb-2 text-sm font-medium">{{ rows ? "AI 选取的馆藏热点" : "馆藏对照示例" }} · {{ selected.dimension }}</p>
+    <p v-if="selected && !compact" class="mb-2 text-sm font-medium">{{ rows ? "对比依据" : "馆藏对照示例" }} · {{ selected.dimension }}</p>
     <div v-if="rows?.length" class="mb-4 flex flex-wrap gap-2" aria-label="对比维度">
       <button
         v-for="row in rows" :key="row.dimension" type="button"
@@ -46,15 +54,15 @@
       <button type="button" class="btn-mogao-secondary" @click="focusBoth">定位两侧热点</button>
     </div>
     <div v-if="compact && garments.length" class="sticky top-16 z-10 mb-3 space-y-1 rounded-lg bg-mogao-leadwhite-50 p-2 shadow-sm">
-      <p v-if="selected" class="text-sm font-semibold">正在对比 · {{ selected.dimension }}</p>
+      <p v-if="selected" class="text-sm font-semibold">{{ rows ? "正在对比" : "馆藏对照示例" }} · {{ selected.dimension }}</p>
       <div class="flex gap-2">
         <button v-for="({ garment }, side) in garments" :key="garment.id" type="button" :aria-pressed="activeSide === side" :class="activeSide === side ? 'btn-mogao-primary' : 'btn-mogao-secondary'" class="min-w-0 flex-1 text-xs" @click="activeSide = side">{{ garment.name }}</button>
       </div>
     </div>
     <div class="grid gap-4 md:grid-cols-2">
       <template v-for="({ garment, annotations }, side) in garments" :key="garment.id">
-      <article v-if="!compact || activeSide === side" class="card-mogao min-w-0 overflow-hidden">
-        <h2 class="px-4 py-3 font-serif text-xl font-semibold">{{ garment.name }}</h2>
+      <article v-if="side === 0 || bothLoaded" v-show="!compact || activeSide === side" class="card-mogao min-w-0 overflow-hidden">
+        <h2 class="px-4 py-3 font-serif text-xl font-semibold" :class="{ 'sr-only': compact }">{{ garment.name }}</h2>
         <ModelViewer
           :ref="viewer => setViewer(side, viewer)"
           :model-path="garment.model_id ? `/api/models/${garment.model_id}/file` : garment.model_url"
@@ -84,7 +92,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, watch, type ComponentPublicInstance } from "vue";
+import { computed, nextTick, onMounted, onUnmounted, ref, watch, type ComponentPublicInstance } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import ModelViewer from "@/components/3D/ModelViewer.vue";
 import GarmentCover from "@/components/Common/GarmentCover.vue";
@@ -117,7 +125,13 @@ const ids = computed(() => {
 });
 const narrow = window.matchMedia("(max-width: 767px)");
 const compact = ref(narrow.matches);
+const optionsOpen = ref(false);
+const results = ref<HTMLElement | null>(null);
 const activeSide = ref(0);
+const bothLoaded = ref(!compact.value);
+watch([compact, activeSide], ([mobile, side]) => {
+  if (!mobile || side === 1) bothLoaded.value = true;
+});
 function resize() { compact.value = narrow.matches; }
 function changeExhibit(side: number, event: Event) {
   const next = [...ids.value];
@@ -125,6 +139,7 @@ function changeExhibit(side: number, event: Event) {
   choosePair(next);
 }
 function choosePair(pair: number[]) {
+  optionsOpen.value = false;
   void router.replace({ query: { left: pair[0], right: pair[1] } });
 }
 const garments = ref<{ garment: Garment; annotations: Annotation[] }[]>([]);
@@ -153,16 +168,26 @@ onMounted(async () => {
   }
 });
 let comparison: AbortController | undefined;
-watch(ids, async (pair, _, onCleanup) => {
+function clearComparison() {
   comparison?.abort();
+  comparison = undefined;
   asking.value = false;
-  const request = new AbortController();
-  onCleanup(() => request.abort());
   rows.value = undefined;
   selected.value = undefined;
-  garments.value = [];
   error.value = "";
+}
+watch(question, () => {
+  if (garments.value.length !== 2 || (!asking.value && !rows.value && !error.value)) return;
+  clearComparison();
+  focusBoth();
+});
+watch(ids, async (pair, _, onCleanup) => {
+  clearComparison();
+  const request = new AbortController();
+  onCleanup(() => request.abort());
+  garments.value = [];
   activeSide.value = 0;
+  bothLoaded.value = !compact.value;
   loading.value = true;
   try {
     const items = await Promise.all(pair.map(async id => {
@@ -199,7 +224,7 @@ function setViewer(side: number, viewer: Element | ComponentPublicInstance | nul
 function focusSide(side: number) {
   const evidence = selected.value?.evidence[side];
   if (evidence) viewers[side]?.focusAnnotation(evidence.annotation_id);
-  else viewers[side]?.resetView(true);
+  else viewers[side]?.resetView(false);
 }
 
 function focusBoth() {
@@ -215,9 +240,10 @@ function selectRow(row: ComparisonRow | undefined) {
 async function compare() {
   if (asking.value || garments.value.length !== 2 || !question.value.trim()) return;
   asking.value = true;
+  optionsOpen.value = false;
   error.value = "";
   rows.value = undefined;
-  selected.value = undefined;
+  selectRow(undefined);
   const request = new AbortController();
   comparison = request;
   try {
@@ -228,7 +254,12 @@ async function compare() {
   } catch (cause) {
     if (!request.signal.aborted) error.value = cause instanceof Error ? cause.message : "对比暂时不可用";
   } finally {
-    if (!request.signal.aborted) asking.value = false;
+    if (!request.signal.aborted) {
+      asking.value = false;
+      comparison = undefined;
+      await nextTick();
+      if (compact.value) results.value?.scrollIntoView({ block: "start" });
+    }
   }
 }
 </script>

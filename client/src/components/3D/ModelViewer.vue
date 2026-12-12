@@ -474,6 +474,7 @@ function initScene(): void {
     if (renderer && container) {
       const w = container.clientWidth
       const h = container.clientHeight
+      if (!w || !h) return;
       renderer.setSize(w, h)
       if (camera) {
         camera.aspect = w / h
@@ -818,6 +819,7 @@ function focusAnnotation(id: number, animateCamera = true): boolean {
 
 /** 退出导览：镜头回到进入详情页时的初始视角 */
 function resetView(enableAutoRotate = true): boolean {
+  activeAnnotationId.value = null;
   if (!camera || !controls) return false
   startCameraFlight(initialCameraPosition, initialTarget, 760, enableAutoRotate)
   return true
