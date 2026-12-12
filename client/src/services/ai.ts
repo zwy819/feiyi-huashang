@@ -157,12 +157,16 @@ export const aiAPI = {
   },
 }
 
+interface ComparisonEvidence {
+  garment_id: number;
+  annotation_id?: number;
+  title: string;
+  excerpt: string;
+}
+
 export interface ComparisonRow {
   dimension: string;
-  evidence: [
-    { garment_id: number; annotation_id: number; title: string; excerpt: string } | null,
-    { garment_id: number; annotation_id: number; title: string; excerpt: string } | null,
-  ];
+  evidence: [ComparisonEvidence | null, ComparisonEvidence | null];
 }
 
 export class AiStreamInterruptedError extends Error {

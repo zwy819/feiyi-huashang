@@ -51,7 +51,9 @@
       >
         {{ row.dimension }}
       </button>
-      <button type="button" class="btn-mogao-secondary" @click="focusBoth">定位两侧热点</button>
+      <button v-if="selected?.evidence.some(item => item?.annotation_id)" type="button" class="btn-mogao-secondary" @click="focusBoth">
+        {{ selected.evidence.every(item => item?.annotation_id) ? "定位两侧热点" : "定位可用热点" }}
+      </button>
     </div>
     <div v-if="compact && garments.length" class="sticky top-16 z-10 mb-3 space-y-1 rounded-lg bg-mogao-leadwhite-50 p-2 shadow-sm">
       <p v-if="selected" class="text-sm font-semibold">{{ rows ? "正在对比" : "馆藏对照示例" }} · {{ selected.dimension }}</p>
@@ -81,7 +83,7 @@
             <router-link
               :to="{ name: 'Detail', params: { id: garment.id }, query: { annotation: selected.evidence[side]?.annotation_id } }"
               class="font-medium text-mogao-cinnabar underline"
-            >打开该侧馆藏出处</router-link>
+            >{{ selected.evidence[side]?.annotation_id ? "查看 3D 热点出处" : "查看馆藏档案" }}</router-link>
           </template>
           <p v-else>馆藏资料暂未记载。</p>
         </div>
@@ -223,7 +225,7 @@ function setViewer(side: number, viewer: Element | ComponentPublicInstance | nul
 
 function focusSide(side: number) {
   const evidence = selected.value?.evidence[side];
-  if (evidence) viewers[side]?.focusAnnotation(evidence.annotation_id);
+  if (evidence?.annotation_id) viewers[side]?.focusAnnotation(evidence.annotation_id);
   else viewers[side]?.resetView(false);
 }
 
