@@ -452,6 +452,11 @@ const routeTrigger = ref<HTMLButtonElement | null>(null);
 const routeInput = ref<HTMLInputElement | null>(null);
 let routeRequest: AbortController | null = null;
 onBeforeUnmount(closeRoute);
+watch(routeQuery, () => {
+  cancelRouteRequest();
+  routePlan.value = null;
+  routeError.value = "";
+});
 
 const visionAttributes = computed(() => {
   if (!visionResult.value) return []
@@ -612,11 +617,15 @@ function openRoute(): void {
   routeOpen.value = true
 }
 
-function closeRoute(): void {
+function cancelRouteRequest(): void {
   routeRequest?.abort();
   routeRequest = null;
-  routeOpen.value = false;
   routeLoading.value = false;
+}
+
+function closeRoute(): void {
+  cancelRouteRequest();
+  routeOpen.value = false;
 }
 
 function focusRouteInput(event: Event): void {

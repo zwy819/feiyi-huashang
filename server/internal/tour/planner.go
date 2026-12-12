@@ -5,9 +5,7 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
-	"regexp"
 	"sort"
-	"strconv"
 	"strings"
 )
 
@@ -65,47 +63,20 @@ func NewService(db *sql.DB) *Service {
 	return &Service{db: db}
 }
 
-var minutesRE = regexp.MustCompile(`(-?\d+)\s*分钟`)
-
-var interestWords = []string{
-	"刺绣", "银饰", "蜡染", "织锦", "挑花", "缂丝", "扎染", "印花",
-	"苗族", "藏族", "彝族", "傣族", "侗族", "壮族", "满族", "回族", "土家族", "朝鲜族",
-}
-
 func (s *Service) Plan(ctx context.Context, query string) (Plan, error) {
-	query = strings.TrimSpace(query)
-	if query == "" {
-		query = "我有40分钟，想看最有代表性的非遗服饰"
-	}
-	minutes := defaultMinutes
-	if match := minutesRE.FindStringSubmatch(query); len(match) == 2 {
-		var err error
-		minutes, err = strconv.Atoi(match[1])
-		if err != nil || minutes > maxMinutes {
-			return Plan{}, ErrInvalidBudget
-		}
-	} else if strings.Contains(query, "半小时") {
-		minutes = 30
-	}
-	if minutes < minStopMinutes {
-		return Plan{}, ErrTime
-	}
-	interests := make([]string, 0, 4)
-	for _, word := range interestWords {
-		if strings.Contains(query, word) {
-			interests = append(interests, word)
-		}
-	}
-	return s.plan(ctx, minutes, interests, nil, nil, maxStops)
+	return s.PlanQuery(ctx, query, nil)
 }
 
 // PlanVisit uses explicit preferences and only returns stations the visitor can still take.
 func (s *Service) PlanVisit(ctx context.Context, minutes int, interests, exclusions []string, active *ActiveRoute) (Plan, error) {
+	return s.planVisit(ctx, minutes, interests, exclusions, active, maxStops)
+}
+
+func (s *Service) planVisit(ctx context.Context, minutes int, interests, exclusions []string, active *ActiveRoute, limit int) (Plan, error) {
 	if minutes < 0 || minutes > maxMinutes {
 		return Plan{}, ErrInvalidBudget
 	}
 	excludeGarments := make(map[int64]bool)
-	limit := maxStops
 	if active != nil {
 		if len(active.Stops) == 0 || len(active.Stops) > maxStops ||
 			active.Completed < 0 || active.Completed >= len(active.Stops) ||
@@ -127,7 +98,7 @@ func (s *Service) PlanVisit(ctx context.Context, minutes int, interests, exclusi
 				excludeGarments[stop.GarmentID] = true
 			}
 		}
-		limit -= active.Completed
+		limit = min(limit, maxStops-active.Completed)
 		if minutes == 0 || minutes > active.RemainingMinutes {
 			minutes = active.RemainingMinutes
 		}
@@ -277,6 +248,9 @@ func (s *Service) plan(ctx context.Context, minutes int, interests, exclusions [
 	title := fmt.Sprintf("%d 分钟 · 非遗服饰参观路线", minutes)
 	if len(interests) > 0 {
 		title = fmt.Sprintf("%d 分钟 · %s路线", minutes, strings.Join(interests, " + "))
+	}
+	if len(exclusions) > 0 {
+		title += " · 排除" + strings.Join(exclusions, "、")
 	}
 	return Plan{
 		Title:        title,
