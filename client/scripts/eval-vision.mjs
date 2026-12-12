@@ -9,10 +9,11 @@ const { values } = parseArgs({
     out: { type: "string", default: "vision-report.json" },
     delay: { type: "string", default: "6500" },
     "allow-live": { type: "boolean" },
+    "check-only": { type: "boolean" },
   },
 });
 if (!values.manifest) throw new Error("请用 --manifest 指定图片标注 JSON");
-if (!values["allow-live"]) throw new Error("识衣评测会上传清单中的图片。确认后传入 --allow-live");
+if (!values["allow-live"] && !values["check-only"]) throw new Error("用 --check-only 核对馆藏映射，确认上传图片后传入 --allow-live");
 
 const delay = Number(values.delay);
 if (!Number.isSafeInteger(delay) || delay < 0) throw new Error("--delay 需要非负整数毫秒");
@@ -41,6 +42,36 @@ for (const sample of samples) {
     const info = await stat(path.resolve(path.dirname(manifest), file));
     if (!info.isFile() || !info.size || info.size > 8 * 1024 * 1024) throw new Error(`图片大小需为 1 B 至 8 MiB（${sample.id}）`);
   }
+}
+
+const catalog = new Map();
+for (let page = 1; ; page++) {
+  const response = await fetch(new URL(`/api/garments?page=${page}&limit=100`, values.url), { signal: AbortSignal.timeout(10000) });
+  const { data } = await response.json();
+  if (!response.ok || !Array.isArray(data?.items) || !Number.isSafeInteger(data.total)) throw new Error("无法读取当前馆藏");
+  const previous = catalog.size;
+  for (const item of data.items) {
+    if (!Number.isSafeInteger(item.id) || item.id <= 0) throw new Error("馆藏编号无效");
+    catalog.set(item.id, new URL(item.image_url || "/", values.url).pathname);
+  }
+  if (catalog.size >= data.total) break;
+  if (catalog.size === previous) throw new Error("当前馆藏列表不完整");
+}
+let remapped = 0;
+for (const sample of samples) {
+  const cover = sample.image.replaceAll("\\", "/").match(/(?:^|\/)(covers\/museum\/[^/]+)$/);
+  if (cover && sample.garment_ids.length === 1) {
+    const matches = [...catalog].filter(([, pathname]) => pathname.endsWith(`/${cover[1]}`));
+    if (matches.length !== 1) throw new Error(`馆藏封面需唯一匹配，当前匹配 ${matches.length} 件（${sample.id}）`);
+    const [id] = matches[0];
+    if (id !== sample.garment_ids[0]) remapped++;
+    sample.garment_ids = [id];
+  }
+  if (sample.garment_ids.some(id => !catalog.has(id))) throw new Error(`标注编号不在当前馆藏中（${sample.id}）`);
+}
+if (values["check-only"]) {
+  console.log(JSON.stringify({ samples: samples.length, garments: catalog.size, remapped }, null, 2));
+  process.exit(0);
 }
 
 const status = await fetch(new URL("/api/ai/status", values.url), { signal: AbortSignal.timeout(10000) });
