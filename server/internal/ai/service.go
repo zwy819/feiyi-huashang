@@ -396,7 +396,8 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 
 	var planningUsage Usage
 	var routeReply string
-	if s.provider != nil && s.cfg.AIAgentEnabled {
+	mockTour := s.cfg.AIMockMode && containsAny(message, []string{"参观路线", "规划路线", "安排路线", "调整路线", "调整余下", "调整剩余", "安排参观"})
+	if mockTour || (s.provider != nil && s.cfg.AIAgentEnabled) {
 		items, used, calls, err := s.collectAgentEvidence(ctx, req, history, emit)
 		if err != nil {
 			if errors.Is(ctx.Err(), context.DeadlineExceeded) {

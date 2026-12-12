@@ -46,6 +46,7 @@ function toolLabel(name: string): string {
     case 'resolve_spatial_context': return '定位当前热点'
     case 'get_annotations': return '查找 3D 热点'
     case "get_reconstruction": return "查询数字复原依据";
+    case "plan_tour": return "规划参观路线";
     case 'find_similar': return '寻找相似馆藏'
     case 'get_statistics': return '查询馆藏统计'
     default: return name
