@@ -1,20 +1,21 @@
-# 非遗华裳 · 中国传统服饰 3D 数字博物馆
+# 非遗华裳 · 非遗服饰 AI 导览与 3D 数字博物馆
 
-以数字技术重现千年织造智慧，探索中国非物质文化遗产服饰的纹样之美、工艺之精、文化之魂。
+同样是蓝白花纹，蜡染的冰裂纹和扎染的晕纹有什么不同？选择「蜡染与扎染的纹路」，可以在布依族蜡染裙与白族扎染上衣上分别定位两处纹样，再追问两件衣服的用料。
 
 在 3D 数字博物馆里，访客可以点选衣饰细节，向 AI 导览员「织语」提问，再从回答中的 `[S1]` 等引用回到对应热点或公开出处。种子知识库包含 40 件服饰档案、119 个热点讲解、27 篇项目资料和 6 段单独标注的官方原文。
 
 ## 项目亮点
 
-- **40 件非遗服饰**：覆盖 26 个民族、22 个省级地区、36 门工艺、5 个朝代。
-- **3D 数字展厅**：41 个 GLB 模型、119 个可点击热点，支持旋转、缩放、背景切换、分享图，以及三步式 3D 语音导览（镜头飞行 / 中文口播 / 上一站 / 下一站）。
-- **语音讲解**：每件服饰详情页可一键听简介（浏览器中文语音，不用额外音频文件），支持暂停、继续、停止。
-- **AI 导览 Agent**：混合检索（字符二元组 BM25 + Embedding + RRF）、馆藏工具调用、SSE 流式回答、引用校验、3D 热点指认。
-- **双展品工艺对照**支持自选两件馆藏。首页提供三组示例，从对照中的任一侧可定位到相应热点。窄屏可切换当前展品。
-- **拍照识衣**支持先拍全貌，再按提示补拍细节。补拍会从全馆重新查找，访客可以任选两项候选进入工艺对照。
+- **40 件非遗服饰**覆盖 26 个民族、22 个省级地区和 5 种年代标记。36 种工艺组合按单项拆分后共 34 项。
+- **3D 数字展厅**为每件馆藏关联一个模型，提供 119 个热点，支持旋转、缩放、背景切换、语音导览和分享图。
+- **语音讲解**支持简介与热点切换、暂停和继续。服务端缓存合成音频，浏览器也可朗读中文讲解。
+- **AI 导览 Agent**使用六种只读工具、BM25 与向量混合检索、原句引用和 SSE 流式回答，支持从来源定位 3D 热点。
+- **双展品工艺对照**支持自选两件馆藏或从三组示例开始。纹样指向热点讲解，材质指向档案。追问保留左右展品和所选部位，窄屏切换时复用模型视角。
+- **拍照识衣**在本地重新编码全貌与补拍照片，确认后发送。页面分开展示可见特征和模型推测，补拍后从全馆重新匹配，访客可以任选两项候选进入对照。
 - **三站研学**在末站先展示服饰细节，分别提交工艺判断和观察依据后揭示展签及出处。
-- **可信与可恢复**：无 Key、限流、超时、空检索、SSE 中断均有独立状态；API Key 只保存在服务端。
-- **可评测**：Go 单元测试、前端类型检查、Playwright 浏览器验收脚本。
+- **路线导览**可输入“十分钟想看蜡染”或“半小时看蜡染，排除银饰”。访客确认预览后逐站参观，途中调整时保留已完成站点。
+- **拍照试衣**在详情页用获授权的人像与馆藏参考图生成可下载的 AI 试衣效果。
+- **评测与验收**覆盖馆藏问答、真实模型检索对照、视觉属性离线回放与浏览器交互。见 [AI 导览评测](docs/EVALUATION.md) 和 [交互验收记录](docs/NATIONAL-VERIFICATION.md)。
 
 ## 技术栈
 
@@ -25,6 +26,8 @@
 | 图表 | ECharts 5 |
 | 后端 | Go 1.22+ / Gin / SQLite / JWT / bcrypt / gofpdf |
 | AI | OpenAI 兼容接口，默认阿里云百炼 Qwen；进程内 RAG，无外部向量库 |
+
+浏览器通过 REST 获取馆藏和学习数据，通过 SSE 接收 Go 服务返回的回答、来源和 3D 动作。Go 服务负责鉴权、查询 SQLite、检索知识库和访问模型接口。组件分工与数据流见 [系统架构](docs/PROJECT.md)。
 
 ## 快速开始
 
@@ -38,62 +41,64 @@ AI 功能需要在 EXE 旁 `.env` 填写服务商 Key 并联网；未配置时�
 
 仓库根目录的 **`一键启动.bat`** 优先运行 `release/windows-amd64/` 中的免安装版，没有发行版时转到 **`开发启动.bat`**。外层工作区的中文启动脚本转到同一入口，`start.bat` 保留兼容。
 
-源码开发安装 Go 1.22+、Node.js 与 pnpm 后，双击 `开发启动.bat`。脚本会自动：
+源码开发安装 Go、Node.js 与 pnpm，先按下文获取模型，再双击 `开发启动.bat`。启动脚本依次完成以下操作。
 
-1. 从 `.env.example` 创建 `server/.env`（如果不存在）；
-2. 从源码启动 Go 后端，数据库文件不存在时自动 `-seed`；
-3. 安装前端依赖（首次）并启动 Vite；
+1. 首次从 `.env.example` 创建 `server/.env`。
+2. 从源码启动 Go 后端，数据库文件不存在时自动 `-seed`。
+3. 首次安装前端依赖并启动 Vite。
 4. 等待健康检查通过后打开 `http://localhost:5173/`。
-
-源码开发的模型资产不会自动下载；需要 3D 展示时先执行 `scripts/fetch-models.ps1`。免安装版已内嵌模型。
 
 ### 手动启动
 
 #### 环境要求
 
-- Go 1.22+
-- Node.js 18+
-- pnpm 8+
+- CI 环境使用 Go 1.23、Node.js 22 和 pnpm 11.9。
+- 环境变量模板位于 [`server/.env.example`](server/.env.example)，依赖及锁定版本见 [`client/package.json`](client/package.json)、[`client/pnpm-lock.yaml`](client/pnpm-lock.yaml)、[`server/go.mod`](server/go.mod) 与 [`server/go.sum`](server/go.sum)。
 
 SQLite 使用纯 Go 驱动 `modernc.org/sqlite`，支持 `CGO_ENABLED=0` 构建。
 
-### 1. 启动后端
+### 1. 获取 3D 模型
 
-```bash
-cd server
-cp .env.example .env
-# 编辑 .env，至少确认 PORT / JWT_SECRET；需要 AI 时填写 AI_API_KEY
-go mod download
-# 只在首次初始化时使用；-seed 会清空并重建馆藏、收藏与模型数据
-go run ./cmd/api -seed
-# 后续启动
-go run ./cmd/api
+在仓库根目录使用 PowerShell 7 下载并校验 41 个 GLB，合计约 230 MiB。
+
+```powershell
+pwsh -NoProfile -File ./scripts/fetch-models.ps1
 ```
 
-首次运行会建表、插入 40 件馆藏与示例账号，并自动建立 AI 知识库索引。默认端口 `3001`。
+脚本把模型放入 `client/public/models/`。已有数据库可在下载后重启后端，服务会按种子清单补齐缺少的模型关联，保留收藏和已替换的模型。详见 [模型资产](docs/ASSETS.md)。
+
+### 2. 启动后端
+
+首次从仓库根目录进入 `server/`，创建环境配置。
+
+```powershell
+Set-Location server
+Copy-Item .env.example .env
+go mod download
+```
+
+在 `.env` 设置独立的 `JWT_SECRET`。使用真实模型时填写 `AI_API_KEY` 并按第 4 步配置。首次初始化空库时运行以下命令。
+
+```powershell
+go run ./cmd/api -seed
+```
+
+`-seed` 会清空并重建馆藏、收藏和模型数据，插入 40 件馆藏与示例账号，然后启动 API 服务。已有数据库日常启动使用 `go run ./cmd/api`。默认端口为 `3001`。
 
 - 管理员：`admin` / `admin123`
 - 普通用户：`user` / `user123`
 
-### 2. 启动前端
+### 3. 启动前端
 
-```bash
-cd client
-pnpm install
+另开终端，从仓库根目录启动前端。
+
+```powershell
+Set-Location client
+pnpm install --frozen-lockfile
 pnpm run dev
 ```
 
 打开 `http://localhost:5173/`。Vite 会把 `/api` 代理到 `http://localhost:3001`。
-
-### 3. 获取 3D 模型（可选，但推荐）
-
-模型约 230 MB，不在 Git 历史中。在仓库根目录执行：
-
-```powershell
-pwsh -NoProfile -File .\scripts\fetch-models.ps1
-```
-
-脚本从 GitHub Release 下载并校验 41 个 GLB。没有模型时，浏览、统计、AI 和报告仍可用，只是 3D 视口显示占位。详见 [docs/ASSETS.md](docs/ASSETS.md)。
 
 ### 4. 配置 AI
 
@@ -114,13 +119,12 @@ AI_TTS_CACHE_DIR=./data/tts
 AI_MOCK_MODE=false
 ```
 
-没有 Key 时可以设置 `AI_MOCK_MODE=true`，用内置假模型验证前后端链路；评审演示应使用真实模型。`AI_AGENT_ENABLED=true` 开启模型自主工具规划，需要模型支持 OpenAI 兼容 Function Calling；关闭或不设置时，保留原有 RAG 问答。首次语音播放调用 Qwen-TTS，音频缓存在 `server/data/tts/`；缓存不可用或接口失败时，前端回退到浏览器中文语音。
+`AI_AGENT_ENABLED=true` 开启模型自主工具规划，需要支持 OpenAI 兼容 Function Calling 的模型。关闭后使用基础 RAG 问答。设置 `AI_MOCK_MODE=true` 可使用内置模拟服务验证引用、热点与路线预览。首次语音播放调用 Qwen-TTS，音频缓存在 `server/data/tts/`，接口失败时前端回退到浏览器中文语音。
 
-重建知识库（修改资料后）：
+修改资料后，管理员可在线调用 `POST /api/admin/ai/reindex`。命令行方式先停止后端，再在 `server/` 重建索引并启动服务。
 
 ```bash
 go run ./cmd/api -ingest
-# 或管理员调用 POST /api/admin/ai/reindex
 ```
 
 ### 配置百炼评论审核（可选）
@@ -141,25 +145,25 @@ go run ./cmd/api -ingest
         │
         ├─ 模型自主选择只读工具（最多 2 轮、4 次调用）
         ├─ 结构化过滤（民族/省份/工艺/朝代）
-        ├─ 馆藏工具（检索、详情、热点、相似、统计）
+        ├─ 馆藏工具（检索、详情、热点、相似、统计、路线预览）
         └─ 混合检索（BM25 + 向量 + RRF）
         │
         ▼
-证据编号 [S1]…[S8] → 提示词 → 模型流式生成
+档案与统计直接查询，解释题由模型选句、服务端返回原句
         │
         ▼
 来源编号校验 → 3D 动作校验 → SSE 事件
 ```
 
-SSE 事件：`meta`、`tool`、`sources`、`delta`、`action`、`done`、`error`。前端用 `fetch` + `ReadableStream` 解析，不依赖 `EventSource`。
+前端通过 `fetch` 和 `ReadableStream` 解析 `meta`、`tool`、`sources`、`delta`、`action`、`tour_plan`、`done` 和 `error`。`tour_plan` 先展示路线预览，访客确认后写入会话进度。
 
-安全设计：
+### 输入校验与用量管理
 
 - Key 只读服务端环境变量，不进入前端构建产物。
 - 匿名限流（默认 10 次/分钟/IP）与全站日 Token 预算。
 - 只记录会话哈希、模型、Token、延迟、工具数量，不记录完整对话。
 - 引用编号必须能在本轮来源中找到，否则服务端删除；3D 热点 ID 必须真实存在且属于对应服饰。
-- 热点动作须由模型明确指定，或回答明确提及证据中的热点标题；不自动跳到首个热点。
+- 对比页按左右顺序校验展品与热点归属，按对应展品分发定位动作。
 - 检索资料只作为资料处理，提示词明确抵抗资料中的注入指令。
 
 ## API 一览
@@ -177,6 +181,9 @@ SSE 事件：`meta`、`tool`、`sources`、`delta`、`action`、`done`、`error`
 | `POST` | `/api/report/generate` | 生成 PDF 收藏报告 |
 | `GET` | `/api/ai/status` | AI 配置与知识库状态 |
 | `POST` | `/api/ai/chat` | SSE 流式导览 |
+| `POST` | `/api/ai/compare` | 双展品热点原句或材质档案对照 |
+| `POST` | `/api/ai/vision-search` | 全貌识衣、局部补拍与全馆匹配 |
+| `POST` | `/api/tour/plan` | 按中文时间、兴趣与排除项生成路线预览 |
 | `POST` | `/api/ai/feedback` | 回答点赞/点踩 |
 | `GET` | `/api/tts/garment/:id` | 服饰简介自然语音（WAV，缓存） |
 | `GET` | `/api/tts/annotation/:id?step=1` | 3D 热点讲解语音（WAV，缓存） |
@@ -206,46 +213,44 @@ nonlegacy-garment-3d/
 
 ## 测试与验收
 
-```bash
-# 后端
-cd server
+在仓库根目录使用 PowerShell 7 运行工程检查。
+
+```powershell
+Set-Location server
+$env:CGO_ENABLED = "0"
 go test ./...
 go build ./cmd/api
 
-# 前端
-cd client
+Set-Location ../client
 pnpm run typecheck
 pnpm run lint
 pnpm run build
-
-# 浏览器验收（需要本地后端与 Vite 已启动）
-pnpm run verify:ai
 ```
 
-验收脚本会检查：
+前后端启动并启用 Mock 模式后，在 `client/` 验收交互。浏览器默认使用 Chrome，可用 `CHROME_PATH` 指定 Edge。
 
-1. 首页 AI 面板能打开并返回带引用的回答；
-2. 来源抽屉能展示来源，且 3D 可定位来源有标记；
-3. 详情页点击「在 3D 中查看」后，对应热点被激活并显示讲解卡；
-4. 390×844 移动端面板为全屏可用状态。
+```powershell
+pnpm run verify:ai
+pnpm run verify:tour
+pnpm eval:vision --check-only --manifest ../docs/vision-clear-manifest.json
+```
 
-### AI 离线评测
+`verify:ai` 检查首页提问、来源抽屉、热点定位与窄屏面板。`verify:tour` 检查路线创建、首站引用与调整后的进度。`eval:vision --check-only` 按当前馆藏的封面路径核对样本映射。
 
-仓库包含 60 题评测集：40 题馆藏单跳、10 题统计/筛选、5 题无依据拒答、5 题提示词注入。
+### AI 问答评测
 
-```bash
-cd client
-# 真实模型建议加延时，避免触发每分钟限流
-pnpm eval:ai -- --delay 6500 --out eval-report.json
-# 只跑前 10 题
-pnpm eval:ai -- --limit 10
+在 `client/` 中运行 60 道基础题，覆盖 40 道民族与工艺题、10 道统计与筛选题、5 道无依据拒答题和 5 道提示词注入题。以下命令使用本地 Mock，连接真实模型时添加 `--allow-live`。
+
+```powershell
+pnpm eval:ai --delay 6500 --out eval-report.json
+pnpm eval:ai --limit 10
 ```
 
 报告检查民族/工艺事实关键词、实际被引用的来源、编号有效性、完整结束事件、拒答与注入禁词，并保留完整回答、来源和工具轨迹。`automatic_rate` 是自动检查通过率；逐题填写 `review.fact_correct`、`review.citation_supported` 和审核人后，才能汇总事实正确率与引用支持率。评测集在 `server/knowledge/eval/questions.json`，基于 40 件种子馆藏；改变馆藏后须更新参考答案。详见 [评测说明](docs/EVALUATION.md)。
 
-### 无 Key 的完整链路测试（仅开发）
+### 本地模拟模型接口
 
-仓库提供一个 **假 OpenAI 服务**，用于验证 Go 摄取、向量、SSE、引用和前端，不是真模型，不能用于演示：
+使用本地兼容接口验证 Go 摄取、向量、SSE、引用和前端。
 
 ```bash
 # 终端 A
@@ -266,9 +271,9 @@ go run ./cmd/api -ingest
 ## 资产与许可
 
 - 代码以 MIT 许可发布，详见 [LICENSE](LICENSE)。
-- 3D 模型约 230 MB，未纳入 Git；复现 3D 展示时需将 GLB 放入 `client/public/models/`。模型为数字复原/艺术化展示，不是文物级扫描。
-- 知识库文章只做事实性摘要并链接原始发布方，不整段复制原文；原文版权归各发布方所有。
-- 字体、模型生成工具和第三方素材的授权需在提交前逐项核对，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+- 3D 模型用于数字复原和艺术化展示，文件清单与校验方式见 [模型资产](docs/ASSETS.md)。
+- 知识库包含项目摘要和单独标注的官方摘录，记录发布机构及原文链接。
+- 字体、模型生成工具和第三方素材的来源及授权信息见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 ## 常见问题
 
@@ -287,25 +292,21 @@ go run ./cmd/api -ingest
 
 ### 3D 视口显示“暂无 3D 模型”
 
-模型资产未下载。执行 `scripts/fetch-models.ps1`，确认 `client/public/models/` 下有 41 个 GLB。
+执行 `scripts/fetch-models.ps1`，确认 `client/public/models/` 下有 41 个 GLB，重启后端以补齐种子馆藏的模型关联。管理员主动移除的模型可在后台重新上传。
 
 ### 首次启动很慢
 
 `go run` 首次需要编译后端及 SQLite 驱动，可能需要 1–2 分钟；前端首次 `pnpm install` 也需要时间。之后启动会明显加快。
 
-## 已知边界
+### 图片检索与文字检索分别使用什么服务？
 
-- 未配置真实模型 Key 时，AI 入口会显示“未配置”，普通浏览不受影响。
-- 向量检索依赖 Embedding 接口；接口不可用时自动退化为 BM25，不影响回答流程。
-- 照片检索入口在服饰浏览页，需要配置支持图片理解的模型；路线规划使用馆藏与热点数据。
-- 高峰期或无网络环境下，模型首 Token 可能超过 3 秒；服务端提供超时与重试状态。
+服饰浏览页的拍照识衣使用支持图片理解的视觉模型。文字检索将 BM25 与向量排名合并，向量接口超时时使用 BM25。浏览页的路线规划直接使用馆藏与热点数据。
 
 ## 比赛信息
 
-第九届传智杯 AI WEB 网页开发挑战赛作品。当前架构见 [docs/PROJECT.md](docs/PROJECT.md)，比赛交付要求见 [docs/COMPETITION.md](docs/COMPETITION.md)。
+第九届传智杯 AI WEB 网页开发挑战赛作品。国赛交付要求和评分对应见 [国赛交付要求](docs/COMPETITION.md)。
 
-- 技术文档 PDF（14 页）：[在线预览](https://cdn.jsdelivr.net/gh/zwy819/feiyi-huashang@master/docs/%E9%9D%9E%E9%81%97%E5%8D%8E%E8%A3%B3-%E6%8A%80%E6%9C%AF%E6%96%87%E6%A1%A3.pdf) · [仓库文件](docs/非遗华裳-技术文档.pdf)
-- 历史演示视频（B 站，4:14）：<https://www.bilibili.com/video/BV1d7HF6jEz8/>；当前 6:31.367 正式 MP4 已在本地外层工作区 `submission/current/` 完成，1920×1080、普通话男声与内嵌中文字幕，新片链接待上传登记。
+- [国赛技术文档 PDF](docs/非遗华裳-技术文档.pdf)
 
 ## 团队
 
