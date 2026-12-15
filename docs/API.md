@@ -1432,7 +1432,7 @@ GET /api/ai/status
     "mock_mode": false,
     "model": "qwen-plus",
     "embedding_model": "text-embedding-v3",
-    "chunks": 185,
+    "chunks": 192,
     "message": "已连接 qwen-plus"
   }
 }
@@ -1471,20 +1471,23 @@ Accept: text/event-stream
 
 - `message`：1–500 字。
 - `history`：客户端持有的最近对话，服务端会截断到配置上限。
-- `context`：可选页面上下文；`garment_id` / `annotation_id` 会先在数据库中校验。
-- 响应为 `text/event-stream`，事件如下：
+- `context` 为可选页面上下文，详情页的 `garment_id` 和 `annotation_id` 由服务端校验。
+- `context.comparison` 按左右顺序携带 `garment_ids` 和 `annotation_ids` 两个长度为 2 的数组。展品 ID 为不同的正整数，热点 ID 为 `0` 表示该侧尚未选中热点。服务端逐侧核对归属。可选的 `dimension` 最长 24 字。
+- `context.tour` 包含 `stops`、`completed` 和 `remaining_minutes`，分别表示当前路线、已完成站数和剩余时间。每站包含 `garment_id` 和 `annotation_id`。
+- 响应类型为 `text/event-stream`。
 
 | 事件 | 数据 | 说明 |
 |---|---|---|
 | `meta` | `conversation_id`、`message_id`、`model`、`mock_mode` | 建立消息状态 |
 | `tool` | `name`、`status`、`summary`、`elapsed_ms` | 馆藏工具调用轨迹 |
+| `tour_plan` | `mode`、可选 `plan` 和 `message` | `start` 新建或 `adjust` 调整路线。成功时提供第 12.8 节的预览，规划提示由 `message` 返回 |
 | `sources` | `Source[]` | 本轮引用列表。解释类回答可以多次发送，每次携带截至该事件的完整列表，并先于引用新增编号的正文 |
 | `delta` | `{ "text": "..." }` | 增量正文 |
 | `action` | `type`、`garment_id`、`annotation_id`、`label` | 服务端校验后的 3D 动作 |
 | `done` | `content`、`usage`、`latency_ms`、`sources_used` | 最终文本（已清理非法引用） |
 | `error` | `code`、`message`、`retryable` | 统一错误 |
 
-`done.content` 是服务端清理后的权威文本；前端可用它替换流式过程中的临时文本。
+`done.content` 为服务端校验后的最终文本。前端收到 `tour_plan` 时先显示预览，访客确认后才开始路线或应用调整。
 
 真实模型通过 Function Calling 自主选择只读馆藏工具，最多 2 轮、4 次执行；服务端也会补充明确的过滤条件与 SQL 统计。`tool.status` 为 `done` 或 `error`，前端分别记录完成与失败。工具参数不合法或馆藏 ID 不存在时，将错误摘要回传给规划模型。
 
@@ -1520,9 +1523,13 @@ Authorization: Bearer <admin-token>
 
 | code | HTTP | 含义 |
 |---|---|---|
+| `40001` | 400 | 请求参数错误、展品或热点不匹配、路线预算或偏好无法满足 |
+| `40002` | 400 | 识衣图片格式错误 |
 | `42901` | 200/429 | 提问频率超限 |
 | `42902` | 200/429 | 全站日 Token 预算用尽 |
 | `50201` | 200/502 | 上游模型失败或超时 |
+| `50202` | 502 | 图片识别失败 |
+| `50203` | 502 | 参观路线生成失败 |
 | `50301` | 503 | AI 未配置（无 Key 且未开启演示模式） |
 | `50401` | 200/504 | 上游模型超时 |
 
@@ -1530,10 +1537,27 @@ Authorization: Bearer <admin-token>
 
 `POST /api/ai/compare` 接收 JSON。`garment_ids` 按左右顺序传入两个不同馆藏的正整数 ID，`question` 为 1–180 字的对比问题。
 
-返回的 `data` 是按维度排列的数组。每项包含 `dimension` 和长度为 2 的 `evidence`。左右元素分别对应请求中的展品，包含 `garment_id`、`annotation_id`、`title` 和 `excerpt`。某侧缺少可核对的热点时该侧为 `null`。真实模型最多返回三个维度，服务端校验每个热点的归属。
+返回的 `data` 是按维度排列的数组。每项包含 `dimension` 和长度为 2 的 `evidence`，左右位置与请求一致。每条证据包含 `garment_id`、`title` 和 `excerpt`。热点讲解另带 `annotation_id`，前端可定位至对应模型。用料问题直接读取馆藏材质，证据链接指向档案。
+
+每个热点由服务端校验展品归属。模型最多选择三个维度。某侧缺少直接依据时该侧为 `null`，两侧均缺少依据时返回 `[]`。
 
 ### 12.7 拍照识衣与补拍
 
-`POST /api/ai/vision-search` 接收 JSON。首轮传入 `image`，值为照片的 `data:image/...` URL。返回 `attributes`、最多五项 `candidates`、`model`、`latency_ms` 和补拍提示 `follow_up`。
+`POST /api/ai/vision-search` 接收 JSON。首轮传入 `image`，值为照片的 `data:image/...` URL。浏览器接受 20 MiB 以内的 JPG、PNG 或 WebP，长边缩至最多 1600 像素，画布重新编码后移除 EXIF 元数据。接口请求体上限为 12 MiB。
 
-补拍时将 `image` 换为同件服饰的局部照片，并把首轮返回的整个 `attributes` 对象作为 `original` 传回。服务端结合新增的可见细节重新检索全馆。即使首轮候选为空也可补拍。返回的 `refinement` 含观察到的细节 `observed`、匹配依据 `matches`（若有）以及补拍前后的首选名称 `previous`、`current`。
+| 字段 | 说明 |
+| --- | --- |
+| `attributes` | 可见细节 `visible`、推测属性 `ethnic`、`craft`、`pattern`、`dynasty`，以及 `keywords`、`description` 和 `confidence` |
+| `candidates` | 按分数降序返回最多五项。包含 `garment_id`、`name` 等馆藏信息，附 `score`、`reason` 和可选的 `visible_matches`。浏览页取前三项 |
+| `model`、`latency_ms` | 使用的视觉模型及处理耗时 |
+| `follow_up` | 首轮根据候选差异给出的补拍建议 |
+
+补拍时将 `image` 换为同件服饰的局部照片，并将首轮 `attributes` 整体作为 `original` 传回。首轮候选为空也可补拍。服务端结合新增细节重新检索全馆，返回原始 `attributes`、新候选与 `refinement`。其中 `observed` 记录局部观察，`matches` 记录新匹配，`previous` 与 `current` 分别为补拍前后的首选名称。
+
+### 12.8 参观路线预览
+
+`POST /api/tour/plan` 接收 JSON，如 `{ "query": "十分钟想看蜡染" }`。服务端取前 200 个字符，解析时间、站点数量、兴趣与排除项。默认预算为 40 分钟，指定时间范围为 4 至 120 分钟，每站至少 4 分钟，最多 5 站。
+
+返回的 `data` 包含标题 `title`、预算 `minutes`、预计用时 `total_minutes` 和有序站点 `stops`。每站包含 `order`、`garment_id`、`name`、`ethnic`、`craft`、`province`、`annotation_id`、`annotation_title`、`duration_min` 和 `reason`，有封面时附 `image_url`。
+
+浏览页确认后将路线写入会话并进入首站。对话中调整行程时通过第 12.2 节的 `context.tour` 传递进度，规划器保留已完成的展品，按剩余预算选择后续站点。
