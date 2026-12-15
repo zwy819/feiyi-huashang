@@ -18,8 +18,6 @@ jobs:
         shell: pwsh
     env:
       PORT: "3001"
-      DB_PATH: ${{ runner.temp }}/browser-smoke.db
-      UPLOAD_DIR: ${{ runner.temp }}/browser-models
       AI_ENABLED: "true"
       AI_MOCK_MODE: "true"
       AI_AGENT_ENABLED: "false"
@@ -50,6 +48,9 @@ jobs:
         working-directory: server
         run: go build -o "$env:RUNNER_TEMP/browser-api" ./cmd/api
       - name: Start application
+        env:
+          DB_PATH: ${{ runner.temp }}/browser-smoke.db
+          UPLOAD_DIR: ${{ runner.temp }}/browser-models
         run: |
           Start-Process "$env:RUNNER_TEMP/browser-api" -ArgumentList "-seed" -WorkingDirectory server -RedirectStandardOutput "$env:RUNNER_TEMP/backend.log" -RedirectStandardError "$env:RUNNER_TEMP/backend-error.log"
           Start-Process node -ArgumentList "node_modules/vite/bin/vite.js", "--host", "127.0.0.1" -WorkingDirectory client -RedirectStandardOutput "$env:RUNNER_TEMP/frontend.log" -RedirectStandardError "$env:RUNNER_TEMP/frontend-error.log"
