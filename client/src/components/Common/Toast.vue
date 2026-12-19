@@ -1,6 +1,6 @@
 <template>
   <Teleport to="body">
-    <div class="fixed top-20 right-4 z-[100] flex flex-col gap-2 pointer-events-none">
+    <div class="fixed top-20 right-4 z-[100] flex flex-col gap-2 pointer-events-none" aria-live="polite" aria-atomic="false">
       <TransitionGroup name="toast">
         <div
           v-for="t in toasts"
@@ -8,6 +8,8 @@
           class="pointer-events-auto"
         >
           <div
+            :role="t.type === 'error' ? 'alert' : 'status'"
+            aria-atomic="true"
             :class="[
               'flex items-center gap-2.5 px-4 py-3 rounded-lg shadow-lg text-sm font-medium min-w-[260px] max-w-[380px]',
               typeStyles[t.type] || typeStyles.error,

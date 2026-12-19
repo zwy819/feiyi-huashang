@@ -1,6 +1,13 @@
 <template>
   <ConfigProvider :scroll-body="!hasStableScrollbarGutter">
-    <router-view v-slot="{ Component }">
+    <div v-if="appError" class="grid min-h-screen place-items-center bg-mogao-leadwhite-100 px-6">
+      <section role="alert" class="card-mogao max-w-md p-6 text-center">
+        <h1 class="font-serif text-xl font-bold text-mogao-lapis-800">页面暂时无法显示</h1>
+        <p class="mt-2 text-sm text-mogao-ochre-600">可以重新加载当前页面，继续浏览馆藏。</p>
+        <button type="button" class="btn-mogao-primary mt-5 text-sm" @click="reloadAfterError">重新加载</button>
+      </section>
+    </div>
+    <router-view v-else v-slot="{ Component }">
       <PageTransition>
         <component :is="Component" />
       </PageTransition>
@@ -28,4 +35,9 @@ onErrorCaptured((err: unknown, _instance: unknown, info: string) => {
   appError.value = { error: err, info }
   return false
 })
+
+function reloadAfterError(): void {
+  appError.value = null;
+  window.location.reload();
+}
 </script>
