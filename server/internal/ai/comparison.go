@@ -61,6 +61,10 @@ func asksMaterial(question string) bool {
 	return containsAny(question, []string{"用料", "材质", "材料", "面料", "布料", "什么料子", "基材"})
 }
 
+func asksCraft(question string) bool {
+	return containsAny(question, []string{"工艺", "技法", "制作方法"})
+}
+
 func comparisonTerms(question string) (string, []string) {
 	switch {
 	case containsAny(question, []string{"纹样", "纹路", "花纹", "图案", "晕染", "裂纹"}):
@@ -170,17 +174,32 @@ func (s *Service) CompareGarments(ctx context.Context, clientKey string, req Com
 		return nil, err
 	}
 	result := []ComparisonRow{}
-	if asksMaterial(question) {
-		row := ComparisonRow{Dimension: "材质"}
-		for side, garment := range garments {
-			if material := strings.TrimSpace(garment.Material); material != "" {
-				row.Evidence[side] = &ComparisonEvidence{GarmentID: garment.ID, Title: "馆藏档案 · 材质", Excerpt: material}
+	if asksMaterial(question) || asksCraft(question) {
+		if asksMaterial(question) {
+			row := ComparisonRow{Dimension: "材质"}
+			for side, garment := range garments {
+				if material := strings.TrimSpace(garment.Material); material != "" {
+					row.Evidence[side] = &ComparisonEvidence{GarmentID: garment.ID, Title: "馆藏档案 · 材质", Excerpt: material}
+				}
+			}
+			if row.Evidence[0] != nil || row.Evidence[1] != nil {
+				result = append(result, row)
 			}
 		}
-		if row.Evidence[0] != nil || row.Evidence[1] != nil {
-			result = append(result, row)
+		if asksCraft(question) {
+			row := ComparisonRow{Dimension: "工艺"}
+			for side, garment := range garments {
+				if craft := strings.TrimSpace(garment.Craft); craft != "" {
+					row.Evidence[side] = &ComparisonEvidence{GarmentID: garment.ID, Title: "馆藏档案 · 工艺", Excerpt: craft}
+				}
+			}
+			if row.Evidence[0] != nil || row.Evidence[1] != nil {
+				result = append(result, row)
+			}
 		}
-		return result, nil
+		if len(result) > 0 {
+			return result, nil
+		}
 	}
 
 	var exhibits [2]struct {
