@@ -228,7 +228,11 @@ async function confirmRetract() {
   try {
     await submissionAPI.retract(retractTarget.value.id)
     retractTarget.value = null
-    loadSubmissions()
+    await loadSubmissions()
+    if (submissions.value.length === 0 && page.value > 1) {
+      page.value -= 1
+      await loadSubmissions()
+    }
   } catch (err) {
     alert(err instanceof Error ? err.message : '撤回失败')
   } finally {
