@@ -100,8 +100,8 @@
                   </router-link>
                 </div>
 
-                <button @click="next" class="btn-mogao-primary w-full mt-4">
-                  {{ currentIndex + 1 < questions.length ? '下一题' : '查看结果' }}
+                <button @click="next" :disabled="checking" class="btn-mogao-primary w-full mt-4 disabled:opacity-60">
+                  {{ checking ? '判定中...' : currentIndex + 1 < questions.length ? '下一题' : '查看结果' }}
                 </button>
               </div>
             </Transition>
@@ -193,6 +193,7 @@ const currentIndex: Ref<number> = ref(0)
 const chosen: Ref<string | null> = ref(null)
 const chosenCorrect: Ref<boolean> = ref(false)
 const correctAnswer: Ref<string> = ref('')
+const checking: Ref<boolean> = ref(false)
 const result: Ref<QuizSubmitResult | null> = ref(null)
 const leaderboard: Ref<QuizLeaderboardItem[]> = ref([])
 const myBest: Ref<number> = ref(0)
@@ -268,6 +269,7 @@ async function startGame(count: number): Promise<void> {
   chosen.value = null
   chosenCorrect.value = false
   correctAnswer.value = ''
+  checking.value = false
   chosenMap.value = {}
   result.value = null
   isRecorded.value = false
@@ -300,6 +302,7 @@ async function choose(option: string): Promise<void> {
   if (chosen.value !== null || !q) return
   chosen.value = option
   chosenMap.value[q.id] = option
+  checking.value = true
 
   // 单题即时判定（答案在选择后才由服务端返回）
   try {
@@ -311,10 +314,13 @@ async function choose(option: string): Promise<void> {
     showToast('判定服务暂不可用', 'error')
     chosenCorrect.value = false
     correctAnswer.value = option
+  } finally {
+    checking.value = false
   }
 }
 
 function next(): void {
+  if (checking.value) return
   if (currentIndex.value + 1 < questions.value.length) {
     currentIndex.value++
     chosen.value = null
