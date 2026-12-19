@@ -10,6 +10,14 @@
       <div v-for="i in 3" :key="i" class="h-16 bg-mogao-ochre-100 rounded-lg" />
     </div>
 
+    <EmptyState
+      v-else-if="loadError"
+      icon="warning"
+      title="收藏加载失败"
+      description="暂时无法读取收藏清单，请重试"
+      :action="{ label: '重新加载', onClick: loadFavorites }"
+    />
+
     <!-- 无收藏 -->
     <EmptyState
       v-else-if="favorites.length === 0"
@@ -101,6 +109,7 @@ import type { FavoriteItem } from '@/types/favorite'
 
 const favorites: Ref<FavoriteItem[]> = ref([])
 const loading: Ref<boolean> = ref(true)
+const loadError = ref(false)
 const generating: Ref<boolean> = ref(false)
 const generated: Ref<boolean> = ref(false)
 const renderProgress: Ref<string> = ref('')
@@ -114,7 +123,9 @@ function dynastyLabel(dynasty?: string): string {
   return dynasty.endsWith('代') ? dynasty : `${dynasty}代`
 }
 
-onMounted(async () => {
+async function loadFavorites(): Promise<void> {
+  loading.value = true
+  loadError.value = false
   try {
     const res = await favoriteAPI.list()
     const data = res as ApiResponse<{ favorites: FavoriteItem[] }> | { favorites: FavoriteItem[] }
@@ -123,10 +134,13 @@ onMounted(async () => {
       || []
   } catch {
     favorites.value = []
+    loadError.value = true
   } finally {
     loading.value = false
   }
-})
+}
+
+onMounted(loadFavorites)
 
 // ============================================
 // 离屏渲染：将每件服饰的 3D 模型绘制为平面预览图
