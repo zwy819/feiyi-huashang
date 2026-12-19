@@ -252,6 +252,10 @@ export const submissionAPI = {
   getImageUrl: (submissionId: number): string =>
     `/api/submissions/${submissionId}/image`,
 
+  /** 获取需要登录权限的投稿图片 */
+  getImage: (submissionId: number) =>
+    api.get<Blob, Blob>(`/submissions/${submissionId}/image`, { responseType: 'blob' }),
+
   /** 用户撤回自己的投稿 */
   retract: (id: number) =>
     api.put<unknown, ApiResponse<null>>(`/submissions/${id}/retract`),

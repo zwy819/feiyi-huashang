@@ -55,11 +55,14 @@
             <!-- 图片 -->
             <div class="aspect-[4/3] bg-mogao-ochre-100 overflow-hidden">
               <img
-                :src="submissionAPI.getImageUrl(sub.id)"
+                v-if="imageUrls[sub.id]"
+                :src="imageUrls[sub.id]"
                 :alt="sub.name"
                 class="w-full h-full object-cover"
-                @error="($event.target as HTMLImageElement).style.display = 'none'"
               />
+              <div v-else class="flex h-full items-center justify-center px-4 text-center text-xs text-mogao-ochre-500">
+                投稿图片暂不可用
+              </div>
             </div>
 
             <!-- 信息 -->
@@ -182,7 +185,7 @@
 
 <script setup lang="ts">
 import AppIcon from "@/components/Common/AppIcon.vue";
-import { ref, onMounted, type Ref } from 'vue'
+import { ref, onBeforeUnmount, onMounted, type Ref } from 'vue'
 import { submissionAPI } from '@/services/api'
 import { formatDate } from '@/utils'
 import { SubmissionStatusLabels, SubmissionStatusColors, type Submission } from '@/types/submission'
@@ -197,6 +200,7 @@ const limit = 12
 const total = ref(0)
 const activeStatus: Ref<string> = ref('')
 let listRequest = 0;
+const imageUrls = ref<Record<number, string>>({});
 
 const statusLabels = SubmissionStatusLabels
 const statusColors = SubmissionStatusColors
@@ -245,6 +249,21 @@ async function loadSubmissions() {
     const data = (res as unknown as { data: { items: Submission[]; total: number } }).data
     submissions.value = data.items
     total.value = data.total
+    const nextUrls: Record<number, string> = {}
+    await Promise.all(data.items.map(async item => {
+      try {
+        const blob = await submissionAPI.getImage(item.id)
+        if (request === listRequest) nextUrls[item.id] = URL.createObjectURL(blob)
+      } catch {
+        // 图片失败时保留投稿卡片信息
+      }
+    }))
+    if (request === listRequest) {
+      Object.values(imageUrls.value).forEach(url => URL.revokeObjectURL(url))
+      imageUrls.value = nextUrls
+    } else {
+      Object.values(nextUrls).forEach(url => URL.revokeObjectURL(url))
+    }
   } catch {
     // fail silently, empty state shows
   } finally {
@@ -257,5 +276,9 @@ async function loadSubmissions() {
 
 onMounted(() => {
   loadSubmissions()
+})
+
+onBeforeUnmount(() => {
+  Object.values(imageUrls.value).forEach(url => URL.revokeObjectURL(url))
 })
 </script>
