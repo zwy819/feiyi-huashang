@@ -38,6 +38,14 @@
 
         <!-- 空状态 -->
         <EmptyState
+          v-else-if="loadError"
+          icon="warning"
+          title="投稿加载失败"
+          description="暂时无法读取投稿记录，请重试"
+          :action="{ label: '重新加载', onClick: loadSubmissions }"
+        />
+
+        <EmptyState
           v-else-if="submissions.length === 0"
           icon="inbox"
           title="暂无投稿"
@@ -195,6 +203,7 @@ import EmptyState from '@/components/Common/EmptyState.vue'
 const submissions: Ref<Submission[]> = ref([])
 const loading = ref(true)
 const hasLoaded = ref(false);
+const loadError = ref(false);
 const page = ref(1)
 const limit = 12
 const total = ref(0)
@@ -243,6 +252,7 @@ async function confirmRetract() {
 async function loadSubmissions() {
   const request = ++listRequest;
   loading.value = true
+  loadError.value = false
   try {
     const params: Record<string, unknown> = { page: page.value, limit }
     if (activeStatus.value) {
@@ -269,7 +279,7 @@ async function loadSubmissions() {
       Object.values(nextUrls).forEach(url => URL.revokeObjectURL(url))
     }
   } catch {
-    // fail silently, empty state shows
+    if (request === listRequest) loadError.value = true
   } finally {
     if (request === listRequest) {
       loading.value = false;
