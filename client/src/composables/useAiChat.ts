@@ -16,7 +16,12 @@ const prefilledQuestion = ref("");
 const isStreaming = ref(false)
 const status = ref<AiStatus | null>(null)
 const context = ref<AiChatContext>({ page: 'home' })
-const comparisonKey = computed(() => context.value.comparison?.garment_ids.join("/"));
+function contextScopeKey(value: AiChatContext): string {
+  if (value.comparison) return `compare:${value.comparison.garment_ids.join("/")}`;
+  return `${value.page ?? "home"}:${value.garment_id ?? 0}`;
+}
+
+const comparisonKey = computed(() => contextScopeKey(context.value));
 const visibleMessages = computed(() => messages.value.filter(message => message.comparisonKey === comparisonKey.value));
 const detailPanel = shallowRef<HTMLElement | null>(null);
 const homePrompt = shallowRef<HTMLElement | null>(null);
@@ -52,7 +57,7 @@ function ensureStatus(): Promise<void> {
 }
 
 function open(nextContext?: AiChatContext): void {
-  if (nextContext) context.value = { ...nextContext }
+  if (nextContext) setContext(nextContext)
   isOpen.value = true
   void ensureStatus()
 }
@@ -62,7 +67,7 @@ function close(): void {
 }
 
 function setContext(nextContext: AiChatContext): void {
-  if (comparisonKey.value !== nextContext.comparison?.garment_ids.join("/")) stop();
+  if (comparisonKey.value !== contextScopeKey(nextContext)) stop();
   context.value = { ...nextContext }
 }
 
