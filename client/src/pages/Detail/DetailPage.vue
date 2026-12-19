@@ -76,7 +76,7 @@
             <button
               v-if="garment && !tourActive"
               @click="openShare"
-              class="absolute bottom-3 right-3 z-20 flex items-center gap-1.5 px-3 py-2 rounded-full text-xs text-white transition-all duration-300 hover:scale-105"
+              class="absolute bottom-3 right-3 z-20 flex items-center gap-1.5 px-3 py-2 rounded-full text-xs text-white transition-transform duration-200 hover:scale-105 max-[480px]:bottom-auto max-[480px]:top-3"
               style="background: rgba(60, 50, 40, 0.45); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1);"
             >
               <AppIcon name="camera" class="text-base" />

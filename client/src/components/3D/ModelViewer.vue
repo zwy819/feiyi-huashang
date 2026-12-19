@@ -97,7 +97,8 @@
     >
       <button
         @click="showAnnotations = !showAnnotations"
-        class="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs text-white transition-all duration-300 hover:scale-105"
+        :aria-pressed="showAnnotations"
+        class="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs text-white transition-transform duration-200 hover:scale-105 max-[360px]:px-2"
         style="background: rgba(60, 50, 40, 0.45); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1);"
       >
         <span class="h-5 w-5 rounded-full flex items-center justify-center"
@@ -111,7 +112,8 @@
     <!-- 背景选择器（导览模式下隐藏，避免和导览控制条重叠） -->
     <div
       v-if="!loading && showBackgroundPicker && !tourMode && modelPath && !loadError && !webglLost"
-      class="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-3 py-2 rounded-full transition-all duration-300"
+      class="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-3 py-2 rounded-full"
+      :class="{ 'max-[480px]:left-auto max-[480px]:right-3 max-[480px]:translate-x-0 max-[360px]:gap-1 max-[360px]:px-1': annotations.length && !placementMode }"
       style="background: rgba(60, 50, 40, 0.45); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1);"
     >
       <button
