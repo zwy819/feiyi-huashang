@@ -95,9 +95,9 @@
                     {{ activeAnnotation.title }}
                   </h4>
                   <button
-                    @click="activeAnnotation = null"
+                    @click="closeAnnotation"
                     class="text-mogao-ochre-400 hover:text-mogao-cinnabar transition-colors leading-none text-lg"
-                    aria-label="关闭讲解"
+                    :aria-label="tourActive ? '退出 3D 语音导览' : '关闭讲解'"
                   >&times;</button>
                 </div>
                 <p class="text-xs text-mogao-lapis-600 leading-relaxed mt-2">
@@ -463,11 +463,23 @@ function openShare(): void {
 }
 
 function onHotspotClick(annotation: Annotation): void {
-  activeAnnotation.value = annotation
+  viewerRef.value?.setAutoRotate?.(false)
   if (tourActive.value) {
     const index = tourSteps.value.findIndex((step) => step.id === annotation.id)
-    if (index >= 0) tourIndex.value = index
+    if (index >= 0) {
+      goToTourStep(index)
+      return
+    }
   }
+  activeAnnotation.value = annotation
+}
+
+function closeAnnotation(): void {
+  if (tourActive.value) {
+    exitTour()
+    return
+  }
+  activeAnnotation.value = null
 }
 
 function speakCurrentTourStep(): void {
