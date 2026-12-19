@@ -843,7 +843,11 @@ onUnmounted(() => {
 });
 watch(
   () => route.params.id,
-  (id) => loadDetail(id as string),
+  (id) => {
+    shareOpen.value = false
+    shareScreenshot.value = null
+    void loadDetail(id as string)
+  },
 )
 
 async function checkFavorite(id: number, signal: AbortSignal): Promise<void> {
