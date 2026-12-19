@@ -4,10 +4,19 @@
       <div v-if="isOpen" class="fixed inset-0 z-50 flex items-center justify-center">
         <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" @click="onClose" />
 
-        <div class="relative w-full mx-4 max-w-lg bg-mogao-leadwhite-100 rounded-lg shadow-mogao-lg border border-mogao-ochre-200 max-h-[92vh] flex flex-col">
+        <div
+          ref="dialogRef"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="share-card-title"
+          tabindex="-1"
+          class="relative w-full mx-4 max-w-lg bg-mogao-leadwhite-100 rounded-lg shadow-mogao-lg border border-mogao-ochre-200 max-h-[92vh] flex flex-col"
+          @keydown="onKeydown"
+        >
           <div class="flex items-center justify-between px-6 py-4 border-b border-mogao-ochre-100">
-            <h3 class="font-serif text-lg font-semibold text-mogao-lapis-800">分享卡片</h3>
+            <h3 id="share-card-title" class="font-serif text-lg font-semibold text-mogao-lapis-800">分享卡片</h3>
             <button
+              ref="closeButton"
               @click="onClose"
               class="p-1 rounded-mogao text-mogao-ochre-500 hover:text-mogao-cinnabar hover:bg-mogao-ochre-50 transition-colors"
               aria-label="关闭"
@@ -17,7 +26,7 @@
           </div>
 
           <div class="px-6 py-4 overflow-auto">
-            <p v-if="!cardUrl && generating" class="py-16 text-center text-sm text-mogao-ochre-500">
+            <p v-if="!cardUrl && generating" role="status" aria-live="polite" class="py-16 text-center text-sm text-mogao-ochre-500">
               正在生成分享卡片…
             </p>
             <img
@@ -47,7 +56,7 @@
 
 <script setup lang="ts">
 import AppIcon from "@/components/Common/AppIcon.vue";
-import { ref, watch, type Ref } from 'vue'
+import { nextTick, ref, shallowRef, watch, type Ref } from 'vue'
 import type { Garment } from '@/types/garment'
 
 /**
@@ -70,6 +79,10 @@ const CARD_H = 1200
 
 const cardUrl: Ref<string | null> = ref(null)
 const generating: Ref<boolean> = ref(false)
+const dialogRef = shallowRef<HTMLDivElement | null>(null)
+const closeButton = shallowRef<HTMLButtonElement | null>(null)
+const previousFocus = shallowRef<HTMLElement | null>(null)
+let generationVersion = 0
 
 // 敦煌色常量（与 tailwind 莫高窟色系一致）
 const CINNABAR = '#C43A31'
@@ -82,6 +95,28 @@ const PAPER_LIGHT = '#FCFAF7'
 
 function onClose(): void {
   emit('close')
+}
+
+function onKeydown(event: KeyboardEvent): void {
+  if (event.key === 'Escape') {
+    event.preventDefault()
+    onClose()
+    return
+  }
+  if (event.key !== 'Tab') return
+  const focusable = dialogRef.value?.querySelectorAll<HTMLElement>(
+    'button:not([disabled]), a[href], input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])',
+  )
+  if (!focusable?.length) return
+  const first = focusable[0]
+  const last = focusable[focusable.length - 1]
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault()
+    last.focus()
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault()
+    first.focus()
+  }
 }
 
 /** 手动换行（Canvas 无自动换行） */
@@ -196,7 +231,7 @@ async function loadImage(src: string): Promise<HTMLImageElement | null> {
   })
 }
 
-async function renderCard(): Promise<void> {
+async function renderCard(version: number): Promise<void> {
   if (!props.garment) return
   generating.value = true
 
@@ -223,9 +258,11 @@ async function renderCard(): Promise<void> {
   let mainVisual: HTMLImageElement | HTMLCanvasElement | null = null
   if (props.screenshot) {
     mainVisual = await loadImage(props.screenshot)
+    if (!props.isOpen || version !== generationVersion) return
   }
   if (!mainVisual && g.image_url) {
     mainVisual = await loadImage(g.image_url)
+    if (!props.isOpen || version !== generationVersion) return
   }
 
   if (mainVisual) {
@@ -311,6 +348,7 @@ async function renderCard(): Promise<void> {
   // 印章
   drawSeal(ctx, CARD_W - 76 - 56, imgY + imgH + 30, 76)
 
+  if (!props.isOpen || version !== generationVersion) return
   cardUrl.value = canvas.toDataURL('image/png')
   generating.value = false
 }
@@ -328,11 +366,22 @@ function download(): void {
 // 打开时生成，关闭时清理
 watch(
   () => props.isOpen,
-  (open) => {
+  async (open) => {
     if (open) {
-      renderCard()
+      previousFocus.value = document.activeElement instanceof HTMLElement ? document.activeElement : null
+      const version = ++generationVersion
+      await nextTick()
+      if (!props.isOpen || version !== generationVersion) return
+      closeButton.value?.focus({ preventScroll: true })
+      void renderCard(version)
     } else {
+      generationVersion += 1
       cardUrl.value = null
+      generating.value = false
+      await nextTick()
+      const target = previousFocus.value
+      if (target?.isConnected && !target.closest('[inert]')) target.focus({ preventScroll: true })
+      previousFocus.value = null
     }
   },
 )
