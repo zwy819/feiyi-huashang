@@ -77,7 +77,14 @@
     </div>
 
     <!-- 服饰网格 -->
-    <div :aria-busy="loading" class="relative min-h-48">
+    <div
+      ref="results"
+      role="region"
+      :aria-label="`服饰列表，第 ${page} 页`"
+      :aria-busy="loading"
+      tabindex="-1"
+      class="relative min-h-48 scroll-mt-20 outline-none"
+    >
       <p v-if="loading && hasLoaded" role="status" class="absolute -top-6 right-0 text-xs text-mogao-ochre-500">正在更新…</p>
       <Transition name="content">
         <div v-if="!hasLoaded || (loading && garments.length === 0)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
@@ -130,7 +137,7 @@
           <!-- 分页 -->
           <div v-if="totalPages > 1" class="flex items-center justify-center gap-2 mt-10">
             <button
-              @click="page = Math.max(1, page - 1)"
+              @click="changePage(page - 1)"
               :disabled="loading || page === 1"
               class="btn-mogao-secondary text-sm disabled:opacity-40"
             >
@@ -140,7 +147,7 @@
               {{ page }} / {{ totalPages }}
             </span>
             <button
-              @click="page = Math.min(totalPages, page + 1)"
+              @click="changePage(page + 1)"
               :disabled="loading || page === totalPages"
               class="btn-mogao-secondary text-sm disabled:opacity-40"
             >
@@ -397,13 +404,18 @@ async function startStudy() {
     studyLoading.value = false;
   }
 }
-const page = computed({
-  get() {
-    const value = Number(queryValue("page"));
-    return Number.isSafeInteger(value) && value > 0 ? value : 1;
-  },
-  set(value: number) { replaceQuery({ page: value > 1 ? value : undefined }); },
+const results = ref<HTMLElement | null>(null);
+const page = computed(() => {
+  const value = Number(queryValue("page"));
+  return Number.isSafeInteger(value) && value > 0 ? value : 1;
 });
+
+async function changePage(value: number) {
+  const failure = await updateQuery({ page: value > 1 ? value : undefined });
+  if (failure || route.name !== "Explore" || page.value !== value) return;
+  results.value?.focus({ preventScroll: true });
+  results.value?.scrollIntoView({ block: "start", behavior: "instant" });
+}
 
 const routeSearch = computed(() => queryValue("search"));
 const search = ref(routeSearch.value);
@@ -420,7 +432,7 @@ const debouncedSearch = useDebounce(search, 400);
 watch(routeSearch, value => { search.value = value; });
 watch(debouncedSearch, value => {
   if (value.trim() !== routeSearch.value) {
-    replaceQuery({ search: value.trim() || undefined, page: undefined });
+    void updateQuery({ search: value.trim() || undefined, page: undefined }, true);
   }
 });
 
@@ -673,7 +685,7 @@ function startRoute(): void {
 
 function clearFilters(): void {
   search.value = "";
-  replaceQuery({ search: undefined, dynasty: undefined, ethnic: undefined, craft: undefined, page: undefined });
+  void updateQuery({ search: undefined, dynasty: undefined, ethnic: undefined, craft: undefined, page: undefined });
 }
 
 function queryValue(key: string): string {
@@ -681,15 +693,15 @@ function queryValue(key: string): string {
   return typeof value === "string" ? value : "";
 }
 
-function replaceQuery(changes: LocationQueryRaw): void {
-  void router.replace({ query: { ...route.query, ...changes } });
+function updateQuery(changes: LocationQueryRaw, replace = false) {
+  return router.push({ query: { ...route.query, ...changes }, replace });
 }
 
 function filterValue(key: "dynasty" | "ethnic" | "craft") {
   return computed({
     get: () => queryValue(key),
     set(value: string) {
-      replaceQuery({ [key]: value || undefined, search: search.value.trim() || undefined, page: undefined });
+      void updateQuery({ [key]: value || undefined, search: search.value.trim() || undefined, page: undefined });
     },
   });
 }
@@ -714,6 +726,7 @@ async function loadFacets(): Promise<void> {
 }
 
 async function fetchGarments(): Promise<void> {
+  if (route.name !== "Explore") return;
   listRequest?.abort();
   const request = new AbortController();
   listRequest = request;
@@ -730,8 +743,12 @@ async function fetchGarments(): Promise<void> {
     }, request.signal);
     if (request.signal.aborted) return;
     const { data } = result;
-    garments.value = data.items || []
-    total.value = data.total || 0
+    total.value = data.total || 0;
+    if (page.value > Math.max(1, totalPages.value)) {
+      void updateQuery({ page: totalPages.value > 1 ? totalPages.value : undefined }, true);
+      return;
+    }
+    garments.value = data.items || [];
   } catch {
     if (request.signal.aborted) return;
     garments.value = [];
@@ -744,17 +761,18 @@ async function fetchGarments(): Promise<void> {
       hasLoaded.value = true;
     }
   }
+  if (exploreScrollTop !== undefined && !listError.value) {
+    await nextTick();
+    if (route.name === "Explore" && !request.signal.aborted) {
+      window.scrollTo({ top: exploreScrollTop, behavior: "instant" });
+    }
+  }
 }
 
 watch([page, routeSearch, dynasty, ethnic, craft], fetchGarments);
 
-onMounted(async () => {
+onMounted(() => {
   void loadFacets();
-  const top = exploreScrollTop;
-  await fetchGarments();
-  if (top && route.name === "Explore" && !listError.value) {
-    await nextTick();
-    window.scrollTo({ top, behavior: "instant" });
-  }
+  void fetchGarments();
 });
 </script>

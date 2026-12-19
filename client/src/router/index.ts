@@ -126,13 +126,13 @@ const routes: RouteRecordRaw[] = [
   },
 ]
 
-export let exploreScrollTop = 0;
+export let exploreScrollTop: number | undefined;
 
 const router = createRouter({
   history: createWebHistory(),
   routes,
   scrollBehavior(to, from, savedPosition) {
-    exploreScrollTop = to.name === "Explore" ? savedPosition?.top ?? 0 : 0;
+    exploreScrollTop = to.name === "Explore" ? savedPosition?.top : undefined;
     if (to.name === "Explore" && (savedPosition || to.path === from.path)) return false;
     // 切页动效过后由新页面归位，同页导航直接归位。
     if (document.querySelector(".page-leave-active")) return false;
