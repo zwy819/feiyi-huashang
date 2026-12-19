@@ -81,13 +81,15 @@
               <div v-if="chosen !== null" class="mt-5">
                 <div
                   class="rounded-mogao p-4 text-sm"
-                  :class="chosenCorrect
+                  :class="checkFailed
+                    ? 'bg-mogao-ochre-50 border border-mogao-ochre-200'
+                    : chosenCorrect
                     ? 'bg-mogao-malachite-50 border border-mogao-malachite-200'
                     : 'bg-mogao-cinnabar-50 border border-mogao-cinnabar-200'"
                 >
-                  <p class="font-semibold" :class="chosenCorrect ? 'text-mogao-malachite-600' : 'text-mogao-cinnabar-600'">
-                    <AppIcon :name="chosenCorrect ? 'check' : 'close'" class="mr-1" />
-                    {{ chosenCorrect ? '回答正确' : `回答错误，正确答案是「${correctAnswer}」` }}
+                  <p class="font-semibold" :class="checkFailed ? 'text-mogao-ochre-700' : chosenCorrect ? 'text-mogao-malachite-600' : 'text-mogao-cinnabar-600'">
+                    <AppIcon :name="checkFailed ? 'warning' : chosenCorrect ? 'check' : 'close'" class="mr-1" />
+                    {{ checkFailed ? '暂时无法判定，请稍后重试' : chosenCorrect ? '回答正确' : `回答错误，正确答案是「${correctAnswer}」` }}
                   </p>
                   <p v-if="currentQuestion.explanation" class="text-xs text-mogao-lapis-600 leading-relaxed mt-2">
                     {{ currentQuestion.explanation }}
@@ -194,6 +196,7 @@ const chosen: Ref<string | null> = ref(null)
 const chosenCorrect: Ref<boolean> = ref(false)
 const correctAnswer: Ref<string> = ref('')
 const checking: Ref<boolean> = ref(false)
+const checkFailed: Ref<boolean> = ref(false)
 const result: Ref<QuizSubmitResult | null> = ref(null)
 const leaderboard: Ref<QuizLeaderboardItem[]> = ref([])
 const myBest: Ref<number> = ref(0)
@@ -270,6 +273,7 @@ async function startGame(count: number): Promise<void> {
   chosenCorrect.value = false
   correctAnswer.value = ''
   checking.value = false
+  checkFailed.value = false
   chosenMap.value = {}
   result.value = null
   isRecorded.value = false
@@ -309,11 +313,12 @@ async function choose(option: string): Promise<void> {
     const res = await quizAPI.check({ garment_id: q.garment_id, field: q.field, choice: option })
     chosenCorrect.value = !!res.data?.correct
     correctAnswer.value = res.data?.answer || option
+    checkFailed.value = false
   } catch {
-    // 判定失败时仅标记选项，不给正误反馈
     showToast('判定服务暂不可用', 'error')
     chosenCorrect.value = false
-    correctAnswer.value = option
+    correctAnswer.value = ''
+    checkFailed.value = true
   } finally {
     checking.value = false
   }
@@ -326,6 +331,7 @@ function next(): void {
     chosen.value = null
     chosenCorrect.value = false
     correctAnswer.value = ''
+    checkFailed.value = false
   } else {
     submitAnswers()
   }
