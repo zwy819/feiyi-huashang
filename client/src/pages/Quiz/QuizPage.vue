@@ -96,6 +96,8 @@
                   </p>
                   <router-link
                     :to="`/detail/${currentQuestion.garment_id}`"
+                    target="_blank"
+                    rel="noopener"
                     class="inline-block text-xs text-mogao-lapis-500 hover:text-mogao-cinnabar mt-2 underline underline-offset-2"
                   >
                     查看该服饰 →
