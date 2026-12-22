@@ -37,7 +37,7 @@
         </button>
       </div>
     </form>
-    <div ref="results" class="scroll-mt-20"></div>
+    <div ref="results" class="scroll-mt-[calc(var(--masthead-height)+4px)]"></div>
     <p v-if="loading" role="status" class="my-4 text-sm">正在载入两件展品…</p>
     <p v-if="error" role="alert" class="my-4 text-sm text-mogao-cinnabar">{{ error }}</p>
     <p v-if="rows?.length === 0" role="status" class="my-4 text-sm">两件展品均未找到可以回答该问题的直接馆藏依据。</p>
@@ -55,7 +55,7 @@
         {{ selected.evidence.every(item => item?.annotation_id) ? "定位两侧热点" : "定位可用热点" }}
       </button>
     </div>
-    <div v-if="compact && garments.length" class="sticky top-16 z-10 mb-3 space-y-1 rounded-lg bg-mogao-leadwhite-50 p-2 shadow-sm">
+    <div v-if="compact && garments.length" class="sticky top-[var(--masthead-height)] z-10 mb-3 space-y-1 rounded-lg bg-mogao-leadwhite-50 p-2 shadow-sm">
       <p v-if="selected" class="text-sm font-semibold">{{ rows ? "正在对比" : "馆藏对照示例" }} · {{ selected.dimension }}</p>
       <div class="flex gap-2">
         <button v-for="({ garment }, side) in garments" :key="garment.id" type="button" :aria-pressed="activeSide === side" :class="activeSide === side ? 'btn-mogao-primary' : 'btn-mogao-secondary'" class="min-w-0 flex-1 text-xs" @click="activeSide = side">{{ garment.name }}</button>

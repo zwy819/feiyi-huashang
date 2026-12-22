@@ -83,7 +83,7 @@
       :aria-label="`服饰列表，第 ${page} 页`"
       :aria-busy="loading"
       tabindex="-1"
-      class="relative min-h-48 scroll-mt-20 outline-none"
+      class="relative min-h-48 scroll-mt-[calc(var(--masthead-height)+4px)] outline-none"
     >
       <p v-if="loading && hasLoaded" role="status" class="absolute -top-6 right-0 text-xs text-mogao-ochre-500">正在更新…</p>
       <Transition name="content">

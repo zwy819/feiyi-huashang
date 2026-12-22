@@ -24,7 +24,7 @@ function contextScopeKey(value: AiChatContext): string {
 const comparisonKey = computed(() => contextScopeKey(context.value));
 const visibleMessages = computed(() => messages.value.filter(message => message.comparisonKey === comparisonKey.value));
 const detailPanel = shallowRef<HTMLElement | null>(null);
-const homePrompt = shallowRef<HTMLElement | null>(null);
+const homeExhibit = shallowRef<AiChatContext>();
 const activeAction = ref<AiAction | null>(null)
 const actionTick = ref(0)
 
@@ -297,7 +297,7 @@ export function useAiChat() {
     status,
     context,
     detailPanel,
-    homePrompt,
+    homeExhibit,
     activeAction,
     actionTick,
     suggestions,

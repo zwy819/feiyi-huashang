@@ -7,13 +7,13 @@
           共 {{ total }} 条投稿记录
         </p>
       </div>
-      <router-link to="/submit" class="btn-mogao-primary text-sm">
-        + 新投稿
+      <router-link to="/submit" class="btn-mogao-primary inline-flex items-center gap-1.5 text-sm">
+        <span aria-hidden="true">+</span>上传投稿
       </router-link>
     </div>
 
     <!-- 状态筛选 -->
-    <div class="flex gap-2 mb-6">
+    <div class="flex flex-wrap gap-2 mb-6">
       <button
         v-for="tab in tabs"
         :key="tab.key"

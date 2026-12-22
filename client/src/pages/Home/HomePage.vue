@@ -1,82 +1,6 @@
 <template>
   <div>
-    <!-- 首屏 Hero -->
-    <section class="relative overflow-hidden bg-gradient-to-b from-mogao-lapis-900 via-mogao-lapis-800 to-mogao-lapis-700 text-white">
-      <!-- 装饰底纹 -->
-      <div class="absolute inset-0 opacity-5">
-        <div class="absolute top-10 left-10 w-64 h-64 rounded-full bg-mogao-gold blur-3xl" />
-        <div class="absolute bottom-10 right-10 w-96 h-96 rounded-full bg-mogao-cinnabar blur-3xl" />
-      </div>
-
-      <div class="relative mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:px-8 lg:py-16">
-        <div>
-          <h1 class="mb-4 font-serif text-4xl font-bold tracking-wide md:text-6xl">
-            非遗华裳
-          </h1>
-          <p class="mb-6 max-w-lg text-base leading-relaxed text-mogao-leadwhite-200 md:text-xl">
-            在 3D 展厅近看中国非遗服饰的纹样与工艺，跟着织语查阅展品背后的馆藏资料。
-          </p>
-          <router-link to="/explore" class="btn-mogao-primary inline-flex items-center gap-2 !bg-mogao-gold !text-mogao-lapis-900 hover:!bg-mogao-gold-400">
-            开始观展 <AppIcon name="arrowRight" />
-          </router-link>
-          <router-link to="/compare" class="ml-4 inline-flex min-h-11 items-center text-sm font-medium text-mogao-gold-200 underline underline-offset-4">
-            比较两件百褶裙的裙摆
-          </router-link>
-        </div>
-        <div class="overflow-hidden rounded-2xl border border-white/20 bg-mogao-lapis-900/60">
-          <div class="relative aspect-[4/3] overflow-hidden bg-mogao-ochre-100">
-            <ModelViewer
-              v-if="showModel && modelPath"
-              :model-path="modelPath"
-              :auto-rotate="true"
-              class="absolute inset-0 !h-full"
-            >
-              <template #fallback>
-                <GarmentCover :name="featuredGarmentName" :image="featuredGarment?.image_url" priority class="h-full" />
-              </template>
-            </ModelViewer>
-            <GarmentCover
-              v-else
-              :name="featuredGarmentName"
-              :image="featuredGarment?.image_url"
-              priority
-              class="absolute inset-0"
-            />
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-3 p-4">
-            <div>
-              <h2 class="font-serif text-xl font-semibold">{{ featuredGarmentName }}</h2>
-              <p class="text-xs text-mogao-leadwhite-300">贵州 · 蜡染与刺绣</p>
-            </div>
-            <button type="button" class="btn-mogao-secondary !border-white/30 !text-white hover:!bg-white/10" @click="showModel = !showModel">
-              {{ showModel ? "查看封面" : "查看 3D" }}
-            </button>
-          </div>
-          <form ref="homePrompt" class="border-t border-white/15 px-4 pb-4 pt-3" @submit.prevent="askAi">
-            <div class="flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 p-1 pl-3 focus-within:border-mogao-gold-400">
-              <input
-                v-model="aiQuestion"
-                maxlength="200"
-                class="min-w-0 flex-1 bg-transparent text-sm text-white placeholder:text-mogao-leadwhite-300 focus:outline-none"
-                placeholder="想了解这件服饰的哪一处？"
-                aria-label="向织语提问"
-              />
-              <button
-                type="submit"
-                class="min-h-9 shrink-0 rounded-lg px-3 text-sm font-medium text-mogao-gold-200 hover:bg-white/10 disabled:opacity-50"
-                :disabled="!aiQuestion.trim() || isStreaming"
-              >{{ isStreaming ? "回答中…" : "问织语" }}</button>
-            </div>
-            <button
-              type="button"
-              class="mt-2 rounded text-left text-xs leading-relaxed text-mogao-gold-200 underline underline-offset-4 hover:text-white disabled:opacity-50"
-              :disabled="isStreaming"
-              @click="askExample"
-            >{{ featuredQuestion }}</button>
-          </form>
-        </div>
-      </div>
-    </section>
+    <HomeExhibitions />
 
     <!-- 每日一服 -->
     <section class="page-container" :aria-busy="loading">
@@ -220,7 +144,7 @@ import { garmentAPI } from '@/services/api'
 import EmptyState from "@/components/Common/EmptyState.vue";
 import GarmentCover from "@/components/Common/GarmentCover.vue";
 import UserContributions from '@/components/UserContributions/UserContributions.vue'
-import { useAiChat } from '@/composables/useAiChat'
+import HomeExhibitions from "./HomeExhibitions.vue";
 import type { Garment } from '@/types/garment'
 
 interface ExploreModule {
@@ -237,35 +161,12 @@ const dailyDateLabel = computed(() => dailyPickDate.value.replace(/^(\d{4})-(\d{
 const loading: Ref<boolean> = ref(true)
 const dailyError = ref(false);
 let dailyRequest: AbortController | null = null;
-const aiQuestion: Ref<string> = ref('')
-const ai = useAiChat();
-const { isStreaming, homePrompt } = ai;
 const ModelViewer = defineAsyncComponent(() => import("@/components/3D/ModelViewer.vue"));
-const showModel = ref(false);
-const featuredGarmentName = "苗族百褶裙";
-const featuredGarment = ref<Garment | null>(null);
-const modelPath = `/models/${encodeURIComponent(featuredGarmentName)}.glb`;
 const showDailyModel = ref(false);
 const dailyModelPath = computed(() => {
   const garment = dailyGarment.value;
   return garment?.model_id ? `/api/models/${garment.model_id}/file` : garment?.model_url?.trim();
 });
-
-const featuredQuestion = "苗族百褶裙的蜡染纹样在哪里？";
-
-function askAi(): void {
-  const question = aiQuestion.value.trim()
-  if (!question || isStreaming.value) return
-  aiQuestion.value = ''
-  const garment = featuredGarment.value;
-  ai.open(garment ? { page: "home", garment_id: garment.id, garment_name: garment.name } : { page: "home" });
-  void ai.ask(question)
-}
-
-function askExample(): void {
-  aiQuestion.value = featuredQuestion;
-  askAi()
-}
 
 const exploreModules: ExploreModule[] = [
   { icon: "catalog", title: "服饰浏览", desc: "按朝代、民族、工艺筛选", to: "/explore", color: "text-mogao-cinnabar" },
@@ -273,15 +174,6 @@ const exploreModules: ExploreModule[] = [
   { icon: "target", title: "华裳问答", desc: "答题闯关涨知识赢积分", to: "/quiz", color: "text-mogao-gold-600" },
   { icon: "heart", title: "我的收藏", desc: "收藏喜欢的服饰", to: "/favorites", color: "text-mogao-lapis" },
 ];
-
-onMounted(() => {
-  void garmentAPI.list({ search: featuredGarmentName }).then(
-    ({ data }) => {
-      featuredGarment.value = data?.items?.find(item => item.name === featuredGarmentName) ?? null;
-    },
-    () => {},
-  );
-});
 
 async function loadDaily(): Promise<void> {
   if (dailyRequest) return;
