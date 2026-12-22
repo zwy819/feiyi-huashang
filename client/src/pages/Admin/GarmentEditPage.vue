@@ -34,7 +34,7 @@
             v-model="form.name"
             type="text"
             required
-            class="w-full border border-mogao-ochre-200 rounded-lg px-3 py-2 text-sm text-mogao-lapis-900 focus:border-mogao-cinnabar-500 focus:ring-1 focus:ring-mogao-cinnabar-500 outline-none transition-colors"
+            class="form-control w-full"
             placeholder="例如：苗族百褶裙"
           />
         </div>
@@ -47,7 +47,7 @@
           <select
             v-model="form.dynasty"
             required
-            class="w-full border border-mogao-ochre-200 rounded-lg px-3 py-2 text-sm text-mogao-lapis-900 bg-white focus:border-mogao-cinnabar-500 outline-none transition-colors"
+            class="form-control w-full"
           >
             <option value="">请选择</option>
             <option v-for="d in DYNASTY_OPTIONS" :key="d" :value="d">{{ d }}代</option>
@@ -62,7 +62,7 @@
           <select
             v-model="form.ethnic"
             required
-            class="w-full border border-mogao-ochre-200 rounded-lg px-3 py-2 text-sm text-mogao-lapis-900 bg-white focus:border-mogao-cinnabar-500 outline-none transition-colors"
+            class="form-control w-full"
           >
             <option value="">请选择</option>
             <option v-for="e in ETHNIC_OPTIONS" :key="e" :value="e">{{ e }}</option>
@@ -75,7 +75,7 @@
           <input
             v-model="form.craft"
             type="text"
-            class="w-full border border-mogao-ochre-200 rounded-lg px-3 py-2 text-sm text-mogao-lapis-900 focus:border-mogao-cinnabar-500 focus:ring-1 focus:ring-mogao-cinnabar-500 outline-none transition-colors"
+            class="form-control w-full"
             placeholder="例如：蜡染+刺绣"
           />
         </div>
@@ -86,7 +86,7 @@
           <input
             v-model="form.material"
             type="text"
-            class="w-full border border-mogao-ochre-200 rounded-lg px-3 py-2 text-sm text-mogao-lapis-900 focus:border-mogao-cinnabar-500 focus:ring-1 focus:ring-mogao-cinnabar-500 outline-none transition-colors"
+            class="form-control w-full"
             placeholder="例如：丝绸"
           />
         </div>
@@ -97,7 +97,7 @@
           <input
             v-model="form.pattern"
             type="text"
-            class="w-full border border-mogao-ochre-200 rounded-lg px-3 py-2 text-sm text-mogao-lapis-900 focus:border-mogao-cinnabar-500 focus:ring-1 focus:ring-mogao-cinnabar-500 outline-none transition-colors"
+            class="form-control w-full"
             placeholder="例如：几何纹+花卉纹"
           />
         </div>
@@ -111,7 +111,7 @@
             v-model="form.province"
             type="text"
             required
-            class="w-full border border-mogao-ochre-200 rounded-lg px-3 py-2 text-sm text-mogao-lapis-900 focus:border-mogao-cinnabar-500 focus:ring-1 focus:ring-mogao-cinnabar-500 outline-none transition-colors"
+            class="form-control w-full"
             placeholder="例如：贵州"
           />
         </div>
@@ -122,7 +122,7 @@
           <input
             v-model="form.image_url"
             type="url"
-            class="w-full border border-mogao-ochre-200 rounded-lg px-3 py-2 text-sm text-mogao-lapis-900 focus:border-mogao-cinnabar-500 focus:ring-1 focus:ring-mogao-cinnabar-500 outline-none transition-colors"
+            class="form-control w-full"
             placeholder="https://..."
           />
         </div>
@@ -132,7 +132,7 @@
           <label class="block text-sm font-medium text-mogao-lapis-700 mb-1">关联 3D 模型</label>
           <select
             v-model.number="form.model_id"
-            class="w-full border border-mogao-ochre-200 rounded-lg px-3 py-2 text-sm text-mogao-lapis-900 bg-white focus:border-mogao-cinnabar-500 outline-none transition-colors"
+            class="form-control w-full"
           >
             <option :value="null">不关联</option>
             <option v-for="m in availableModels" :key="m.id" :value="m.id">
@@ -149,7 +149,7 @@
         <textarea
           v-model="form.cultural_meaning"
           rows="3"
-          class="w-full border border-mogao-ochre-200 rounded-lg px-3 py-2 text-sm text-mogao-lapis-900 focus:border-mogao-cinnabar-500 focus:ring-1 focus:ring-mogao-cinnabar-500 outline-none transition-colors resize-y"
+          class="form-control w-full resize-y"
           placeholder="描述该服饰的文化寓意..."
         ></textarea>
       </div>
@@ -160,7 +160,7 @@
         <textarea
           v-model="form.description"
           rows="4"
-          class="w-full border border-mogao-ochre-200 rounded-lg px-3 py-2 text-sm text-mogao-lapis-900 focus:border-mogao-cinnabar-500 focus:ring-1 focus:ring-mogao-cinnabar-500 outline-none transition-colors resize-y"
+          class="form-control w-full resize-y"
           placeholder="详细描述该服饰..."
         ></textarea>
       </div>
@@ -172,14 +172,14 @@
       <div class="mt-8 flex justify-end gap-3">
         <router-link
           to="/admin/garments"
-          class="px-5 py-2.5 text-sm text-mogao-lapis-700 hover:bg-mogao-ochre-100 rounded-lg transition-colors"
+          class="btn-mogao-secondary"
         >
           取消
         </router-link>
         <button
           type="submit"
           :disabled="submitting"
-          class="px-6 py-2.5 text-sm bg-mogao-cinnabar-500 text-white rounded-lg hover:bg-mogao-cinnabar-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-medium"
+          class="btn-mogao-primary min-w-24"
         >
           {{ submitting ? '保存中...' : (isEdit ? '更新' : '创建') }}
         </button>

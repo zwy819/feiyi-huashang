@@ -1,16 +1,16 @@
 <template>
   <div class="page-container">
-    <router-link to="/explore" class="text-sm text-mogao-cinnabar">返回服饰浏览</router-link>
+    <router-link to="/explore" class="btn-mogao-ghost text-mogao-cinnabar">返回服饰浏览</router-link>
     <div class="mb-3 mt-2 flex items-center justify-between gap-2">
       <h1 class="font-serif text-xl font-bold text-mogao-lapis-800 md:text-3xl">3D 对比导览</h1>
-      <button v-if="compact" type="button" class="btn-mogao-secondary text-xs" :aria-expanded="optionsOpen" aria-controls="comparison-options" @click="optionsOpen = !optionsOpen">
+      <button v-if="compact" type="button" class="btn-mogao-secondary btn-sm" :aria-expanded="optionsOpen" aria-controls="comparison-options" @click="optionsOpen = !optionsOpen">
         {{ optionsOpen ? "收起选项" : "更换对比" }}
       </button>
     </div>
     <form class="card-mogao mb-3 space-y-3 p-3 md:mb-5 md:p-4" @submit.prevent="compare">
       <div id="comparison-options" v-show="!compact || optionsOpen" class="space-y-3">
         <div class="flex flex-wrap gap-2" aria-label="馆藏对比示例">
-          <button v-for="pair in availablePairs" :key="pair.label" type="button" class="btn-mogao-secondary text-xs"
+          <button v-for="pair in availablePairs" :key="pair.label" type="button" class="filter-option"
             :aria-pressed="ids[0] === pair.ids[0] && ids[1] === pair.ids[1]" @click="choosePair(pair.ids)">
             {{ pair.label }}
           </button>
@@ -18,21 +18,21 @@
         <div class="grid gap-3 sm:grid-cols-2">
           <label v-for="(id, side) in ids" :key="side" class="grid gap-1 text-sm">
             {{ side === 0 ? "左侧展品" : "右侧展品" }}
-            <select :value="id" class="min-w-0 rounded border border-mogao-ochre-200 p-2" @change="changeExhibit(side, $event)">
+            <select :value="id" class="form-control" @change="changeExhibit(side, $event)">
               <option v-for="item in catalog" :key="item.id" :value="item.id" :disabled="item.id === ids[1 - side]">{{ item.name }}</option>
             </select>
           </label>
         </div>
         <div class="flex flex-wrap gap-2">
-          <button v-for="example in examples" :key="example" type="button" class="btn-mogao-secondary text-xs" @click="question = example; optionsOpen = false">
+          <button v-for="example in examples" :key="example" type="button" class="btn-mogao-secondary btn-sm" @click="question = example; optionsOpen = false">
             {{ example }}
           </button>
         </div>
       </div>
       <label for="comparison-question" class="block text-sm font-medium">想比较哪一处细节？</label>
       <div class="flex flex-col gap-2 sm:flex-row">
-        <input id="comparison-question" v-model="question" maxlength="180" required class="min-w-0 flex-1 rounded border border-mogao-ochre-200 px-3 py-2 text-sm" />
-        <button type="submit" class="btn-mogao-primary text-sm" :disabled="loading || asking || garments.length !== 2 || !question.trim()">
+        <input id="comparison-question" v-model="question" maxlength="180" required class="form-control flex-1" />
+        <button type="submit" class="btn-mogao-primary sm:min-w-40" :disabled="loading || asking || garments.length !== 2 || !question.trim()">
           {{ asking ? "正在查找两侧证据…" : "用 AI 对比" }}
         </button>
       </div>
@@ -46,7 +46,7 @@
       <button
         v-for="row in rows" :key="row.dimension" type="button"
         :aria-pressed="selected?.dimension === row.dimension"
-        :class="selected?.dimension === row.dimension ? 'btn-mogao-primary' : 'btn-mogao-secondary'"
+        class="filter-option"
         @click="selectRow(row)"
       >
         {{ row.dimension }}
@@ -58,7 +58,7 @@
     <div v-if="compact && garments.length" class="sticky top-[var(--masthead-height)] z-10 mb-3 space-y-1 rounded-lg bg-mogao-leadwhite-50 p-2 shadow-sm">
       <p v-if="selected" class="text-sm font-semibold">{{ rows ? "正在对比" : "馆藏对照示例" }} · {{ selected.dimension }}</p>
       <div class="flex gap-2">
-        <button v-for="({ garment }, side) in garments" :key="garment.id" type="button" :aria-pressed="activeSide === side" :class="activeSide === side ? 'btn-mogao-primary' : 'btn-mogao-secondary'" class="min-w-0 flex-1 text-xs" @click="activeSide = side">{{ garment.name }}</button>
+        <button v-for="({ garment }, side) in garments" :key="garment.id" type="button" :aria-pressed="activeSide === side" class="filter-option min-w-0 flex-1" @click="activeSide = side">{{ garment.name }}</button>
       </div>
     </div>
     <div class="grid gap-4 md:grid-cols-2">

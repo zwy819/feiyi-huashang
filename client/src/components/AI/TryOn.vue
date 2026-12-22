@@ -1,5 +1,5 @@
 <template>
-  <button ref="trigger" type="button" class="btn-mogao-primary mb-4 inline-flex items-center gap-2 text-sm" @click="open = true">
+  <button ref="trigger" type="button" class="btn-mogao-primary mb-4" @click="open = true">
     <AppIcon name="camera" class="text-base" />
     拍照试衣
   </button>
@@ -16,7 +16,7 @@
         <p class="font-serif text-lg font-semibold text-mogao-lapis-800">拍照试衣</p>
         <p class="mt-1 text-sm text-mogao-ochre-700">{{ garment.name }}</p>
       </div>
-      <button type="button" aria-label="关闭试衣" class="btn-mogao-secondary text-sm" @click="close">关闭</button>
+      <button type="button" aria-label="关闭试衣" class="btn-mogao-secondary" @click="close">关闭</button>
     </header>
 
     <div class="space-y-4 px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4 sm:px-6">
@@ -76,16 +76,16 @@
       <input ref="upload" type="file" accept="image/*" class="hidden" @change="selectPhoto" />
       <input ref="camera" type="file" accept="image/*" capture="user" class="hidden" @change="selectPhoto" />
       <div class="flex flex-wrap items-center gap-2">
-        <button type="button" class="btn-mogao-secondary text-sm disabled:opacity-50" :disabled="!!progress" @click="camera?.click()">拍照</button>
-        <button type="button" class="btn-mogao-secondary text-sm disabled:opacity-50" :disabled="!!progress" @click="upload?.click()">
+        <button type="button" class="btn-mogao-secondary" :disabled="!!progress" @click="camera?.click()">拍照</button>
+        <button type="button" class="btn-mogao-secondary" :disabled="!!progress" @click="upload?.click()">
           {{ photoUrl ? "更换照片" : "上传照片" }}
         </button>
-        <a v-if="resultUrl" :href="resultUrl" :download="`${garment.name}-试衣.png`" class="btn-mogao-primary text-sm">下载试衣照</a>
+        <a v-if="resultUrl" :href="resultUrl" :download="`${garment.name}-试衣.png`" class="btn-mogao-primary">下载试衣照</a>
         <button
           v-else-if="photoUrl"
           type="button"
           :disabled="preparing || !!progress"
-          class="btn-mogao-primary text-sm disabled:opacity-70"
+          class="btn-mogao-primary"
           @click="generate"
         >
           <span class="block min-w-[5em]">{{ progress ? "生成中…" : "生成试衣照" }}</span>

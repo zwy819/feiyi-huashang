@@ -18,7 +18,7 @@
             <button
               ref="closeButton"
               @click="onClose"
-              class="p-1 rounded-mogao text-mogao-ochre-500 hover:text-mogao-cinnabar hover:bg-mogao-ochre-50 transition-colors"
+              class="btn-mogao-icon"
               aria-label="关闭"
             >
               <AppIcon name="close" class="text-xl" />
@@ -38,11 +38,11 @@
           </div>
 
           <div class="px-6 py-4 border-t border-mogao-ochre-100 flex justify-end gap-2">
-            <button @click="onClose" class="btn-mogao-secondary text-sm">关闭</button>
+            <button @click="onClose" class="btn-mogao-secondary">关闭</button>
             <button
               @click="download"
               :disabled="!cardUrl"
-              class="btn-mogao-primary text-sm disabled:opacity-40 disabled:cursor-not-allowed"
+              class="btn-mogao-primary"
             >
               <AppIcon name="download" class="mr-1" />
               下载 PNG

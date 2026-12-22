@@ -11,12 +11,11 @@
       <!-- 左侧：图片上传区 -->
       <div class="lg:col-span-2">
         <div
-          class="border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-colors"
-          :class="
-            dragOver
-              ? 'border-mogao-cinnabar-400 bg-mogao-cinnabar-50'
-              : 'border-mogao-ochre-300 hover:border-mogao-ochre-400 bg-white'
-          "
+          class="cursor-pointer rounded-control border-2 border-dashed p-8 text-center transition-colors duration-[180ms]"
+          :class="dragOver ? 'border-mogao-cinnabar bg-mogao-cinnabar-50' : 'border-mogao-ochre-600 bg-white hover:border-mogao-ochre-700'"
+          tabindex="0"
+          @keydown.enter.self.prevent="triggerFileInput"
+          @keydown.space.self.prevent="triggerFileInput"
           @click="triggerFileInput"
           @dragover.prevent="dragOver = true"
           @dragleave.prevent="dragOver = false"
@@ -35,7 +34,7 @@
             <button
               type="button"
               @click.stop="clearImage"
-              class="text-xs text-mogao-cinnabar hover:underline"
+              class="btn-mogao-ghost btn-sm text-mogao-cinnabar-700"
             >
               移除图片
             </button>
@@ -77,9 +76,7 @@
               v-model="form.name"
               type="text"
               required
-              class="w-full px-3.5 py-2.5 text-sm border border-mogao-ochre-300 rounded-mogao
-                     focus:outline-none focus:border-mogao-cinnabar focus:ring-1 focus:ring-mogao-cinnabar-300
-                     placeholder:text-mogao-ochre-400 transition-colors"
+              class="form-control w-full"
               placeholder="输入服饰名称"
             />
           </div>
@@ -90,9 +87,7 @@
               <input
                 v-model="form.dynasty"
                 type="text"
-                class="w-full px-3.5 py-2.5 text-sm border border-mogao-ochre-300 rounded-mogao
-                       focus:outline-none focus:border-mogao-cinnabar focus:ring-1 focus:ring-mogao-cinnabar-300
-                       placeholder:text-mogao-ochre-400 transition-colors"
+                class="form-control w-full"
                 placeholder="如：清、明、唐"
               />
             </div>
@@ -101,9 +96,7 @@
               <input
                 v-model="form.ethnic"
                 type="text"
-                class="w-full px-3.5 py-2.5 text-sm border border-mogao-ochre-300 rounded-mogao
-                       focus:outline-none focus:border-mogao-cinnabar focus:ring-1 focus:ring-mogao-cinnabar-300
-                       placeholder:text-mogao-ochre-400 transition-colors"
+                class="form-control w-full"
                 placeholder="如：汉族、苗族"
               />
             </div>
@@ -112,9 +105,7 @@
               <input
                 v-model="form.province"
                 type="text"
-                class="w-full px-3.5 py-2.5 text-sm border border-mogao-ochre-300 rounded-mogao
-                       focus:outline-none focus:border-mogao-cinnabar focus:ring-1 focus:ring-mogao-cinnabar-300
-                       placeholder:text-mogao-ochre-400 transition-colors"
+                class="form-control w-full"
                 placeholder="如：贵州、云南"
               />
             </div>
@@ -126,9 +117,7 @@
               <input
                 v-model="form.craft"
                 type="text"
-                class="w-full px-3.5 py-2.5 text-sm border border-mogao-ochre-300 rounded-mogao
-                       focus:outline-none focus:border-mogao-cinnabar focus:ring-1 focus:ring-mogao-cinnabar-300
-                       placeholder:text-mogao-ochre-400 transition-colors"
+                class="form-control w-full"
                 placeholder="如：刺绣、蜡染、织锦"
               />
             </div>
@@ -137,9 +126,7 @@
               <input
                 v-model="form.material"
                 type="text"
-                class="w-full px-3.5 py-2.5 text-sm border border-mogao-ochre-300 rounded-mogao
-                       focus:outline-none focus:border-mogao-cinnabar focus:ring-1 focus:ring-mogao-cinnabar-300
-                       placeholder:text-mogao-ochre-400 transition-colors"
+                class="form-control w-full"
                 placeholder="如：丝绸、棉麻、羊毛"
               />
             </div>
@@ -150,9 +137,7 @@
             <input
               v-model="form.pattern"
               type="text"
-              class="w-full px-3.5 py-2.5 text-sm border border-mogao-ochre-300 rounded-mogao
-                     focus:outline-none focus:border-mogao-cinnabar focus:ring-1 focus:ring-mogao-cinnabar-300
-                     placeholder:text-mogao-ochre-400 transition-colors"
+              class="form-control w-full"
               placeholder="如：龙凤纹、几何纹、花卉纹"
             />
           </div>
@@ -162,9 +147,7 @@
             <textarea
               v-model="form.cultural_meaning"
               rows="2"
-              class="w-full px-3.5 py-2.5 text-sm border border-mogao-ochre-300 rounded-mogao
-                     focus:outline-none focus:border-mogao-cinnabar focus:ring-1 focus:ring-mogao-cinnabar-300
-                     placeholder:text-mogao-ochre-400 transition-colors resize-none"
+              class="form-control w-full resize-none"
               placeholder="描述该服饰的文化内涵与象征意义"
             />
           </div>
@@ -174,9 +157,7 @@
             <textarea
               v-model="form.description"
               rows="3"
-              class="w-full px-3.5 py-2.5 text-sm border border-mogao-ochre-300 rounded-mogao
-                     focus:outline-none focus:border-mogao-cinnabar focus:ring-1 focus:ring-mogao-cinnabar-300
-                     placeholder:text-mogao-ochre-400 transition-colors resize-none"
+              class="form-control w-full resize-none"
               placeholder="详细介绍该服饰的历史背景、制作工艺和文化价值"
             />
           </div>
@@ -188,12 +169,11 @@
             </p>
           </Transition>
 
-          <div class="flex items-center gap-4 pt-2">
+          <div class="flex flex-wrap items-center gap-2 pt-2">
             <button
               type="submit"
               :disabled="submitting || !selectedFile"
-              class="px-6 py-3 bg-mogao-cinnabar-500 text-white rounded-lg hover:bg-mogao-cinnabar-600
-                     transition-colors text-sm font-medium disabled:opacity-60 disabled:cursor-not-allowed"
+              class="btn-mogao-primary btn-lg min-w-36"
             >
               <span v-if="submitting" class="flex items-center gap-2">
                 <span class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -204,7 +184,7 @@
             <button
               type="button"
               @click="resetForm"
-              class="px-4 py-3 text-sm text-mogao-lapis-700 hover:bg-mogao-ochre-100 rounded-lg transition-colors"
+              class="btn-mogao-secondary btn-lg"
             >
               重置
             </button>

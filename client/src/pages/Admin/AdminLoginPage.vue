@@ -25,9 +25,7 @@
             <input
               v-model="form.username"
               type="text"
-              class="w-full px-3.5 py-2.5 text-sm border border-mogao-ochre-300 rounded-mogao
-                     focus:outline-none focus:border-mogao-cinnabar focus:ring-1 focus:ring-mogao-cinnabar-300
-                     placeholder:text-mogao-ochre-400 transition-colors"
+              class="form-control w-full"
               placeholder="输入管理员用户名"
               autocomplete="username"
               :disabled="loading"
@@ -40,9 +38,7 @@
             <input
               v-model="form.password"
               type="password"
-              class="w-full px-3.5 py-2.5 text-sm border border-mogao-ochre-300 rounded-mogao
-                     focus:outline-none focus:border-mogao-cinnabar focus:ring-1 focus:ring-mogao-cinnabar-300
-                     placeholder:text-mogao-ochre-400 transition-colors"
+              class="form-control w-full"
               placeholder="输入密码"
               autocomplete="current-password"
               :disabled="loading"
@@ -63,8 +59,7 @@
           <button
             type="submit"
             :disabled="loading"
-            class="w-full py-3 bg-mogao-lapis-800 text-white rounded-lg hover:bg-mogao-lapis-900
-                   transition-colors text-sm font-medium disabled:opacity-60 disabled:cursor-not-allowed"
+            class="btn-mogao-primary w-full"
           >
             <span v-if="loading" class="flex items-center justify-center gap-2">
               <span class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />

@@ -14,9 +14,7 @@
           v-model="newContent"
           rows="3"
           maxlength="500"
-          class="w-full px-3.5 py-2.5 text-sm border border-mogao-ochre-300 rounded-mogao
-                 focus:outline-none focus:border-mogao-cinnabar focus:ring-1 focus:ring-mogao-cinnabar-300
-                 placeholder:text-mogao-ochre-400 resize-none"
+          class="form-control w-full resize-none"
           placeholder="说点什么吧，分享你对这件服饰的见解…"
         />
         <div class="flex items-center justify-between mt-3">
@@ -24,7 +22,7 @@
           <button
             @click="submitComment"
             :disabled="!newContent.trim() || submitting"
-            class="btn-mogao-primary text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+            class="btn-mogao-primary"
           >
             {{ submitting ? '提交中…' : '发表评论' }}
           </button>
@@ -36,7 +34,7 @@
       <template v-else>
         <div class="flex items-center justify-between">
           <p class="text-sm text-mogao-ochre-500">登录后即可发表评论，分享你的见解</p>
-          <router-link to="/login" class="btn-mogao-primary text-sm">去登录</router-link>
+          <router-link to="/login" class="btn-mogao-primary">去登录</router-link>
         </div>
       </template>
     </div>
@@ -96,21 +94,20 @@
                   v-model="editingContent"
                   rows="3"
                   maxlength="500"
-                  class="w-full px-3.5 py-2.5 text-sm border border-mogao-cinnabar-300 rounded-mogao
-                         focus:outline-none focus:border-mogao-cinnabar focus:ring-1 focus:ring-mogao-cinnabar-300 resize-none"
+                  class="form-control w-full resize-none"
                 />
                 <p class="text-xs text-mogao-ochre-400 mt-1 mb-2">保存后将重新审核</p>
                 <div class="flex gap-3">
                   <button
                     @click="saveEdit(comment.id)"
                     :disabled="!editingContent.trim() || submitting"
-                    class="px-4 py-1.5 text-sm btn-mogao-primary disabled:opacity-50"
+                    class="btn-mogao-primary"
                   >
                     保存
                   </button>
                   <button
                     @click="cancelEdit"
-                    class="px-4 py-1.5 text-sm text-mogao-lapis-700 hover:bg-mogao-ochre-100 rounded-mogao transition-colors"
+                    class="btn-mogao-secondary"
                   >
                     取消
                   </button>
@@ -134,10 +131,8 @@
                   <button
                     v-if="comment.status === 'approved'"
                     @click="toggleLike(comment)"
-                    class="flex items-center gap-1.5 text-xs transition-colors"
-                    :class="comment.is_liked
-                      ? 'text-mogao-cinnabar'
-                      : 'text-mogao-ochre-500 hover:text-mogao-cinnabar'"
+                    class="btn-mogao-ghost btn-sm"
+                    :class="{ 'text-mogao-cinnabar': comment.is_liked }"
                     :aria-label="comment.is_liked ? '取消点赞' : '点赞'"
                   >
                     <svg class="w-4 h-4" :fill="comment.is_liked ? 'currentColor' : 'none'" stroke="currentColor" viewBox="0 0 24 24">
@@ -154,13 +149,13 @@
                   <template v-if="isMine(comment)">
                     <button
                       @click="startEdit(comment)"
-                      class="text-xs text-mogao-ochre-500 hover:text-mogao-lapis-800 transition-colors"
+                      class="btn-mogao-ghost btn-sm"
                     >
                       编辑
                     </button>
                     <button
                       @click="confirmDelete(comment)"
-                      class="text-xs text-mogao-ochre-500 hover:text-red-600 transition-colors"
+                      class="btn-mogao-ghost btn-sm text-mogao-cinnabar-700"
                     >
                       删除
                     </button>
@@ -179,8 +174,7 @@
             <button
               @click="page--; loadComments()"
               :disabled="page <= 1"
-              class="px-3 py-1.5 text-sm rounded-mogao border border-mogao-ochre-200 text-mogao-lapis-700
-                     hover:bg-mogao-ochre-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              class="pagination-btn"
             >
               上一页
             </button>
@@ -188,8 +182,7 @@
             <button
               @click="page++; loadComments()"
               :disabled="page >= totalPages"
-              class="px-3 py-1.5 text-sm rounded-mogao border border-mogao-ochre-200 text-mogao-lapis-700
-                     hover:bg-mogao-ochre-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              class="pagination-btn"
             >
               下一页
             </button>
@@ -208,16 +201,16 @@
         <div class="bg-white rounded-xl p-6 w-full max-w-sm shadow-lg">
           <h2 class="text-lg font-semibold text-mogao-lapis-900 mb-3">确认删除</h2>
           <p class="text-sm text-mogao-lapis-700/70 mb-4">删除后无法恢复，确定要删除这条评论吗？</p>
-          <div class="flex justify-end gap-3">
+          <div class="flex flex-wrap justify-end gap-2">
             <button
               @click="deleteTarget = null"
-              class="px-4 py-2 text-sm text-mogao-lapis-700 hover:bg-mogao-ochre-100 rounded-lg transition-colors"
+              class="btn-mogao-secondary"
             >
               取消
             </button>
             <button
               @click="handleDelete"
-              class="px-5 py-2 text-sm bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors"
+              class="btn-mogao-danger"
             >
               确认删除
             </button>

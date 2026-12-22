@@ -108,14 +108,8 @@ h1 { font: 600 clamp(72px, 6.8vw, 118px)/1.15 var(--serif); letter-spacing: .06e
 .feature p { font-size: 17px; line-height: 1.9; letter-spacing: .035em; }
 .feature .primary {
   margin-top: 28px;
-  height: 48px;
-  gap: 28px;
-  padding: 0 26px;
   color: var(--button-text);
   background: var(--button);
-  font-size: 16px;
-  font-weight: 500;
-  border-radius: 2px;
 }
 
 .feature .primary:hover { color: var(--button-text); background: var(--button-hover); }
@@ -129,14 +123,14 @@ h1 { font: 600 clamp(72px, 6.8vw, 118px)/1.15 var(--serif); letter-spacing: .06e
 }
 
 .steps.dark {
+  --focus-color: white;
   --line: rgb(255 255 255 / 50%);
   --progress: #e4c69a;
   color: #fff8eb;
 }
 
-.steps .circle { border: 1px solid var(--line); touch-action: manipulation; }
-.steps .circle:hover { background: var(--paper); }
-.steps .circle:active { transform: scale(.92); }
+.steps .circle { color: inherit; border: 1px solid var(--line); touch-action: manipulation; }
+.steps .circle:hover { color: var(--red-ink); background: var(--paper); }
 .steps strong { font: 500 21px var(--serif); margin-left: 12px; }
 .steps small, .piece small { font-size: 13px; }
 .track { width: 80px; height: 1px; background: var(--line); }
@@ -223,7 +217,7 @@ h1 { font: 600 clamp(72px, 6.8vw, 118px)/1.15 var(--serif); letter-spacing: .06e
   .title-row { margin: 12px 0 16px; gap: 12px; }
   .seal { font-size: 12px; margin-top: 2px; }
   .feature p { font-size: 14px; letter-spacing: 0; margin-bottom: 24px; }
-  .feature .primary { font-size: 14px; padding: 0 16px; gap: 12px; margin-top: auto; height: 44px; }
+  .feature .primary { margin-top: auto; }
   .steps { right: 20px; gap: 8px; }
   .steps strong { font-size: 16px; margin-left: 0; }
   .track { width: 32px; }

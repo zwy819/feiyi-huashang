@@ -7,7 +7,7 @@
           共收藏 {{ favorites.length }} 件非遗服饰
         </p>
       </div>
-      <router-link v-if="favorites.length > 0" to="/report" class="btn-mogao-primary text-sm">
+      <router-link v-if="favorites.length > 0" to="/report" class="btn-mogao-primary">
         导出报告
       </router-link>
     </div>
@@ -81,7 +81,7 @@
             <button
               v-if="favoriteModelPath(fav)"
               type="button"
-              class="btn-mogao-secondary text-xs"
+              class="btn-mogao-secondary btn-sm"
               :aria-expanded="previewId === fav.garment_id"
               @click="previewId = previewId === fav.garment_id ? null : fav.garment_id"
             >
@@ -91,7 +91,7 @@
               type="button"
               @click="handleRemove(fav.garment_id)"
               :disabled="removing !== null"
-              class="ml-auto text-xs text-mogao-cinnabar-700 hover:underline disabled:opacity-50"
+              class="btn-mogao-ghost btn-sm ml-auto text-mogao-cinnabar-700"
               :aria-label="`移除收藏：${fav.garment_name || '馆藏服饰'}`"
             >
               {{ removing === fav.garment_id ? "移除中…" : "移除收藏" }}

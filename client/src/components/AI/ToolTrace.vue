@@ -1,7 +1,7 @@
 <template>
   <div v-if="tools.length" class="mt-3 rounded-lg border border-mogao-ochre-200 bg-mogao-ochre-50/60 overflow-hidden">
     <button
-      class="w-full flex items-center justify-between gap-3 px-3 py-2 text-left"
+      class="btn-mogao-ghost w-full justify-between px-3 text-left"
       :aria-expanded="expanded"
       @click="expanded = !expanded"
     >

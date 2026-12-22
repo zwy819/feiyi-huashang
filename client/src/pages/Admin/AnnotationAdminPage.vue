@@ -17,7 +17,7 @@
         id="annotation-garment"
         v-model="selectedGarmentId"
         :disabled="editorOpen || saving || !!deleteTarget"
-        class="flex-1 min-w-56 px-3 py-2 border border-mogao-ochre-200 rounded-mogao bg-white text-sm focus:outline-none focus:border-mogao-cinnabar"
+        class="form-control flex-1 min-w-56"
       >
         <option :value="null">— 请选择服饰 —</option>
         <option v-for="g in garments" :key="g.id" :value="g.id">
@@ -27,7 +27,7 @@
       <button
         @click="openCreate"
         :disabled="!selectedGarmentId || loading || listFailed"
-        class="btn-mogao-primary text-sm disabled:opacity-40 disabled:cursor-not-allowed"
+        class="btn-mogao-primary"
       >
         + 新增标注
       </button>
@@ -38,7 +38,7 @@
       <div v-if="loading" role="status" class="p-10 text-center text-sm text-mogao-ochre-500">加载中…</div>
       <div v-else-if="listFailed" role="status" class="p-10 text-center text-sm text-mogao-ochre-700">
         暂时无法获取热点标注。
-        <button type="button" class="underline" @click="loadAnnotations">重新加载</button>
+        <button type="button" class="btn-mogao-ghost btn-sm" @click="loadAnnotations">重新加载</button>
       </div>
 
       <template v-else-if="selectedGarmentId">
@@ -68,8 +68,8 @@
               </td>
               <td class="px-4 py-3 text-mogao-lapis-600">{{ a.sort_order }}</td>
               <td class="px-4 py-3 text-right whitespace-nowrap">
-                <button @click="openEdit(a)" class="text-mogao-lapis-500 hover:text-mogao-gold text-xs mr-3">编辑</button>
-                <button @click="confirmDelete(a)" class="text-mogao-cinnabar-500 hover:text-mogao-cinnabar-700 text-xs">删除</button>
+                <button @click="openEdit(a)" class="btn-mogao-ghost btn-sm mr-2">编辑</button>
+                <button @click="confirmDelete(a)" class="btn-mogao-ghost btn-sm text-mogao-cinnabar-700">删除</button>
               </td>
             </tr>
           </tbody>
@@ -120,7 +120,7 @@
                 v-model.number="form[`position_${axis}`]"
                 type="number"
                 step="0.01"
-                class="w-full px-2 py-1.5 border border-mogao-ochre-200 rounded-mogao text-xs font-mono focus:outline-none focus:border-mogao-cinnabar"
+                class="form-control w-full font-mono"
               />
             </div>
           </div>
@@ -135,7 +135,7 @@
               type="text"
               maxlength="100"
               placeholder="如：蜡染底纹"
-              class="w-full px-3 py-2 border border-mogao-ochre-200 rounded-mogao text-sm focus:outline-none focus:border-mogao-cinnabar"
+              class="form-control w-full"
             />
           </div>
           <div>
@@ -145,7 +145,7 @@
               rows="6"
               maxlength="1000"
               placeholder="介绍该部位的纹样、工艺或文化寓意（最多 1000 字）"
-              class="w-full px-3 py-2 border border-mogao-ochre-200 rounded-mogao text-sm leading-relaxed focus:outline-none focus:border-mogao-cinnabar resize-none"
+              class="form-control w-full resize-none"
             ></textarea>
             <p class="text-xs text-mogao-ochre-400 mt-1 text-right">{{ form.content.length }} / 1000</p>
           </div>
@@ -154,16 +154,16 @@
             <input
               v-model.number="form.sort_order"
               type="number"
-              class="w-full px-3 py-2 border border-mogao-ochre-200 rounded-mogao text-sm focus:outline-none focus:border-mogao-cinnabar"
+              class="form-control w-full"
             />
           </div>
 
           <div class="flex justify-end gap-2 pt-2">
-            <button @click="closeEditor" class="btn-mogao-secondary text-sm">取消</button>
+            <button @click="closeEditor" class="btn-mogao-secondary">取消</button>
             <button
               @click="save"
               :disabled="saving || !form.title.trim()"
-              class="btn-mogao-primary text-sm disabled:opacity-40 disabled:cursor-not-allowed"
+              class="btn-mogao-primary min-w-24"
             >
               {{ saving ? '保存中…' : '保存' }}
             </button>
@@ -178,8 +178,8 @@
         确定要删除标注 <strong>{{ deleteTarget?.title }}</strong> 吗？此操作不可撤销。
       </p>
       <div class="flex justify-end gap-2 mt-6">
-        <button @click="deleteTarget = null" class="btn-mogao-secondary text-sm">取消</button>
-        <button @click="doDelete" class="px-4 py-2 bg-mogao-cinnabar text-white text-sm rounded-mogao hover:bg-mogao-cinnabar-600 transition-colors">
+        <button @click="deleteTarget = null" class="btn-mogao-secondary">取消</button>
+        <button @click="doDelete" class="btn-mogao-danger">
           确认删除
         </button>
       </div>

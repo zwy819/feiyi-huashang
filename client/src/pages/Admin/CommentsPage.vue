@@ -21,7 +21,7 @@
           aria-describedby="auto-moderation-description"
           :aria-checked="moderationSettings?.enabled ?? false"
           :disabled="!moderationSettings || savingModeration || (!moderationSettings.configured && !moderationSettings.enabled)"
-          class="flex min-h-10 shrink-0 items-center gap-2 rounded-md px-2 text-sm font-medium text-mogao-lapis-900 focus-visible:outline focus-visible:outline-mogao-gold-500 disabled:opacity-50"
+          class="btn-mogao-ghost shrink-0 px-2"
           @click="toggleAutoModeration"
         >
           <span>{{ savingModeration ? "保存中…" : moderationSettings ? (moderationSettings.enabled ? "已开启" : "已关闭") : "未获取" }}</span>
@@ -39,12 +39,12 @@
     <p v-if="actionError" role="alert" class="mb-3 rounded-lg border border-mogao-cinnabar-200 bg-mogao-cinnabar-50 px-4 py-3 text-sm text-mogao-cinnabar-700">{{ actionError }}</p>
 
     <TabsRoot :model-value="activeStatus" activation-mode="manual" @update:model-value="selectStatus">
-      <TabsList aria-label="评论状态" class="mb-4 grid w-full grid-cols-4 gap-1 rounded-lg bg-mogao-ochre-100 p-1 sm:inline-grid sm:w-auto">
+      <TabsList aria-label="评论状态" class="mb-4 grid w-full grid-cols-4 gap-2 sm:inline-grid sm:w-auto">
         <TabsTrigger
           v-for="tab in tabs"
           :key="tab.key"
           :value="tab.key"
-          class="min-h-10 rounded-md px-2 text-sm font-medium text-mogao-lapis-700 transition-colors hover:bg-white/60 focus-visible:outline focus-visible:outline-mogao-gold-500 data-[state=active]:bg-white data-[state=active]:text-mogao-lapis-900 data-[state=active]:shadow-sm sm:px-4"
+          class="filter-option px-1 sm:px-4"
         >
           {{ tab.label }}
         </TabsTrigger>
@@ -122,7 +122,7 @@
                     type="button"
                     :disabled="busyId === comment.id"
                     @click="handleApprove(comment.id)"
-                    class="text-xs px-2 py-1 bg-green-100 text-green-700 rounded hover:bg-green-200 transition-colors disabled:opacity-50"
+                    class="btn-mogao-success btn-sm min-w-20"
                   >
                     {{ busyId === comment.id ? "处理中…" : "通过" }}
                   </button>
@@ -130,7 +130,7 @@
                     type="button"
                     :disabled="busyId === comment.id"
                     @click="openRejectModal(comment)"
-                    class="text-xs px-2 py-1 bg-red-100 text-red-700 rounded hover:bg-red-200 transition-colors"
+                    class="btn-mogao-danger btn-sm"
                   >
                     驳回
                   </button>
@@ -142,7 +142,7 @@
                     type="button"
                     :disabled="busyId === comment.id"
                     @click="handleApprove(comment.id)"
-                    class="text-xs px-2 py-1 bg-amber-100 text-amber-700 rounded hover:bg-amber-200 transition-colors"
+                    class="btn-mogao-success btn-sm"
                   >
                     重新通过
                   </button>
@@ -153,7 +153,7 @@
                   type="button"
                   :disabled="busyId === comment.id"
                   @click="openDeleteConfirm(comment)"
-                  class="text-xs px-2 py-1 text-mogao-ochre-600 hover:text-red-600 hover:bg-red-50 rounded transition-colors"
+                  class="btn-mogao-ghost btn-sm text-mogao-cinnabar-700"
                   title="删除此评论"
                 >
                   删除
@@ -174,7 +174,7 @@
           <button
             @click="page--; loadComments()"
             :disabled="loading || page <= 1"
-            class="px-3 py-1 text-sm rounded border border-mogao-ochre-200 hover:bg-mogao-ochre-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            class="pagination-btn"
           >
             上一页
           </button>
@@ -184,7 +184,7 @@
           <button
             @click="page++; loadComments()"
             :disabled="loading || page >= Math.ceil(total / limit)"
-            class="px-3 py-1 text-sm rounded border border-mogao-ochre-200 hover:bg-mogao-ochre-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            class="pagination-btn"
           >
             下一页
           </button>
@@ -209,25 +209,23 @@
           v-model="rejectReason"
           rows="3"
           aria-label="驳回原因"
-          class="w-full px-3.5 py-2.5 text-sm border border-mogao-ochre-300 rounded-mogao
-                 focus:outline-none focus:border-mogao-cinnabar focus:ring-1 focus:ring-mogao-cinnabar-300
-                 placeholder:text-mogao-ochre-400 resize-none"
+          class="form-control w-full resize-none"
           placeholder="输入驳回原因（如：内容不当、与服饰无关等）"
         />
         <p v-if="actionError" role="alert" class="mt-2 text-sm text-mogao-cinnabar-700">{{ actionError }}</p>
-        <div class="flex justify-end gap-3 mt-4">
+        <div class="flex flex-wrap justify-end gap-2 mt-4">
           <button
             type="button"
             :disabled="busyId === rejectTarget.id"
             @click="closeReject"
-            class="px-4 py-2 text-sm text-mogao-lapis-700 hover:bg-mogao-ochre-100 rounded-lg transition-colors"
+            class="btn-mogao-secondary"
           >
             取消
           </button>
           <button
             type="submit"
             :disabled="busyId === rejectTarget.id"
-            class="px-5 py-2 text-sm bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors disabled:opacity-50"
+            class="btn-mogao-danger min-w-28"
           >
             {{ busyId === rejectTarget.id ? "正在驳回…" : "确认驳回" }}
           </button>
@@ -249,12 +247,12 @@
         </p>
         <p class="text-xs text-red-500 mb-4">此操作不可恢复，请确认。</p>
         <p v-if="actionError" role="alert" class="mt-2 text-sm text-mogao-cinnabar-700">{{ actionError }}</p>
-        <div class="flex justify-end gap-3">
+        <div class="flex flex-wrap justify-end gap-2">
           <button
             type="button"
             :disabled="busyId === deleteTarget.id"
             @click="closeDelete"
-            class="px-4 py-2 text-sm text-mogao-lapis-700 hover:bg-mogao-ochre-100 rounded-lg transition-colors"
+            class="btn-mogao-secondary"
           >
             取消
           </button>
@@ -262,7 +260,7 @@
             type="button"
             :disabled="busyId === deleteTarget.id"
             @click="handleDelete"
-            class="px-5 py-2 text-sm bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors disabled:opacity-50"
+            class="btn-mogao-danger min-w-28"
           >
             {{ busyId === deleteTarget.id ? "正在删除…" : "确认删除" }}
           </button>

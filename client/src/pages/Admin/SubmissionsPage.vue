@@ -10,12 +10,8 @@
         v-for="tab in tabs"
         :key="tab.key"
         @click="activeStatus = tab.key; page = 1; loadSubmissions()"
-        class="px-4 py-2 text-sm rounded-lg transition-colors"
-        :class="
-          activeStatus === tab.key
-            ? 'bg-mogao-lapis-800 text-white'
-            : 'bg-white text-mogao-lapis-700 hover:bg-mogao-ochre-100 border border-mogao-ochre-200'
-        "
+        class="filter-option"
+        :aria-pressed="activeStatus === tab.key"
       >
         {{ tab.label }}
       </button>
@@ -77,13 +73,13 @@
                   <template v-if="sub.status === 'pending'">
                     <button
                       @click="handleApprove(sub.id)"
-                      class="text-xs px-2 py-1 bg-green-100 text-green-700 rounded hover:bg-green-200 transition-colors"
+                      class="btn-mogao-success btn-sm"
                     >
                       通过
                     </button>
                     <button
                       @click="openRejectModal(sub)"
-                      class="text-xs px-2 py-1 bg-red-100 text-red-700 rounded hover:bg-red-200 transition-colors"
+                      class="btn-mogao-danger btn-sm"
                     >
                       驳回
                     </button>
@@ -93,13 +89,13 @@
                   <template v-if="sub.status === 'approved'">
                     <button
                       @click="openUploadModal(sub)"
-                      class="text-xs px-2 py-1 bg-blue-100 text-blue-700 rounded hover:bg-blue-200 transition-colors"
+                      class="btn-mogao-secondary btn-sm"
                     >
                       上传模型
                     </button>
                     <button
                       @click="openCompleteModal(sub)"
-                      class="text-xs px-2 py-1 bg-mogao-malachite-100 text-mogao-malachite-700 rounded hover:bg-mogao-malachite-200 transition-colors"
+                      class="btn-mogao-success btn-sm"
                     >
                       标记完成
                     </button>
@@ -109,7 +105,7 @@
                   <template v-if="sub.status === 'rejected'">
                     <button
                       @click="handleReReview(sub.id)"
-                      class="text-xs px-2 py-1 bg-amber-100 text-amber-700 rounded hover:bg-amber-200 transition-colors"
+                      class="btn-mogao-accent btn-sm"
                     >
                       重新审核
                     </button>
@@ -120,7 +116,7 @@
                     <router-link
                       v-if="sub.created_garment_id"
                       :to="`/admin/garments/${sub.created_garment_id}/edit`"
-                      class="text-xs px-2 py-1 text-mogao-lapis-700 hover:text-mogao-cinnabar-500 transition-colors"
+                      class="btn-mogao-ghost btn-sm"
                     >
                       关联服饰
                     </router-link>
@@ -130,7 +126,7 @@
                   <!-- detail -->
                   <button
                     @click="openDetailModal(sub)"
-                    class="text-xs px-2 py-1 text-mogao-lapis-700/60 hover:text-mogao-lapis-900 transition-colors"
+                    class="btn-mogao-ghost btn-sm"
                   >
                     详情
                   </button>
@@ -139,7 +135,7 @@
                   <button
                     v-if="sub.status !== 'pending'"
                     @click="openDeleteConfirm(sub)"
-                    class="text-xs px-2 py-1 text-mogao-ochre-600 hover:text-red-600 hover:bg-red-50 rounded transition-colors"
+                    class="btn-mogao-ghost btn-sm text-mogao-cinnabar-700"
                     title="删除此投稿记录及图片"
                   >
                     删除
@@ -162,7 +158,7 @@
           <button
             @click="page--; loadSubmissions()"
             :disabled="loading || page <= 1"
-            class="px-3 py-1 text-sm rounded border border-mogao-ochre-200 hover:bg-mogao-ochre-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            class="pagination-btn"
           >
             上一页
           </button>
@@ -172,7 +168,7 @@
           <button
             @click="page++; loadSubmissions()"
             :disabled="loading || page >= Math.ceil(total / limit)"
-            class="px-3 py-1 text-sm rounded border border-mogao-ochre-200 hover:bg-mogao-ochre-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            class="pagination-btn"
           >
             下一页
           </button>
@@ -192,21 +188,19 @@
           <textarea
             v-model="rejectReason"
             rows="3"
-            class="w-full px-3.5 py-2.5 text-sm border border-mogao-ochre-300 rounded-mogao
-                   focus:outline-none focus:border-mogao-cinnabar focus:ring-1 focus:ring-mogao-cinnabar-300
-                   placeholder:text-mogao-ochre-400 resize-none"
+            class="form-control w-full resize-none"
             placeholder="输入驳回原因（如：图片模糊、非服饰内容等）"
           />
-          <div class="flex justify-end gap-3 mt-4">
+          <div class="flex flex-wrap justify-end gap-2 mt-4">
             <button
               @click="rejectTarget = null"
-              class="px-4 py-2 text-sm text-mogao-lapis-700 hover:bg-mogao-ochre-100 rounded-lg transition-colors"
+              class="btn-mogao-secondary"
             >
               取消
             </button>
             <button
               @click="handleReject"
-              class="px-5 py-2 text-sm bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors"
+              class="btn-mogao-danger"
             >
               确认驳回
             </button>
@@ -233,7 +227,7 @@
             <p class="text-mogao-malachite-600 font-medium mb-3">模型上传成功</p>
             <button
               @click="completeAfterUpload()"
-              class="px-5 py-2 text-sm bg-mogao-cinnabar-500 text-white rounded-lg hover:bg-mogao-cinnabar-600 transition-colors"
+              class="btn-mogao-success"
             >
               标记投稿为完成
             </button>
@@ -246,7 +240,7 @@
                 type="file"
                 accept=".glb,.gltf"
                 @change="onModelFileSelected"
-                class="block w-full text-sm text-mogao-lapis-700 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:bg-mogao-ochre-100 file:text-mogao-lapis-700 hover:file:bg-mogao-ochre-200"
+                class="file-control"
               />
               <p v-if="uploadError" class="text-xs text-red-500 mt-1">{{ uploadError }}</p>
               <p v-if="selectedModelFile" class="text-xs text-mogao-lapis-700/60 mt-1">
@@ -254,17 +248,17 @@
               </p>
             </div>
 
-            <div class="flex justify-end gap-3 pt-2">
+            <div class="flex flex-wrap justify-end gap-2 pt-2">
               <button
                 @click="uploadTarget = null"
-                class="px-4 py-2 text-sm text-mogao-lapis-700 hover:bg-mogao-ochre-100 rounded-lg transition-colors"
+                class="btn-mogao-secondary"
               >
                 取消
               </button>
               <button
                 @click="handleUploadModel"
                 :disabled="!selectedModelFile || uploading"
-                class="px-5 py-2 text-sm bg-mogao-cinnabar-500 text-white rounded-lg hover:bg-mogao-cinnabar-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                class="btn-mogao-primary min-w-24"
               >
                 {{ uploading ? '上传中...' : '开始上传' }}
               </button>
@@ -292,8 +286,7 @@
               <input
                 v-model.number="completeForm.garment_id"
                 type="number"
-                class="w-full px-3.5 py-2.5 text-sm border border-mogao-ochre-300 rounded-mogao
-                       focus:outline-none focus:border-mogao-cinnabar focus:ring-1 focus:ring-mogao-cinnabar-300"
+                class="form-control w-full"
                 placeholder="如已创建服饰，输入 ID"
               />
             </div>
@@ -302,24 +295,23 @@
               <input
                 v-model.number="completeForm.model_id"
                 type="number"
-                class="w-full px-3.5 py-2.5 text-sm border border-mogao-ochre-300 rounded-mogao
-                       focus:outline-none focus:border-mogao-cinnabar focus:ring-1 focus:ring-mogao-cinnabar-300"
+                class="form-control w-full"
                 placeholder="如已上传模型，输入 ID"
               />
             </div>
             <p v-if="completeError" class="text-xs text-red-500">{{ completeError }}</p>
           </div>
 
-          <div class="flex justify-end gap-3 mt-4">
+          <div class="flex flex-wrap justify-end gap-2 mt-4">
             <button
               @click="completeTarget = null"
-              class="px-4 py-2 text-sm text-mogao-lapis-700 hover:bg-mogao-ochre-100 rounded-lg transition-colors"
+              class="btn-mogao-secondary"
             >
               取消
             </button>
             <button
               @click="handleComplete"
-              class="px-5 py-2 text-sm bg-mogao-malachite-500 text-white rounded-lg hover:bg-mogao-malachite-600 transition-colors"
+              class="btn-mogao-success"
             >
               确认完成
             </button>
@@ -377,7 +369,7 @@
           <div class="flex justify-end mt-4">
             <button
               @click="detailTarget = null"
-              class="px-4 py-2 text-sm text-mogao-lapis-700 hover:bg-mogao-ochre-100 rounded-lg transition-colors"
+              class="btn-mogao-secondary"
             >
               关闭
             </button>
@@ -399,16 +391,16 @@
             将删除投稿 <span class="font-medium text-mogao-lapis-900">#{{ deleteTarget.id }}</span>（{{ deleteTarget.name }}），其上传的图片文件也将一并删除。
           </p>
           <p class="text-xs text-red-500 mb-4">此操作不可恢复，请确认。</p>
-          <div class="flex justify-end gap-3">
+          <div class="flex flex-wrap justify-end gap-2">
             <button
               @click="deleteTarget = null"
-              class="px-4 py-2 text-sm text-mogao-lapis-700 hover:bg-mogao-ochre-100 rounded-lg transition-colors"
+              class="btn-mogao-secondary"
             >
               取消
             </button>
             <button
               @click="handleDelete"
-              class="px-5 py-2 text-sm bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors"
+              class="btn-mogao-danger"
             >
               确认删除
             </button>

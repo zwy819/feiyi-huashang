@@ -6,7 +6,7 @@
     </p>
     <div v-if="failed" role="status" class="absolute inset-0 flex items-center justify-center gap-2 text-sm text-mogao-ochre-700">
       图表加载失败。
-      <button type="button" class="underline" @click="renderChart">重试</button>
+      <button type="button" class="btn-mogao-ghost btn-sm" @click="renderChart">重试</button>
     </div>
   </div>
 </template>

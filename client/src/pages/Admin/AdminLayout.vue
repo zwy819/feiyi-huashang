@@ -13,7 +13,7 @@
         <div class="flex min-w-0 items-center gap-3">
           <button
             type="button"
-            class="inline-flex h-10 items-center gap-2 rounded-lg border border-mogao-ochre-300 bg-white px-3 text-sm font-medium text-mogao-lapis-800 hover:bg-mogao-ochre-50 focus-visible:outline focus-visible:outline-mogao-gold-500 lg:hidden"
+            class="btn-mogao-secondary lg:hidden"
             aria-haspopup="dialog"
             :aria-expanded="navigationOpen"
             @click="navigationOpen = true"
@@ -22,7 +22,7 @@
           </button>
           <span class="truncate text-sm font-semibold text-mogao-lapis-800">{{ currentSection }}</span>
         </div>
-        <RouterLink to="/" class="shrink-0 rounded px-2 py-2 text-sm text-mogao-lapis-700 hover:text-mogao-cinnabar focus-visible:outline focus-visible:outline-mogao-gold-500">
+        <RouterLink to="/" class="btn-mogao-ghost shrink-0">
           返回前台<AppIcon name="external" class="ml-1" />
         </RouterLink>
       </header>
@@ -47,7 +47,7 @@
         <button
           type="button"
           aria-label="关闭后台导航"
-          class="h-10 w-10 rounded-lg text-white/80 hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-mogao-gold-400"
+          class="btn-mogao-icon on-dark"
           @click="navigationOpen = false"
         >
           <AppIcon name="close" class="text-xl" />

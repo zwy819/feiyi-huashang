@@ -57,7 +57,7 @@
               <button
                 v-if="dailyModelPath"
                 type="button"
-                class="btn-mogao-secondary text-sm"
+                class="btn-mogao-secondary"
                 aria-controls="daily-garment-preview"
                 @click="showDailyModel = !showDailyModel"
               >
@@ -65,7 +65,7 @@
               </button>
               <router-link
                 :to="`/detail/${dailyGarment.id}`"
-                class="btn-mogao-secondary text-sm"
+                class="btn-mogao-secondary"
               >
                 查看详情
               </router-link>

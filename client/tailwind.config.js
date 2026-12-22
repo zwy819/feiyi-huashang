@@ -39,6 +39,7 @@ export default {
       },
       borderRadius: {
         'mogao': '2px',
+        control: '4px',
       },
     },
   },

@@ -36,17 +36,13 @@
 
         <div class="bg-white rounded-lg shadow-mogao-lg border border-mogao-ochre-200 p-8">
           <!-- 选项卡 -->
-          <div class="flex mb-6 border-b border-mogao-ochre-200">
+          <div class="mb-6 flex gap-2">
             <button
               v-for="t in ['login', 'register']"
               :key="t"
               @click="switchTab(t)"
-              :class="[
-                'flex-1 pb-3 text-sm font-medium transition-all',
-                tab === t
-                  ? 'text-mogao-cinnabar border-b-2 border-mogao-cinnabar'
-                  : 'text-mogao-ochre-500 hover:text-mogao-lapis-700',
-              ]"
+              class="filter-option flex-1"
+              :aria-pressed="tab === t"
             >
               {{ t === 'login' ? '登录' : '注册' }}
             </button>
@@ -60,9 +56,7 @@
               <input
                 v-model="form.username"
                 type="text"
-                class="w-full px-3.5 py-2.5 text-sm border border-mogao-ochre-300 rounded-mogao
-                       focus:outline-none focus:border-mogao-cinnabar focus:ring-1 focus:ring-mogao-cinnabar-300
-                       placeholder:text-mogao-ochre-400"
+                class="form-control w-full"
                 placeholder="输入用户名"
                 autocomplete="username"
               />
@@ -75,9 +69,7 @@
                 <input
                   v-model="form.email"
                   type="email"
-                  class="w-full px-3.5 py-2.5 text-sm border border-mogao-ochre-300 rounded-mogao
-                         focus:outline-none focus:border-mogao-cinnabar focus:ring-1 focus:ring-mogao-cinnabar-300
-                         placeholder:text-mogao-ochre-400"
+                  class="form-control w-full"
                   placeholder="输入邮箱"
                   autocomplete="email"
                 />
@@ -90,9 +82,7 @@
               <input
                 v-model="form.password"
                 type="password"
-                class="w-full px-3.5 py-2.5 text-sm border border-mogao-ochre-300 rounded-mogao
-                       focus:outline-none focus:border-mogao-cinnabar focus:ring-1 focus:ring-mogao-cinnabar-300
-                       placeholder:text-mogao-ochre-400"
+                class="form-control w-full"
                 :placeholder="tab === 'register' ? '至少 6 位' : '输入密码'"
                 :autocomplete="tab === 'login' ? 'current-password' : 'new-password'"
               />
@@ -109,7 +99,7 @@
             <button
               type="submit"
               :disabled="loading"
-              class="w-full btn-mogao-primary py-3 disabled:opacity-60"
+              class="btn-mogao-primary w-full"
             >
               <span v-if="loading" class="flex items-center justify-center gap-2">
                 <span class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />

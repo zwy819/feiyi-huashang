@@ -6,7 +6,7 @@
       style="background: rgba(36, 31, 27, 0.9); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.12);"
       aria-live="polite"
     >
-      <div class="flex items-center justify-between gap-3">
+      <div class="on-dark flex flex-wrap items-center justify-between gap-2">
         <div class="flex min-w-0 items-center gap-2.5">
           <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-mogao-cinnabar text-xs font-semibold">
             {{ index + 1 }}
@@ -20,17 +20,17 @@
             </p>
           </div>
         </div>
-        <div class="flex shrink-0 items-center gap-1">
+        <div class="flex flex-wrap items-center gap-2">
           <button
             @click="emit('previous')"
             :disabled="index === 0"
-            class="rounded-full px-2.5 py-1.5 text-[11px] text-white/75 transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30"
+            class="btn-mogao-overlay btn-sm"
           >
             上一站
           </button>
           <button
             @click="emit('next')"
-            class="rounded-full bg-mogao-gold px-2.5 py-1.5 text-[11px] font-medium text-mogao-lapis-900 transition-opacity hover:opacity-90"
+            class="btn-mogao-accent btn-sm"
           >
             {{ isLastStep ? '完成' : '下一站' }}
           </button>
@@ -40,19 +40,19 @@
             :aria-label="tourVoiceEnabled ? '关闭语音讲解' : '开启语音讲解'"
             :aria-pressed="tourVoiceEnabled"
             :title="tourVoiceEnabled ? '关闭语音讲解' : '开启语音讲解'"
-            class="flex h-7 w-7 items-center justify-center rounded-full text-sm text-white/75 transition-colors hover:bg-white/10"
+            class="btn-mogao-icon on-dark"
           >
-            <AppIcon :name="tourVoiceEnabled ? 'volume' : 'volumeOff'" class="text-base" />
+            <AppIcon :name="tourVoiceEnabled ? 'volume' : 'volumeOff'" />
           </button>
           <button
             @click="emit('ask')"
-            class="hidden rounded-full px-2.5 py-1.5 text-[11px] text-white/75 transition-colors hover:bg-white/10 sm:inline-flex"
+            class="btn-mogao-overlay btn-sm hidden sm:inline-flex"
           >
             问织语
           </button>
           <button
             @click="emit('exit')"
-            class="flex h-7 w-7 items-center justify-center rounded-full text-white/60 transition-colors hover:bg-white/10 hover:text-white"
+            class="btn-mogao-icon on-dark"
             aria-label="退出 3D 语音导览"
           >
             <AppIcon name="close" />

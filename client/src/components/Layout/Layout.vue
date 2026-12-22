@@ -46,7 +46,7 @@ import AiDock from '@/components/AI/AiDock.vue'
   font-variant-numeric: tabular-nums;
 }
 
-.museum :is(button, a) {
+.museum :where(.brand, .main-links a, .account a, .account button, .all, .piece) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -55,10 +55,9 @@ import AiDock from '@/components/AI/AiDock.vue'
   transition: color .18s, background-color .18s, border-color .18s;
 }
 
-.museum :is(button, a):hover { color: var(--red-ink); }
-.museum :is(button, a):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-.museum .circle { width: 40px; height: 40px; border-radius: 50%; font-size: 18px; }
-.museum .circle:hover { background: rgb(126 108 75 / 10%); }
+.museum :where(.brand, .main-links a, .account a, .account button, .all, .piece):hover {
+  color: var(--red-ink);
+}
 
 @media (max-width: 700px) {
   .museum { --gutter: 20px; }

@@ -2,12 +2,12 @@
   <section class="space-y-3 rounded-xl border border-mogao-ochre-200 bg-white p-4 text-sm">
     <header class="flex flex-wrap items-center justify-between gap-2">
       <h2 class="font-serif text-lg font-semibold">研学路线 · 区分蜡染与贴布绣</h2>
-      <button type="button" class="text-xs underline" @click="exit">退出研学</button>
+      <button type="button" class="btn-mogao-ghost btn-sm" @click="exit">退出研学</button>
     </header>
     <p class="font-medium">{{ stageLabel }}</p>
     <div v-if="progress.stage !== 'transfer' || progress.answer !== undefined" class="flex flex-wrap gap-2">
       <button
-        v-for="hotspot in hotspots" :key="hotspot.id" type="button" class="btn-mogao-secondary text-xs"
+        v-for="hotspot in hotspots" :key="hotspot.id" type="button" class="btn-mogao-secondary btn-sm"
         @click="$emit('focus', hotspot.id)"
       >查看{{ hotspot.title }}</button>
     </div>
@@ -20,25 +20,25 @@
       <label for="study-observation" class="block font-medium">用自己的话描述两处纹样的制作方法</label>
       <textarea
         id="study-observation" v-model="observation" rows="2" maxlength="240"
-        class="w-full rounded border border-mogao-ochre-200 p-2"
+        class="form-control w-full"
       />
-      <button type="submit" class="btn-mogao-primary text-xs" :disabled="pending || !observation.trim()">
+      <button type="submit" class="btn-mogao-primary btn-sm min-w-36" :disabled="pending || !observation.trim()">
         {{ pending ? "正在分析…" : "请 AI 分析我的观察" }}
       </button>
     </form>
     <fieldset v-if="progress.stage === 'diagnosis' && progress.answer === undefined" class="space-y-2">
       <legend class="mb-2 font-medium">裙身的火焰纹和裙摆的彩色几何纹分别怎样做成？</legend>
-      <button v-for="(choice, index) in studyChoices" :key="choice" type="button" class="btn-mogao-secondary block w-full text-left" :disabled="pending" @click="answer(index)">
+      <button v-for="(choice, index) in studyChoices" :key="choice" type="button" class="btn-mogao-secondary w-full justify-start text-left" :disabled="pending" @click="answer(index)">
         {{ choice }}
       </button>
     </fieldset>
     <form v-if="progress.stage === 'transfer' && progress.answer === undefined" class="grid gap-3" @submit.prevent="submitJudgment">
       <p class="rounded bg-mogao-ochre-50 p-3">观察记录：裙身呈蓝白漩涡纹。制作时，匠人用铜刀在布上画线，再把布放入蓝靛染缸。</p>
       <label class="grid gap-1">你判断用了哪种工艺？
-        <select v-model="craft" required class="rounded border p-2"><option value="" disabled>选择工艺</option><option>贴布绣</option><option>蜡染</option><option>扎染</option></select>
+        <select v-model="craft" required class="form-control"><option value="" disabled>选择工艺</option><option>贴布绣</option><option>蜡染</option><option>扎染</option></select>
       </label>
       <label class="grid gap-1">哪一条线索最能支持你的判断？
-        <select v-model="clue" required class="rounded border p-2"><option value="" disabled>选择线索</option><option v-for="option in clues" :key="option">{{ option }}</option></select>
+        <select v-model="clue" required class="form-control"><option value="" disabled>选择线索</option><option v-for="option in clues" :key="option">{{ option }}</option></select>
       </label>
       <button type="submit" class="btn-mogao-primary justify-self-start" :disabled="!craft || !clue">提交并查看出处</button>
     </form>

@@ -4,7 +4,7 @@
       <h1 class="text-2xl font-bold text-mogao-lapis-900">服饰管理</h1>
       <router-link
         to="/admin/garments/new"
-        class="px-5 py-2.5 bg-mogao-cinnabar-500 text-white rounded-lg hover:bg-mogao-cinnabar-600 transition-colors text-sm font-medium"
+        class="btn-mogao-primary"
       >
         + 添加服饰
       </router-link>
@@ -60,13 +60,13 @@
               <div class="flex gap-3">
                 <router-link
                   :to="`/admin/garments/${garment.id}/edit`"
-                  class="text-sm text-mogao-lapis-700 hover:text-mogao-cinnabar-500 transition-colors"
+                  class="btn-mogao-ghost btn-sm"
                 >
                   编辑
                 </router-link>
                 <button
                   @click="confirmDelete(garment)"
-                  class="text-sm text-red-500 hover:text-red-700 transition-colors"
+                  class="btn-mogao-ghost btn-sm text-mogao-cinnabar-700"
                 >
                   删除
                 </button>
@@ -87,7 +87,7 @@
           <button
             @click="page--; loadGarments()"
             :disabled="page <= 1"
-            class="px-3 py-1 text-sm rounded border border-mogao-ochre-200 hover:bg-mogao-ochre-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            class="pagination-btn"
           >
             上一页
           </button>
@@ -97,7 +97,7 @@
           <button
             @click="page++; loadGarments()"
             :disabled="page >= Math.ceil(total / limit)"
-            class="px-3 py-1 text-sm rounded border border-mogao-ochre-200 hover:bg-mogao-ochre-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            class="pagination-btn"
           >
             下一页
           </button>
@@ -116,16 +116,16 @@
         <p class="text-sm text-mogao-lapis-700/70 mb-4">
           确定要删除服饰 <strong>{{ deleteTarget.name }}</strong> 吗？相关的收藏和每日推荐也会被删除。
         </p>
-        <div class="flex justify-end gap-3">
+        <div class="flex flex-wrap justify-end gap-2">
           <button
             @click="deleteTarget = null"
-            class="px-4 py-2 text-sm text-mogao-lapis-700 hover:bg-mogao-ochre-100 rounded-lg transition-colors"
+            class="btn-mogao-secondary"
           >
             取消
           </button>
           <button
             @click="handleDelete"
-            class="px-4 py-2 text-sm bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors"
+            class="btn-mogao-danger"
           >
             确认删除
           </button>

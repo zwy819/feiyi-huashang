@@ -27,7 +27,7 @@
             <h3 class="font-serif text-lg font-semibold text-mogao-lapis-800">{{ title }}</h3>
             <button
               @click="onClose"
-              class="p-1 rounded-mogao text-mogao-ochre-500 hover:text-mogao-cinnabar hover:bg-mogao-ochre-50 transition-colors"
+              class="btn-mogao-icon"
               aria-label="关闭"
             >
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -18,7 +18,7 @@
         </li>
       </ol>
       <p v-if="notice" role="status" class="mt-2 text-xs text-mogao-ochre-700">{{ notice }}</p>
-      <button v-else type="button" class="btn-mogao-primary mt-3 text-xs" @click="$emit('apply')">
+      <button v-else type="button" class="btn-mogao-primary btn-sm mt-3" @click="$emit('apply')">
         {{ preview.mode === "adjust" ? "应用调整" : "开始参观" }}
       </button>
     </template>

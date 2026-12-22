@@ -19,7 +19,7 @@
     </nav>
     <div class="utilities flex items-center">
       <PopoverRoot v-model:open="searchOpen">
-        <PopoverTrigger class="circle" aria-label="搜索馆藏">
+        <PopoverTrigger class="btn-mogao-icon" aria-label="搜索馆藏">
           <AppIcon name="search" class="text-[21px]" />
         </PopoverTrigger>
         <PopoverContent align="end" :side-offset="10" :collision-padding="16">
@@ -29,16 +29,16 @@
               type="search"
               aria-label="搜索馆藏"
               placeholder="搜索服饰、民族或工艺"
-              class="min-w-0 flex-1 border-b border-current bg-transparent p-2"
+              class="form-control flex-1"
             />
-            <button type="submit" class="px-2">搜索</button>
+            <button type="submit" class="btn-mogao-primary">搜索</button>
           </form>
         </PopoverContent>
       </PopoverRoot>
       <button
         v-if="!route.meta.requiresAdmin"
         type="button"
-        class="guide"
+        class="btn-mogao-accent guide"
         :aria-label="route.name === 'Home' ? '打开织语 AI 导览' : '织语导览'"
         @click="openGuide"
       >
@@ -134,13 +134,6 @@ function signOut() {
 .utilities { gap: 14px; min-width: 0; font-size: 14px; white-space: nowrap; }
 .account { gap: 8px; min-width: 0; }
 .account span { max-width: 6em; color: var(--secondary); }
-.guide {
-  padding: 0 18px;
-  border: 1px solid var(--divider);
-  border-radius: 22px;
-}
-
-.guide:hover { border-color: currentColor; }
 .popover {
   padding: 12px;
   border: 1px solid var(--divider);
@@ -184,13 +177,13 @@ form.popover { width: min(328px, 100vw - 40px); }
   .main-links { height: 80px; flex-wrap: wrap; justify-content: center; }
   .main-links a { height: 40px; flex-basis: 25%; }
   .utilities { flex: 1; justify-content: flex-end; gap: 6px; font-size: 13px; }
-  .masthead .guide { padding: 0 6px; border: none; gap: 4px; }
+  .masthead .guide { padding: 0 6px; gap: 4px; font-size: 13px; }
   .account { gap: 6px; }
 }
 
 @media (max-width: 399px) {
   .masthead .brand { font-size: 18px; }
-  .utilities { gap: 2px; }
+  .utilities { gap: 6px; }
   .guide svg { display: none; }
 }
 </style>

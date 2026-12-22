@@ -17,7 +17,7 @@
           </div>
           <p>{{ exhibit.intro }}<br />{{ exhibit.description }}</p>
           <RouterLink
-            class="primary"
+            class="btn-mogao-primary btn-lg primary"
             :to="destination(exhibit.garment)"
             @focus="linkFocused = true"
             @blur="linkFocused = false"
@@ -31,7 +31,7 @@
       <div class="steps absolute flex items-center" :class="{ dark: show.theme !== 'silver' }">
         <button
           type="button"
-          class="circle"
+          class="btn-mogao-icon circle"
           aria-label="上一场特展"
           @mousedown.left="switchShow(-1)"
           @click="$event.detail === 0 && switchShow(-1)"
@@ -40,7 +40,7 @@
         </button>
         <button
           type="button"
-          class="circle"
+          class="btn-mogao-icon circle"
           aria-label="下一场特展"
           @mousedown.left="switchShow(1)"
           @click="$event.detail === 0 && switchShow(1)"
@@ -49,7 +49,7 @@
         </button>
         <button
           type="button"
-          class="circle"
+          class="btn-mogao-icon circle"
           :aria-label="paused ? '继续轮播' : '暂停轮播'"
           @click="paused = !paused"
         >
@@ -75,7 +75,7 @@
       </div>
       <div v-else-if="failed" class="flex items-center justify-center gap-4 py-8" role="status">
         馆藏加载失败
-        <button type="button" class="underline" @click="loadCollection">重新加载</button>
+        <button type="button" class="btn-mogao-ghost btn-sm" @click="loadCollection">重新加载</button>
       </div>
       <div v-else-if="featured.length" class="shelf">
         <RouterLink v-for="item in featured" :key="item.id" class="piece" :to="`/detail/${item.id}`">

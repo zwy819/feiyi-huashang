@@ -6,15 +6,15 @@
         <h1 class="font-serif text-3xl font-bold text-mogao-lapis-800">服饰浏览</h1>
         <p class="mt-2 text-sm text-mogao-ochre-500">浏览非遗服饰数据库，探索千年衣冠之美</p>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <router-link to="/compare" class="btn-mogao-secondary text-sm">对比两件展品的做法</router-link>
-        <button type="button" class="btn-mogao-secondary text-sm" :disabled="studyLoading" @click="startStudy">
+      <div class="grid w-full grid-cols-2 gap-2 max-sm:[&>*]:px-2 max-[350px]:[&>*]:text-xs sm:flex sm:w-auto sm:flex-wrap">
+        <router-link to="/compare" class="btn-mogao-secondary">对比两件展品的做法</router-link>
+        <button type="button" class="btn-mogao-secondary sm:min-w-28" :disabled="studyLoading" @click="startStudy">
           {{ studyLoading ? "正在准备…" : "研学路线" }}
         </button>
         <button
           type="button"
           @click="pickPhoto"
-          class="btn-mogao-secondary flex items-center gap-1.5 text-sm"
+          class="btn-mogao-secondary"
         >
           <AppIcon name="camera" class="text-base" />
           拍照识衣
@@ -23,7 +23,7 @@
           ref="routeTrigger"
           type="button"
           @click="openRoute"
-          class="btn-mogao-primary flex items-center gap-1.5 text-sm"
+          class="btn-mogao-primary"
         >
           <AppIcon name="route" class="text-base" />
           一句话路线
@@ -43,36 +43,34 @@
           type="text"
           aria-label="搜索服饰名称"
           placeholder="搜索服饰名称..."
-          class="w-full px-4 py-2.5 border border-mogao-ochre-200 rounded-mogao text-sm
-                 focus:outline-none focus:border-mogao-cinnabar focus:ring-1 focus:ring-mogao-cinnabar-300
-                 placeholder:text-mogao-ochre-400"
+          class="form-control w-full"
         />
       </div>
 
       <!-- 筛选行 -->
-      <div class="flex flex-wrap gap-3">
-        <select v-model="dynasty" aria-label="按朝代筛选" class="px-3 py-2 text-sm border border-mogao-ochre-200 rounded-mogao bg-white focus:outline-none focus:border-mogao-cinnabar text-mogao-lapis-700">
+      <div class="grid grid-cols-2 gap-2 max-sm:[&>select]:px-2 sm:flex sm:flex-wrap">
+        <select v-model="dynasty" aria-label="按朝代筛选" class="form-control">
           <option v-for="opt in dynastyOptions" :key="opt" :value="opt">
             {{ opt || '全部朝代' }}
           </option>
         </select>
-        <select v-model="ethnic" aria-label="按民族筛选" class="px-3 py-2 text-sm border border-mogao-ochre-200 rounded-mogao bg-white focus:outline-none focus:border-mogao-cinnabar text-mogao-lapis-700">
+        <select v-model="ethnic" aria-label="按民族筛选" class="form-control">
           <option v-for="opt in ethnicOptions" :key="opt" :value="opt">
             {{ opt || '全部民族' }}
           </option>
         </select>
-        <select v-model="craft" aria-label="按工艺筛选" class="px-3 py-2 text-sm border border-mogao-ochre-200 rounded-mogao bg-white focus:outline-none focus:border-mogao-cinnabar text-mogao-lapis-700">
+        <select v-model="craft" aria-label="按工艺筛选" class="form-control">
           <option v-for="opt in craftOptions" :key="opt" :value="opt">
             {{ opt || '全部工艺' }}
           </option>
         </select>
-        <button type="button" class="btn-mogao-secondary text-xs disabled:opacity-40" aria-label="清除全部筛选条件" :disabled="!search && !dynasty && !ethnic && !craft" @click="clearFilters">
+        <button type="button" class="btn-mogao-secondary" aria-label="清除全部筛选条件" :disabled="!search && !dynasty && !ethnic && !craft" @click="clearFilters">
           清除筛选
         </button>
       </div>
       <p v-if="facetsFailed" role="status" class="mt-3 text-sm text-mogao-ochre-700">
         暂时无法获取筛选选项。
-        <button type="button" class="underline" @click="loadFacets">重新加载</button>
+        <button type="button" class="btn-mogao-ghost btn-sm" @click="loadFacets">重新加载</button>
       </p>
     </div>
 
@@ -139,7 +137,7 @@
             <button
               @click="changePage(page - 1)"
               :disabled="loading || page === 1"
-              class="btn-mogao-secondary text-sm disabled:opacity-40"
+              class="pagination-btn"
             >
               上一页
             </button>
@@ -149,7 +147,7 @@
             <button
               @click="changePage(page + 1)"
               :disabled="loading || page === totalPages"
-              class="btn-mogao-secondary text-sm disabled:opacity-40"
+              class="pagination-btn"
             >
               下一页
             </button>
@@ -168,7 +166,7 @@
     >
       <header class="flex items-start justify-between gap-3">
         <h2 class="font-serif text-2xl font-bold text-mogao-lapis-800">拍照识衣</h2>
-        <button type="button" class="rounded-full p-2 hover:bg-mogao-ochre-100" aria-label="关闭拍照识衣" @click="closePhoto">
+        <button type="button" class="btn-mogao-icon" aria-label="关闭拍照识衣" @click="closePhoto">
           <AppIcon name="close" />
         </button>
       </header>
@@ -194,9 +192,9 @@
           </template>
           <p v-else-if="!photoError" class="text-mogao-lapis-700">确认后将图片发送给百炼识别。</p>
           <div class="flex flex-wrap gap-2">
-            <button v-if="photoPreview && !photoLoading && !visionResult" type="button" class="btn-mogao-primary text-xs" @click="identifyPhoto()">确认识别</button>
-            <button type="button" class="btn-mogao-secondary text-xs" @click="pickPhoto">重拍或换图</button>
-            <button v-if="visionResult" type="button" class="btn-mogao-secondary text-xs" @click="filterManually">手动筛选</button>
+            <button v-if="photoPreview && !photoLoading && !visionResult" type="button" class="btn-mogao-primary btn-sm" @click="identifyPhoto()">确认识别</button>
+            <button type="button" class="btn-mogao-secondary btn-sm" @click="pickPhoto">重拍或换图</button>
+            <button v-if="visionResult" type="button" class="btn-mogao-secondary btn-sm" @click="filterManually">手动筛选</button>
           </div>
         </div>
       </div>
@@ -206,10 +204,10 @@
         <p v-if="visionResult?.follow_up">{{ visionResult.follow_up }}</p>
         <img v-if="closeUpPreview" :src="closeUpPreview" alt="本地预览的补拍照片" class="h-32 w-full rounded-lg object-contain" />
         <div v-if="visionResult?.follow_up" class="flex flex-wrap gap-2">
-          <button type="button" class="btn-mogao-secondary text-xs" :disabled="photoLoading || photoPreparing" @click="closeUpInput?.click()">
+          <button type="button" class="btn-mogao-secondary btn-sm" :disabled="photoLoading || photoPreparing" @click="closeUpInput?.click()">
             {{ closeUpPreview ? "更换补拍照片" : "选择补拍照片" }}
           </button>
-          <button v-if="closeUpPreview" type="button" class="btn-mogao-primary text-xs" :disabled="photoLoading || photoPreparing" @click="identifyPhoto(true)">
+          <button v-if="closeUpPreview" type="button" class="btn-mogao-primary btn-sm" :disabled="photoLoading || photoPreparing" @click="identifyPhoto(true)">
             确认识别补拍
           </button>
         </div>
@@ -243,7 +241,7 @@
                 </ul>
               </div>
               <p v-if="item.reason" class="text-mogao-lapis-700">{{ item.reason }}</p>
-              <button type="button" class="btn-mogao-secondary text-xs" @click="openCandidate(item.garment_id, item.name)">查看详情并追问</button>
+              <button type="button" class="btn-mogao-secondary btn-sm" @click="openCandidate(item.garment_id, item.name)">查看详情并追问</button>
               <label class="flex items-center gap-2">
                 <input v-model="compareIds" type="checkbox" :value="item.garment_id" :disabled="compareIds.length === 2 && !compareIds.includes(item.garment_id)" />
                 加入对照
@@ -252,7 +250,7 @@
           </article>
         </div>
         <div v-if="compared.length === 2" class="mt-4 overflow-x-auto">
-          <router-link :to="{ name: 'Compare', query: { left: compared[0].garment_id, right: compared[1].garment_id } }" class="btn-mogao-primary mb-3 inline-block text-sm">
+          <router-link :to="{ name: 'Compare', query: { left: compared[0].garment_id, right: compared[1].garment_id } }" class="btn-mogao-primary mb-3">
             在 3D 中对比这两件展品
           </router-link>
           <table class="w-full text-left text-xs">
@@ -284,7 +282,7 @@
                 <h2 class="font-serif text-2xl font-bold text-mogao-lapis-800">一句话生成参观路线</h2>
                 <p class="mt-1 text-xs text-mogao-ochre-500">告诉织语你有多少时间、喜欢什么工艺，生成可逐站执行的 3D 路线。</p>
               </div>
-              <button type="button" class="rounded-full p-2 text-mogao-ochre-500 hover:bg-mogao-ochre-100" aria-label="关闭路线规划" @click="closeRoute">
+              <button type="button" class="btn-mogao-icon" aria-label="关闭路线规划" @click="closeRoute">
                 <AppIcon name="close" />
               </button>
       </div>
@@ -296,12 +294,12 @@
                 type="text"
                 aria-label="参观时间与兴趣"
                 maxlength="200"
-                class="min-w-0 flex-1 rounded-xl border border-mogao-ochre-300 bg-white px-3.5 py-2.5 text-sm text-mogao-lapis-800 placeholder:text-mogao-ochre-400 focus:border-mogao-gold-500 focus:outline-none focus:ring-2 focus:ring-mogao-gold-200"
+                class="form-control flex-1"
                 placeholder="例如：我有40分钟，喜欢刺绣和银饰，想看最有代表性的"
               />
               <button
                 type="submit"
-                class="btn-mogao-primary shrink-0 text-sm disabled:opacity-40"
+                class="btn-mogao-primary shrink-0"
                 :disabled="routeLoading || !routeQuery.trim()"
               >
                 {{ routeLoading ? '规划中…' : '生成路线' }}
@@ -340,7 +338,7 @@
               </div>
               <div class="mt-4 flex items-center justify-between gap-3">
                 <p class="text-[11px] leading-relaxed text-mogao-ochre-500">路线按馆藏与热点生成；进入详情后可逐站镜头飞行、语音讲解，随时退出。</p>
-                <button type="button" class="btn-mogao-primary shrink-0 text-sm" @click="startRoute">开始路线</button>
+                <button type="button" class="btn-mogao-primary shrink-0" @click="startRoute">开始路线</button>
               </div>
       </template>
       <p v-else-if="!routeLoading && !routeError" class="mt-4 text-xs leading-relaxed text-mogao-ochre-500">

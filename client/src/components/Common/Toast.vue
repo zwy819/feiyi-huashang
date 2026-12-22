@@ -23,7 +23,7 @@
               type="button"
               aria-label="关闭提示"
               @click="onClose(t.id)"
-              class="flex-shrink-0 w-5 h-5 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-xs transition-colors"
+              class="btn-mogao-icon on-dark"
             >
               <AppIcon name="close" />
             </button>

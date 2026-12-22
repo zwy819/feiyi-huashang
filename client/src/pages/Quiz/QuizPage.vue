@@ -10,9 +10,9 @@
           每答对一题得 10 分，答错也有纹样科普可以涨知识。
         </p>
 
-        <div class="flex items-center justify-center gap-4 mt-8">
-          <button @click="startGame(5)" class="btn-mogao-primary px-8 py-3 text-base">快玩 5 题</button>
-          <button @click="startGame(10)" class="btn-mogao-secondary px-8 py-3 text-base">挑战 10 题</button>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-2">
+          <button @click="startGame(5)" class="btn-mogao-primary btn-lg">快玩 5 题</button>
+          <button @click="startGame(10)" class="btn-mogao-secondary btn-lg">挑战 10 题</button>
         </div>
 
         <p v-if="!isLoggedIn" class="text-xs text-mogao-ochre-400 mt-6">
@@ -68,10 +68,10 @@
                 :key="i"
                 @click="choose(option)"
                 :disabled="chosen !== null"
-                class="px-4 py-3 text-left text-sm rounded-mogao border transition-all duration-200"
+                class="quiz-option justify-start text-left"
                 :class="optionClass(option)"
               >
-                <span class="inline-block w-5 font-mono text-xs mr-2 opacity-60">{{ 'ABCD'[i] }}</span>
+                <span class="w-5 shrink-0 font-mono text-xs">{{ 'ABCD'[i] }}</span>
                 {{ option }}
               </button>
             </div>
@@ -104,7 +104,7 @@
                   </router-link>
                 </div>
 
-                <button @click="next" :disabled="checking" class="btn-mogao-primary w-full mt-4 disabled:opacity-60">
+                <button @click="next" :disabled="checking" class="btn-mogao-primary mt-4 w-full">
                   {{ checking ? '判定中...' : currentIndex + 1 < questions.length ? '下一题' : '查看结果' }}
                 </button>
               </div>
@@ -149,8 +149,8 @@
           </p>
 
           <div class="flex items-center justify-center gap-3 mt-6">
-            <button @click="backHome" class="btn-mogao-secondary text-sm">返回首页</button>
-            <button @click="restart" class="btn-mogao-primary text-sm">再来一局</button>
+            <button @click="backHome" class="btn-mogao-secondary">返回首页</button>
+            <button @click="restart" class="btn-mogao-primary">再来一局</button>
           </div>
         </div>
 
@@ -285,7 +285,7 @@ async function startGame(count: number): Promise<void> {
 
 function optionClass(option: string): string {
   if (chosen.value === null) {
-    return 'bg-white border-mogao-ochre-200 text-mogao-lapis-700 hover:border-mogao-cinnabar hover:bg-mogao-ochre-50'
+    return 'bg-white border-mogao-ochre-600 text-mogao-lapis-700 hover:border-mogao-cinnabar hover:bg-mogao-ochre-50 active:bg-mogao-ochre-100'
   }
   // 已选择但判定未返回：选中项中性高亮，避免先红后绿的闪烁
   if (correctAnswer.value === '') {

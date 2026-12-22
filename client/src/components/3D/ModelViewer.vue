@@ -24,7 +24,7 @@
         <p class="text-xs text-mogao-ochre-500 mt-1">正在尝试恢复…</p>
         <button
           @click="retryLoad"
-          class="btn-mogao-secondary text-xs mt-4"
+          class="btn-mogao-secondary btn-sm mt-4"
         >
           手动重试
         </button>
@@ -43,7 +43,7 @@
         <p class="text-xs text-mogao-ochre-500 mt-1 max-w-xs mx-auto break-all">{{ loadError }}</p>
         <button
           @click="retryLoad"
-          class="btn-mogao-secondary text-xs mt-4"
+          class="btn-mogao-secondary btn-sm mt-4"
         >
           重新加载
         </button>
@@ -98,8 +98,7 @@
       <button
         @click="showAnnotations = !showAnnotations"
         :aria-pressed="showAnnotations"
-        class="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs text-white transition-transform duration-200 hover:scale-105 max-[360px]:px-2"
-        style="background: rgba(60, 50, 40, 0.45); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1);"
+        class="btn-mogao-overlay btn-sm max-[360px]:px-2"
       >
         <span class="h-5 w-5 rounded-full flex items-center justify-center"
           :class="showAnnotations ? 'bg-mogao-cinnabar' : 'bg-white/25'">

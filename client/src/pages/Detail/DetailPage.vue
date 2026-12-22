@@ -40,7 +40,7 @@
       <div v-else :key="garment.id" :aria-busy="loading" :inert="loading" class="grid grid-cols-1 items-start gap-8 transition-opacity duration-150 lg:grid-cols-5" :class="{ 'opacity-70 pointer-events-none': loading }">
         <!-- 左侧：3D 预览 -->
         <div class="min-w-0 lg:col-span-3">
-          <div class="card-mogao overflow-hidden">
+          <div class="card-mogao relative overflow-hidden">
             <div class="relative">
             <ModelViewer
               v-if="modelPath"
@@ -64,8 +64,7 @@
             <button
               v-if="modelReady && annotations.length > 0 && !tourActive"
               @click="startTour"
-              class="absolute top-3 left-3 z-20 flex items-center gap-1.5 rounded-full bg-mogao-cinnabar/95 px-3 py-2 text-xs font-medium text-white shadow-lg transition-all duration-300 hover:scale-105"
-              style="backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.18);"
+              class="btn-mogao-primary btn-sm absolute top-3 left-3 z-20 shadow-lg"
               aria-label="开始 3D 语音导览"
             >
               <AppIcon :name="speechSupported ? 'headphones' : 'play'" class="text-base" />
@@ -76,56 +75,11 @@
             <button
               v-if="garment && !tourActive"
               @click="openShare"
-              class="absolute bottom-3 right-3 z-20 flex items-center gap-1.5 px-3 py-2 rounded-full text-xs text-white transition-transform duration-200 hover:scale-105 max-[480px]:bottom-auto max-[480px]:top-3"
-              style="background: rgba(60, 50, 40, 0.45); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1);"
+              class="btn-mogao-overlay btn-sm absolute bottom-3 right-3 z-20 max-[480px]:bottom-auto max-[480px]:top-3"
             >
               <AppIcon name="camera" class="text-base" />
               生成分享图
             </button>
-
-            <!-- 热点讲解卡片 -->
-            <Transition name="annotation-fade">
-              <div
-                v-if="activeAnnotation"
-                class="z-30 bg-mogao-leadwhite-50/95 p-4 backdrop-blur sm:rounded-lg sm:border sm:border-mogao-ochre-200 sm:shadow-mogao-lg"
-                :class="modelReady ? 'absolute left-3 right-3 top-12 sm:left-auto sm:right-4 sm:top-4 sm:w-64' : 'relative'"
-              >
-                <div class="flex items-start justify-between gap-2">
-                  <h4 class="font-serif font-semibold text-mogao-lapis-800 text-sm leading-snug">
-                    {{ activeAnnotation.title }}
-                  </h4>
-                  <button
-                    @click="closeAnnotation"
-                    class="text-mogao-ochre-400 hover:text-mogao-cinnabar transition-colors leading-none text-lg"
-                    :aria-label="tourActive ? '退出 3D 语音导览' : '关闭讲解'"
-                  >&times;</button>
-                </div>
-                <p class="text-xs text-mogao-lapis-600 leading-relaxed mt-2">
-                  {{ activeAnnotation.content }}
-                </p>
-                <details v-if="activeAnnotation.reconstruction" class="mt-2 max-h-44 overflow-auto text-xs leading-relaxed text-mogao-lapis-700">
-                  <summary class="cursor-pointer font-medium">数字复原依据</summary>
-                  <p class="mt-2 font-medium">参考资料的适用范围</p>
-                  <p>{{ activeAnnotation.reconstruction.reference_scope }}</p>
-                  <a :href="activeAnnotation.reconstruction.reference_url" target="_blank" rel="noopener noreferrer" class="underline">
-                    {{ activeAnnotation.reconstruction.reference_title }}
-                  </a>
-                  <p class="mt-2 font-medium">项目复原说明</p>
-                  <p>{{ activeAnnotation.reconstruction.interpretation }}</p>
-                  <button type="button" class="mt-1 underline" @click="askHere(true)">问这处复原依据</button>
-                </details>
-                <div class="mt-3 flex items-center justify-between gap-2 border-t border-mogao-ochre-200/60 pt-2.5">
-                  <span class="text-[10px] text-mogao-lapis-400">继续了解这处细节</span>
-                  <button
-                    type="button"
-                    @click.stop="askHere()"
-                    class="rounded-full bg-mogao-cinnabar px-2.5 py-1 text-[11px] font-medium text-white transition-opacity hover:opacity-90"
-                  >
-                    问此处
-                  </button>
-                </div>
-              </div>
-            </Transition>
 
             <TourControls
               :active="tourActive && !!activeAnnotation"
@@ -147,6 +101,50 @@
             <GarmentCover v-if="!modelPath" :name="garment.name" :image="garment.image_url" class="h-[clamp(280px,92vw,480px)] sm:h-[480px]" />
             </div>
 
+            <!-- 热点讲解卡片 -->
+            <Transition name="annotation-fade">
+              <div
+                v-if="activeAnnotation"
+                class="z-30 bg-mogao-leadwhite-50/95 p-4 backdrop-blur sm:rounded-lg sm:border sm:border-mogao-ochre-200 sm:shadow-mogao-lg"
+                :class="modelReady ? 'sm:absolute sm:right-4 sm:top-4 sm:max-h-80 sm:w-64 sm:overflow-y-auto' : 'relative'"
+              >
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="font-serif font-semibold text-mogao-lapis-800 text-sm leading-snug">
+                    {{ activeAnnotation.title }}
+                  </h4>
+                  <button
+                    @click="closeAnnotation"
+                    class="btn-mogao-icon"
+                    :aria-label="tourActive ? '退出 3D 语音导览' : '关闭讲解'"
+                  >&times;</button>
+                </div>
+                <p class="text-xs text-mogao-lapis-600 leading-relaxed mt-2">
+                  {{ activeAnnotation.content }}
+                </p>
+                <details v-if="activeAnnotation.reconstruction" class="mt-2 max-h-44 overflow-auto text-xs leading-relaxed text-mogao-lapis-700">
+                  <summary class="cursor-pointer font-medium">数字复原依据</summary>
+                  <p class="mt-2 font-medium">参考资料的适用范围</p>
+                  <p>{{ activeAnnotation.reconstruction.reference_scope }}</p>
+                  <a :href="activeAnnotation.reconstruction.reference_url" target="_blank" rel="noopener noreferrer" class="underline">
+                    {{ activeAnnotation.reconstruction.reference_title }}
+                  </a>
+                  <p class="mt-2 font-medium">项目复原说明</p>
+                  <p>{{ activeAnnotation.reconstruction.interpretation }}</p>
+                  <button type="button" class="btn-mogao-ghost btn-sm mt-1 underline" @click="askHere(true)">问这处复原依据</button>
+                </details>
+                <div class="mt-3 flex items-center justify-between gap-2 border-t border-mogao-ochre-200/60 pt-2.5">
+                  <span class="text-[10px] text-mogao-lapis-400">继续了解这处细节</span>
+                  <button
+                    type="button"
+                    @click.stop="askHere()"
+                    class="btn-mogao-primary btn-sm"
+                  >
+                    问此处
+                  </button>
+                </div>
+              </div>
+            </Transition>
+
             <!-- 一句话路线执行条 -->
             <Transition name="tour-fade">
               <div
@@ -154,7 +152,7 @@
                 class="border-t border-mogao-gold/40 bg-mogao-lapis-900 px-3 py-3 text-white"
                 aria-live="polite"
               >
-                <div class="flex items-center justify-between gap-3">
+                <div class="on-dark flex flex-wrap items-center justify-between gap-2">
                   <div class="flex min-w-0 items-center gap-2.5">
                     <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-mogao-gold text-xs font-semibold text-mogao-lapis-900">
                       {{ routeIndex + 1 }}
@@ -168,17 +166,17 @@
                       </p>
                     </div>
                   </div>
-                  <div class="flex shrink-0 items-center gap-1">
-                    <button @click="nextRouteStop" class="rounded-full bg-mogao-gold px-2.5 py-1.5 text-[11px] font-medium text-mogao-lapis-900 hover:opacity-90">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button @click="nextRouteStop" class="btn-mogao-accent btn-sm">
                       {{ routeIndex + 1 >= (routePlan?.stops.length || 0) ? '完成' : '下一站' }}
                     </button>
-                    <button @click="exitRoute" class="rounded-full px-2 py-1.5 text-[11px] text-white/70 hover:bg-white/10" aria-label="退出路线">
+                    <button @click="exitRoute" class="btn-mogao-overlay btn-sm" aria-label="退出路线">
                       退出
                     </button>
                     <button
                       v-if="speechSupported"
                       type="button"
-                      class="inline-flex min-h-8 items-center gap-1 rounded-full px-2 text-xs text-white hover:bg-white/10"
+                      class="btn-mogao-overlay btn-sm"
                       :aria-label="tourLoading ? '取消加载路线语音' : `${routeVoiceLabel}路线语音`"
                       @click="toggleRouteVoice"
                     >
@@ -204,7 +202,7 @@
                 v-for="annotation in annotations"
                 :key="annotation.id"
                 type="button"
-                class="btn-mogao-secondary max-w-full text-left text-xs"
+                class="filter-option text-left"
                 :aria-pressed="activeAnnotation?.id === annotation.id"
                 @click="focusAnnotationID(annotation.id)"
               >{{ annotation.title }}</button>
@@ -218,16 +216,16 @@
           <div class="space-y-5 transition-opacity duration-200" :class="{ 'lg:opacity-0': ai.isOpen.value }" :inert="ai.isOpen.value">
           <!-- 标题 + 收藏 -->
           <div class="card-mogao p-6">
-            <div class="flex items-start justify-between mb-4">
+            <div class="mb-4 flex flex-wrap items-start justify-between gap-2">
               <div>
                 <h1 class="font-serif text-2xl font-bold text-mogao-lapis-800">{{ garment.name }}</h1>
                 <p class="text-sm text-mogao-ochre-500 mt-1">
                   {{ garment.dynasty }}代 · {{ garment.ethnic }} · {{ garment.province }}
                 </p>
               </div>
-              <div class="flex items-center gap-1">
+              <div class="flex shrink-0 items-center gap-2">
                 <button
-                  class="inline-flex items-center gap-1.5 rounded-full border border-mogao-gold-300 bg-mogao-gold-50 px-3 py-2 text-xs font-medium text-mogao-lapis-700 hover:bg-mogao-gold-100 transition-colors"
+                  class="btn-mogao-accent btn-sm"
                   @click="openAi"
                 >
                   <span class="font-serif text-mogao-cinnabar">织</span>
@@ -236,18 +234,15 @@
                 <button
                   type="button"
                   @click="toggleFavorite"
-                  :class="[
-                    'p-2 rounded-full transition-colors disabled:opacity-50',
-                    isFavored
-                      ? 'text-mogao-cinnabar bg-mogao-cinnabar-50'
-                      : 'text-mogao-ochre-400 hover:text-mogao-cinnabar hover:bg-mogao-cinnabar-50',
-                  ]"
+                  class="btn-mogao-icon"
+                  :aria-pressed="isFavored"
+                  :class="{ 'text-mogao-cinnabar bg-mogao-cinnabar-50': isFavored }"
                   :aria-label="favoriteLabel"
                   :title="favoriteLabel"
                   :disabled="favoritePending"
                   :aria-busy="favoritePending"
                 >
-                  <svg class="w-6 h-6" :fill="isFavored ? 'currentColor' : 'none'" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg class="h-5 w-5" :fill="isFavored ? 'currentColor' : 'none'" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
                   </svg>
                 </button>
@@ -270,7 +265,7 @@
                 @click="toggleIntroSpeech"
                 :aria-label="introButtonLabel"
                 :aria-pressed="introActive"
-                class="inline-flex items-center gap-1.5 rounded-full border border-mogao-gold-300 bg-mogao-gold-50 px-3 py-2 text-xs font-medium text-mogao-lapis-700 transition-colors hover:bg-mogao-gold-100"
+                class="btn-mogao-accent btn-sm"
               >
                 <AppIcon v-if="introLoading" name="loading" class="text-sm motion-safe:animate-spin" />
                 <AppIcon v-else-if="introPaused" name="play" class="text-sm" />
@@ -280,7 +275,7 @@
               <button
                 v-if="introActive"
                 @click="stopIntroSpeech"
-                class="text-xs text-mogao-ochre-500 transition-colors hover:text-mogao-cinnabar"
+                class="btn-mogao-ghost btn-sm"
               >
                 停止
               </button>
@@ -467,6 +462,8 @@ function onHotspotClick(annotation: Annotation): void {
   if (tourActive.value) {
     const index = tourSteps.value.findIndex((step) => step.id === annotation.id)
     if (index >= 0) {
+      // 模型聚焦也会触发热点事件，避免重复进入当前导览站。
+      if (index === tourIndex.value && activeAnnotation.value?.id === annotation.id) return
       goToTourStep(index)
       return
     }

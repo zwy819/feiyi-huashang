@@ -5,7 +5,7 @@
       :key="section.to"
       :to="section.to"
       :aria-current="isAdminSection(route.path, section.to) ? 'page' : undefined"
-      class="flex min-h-11 items-center rounded-lg px-4 py-2 text-sm font-medium focus-visible:outline focus-visible:outline-mogao-gold-400"
+      class="flex min-h-10 items-center rounded-control px-4 py-2 text-sm font-medium transition-colors duration-[180ms] [--focus-color:white]"
       :class="isAdminSection(route.path, section.to)
         ? 'bg-white/15 text-mogao-gold-200'
         : 'text-white/75 hover:bg-white/10 hover:text-white'"

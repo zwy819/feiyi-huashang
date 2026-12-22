@@ -7,7 +7,7 @@
           共 {{ total }} 条投稿记录
         </p>
       </div>
-      <router-link to="/submit" class="btn-mogao-primary inline-flex items-center gap-1.5 text-sm">
+      <router-link to="/submit" class="btn-mogao-primary">
         <span aria-hidden="true">+</span>上传投稿
       </router-link>
     </div>
@@ -18,12 +18,8 @@
         v-for="tab in tabs"
         :key="tab.key"
         @click="activeStatus = tab.key; page = 1; loadSubmissions()"
-        class="px-4 py-2 text-sm rounded-lg transition-colors"
-        :class="
-          activeStatus === tab.key
-            ? 'bg-mogao-lapis-800 text-white'
-            : 'bg-white text-mogao-lapis-700 hover:bg-mogao-ochre-100 border border-mogao-ochre-200'
-        "
+        class="filter-option"
+        :aria-pressed="activeStatus === tab.key"
       >
         {{ tab.label }}
       </button>
@@ -103,7 +99,7 @@
               <button
                 v-if="sub.status !== 'retracted'"
                 @click="handleRetract(sub)"
-                class="text-xs px-2.5 py-1 rounded border border-mogao-ochre-300 text-mogao-ochre-600 hover:bg-red-50 hover:text-red-600 hover:border-red-300 transition-colors"
+                class="btn-mogao-ghost btn-sm text-mogao-cinnabar-700"
               >
                 撤回投稿
               </button>
@@ -132,7 +128,7 @@
       <button
         @click="page--; loadSubmissions()"
         :disabled="loading || page <= 1"
-        class="px-3 py-1.5 text-sm rounded border border-mogao-ochre-200 hover:bg-mogao-ochre-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+        class="pagination-btn"
       >
         上一页
       </button>
@@ -142,7 +138,7 @@
       <button
         @click="page++; loadSubmissions()"
         :disabled="loading || page >= Math.ceil(total / limit)"
-        class="px-3 py-1.5 text-sm rounded border border-mogao-ochre-200 hover:bg-mogao-ochre-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+        class="pagination-btn"
       >
         下一页
       </button>
@@ -170,17 +166,17 @@
           <p v-else class="text-sm text-mogao-ochre-500 mb-4">
             撤回后仍可在"已撤回"标签页中查看。
           </p>
-          <div class="flex justify-end gap-3">
+          <div class="flex flex-wrap justify-end gap-2">
             <button
               @click="retractTarget = null"
-              class="px-4 py-2 text-sm text-mogao-lapis-700 hover:bg-mogao-ochre-100 rounded-lg transition-colors"
+              class="btn-mogao-secondary"
             >
               取消
             </button>
             <button
               @click="confirmRetract"
               :disabled="retracting"
-              class="px-5 py-2 text-sm bg-red-500 text-white rounded-lg hover:bg-red-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              class="btn-mogao-danger min-w-24"
             >
               {{ retracting ? '撤回中...' : '确认撤回' }}
             </button>

@@ -28,7 +28,7 @@
               </div>
               <button
                 ref="closeButton"
-                class="min-h-9 min-w-9 shrink-0 rounded-full p-2 text-mogao-leadwhite-300 transition-colors hover:bg-white/10 hover:text-white"
+                class="btn-mogao-icon on-dark"
                 aria-label="关闭 AI 导览"
                 @click="close"
               >
@@ -56,10 +56,10 @@
                 <button
                   v-for="suggestion in suggestions"
                   :key="suggestion"
-                  class="w-full text-left rounded-xl border border-mogao-ochre-200 bg-white px-3.5 py-3 text-xs leading-relaxed text-mogao-lapis-700 hover:border-mogao-gold-400 hover:bg-mogao-gold-50/50 transition-colors"
+                  class="btn-mogao-secondary w-full justify-start text-left"
                   @click="submitSuggestion(suggestion)"
                 >
-                  <span class="text-mogao-cinnabar mr-1.5">◇</span>{{ suggestion }}
+                  <span class="text-mogao-cinnabar">◇</span>{{ suggestion }}
                 </button>
               </div>
 
@@ -86,13 +86,13 @@
             <button
               v-if="messages.length && !follow"
               type="button"
-              class="absolute -top-10 right-4 rounded-full border border-mogao-ochre-200 bg-white px-3 py-1.5 text-xs font-medium text-mogao-lapis-800 shadow-sm"
+              class="btn-mogao-secondary btn-sm absolute -top-11 right-4 shadow-sm"
               @click="follow = true; scrollToBottom()"
             >回到最新回答</button>
             <div v-if="status?.asr_enabled" class="mb-2 flex flex-wrap items-center gap-2 text-xs text-mogao-ochre-700">
-              <button v-if="audioSupported && audioState === 'idle'" type="button" class="btn-mogao-secondary text-xs" :disabled="isStreaming" @click="startRecording">录音提问</button>
-              <button v-if="audioState === 'recording'" type="button" class="btn-mogao-primary text-xs" @click="stopRecording">停止并转写</button>
-              <button v-if="audioState !== 'idle'" type="button" class="btn-mogao-secondary text-xs" @click="cancelRecording">取消录音</button>
+              <button v-if="audioSupported && audioState === 'idle'" type="button" class="btn-mogao-secondary btn-sm" :disabled="isStreaming" @click="startRecording">录音提问</button>
+              <button v-if="audioState === 'recording'" type="button" class="btn-mogao-primary btn-sm" @click="stopRecording">停止并转写</button>
+              <button v-if="audioState !== 'idle'" type="button" class="btn-mogao-secondary btn-sm" @click="cancelRecording">取消录音</button>
               <span v-if="audioState === 'permission'" role="status">等待麦克风权限</span>
               <span v-if="audioState === 'transcribing'" role="status">正在转写</span>
               <span v-if="audioSupported && audioState === 'idle'">录音最长 30 秒，提交后由百炼转写</span>
@@ -105,7 +105,7 @@
                 v-model="draft"
                 rows="2"
                 maxlength="500"
-                class="w-full resize-none rounded-xl border border-mogao-ochre-300 bg-white px-3.5 py-3 pr-24 text-sm leading-relaxed text-mogao-lapis-800 placeholder:text-mogao-ochre-400 focus:border-mogao-gold-500 focus:outline-none focus:ring-2 focus:ring-mogao-gold-200"
+                class="form-control w-full resize-none pr-20"
                 placeholder="问一件服饰、一种工艺，或一个地域…"
                 aria-label="输入你的问题"
                 @keydown.enter.exact="onEnter"
@@ -114,20 +114,20 @@
                 <button
                   v-if="isStreaming"
                   type="button"
-                  class="rounded-lg border border-mogao-ochre-300 px-2.5 py-1.5 text-[11px] text-mogao-lapis-600 hover:bg-mogao-ochre-50"
+                  class="btn-mogao-secondary btn-sm"
                   @click="stop"
                 >停止</button>
                 <button
                   v-else
                   type="submit"
-                  class="rounded-lg bg-mogao-cinnabar px-3 py-1.5 text-[11px] font-medium text-white shadow-sm hover:bg-mogao-cinnabar-600 disabled:opacity-40"
+                  class="btn-mogao-primary btn-sm"
                   :disabled="!draft.trim()"
                 >发送</button>
               </div>
             </form>
             <div class="mt-2 flex items-center justify-between text-[10px] text-mogao-ochre-400">
               <span>AI 生成内容，请以馆藏说明与来源为准</span>
-              <button class="hover:text-mogao-cinnabar" @click="clear">清空对话</button>
+              <button class="btn-mogao-ghost btn-sm" @click="clear">清空对话</button>
             </div>
           </footer>
 

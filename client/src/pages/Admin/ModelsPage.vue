@@ -4,7 +4,7 @@
       <h1 class="text-2xl font-bold text-mogao-lapis-900">模型管理</h1>
       <button
         @click="showUpload = true"
-        class="px-5 py-2.5 bg-mogao-cinnabar-500 text-white rounded-lg hover:bg-mogao-cinnabar-600 transition-colors text-sm font-medium"
+        class="btn-mogao-primary"
       >
         + 上传模型
       </button>
@@ -27,7 +27,7 @@
               type="file"
               accept=".glb,.gltf"
               @change="onFileSelected"
-              class="block w-full text-sm text-mogao-lapis-700 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:bg-mogao-ochre-100 file:text-mogao-lapis-700 hover:file:bg-mogao-ochre-200"
+              class="file-control"
             />
             <p v-if="uploadError" class="text-xs text-red-500 mt-1">{{ uploadError }}</p>
             <p v-if="selectedFile" class="text-xs text-mogao-lapis-700/60 mt-1">
@@ -39,7 +39,7 @@
             <label class="block text-sm text-mogao-lapis-700 mb-1">关联服饰（可选）</label>
             <select
               v-model="selectedGarmentId"
-              class="w-full border border-mogao-ochre-200 rounded-lg px-3 py-2 text-sm text-mogao-lapis-700 bg-white"
+              class="form-control w-full"
             >
               <option :value="null">不关联</option>
               <option v-for="g in garments" :key="g.id" :value="g.id">
@@ -56,17 +56,17 @@
             ></div>
           </div>
 
-          <div class="flex justify-end gap-3 pt-2">
+          <div class="flex flex-wrap justify-end gap-2 pt-2">
             <button
               @click="cancelUpload"
-              class="px-4 py-2 text-sm text-mogao-lapis-700 hover:bg-mogao-ochre-100 rounded-lg transition-colors"
+              class="btn-mogao-secondary"
             >
               取消
             </button>
             <button
               @click="handleUpload"
               :disabled="!selectedFile || uploading"
-              class="px-5 py-2 text-sm bg-mogao-cinnabar-500 text-white rounded-lg hover:bg-mogao-cinnabar-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              class="btn-mogao-primary min-w-24"
             >
               {{ uploading ? '上传中...' : '开始上传' }}
             </button>
@@ -125,7 +125,7 @@
             <td class="px-4 py-3">
               <button
                 @click="confirmDelete(model)"
-                class="text-sm text-red-500 hover:text-red-700 transition-colors"
+                class="btn-mogao-ghost btn-sm text-mogao-cinnabar-700"
               >
                 删除
               </button>
@@ -145,7 +145,7 @@
           <button
             @click="page--; loadModels()"
             :disabled="page <= 1"
-            class="px-3 py-1 text-sm rounded border border-mogao-ochre-200 hover:bg-mogao-ochre-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            class="pagination-btn"
           >
             上一页
           </button>
@@ -155,7 +155,7 @@
           <button
             @click="page++; loadModels()"
             :disabled="page >= Math.ceil(total / limit)"
-            class="px-3 py-1 text-sm rounded border border-mogao-ochre-200 hover:bg-mogao-ochre-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            class="pagination-btn"
           >
             下一页
           </button>
@@ -174,16 +174,16 @@
         <p class="text-sm text-mogao-lapis-700/70 mb-4">
           确定要删除模型 <strong>{{ deleteTarget.original_name }}</strong> 吗？此操作不可撤销。
         </p>
-        <div class="flex justify-end gap-3">
+        <div class="flex flex-wrap justify-end gap-2">
           <button
             @click="deleteTarget = null"
-            class="px-4 py-2 text-sm text-mogao-lapis-700 hover:bg-mogao-ochre-100 rounded-lg transition-colors"
+            class="btn-mogao-secondary"
           >
             取消
           </button>
           <button
             @click="handleDelete"
-            class="px-4 py-2 text-sm bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors"
+            class="btn-mogao-danger"
           >
             确认删除
           </button>

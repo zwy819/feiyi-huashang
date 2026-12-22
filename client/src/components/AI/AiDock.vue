@@ -3,7 +3,7 @@
     <Transition name="dock">
       <button
         v-if="!isOpen && route.name !== 'Home'"
-        class="fixed right-4 bottom-5 z-50 group flex items-center gap-2 rounded-full bg-mogao-cinnabar px-4 py-3 text-white shadow-mogao-lg hover:bg-mogao-cinnabar-600 transition-all"
+        class="btn-mogao-primary btn-lg fixed right-4 bottom-5 z-50 shadow-mogao-lg"
         aria-label="打开织语 AI 导览"
         @click="open()"
       >
@@ -11,7 +11,7 @@
           <span class="absolute inline-flex h-full w-full rounded-full bg-white/30 animate-ping opacity-30" />
           <span class="relative font-serif text-sm">织</span>
         </span>
-        <span class="text-xs font-medium tracking-wide">问织语</span>
+        <span>问织语</span>
       </button>
     </Transition>
 

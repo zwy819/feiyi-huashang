@@ -14,7 +14,7 @@
               <p class="text-xs text-mogao-lapis-600 mt-1">本条回答引用了 {{ sources.length }} 段资料</p>
             </div>
             <button
-              class="p-2 rounded-full text-mogao-ochre-500 hover:text-mogao-cinnabar hover:bg-mogao-cinnabar-50 transition-colors"
+              class="btn-mogao-icon"
               aria-label="关闭来源"
               @click="$emit('close')"
             >
@@ -56,7 +56,7 @@
                 <button
                   v-if="source.garment_id && source.annotation_id"
                   type="button"
-                  class="btn-mogao-secondary text-xs"
+                  class="btn-mogao-secondary btn-sm"
                   @click="$emit('locate', { type: 'highlight_annotation', garment_id: source.garment_id, annotation_id: source.annotation_id, label: source.title })"
                 >在模型上查看</button>
               </div>

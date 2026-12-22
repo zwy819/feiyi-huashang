@@ -39,7 +39,7 @@
           {{ message.error }}
           <button
             v-if="message.retryable || message.phase === 'stopped'"
-            class="underline font-medium"
+            class="btn-mogao-ghost btn-sm underline"
             :class="{ 'ml-2': message.error }"
             @click="$emit('retry', message.id)"
           >重试</button>
@@ -47,7 +47,7 @@
 
         <div v-if="message.phase === 'completed' && message.action" class="mt-3">
           <button
-            class="inline-flex items-center gap-2 rounded-lg border border-mogao-gold-400 bg-mogao-gold-50 px-3 py-2 text-xs font-medium text-mogao-lapis-800 hover:bg-mogao-gold-100 transition-colors"
+            class="btn-mogao-accent btn-sm"
             @click="$emit('action', message.action)"
           >
             <AppIcon name="mapPin" class="text-sm text-mogao-cinnabar" />
@@ -66,7 +66,7 @@
         <div v-if="message.sources.length || message.usage || canRate" class="mt-3 flex flex-wrap items-center gap-2 border-t border-mogao-ochre-100 pt-2.5">
           <button
             v-if="message.sources.length"
-            class="inline-flex items-center gap-1 rounded-full bg-mogao-ochre-50 px-2.5 py-1 text-[11px] text-mogao-lapis-600 hover:bg-mogao-ochre-100"
+            class="btn-mogao-secondary btn-sm"
             @click="$emit('sources', message)"
           >
             来源 {{ message.sources.length }}
@@ -79,31 +79,31 @@
             </span>
             <button
               type="button"
-              class="p-1.5 rounded-full transition-colors disabled:cursor-default"
-              :class="message.feedback === 1 ? 'text-mogao-malachite-600 bg-mogao-malachite-50' : 'text-mogao-ochre-400 enabled:hover:text-mogao-malachite-600'"
+              class="btn-mogao-icon"
+              :class="{ 'text-mogao-malachite-600 bg-mogao-malachite-50': message.feedback === 1 }"
               aria-label="回答有帮助"
               :aria-pressed="message.feedback === 1"
               :disabled="message.feedbackPending || !!message.feedback"
               @click="$emit('feedback', message, 1)"
             >
-              <AppIcon name="thumbUp" class="text-base" />
+              <AppIcon name="thumbUp" />
             </button>
             <button
               type="button"
-              class="p-1.5 rounded-full transition-colors disabled:cursor-default"
-              :class="message.feedback === -1 ? 'text-mogao-cinnabar bg-mogao-cinnabar-50' : 'text-mogao-ochre-400 enabled:hover:text-mogao-cinnabar'"
+              class="btn-mogao-icon"
+              :class="{ 'text-mogao-cinnabar bg-mogao-cinnabar-50': message.feedback === -1 }"
               aria-label="回答没帮助"
               :aria-pressed="message.feedback === -1"
               :disabled="message.feedbackPending || !!message.feedback"
               @click="$emit('feedback', message, -1)"
             >
-              <AppIcon name="thumbDown" class="text-base" />
+              <AppIcon name="thumbDown" />
             </button>
             <p v-if="message.feedbackFailed" role="alert" class="w-full text-right text-xs text-mogao-cinnabar-700">反馈未保存，请重试。</p>
           </template>
         </div>
         <details v-if="message.usage" class="mt-2 text-xs text-mogao-lapis-600">
-          <summary class="w-fit cursor-pointer rounded px-1 py-1">运行详情</summary>
+          <summary class="w-fit cursor-pointer rounded-control px-1 py-1">运行详情</summary>
           <dl class="mt-1 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 px-1">
             <template v-if="message.usage.total_tokens > 0 && message.model">
               <dt>模型</dt><dd>{{ message.model }}</dd>
@@ -221,9 +221,9 @@ function onContentClick(event: MouseEvent): void {
   max-width: 100%;
   margin: 0 0.12rem;
   padding: 0 0.22rem;
-  border-radius: 999px;
+  border-radius: theme('borderRadius.control');
   background: #f5e8d8;
-  border: 1px solid #d9b98b;
+  border: 1px solid #8f6639;
   color: #8a5a1f;
   font-size: 0.65rem;
   font-weight: 700;
@@ -231,7 +231,7 @@ function onContentClick(event: MouseEvent): void {
   overflow-wrap: anywhere;
   vertical-align: 0.12rem;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: background-color 180ms, color 180ms, border-color 180ms;
 }
 .ai-markdown :deep(.ai-cite:hover) {
   background: #c43a31;

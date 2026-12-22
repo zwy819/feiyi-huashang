@@ -66,7 +66,7 @@
         <button
           @click="handleGenerate"
           :disabled="generating"
-          class="btn-mogao-primary text-lg px-10 py-3 disabled:opacity-60"
+          class="btn-mogao-primary btn-lg min-w-56"
         >
           <span v-if="generating" class="flex items-center gap-2">
             <span class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -85,7 +85,7 @@
       <div v-if="previewUrl" class="card-mogao p-4">
         <div class="flex items-center justify-between mb-3 px-2">
           <h3 class="font-serif text-lg font-semibold text-mogao-lapis-800">报告预览</h3>
-          <a :href="previewUrl" download="非遗服饰收藏报告.pdf" class="btn-mogao-primary text-sm">
+          <a :href="previewUrl" download="非遗服饰收藏报告.pdf" class="btn-mogao-primary">
             下载 PDF
           </a>
         </div>

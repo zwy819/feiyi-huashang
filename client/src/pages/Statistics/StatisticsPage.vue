@@ -11,7 +11,7 @@
     </div>
     <p v-else-if="!overview" role="status" class="mb-8 text-sm text-mogao-ochre-700">
       概览统计加载失败。
-      <button type="button" class="ml-1 underline" @click="loadOverview">重试</button>
+      <button type="button" class="btn-mogao-ghost btn-sm ml-1" @click="loadOverview">重试</button>
     </p>
 
     <!-- 概览统计卡片 -->
@@ -40,7 +40,7 @@
         </p>
         <p v-else-if="!geoData" role="status" class="text-sm text-mogao-ochre-700">
           地理分布数据加载失败。
-          <button type="button" class="ml-1 underline" @click="loadGeo">重试</button>
+          <button type="button" class="btn-mogao-ghost btn-sm ml-1" @click="loadGeo">重试</button>
         </p>
         <template v-else-if="geoData.length">
           <p v-if="!chinaGeoJSON" role="status" class="mb-2 text-sm text-mogao-ochre-700">地图底图加载失败，已切换为散点图。</p>
@@ -59,7 +59,7 @@
         </p>
         <p v-else-if="!craftFlow" role="status" class="text-sm text-mogao-ochre-700">
           工艺数据加载失败。
-          <button type="button" class="ml-1 underline" @click="loadCrafts">重试</button>
+          <button type="button" class="btn-mogao-ghost btn-sm ml-1" @click="loadCrafts">重试</button>
         </p>
         <StatisticsChart v-else-if="craftFlow.length" :option="craftOption" label="工艺类型分布柱状图" class="h-80 md:h-[600px]" />
         <p v-else class="text-sm text-mogao-ochre-700">暂无工艺数据</p>
@@ -76,7 +76,7 @@
       </p>
       <p v-else-if="!sankeyData" role="status" class="text-sm text-mogao-ochre-700">
         流向图数据加载失败。
-        <button type="button" class="ml-1 underline" @click="loadFlow">重试</button>
+        <button type="button" class="btn-mogao-ghost btn-sm ml-1" @click="loadFlow">重试</button>
       </p>
       <template v-else-if="sankeyData.paths.length">
         <p class="text-xs text-mogao-ochre-500 -mt-2 mb-4">

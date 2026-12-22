@@ -25,6 +25,11 @@
     font-family: theme('fontFamily.serif');
   }
 
+  :where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--focus-color, theme('colors.mogao.cinnabar.600'));
+    outline-offset: 2px;
+  }
+
   /* 莫高窟风格的滚动条 */
   ::-webkit-scrollbar {
     width: 8px;
@@ -164,20 +169,111 @@
            transition-shadow duration-300 hover:shadow-mogao-lg;
   }
 
-  /* 莫高窟风格按钮 - 主色 */
-  .btn-mogao-primary {
-    @apply px-6 py-2.5 bg-mogao-cinnabar text-white font-medium rounded-mogao
-           transition-all duration-300
-           hover:bg-mogao-cinnabar-600 active:bg-mogao-cinnabar-700
-           focus:outline-none focus:ring-2 focus:ring-mogao-cinnabar-400 focus:ring-offset-2;
+  /* 有边框和无边框的操作共用相同的尺寸。 */
+  .btn-mogao-primary,
+  .btn-mogao-secondary,
+  .btn-mogao-accent,
+  .btn-mogao-danger,
+  .btn-mogao-success,
+  .btn-mogao-overlay,
+  .btn-mogao-ghost,
+  .btn-mogao-icon,
+  .filter-option,
+  .pagination-btn,
+  .quiz-option,
+  .form-control {
+    @apply inline-flex min-h-10 max-w-full items-center justify-center gap-2 rounded-control
+           border border-transparent px-4 py-1.5 text-sm font-medium transition-colors;
+    transition-duration: 180ms;
+    overflow-wrap: anywhere;
   }
 
-  /* 莫高窟风格按钮 - 次色 */
-  .btn-mogao-secondary {
-    @apply px-6 py-2.5 border border-mogao-ochre-400 text-mogao-ochre-700 font-medium rounded-mogao
-           transition-all duration-300
-           hover:bg-mogao-ochre-50 active:bg-mogao-ochre-100
-           focus:outline-none focus:ring-2 focus:ring-mogao-ochre-400 focus:ring-offset-2;
+  .btn-mogao-primary {
+    @apply bg-mogao-cinnabar text-white;
+  }
+  .btn-mogao-primary:hover:not(:disabled) { @apply bg-mogao-cinnabar-600; }
+  .btn-mogao-primary:active:not(:disabled) { @apply bg-mogao-cinnabar-700; }
+
+  .btn-mogao-secondary, .pagination-btn, .filter-option {
+    @apply border-mogao-ochre-600 bg-white text-mogao-ochre-700;
+  }
+  :is(.btn-mogao-secondary, .pagination-btn, .filter-option):hover:not(:disabled) {
+    @apply border-mogao-ochre-700 bg-mogao-ochre-50;
+  }
+  :is(.btn-mogao-secondary, .pagination-btn, .filter-option):active:not(:disabled) {
+    @apply bg-mogao-ochre-100 text-mogao-ochre-800;
+  }
+  .filter-option:is([aria-pressed="true"], [data-state="active"]) {
+    @apply border-mogao-lapis-700 bg-mogao-lapis-700 text-white;
+  }
+  .filter-option:is([aria-pressed="true"], [data-state="active"]):hover:not(:disabled) {
+    @apply border-mogao-lapis-800 bg-mogao-lapis-800;
+  }
+  .filter-option:is([aria-pressed="true"], [data-state="active"]):active:not(:disabled) {
+    @apply border-mogao-lapis-900 bg-mogao-lapis-900;
+  }
+
+  .btn-mogao-accent { @apply border-mogao-gold-600 bg-mogao-gold-50 text-mogao-gold-700; }
+  .btn-mogao-accent:hover:not(:disabled) { @apply bg-mogao-gold-100; }
+  .btn-mogao-accent:active:not(:disabled), .btn-mogao-accent[aria-pressed="true"] {
+    @apply bg-mogao-gold-200 text-mogao-gold-900;
+  }
+
+  .btn-mogao-danger { @apply bg-mogao-cinnabar-700 text-white; }
+  .btn-mogao-danger:hover:not(:disabled) { @apply bg-mogao-cinnabar-800; }
+  .btn-mogao-danger:active:not(:disabled) { @apply bg-mogao-cinnabar-900; }
+  .btn-mogao-success { @apply bg-mogao-malachite text-white; }
+  .btn-mogao-success:hover:not(:disabled) { @apply bg-mogao-malachite-600; }
+  .btn-mogao-success:active:not(:disabled) { @apply bg-mogao-malachite-700; }
+
+  .btn-mogao-overlay {
+    @apply border-white/40 bg-black/65 text-white backdrop-blur-md;
+  }
+  .btn-mogao-overlay:hover:not(:disabled) { @apply bg-black/75; }
+  .btn-mogao-overlay:active:not(:disabled) { @apply bg-black/90; }
+
+  .btn-mogao-ghost { @apply border-0 bg-transparent px-0 text-mogao-lapis-700; }
+  .btn-mogao-ghost:hover:not(:disabled) { @apply text-mogao-cinnabar underline underline-offset-2; }
+  .btn-mogao-ghost:active:not(:disabled) { @apply text-mogao-cinnabar-700; }
+
+  .btn-mogao-icon {
+    @apply h-10 w-10 shrink-0 border-0 p-0 text-xl text-mogao-ochre-700;
+    border-radius: 50%;
+  }
+  .btn-mogao-icon:hover:not(:disabled) { @apply bg-mogao-ochre-50 text-mogao-cinnabar; }
+  .btn-mogao-icon:active:not(:disabled) { @apply bg-mogao-ochre-100; }
+  .btn-mogao-icon.on-dark { @apply text-white; }
+  .btn-mogao-icon.on-dark:hover:not(:disabled) { @apply bg-white/15; }
+  .btn-mogao-icon.on-dark:active:not(:disabled) { @apply bg-white/25; }
+  .on-dark, .btn-mogao-overlay { --focus-color: white; }
+
+  .btn-sm { @apply min-h-8 gap-1.5 px-3 py-1 text-xs; }
+  .btn-mogao-ghost.btn-sm { @apply px-0; }
+  .btn-lg { @apply min-h-12 px-6 py-2 text-base; }
+  @media (max-width: 640px), (pointer: coarse) {
+    .btn-sm { @apply min-h-10; }
+  }
+
+  .form-control {
+    @apply block min-w-0 border-mogao-ochre-600 bg-white font-normal text-mogao-lapis-900
+           placeholder:text-mogao-ochre-700;
+  }
+  textarea.form-control { @apply py-2 leading-relaxed; }
+  .form-control:hover:not(:disabled) { @apply border-mogao-ochre-700; }
+  .form-control:focus:not(:disabled) { @apply border-mogao-cinnabar; }
+  .file-control {
+    @apply block w-full text-sm text-mogao-lapis-700;
+  }
+  .file-control::file-selector-button {
+    @apply mr-3 min-h-10 cursor-pointer rounded-control border border-solid border-mogao-ochre-600
+           bg-white px-4 text-sm font-medium text-mogao-ochre-700 transition-colors;
+    transition-duration: 180ms;
+  }
+  .file-control:hover:not(:disabled)::file-selector-button { @apply bg-mogao-ochre-50; }
+  .file-control:active:not(:disabled)::file-selector-button { @apply bg-mogao-ochre-100; }
+
+  :is(button, .form-control, .file-control):disabled {
+    @apply cursor-not-allowed opacity-50;
   }
 
   /* 标题装饰下划线 */

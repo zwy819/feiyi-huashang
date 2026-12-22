@@ -4,7 +4,7 @@
       <section role="alert" class="card-mogao max-w-md p-6 text-center">
         <h1 class="font-serif text-xl font-bold text-mogao-lapis-800">页面暂时无法显示</h1>
         <p class="mt-2 text-sm text-mogao-ochre-600">可以重新加载当前页面，继续浏览馆藏。</p>
-        <button type="button" class="btn-mogao-primary mt-5 text-sm" @click="reloadAfterError">重新加载</button>
+        <button type="button" class="btn-mogao-primary mt-5" @click="reloadAfterError">重新加载</button>
       </section>
     </div>
     <router-view v-else v-slot="{ Component }">
