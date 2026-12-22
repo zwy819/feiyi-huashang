@@ -1,3 +1,4 @@
+import axios from "axios";
 import type {
   AiChatRequest,
   AiDoneEvent,
@@ -45,16 +46,35 @@ async function parseError(response: Response): Promise<AiRequestError> {
   }
 }
 
+export interface TryOnProgress {
+  phase: "uploading" | "generating" | "receiving";
+  percent?: number;
+}
+
 export const aiAPI = {
-  async tryOn(garmentId: number, photo: Blob, signal: AbortSignal): Promise<Blob> {
-    const response = await fetch(`/api/garments/${garmentId}/try-on`, {
-      method: "POST",
+  async tryOn(
+    garmentId: number,
+    photo: Blob,
+    signal: AbortSignal,
+    onProgress: (progress: TryOnProgress) => void,
+  ): Promise<Blob> {
+    const { data: image, status } = await axios.post<Blob>(`/api/garments/${garmentId}/try-on`, photo, {
       headers: { "Content-Type": "image/jpeg", Accept: "image/png" },
-      body: photo,
       signal,
+      responseType: "blob",
+      validateStatus: () => true,
+      onUploadProgress({ loaded }) {
+        if (loaded >= photo.size) {
+          onProgress({ phase: "generating" });
+        } else {
+          onProgress({ phase: "uploading", percent: Math.floor(loaded / photo.size * 100) });
+        }
+      },
+      onDownloadProgress({ progress }) {
+        onProgress({ phase: "receiving", percent: progress === undefined ? undefined : Math.floor(progress * 100) });
+      },
     });
-    if (!response.ok) throw await parseError(response);
-    const image = await response.blob();
+    if (status < 200 || status >= 300) throw await parseError(new Response(image, { status }));
     if (image.type !== "image/png" || !image.size) {
       throw new AiRequestError("试衣服务未返回照片，请稍后再试");
     }

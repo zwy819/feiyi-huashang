@@ -26,11 +26,38 @@
           <figcaption class="mt-2 text-sm font-medium text-mogao-lapis-800">人物照片</figcaption>
         </figure>
         <figure class="min-w-0">
-          <img
-            :src="resultUrl || garment.image_url"
-            :alt="resultUrl ? 'AI 生成的试衣效果' : garment.name"
-            class="h-[min(48dvh,22rem)] w-full rounded-lg bg-mogao-ochre-100 object-contain"
-          />
+          <div class="relative h-[min(48dvh,22rem)] overflow-hidden rounded-lg bg-mogao-ochre-100">
+            <img
+              :src="resultUrl || garment.image_url"
+              :alt="resultUrl ? 'AI 生成的试衣效果' : garment.name"
+              class="h-full w-full object-contain"
+            />
+            <div
+              v-if="progress"
+              class="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-mogao-lapis-900/80 px-2 text-white backdrop-blur-sm"
+            >
+              <div class="relative grid size-12 place-items-center rounded-full border border-mogao-gold-200/30 sm:size-16">
+                <span class="absolute -inset-px animate-spin rounded-full border-2 border-transparent border-t-mogao-gold-200" />
+                <AppIcon name="robe" class="text-2xl text-mogao-gold-100 sm:text-3xl" />
+              </div>
+              <p role="status" class="text-center text-sm font-medium">{{ phaseLabels[progress.phase] }}</p>
+              <div
+                role="progressbar"
+                :aria-label="phaseLabels[progress.phase]"
+                :aria-valuenow="progress.percent"
+                class="h-1.5 w-4/5 max-w-48 overflow-hidden rounded-full bg-white/20"
+              >
+                <div
+                  class="h-full rounded-full bg-mogao-gold-200"
+                  :class="{ 'try-on-sweep': progress.percent === undefined }"
+                  :style="progress.percent === undefined ? undefined : { width: progress.percent + '%' }"
+                />
+              </div>
+              <span class="text-xs tabular-nums text-mogao-leadwhite-200">
+                {{ progress.percent === undefined ? `已等待 ${elapsed} 秒` : `${progress.percent}%` }}
+              </span>
+            </div>
+          </div>
           <figcaption class="mt-2 text-sm font-medium text-mogao-lapis-800">{{ resultUrl ? "AI 试衣效果" : "馆藏参考图" }}</figcaption>
         </figure>
       </div>
@@ -41,25 +68,28 @@
 
       <p v-if="!resultUrl" class="text-xs leading-relaxed text-mogao-ochre-700">请使用本人或已获授权的照片。点击生成后，照片会发送至阿里云百炼处理。</p>
       <p v-if="error" role="alert" class="text-sm text-mogao-cinnabar">{{ error }}</p>
-      <p v-if="preparing || generating" role="status" class="text-sm text-mogao-lapis-700">
-        {{ preparing ? "正在准备照片…" : "正在生成试衣照，请稍候…" }}
+      <p v-if="preparing" role="status" class="flex items-center gap-2 text-sm text-mogao-lapis-700">
+        <AppIcon name="loading" class="animate-spin" />
+        正在准备照片…
       </p>
 
       <input ref="upload" type="file" accept="image/*" class="hidden" @change="selectPhoto" />
       <input ref="camera" type="file" accept="image/*" capture="user" class="hidden" @change="selectPhoto" />
       <div class="flex flex-wrap items-center gap-2">
-        <button type="button" class="btn-mogao-secondary text-sm" :disabled="generating" @click="camera?.click()">拍照</button>
-        <button type="button" class="btn-mogao-secondary text-sm" :disabled="generating" @click="upload?.click()">
+        <button type="button" class="btn-mogao-secondary text-sm disabled:opacity-50" :disabled="!!progress" @click="camera?.click()">拍照</button>
+        <button type="button" class="btn-mogao-secondary text-sm disabled:opacity-50" :disabled="!!progress" @click="upload?.click()">
           {{ photoUrl ? "更换照片" : "上传照片" }}
         </button>
         <a v-if="resultUrl" :href="resultUrl" :download="`${garment.name}-试衣.png`" class="btn-mogao-primary text-sm">下载试衣照</a>
         <button
           v-else-if="photoUrl"
           type="button"
-          :disabled="preparing || generating"
-          class="btn-mogao-primary text-sm"
+          :disabled="preparing || !!progress"
+          class="btn-mogao-primary text-sm disabled:opacity-70"
           @click="generate"
-        >生成试衣照</button>
+        >
+          <span class="block min-w-[5em]">{{ progress ? "生成中…" : "生成试衣照" }}</span>
+        </button>
       </div>
     </div>
   </AppSheet>
@@ -69,7 +99,7 @@
 import { onBeforeUnmount, ref } from "vue";
 import AppIcon from "@/components/Common/AppIcon.vue";
 import AppSheet from "@/components/Common/AppSheet.vue";
-import { aiAPI } from "@/services/ai";
+import { aiAPI, type TryOnProgress } from "@/services/ai";
 import type { Garment } from "@/types/garment";
 
 const props = defineProps<{ garment: Garment }>();
@@ -78,7 +108,13 @@ const upload = ref<HTMLInputElement | null>(null);
 const camera = ref<HTMLInputElement | null>(null);
 const open = ref(false);
 const preparing = ref(false);
-const generating = ref(false);
+const phaseLabels = {
+  uploading: "正在上传照片",
+  generating: "正在生成试衣照",
+  receiving: "正在接收试衣照",
+};
+const progress = ref<TryOnProgress | null>(null);
+const elapsed = ref(0);
 const photoUrl = ref("");
 const resultUrl = ref("");
 const error = ref("");
@@ -99,7 +135,7 @@ function close(): void {
   photoVersion++;
   request?.abort();
   request = null;
-  generating.value = false;
+  progress.value = null;
   preparing.value = false;
   error.value = "";
   clearPhotos();
@@ -114,7 +150,7 @@ async function selectPhoto(event: Event): Promise<void> {
   const input = event.target as HTMLInputElement;
   const file = input.files?.[0];
   input.value = "";
-  if (!file || !open.value || generating.value) return;
+  if (!file || !open.value || progress.value) return;
 
   const version = ++photoVersion;
   clearPhotos();
@@ -171,22 +207,43 @@ async function generate(): Promise<void> {
   if (!photo || request) return;
   const controller = new AbortController();
   request = controller;
-  generating.value = true;
+  progress.value = { phase: "uploading", percent: 0 };
+  elapsed.value = 0;
+  const started = performance.now();
+  const timer = window.setInterval(() => {
+    elapsed.value = Math.floor((performance.now() - started) / 1000);
+  }, 1000);
   error.value = "";
   try {
-    const result = await aiAPI.tryOn(props.garment.id, photo, controller.signal);
+    const result = await aiAPI.tryOn(props.garment.id, photo, controller.signal, update => {
+      if (request === controller) progress.value = update;
+    });
     if (!controller.signal.aborted) resultUrl.value = URL.createObjectURL(result);
   } catch (cause) {
     if (!controller.signal.aborted) {
       error.value = cause instanceof Error ? cause.message : "试衣生成失败，请稍后再试";
     }
   } finally {
+    window.clearInterval(timer);
     if (request === controller) {
       request = null;
-      generating.value = false;
+      progress.value = null;
     }
   }
 }
 
 onBeforeUnmount(close);
 </script>
+
+<style scoped>
+.try-on-sweep {
+  width: 40%;
+  transform: translateX(75%);
+  animation: try-on-sweep 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes try-on-sweep {
+  from { transform: translateX(0); }
+  to { transform: translateX(150%); }
+}
+</style>
