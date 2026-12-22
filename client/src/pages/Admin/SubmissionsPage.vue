@@ -48,7 +48,8 @@
               <td class="px-4 py-3 text-mogao-lapis-700/60">{{ sub.id }}</td>
               <td class="px-4 py-3">
                 <img
-                  :src="getImageSrc(sub.id)"
+                  v-if="imageUrls[sub.id]"
+                  :src="imageUrls[sub.id]"
                   :alt="sub.name"
                   class="w-12 h-12 rounded object-cover border border-mogao-ochre-200 bg-mogao-ochre-100"
                   @error="($event.target as HTMLImageElement).style.display = 'none'"
@@ -333,7 +334,8 @@
           <div class="space-y-3 text-sm">
             <div class="aspect-[4/3] bg-mogao-ochre-100 rounded-lg overflow-hidden">
               <img
-                :src="getImageSrc(detailTarget.id)"
+                v-if="imageUrls[detailTarget.id]"
+                :src="imageUrls[detailTarget.id]"
                 :alt="detailTarget.name"
                 class="w-full h-full object-contain"
               />
@@ -413,6 +415,7 @@
 
 <script setup lang="ts">
 import AppIcon from "@/components/Common/AppIcon.vue";
+import { useSubmissionImages } from "@/composables/useSubmissionImages";
 import AdminTableRegion from "./AdminTableRegion.vue";
 import { ref, onMounted, type Ref } from 'vue'
 import { adminSubmissionAPI, adminModelAPI } from '@/services/api'
@@ -423,6 +426,7 @@ const loading = ref(true)
 const hasLoaded = ref(false);
 const error: Ref<string | null> = ref(null)
 const submissions: Ref<Submission[]> = ref([])
+const imageUrls = useSubmissionImages(submissions);
 const page = ref(1)
 const limit = 20
 const total = ref(0)
@@ -440,10 +444,6 @@ const tabs = [
   { key: 'completed', label: '已完成' },
   { key: 'retracted', label: '已撤回' },
 ]
-
-function getImageSrc(subId: number): string {
-  return `/api/submissions/${subId}/image`
-}
 
 // List
 async function loadSubmissions() {

@@ -147,16 +147,15 @@ func (h *SubmissionHandler) ServeImage(c *gin.Context) {
 		return
 	}
 
-	// 仅已通过/已完成的投稿图片可公开访问；
-	// 其他状态仅投稿者本人和管理员可查看
 	isPublished := sub.Status == "approved" || sub.Status == "completed"
+	cacheControl := "public, max-age=86400"
 	if !isPublished {
-		userIDRaw, exists := c.Get("user_id")
-		isAdmin, _ := c.Get("is_admin")
-		if !exists || (userIDRaw.(int64) != sub.UserID && !isAdmin.(bool)) {
+		userID, loggedIn := c.Get("user_id")
+		if !loggedIn || (userID != sub.UserID && c.GetString("user_role") != "admin") {
 			c.JSON(http.StatusForbidden, model.ErrorResponse(40301, "无权查看该投稿图片"))
 			return
 		}
+		cacheControl = "private, no-store"
 	}
 
 	if _, err := os.Stat(sub.ImageFilePath); os.IsNotExist(err) {
@@ -165,7 +164,7 @@ func (h *SubmissionHandler) ServeImage(c *gin.Context) {
 	}
 
 	c.Header("Content-Type", sub.ImageMimeType)
-	c.Header("Cache-Control", "public, max-age=86400")
+	c.Header("Cache-Control", cacheControl)
 	c.File(sub.ImageFilePath)
 }
 

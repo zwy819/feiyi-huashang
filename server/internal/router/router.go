@@ -138,8 +138,8 @@ func SetupRouter(
 		// Submissions — 公开的"用户贡献"列表
 		api.GET("/public-submissions", submissionHandler.ListPublic)
 
-		// Submission image — 公开图片访问
-		api.GET("/submissions/:id/image", submissionHandler.ServeImage)
+		// 未公开的投稿图片仅限投稿者和管理员查看
+		api.GET("/submissions/:id/image", middleware.JWT(cfg.JWTSecret, false), submissionHandler.ServeImage)
 
 		// Comments — 评论列表（可选登录：登录后额外可见自己的待审核/已驳回评论）
 		api.GET("/comments", middleware.JWT(cfg.JWTSecret, false), commentHandler.List)
