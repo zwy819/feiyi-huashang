@@ -207,7 +207,7 @@ nonlegacy-garment-3d/
 │   ├── internal/handler/   HTTP 处理
 │   ├── knowledge/articles/ 27 篇带来源资料，其中 6 篇含独立索引的官方原文
 │   └── data/nonlegacy.db   本地 SQLite（不提交）
-├── docs/                   计划、API、资产说明
+├── docs/                   架构、API、模型清单、评测与国赛技术文档
 └── tools/                  标注与开发辅助脚本
 ```
 
