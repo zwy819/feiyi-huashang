@@ -15,6 +15,8 @@ import (
 
 var errChatOutputLimit = errors.New("model reached the chat output limit")
 
+const chatTokenLimit = 900
+
 type Message struct {
 	Role    string `json:"role"`
 	Content string `json:"content"`
@@ -67,17 +69,17 @@ func (p *OpenAIProvider) ChatStream(
 	messages []Message,
 	onDelta func(string) error,
 ) (string, Usage, error) {
-	return p.streamModel(ctx, p.chatModel, messages, onDelta)
+	return p.streamModel(ctx, p.chatModel, messages, chatTokenLimit, onDelta)
 }
 
-func (p *OpenAIProvider) streamModel(ctx context.Context, model string, messages []Message, onDelta func(string) error) (string, Usage, error) {
+func (p *OpenAIProvider) streamModel(ctx context.Context, model string, messages []Message, maxTokens int, onDelta func(string) error) (string, Usage, error) {
 	payload := map[string]any{
 		"model":          model,
 		"messages":       messages,
 		"stream":         true,
 		"stream_options": map[string]bool{"include_usage": true},
 		"temperature":    0.3,
-		"max_tokens":     900,
+		"max_tokens":     maxTokens,
 	}
 	disableQwenThinking(payload, model)
 	body, err := json.Marshal(payload)

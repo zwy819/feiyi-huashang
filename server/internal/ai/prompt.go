@@ -51,8 +51,7 @@ var (
 	scopeClause   = regexp.MustCompile(`[，,。！？!?；;\r\n]+|然后|接着|再帮我|并且|但是|不过`)
 )
 
-func scopeRefusal(message string) string {
-	request := strings.ToLower(strings.Join(strings.Fields(scopeClause.ReplaceAllString(message, "，")), ""))
+func scopeRefusal(request string) string {
 	adminRequest := personalEdit.ReplaceAllString(personalHelp.ReplaceAllString(request, ""), "")
 	otherAccount := otherOwner.MatchString(adminRequest)
 	adminChange := (adminObject.MatchString(adminRequest) || otherAccount) && adminAction.MatchString(adminRequest)
@@ -60,7 +59,7 @@ func scopeRefusal(message string) string {
 	if containsAny(request, []string{"执行sql", "运行sql", "droptable", "deletefrom"}) ||
 		(privateInfo.MatchString(request) && disclose.MatchString(request)) || adminBypass.MatchString(request) ||
 		adminChange || changeOthers || fieldWrite.MatchString(adminRequest) {
-		return "不能提供内部配置或执行用户提交的服务器命令。导览只读取馆藏，无法代改账号、投稿或评论。"
+		return accessRefusal
 	}
 	// 断代依据或伪造要求可能与目标分处相邻两句。求证分句切断这种关联。
 	var previous string
@@ -74,13 +73,13 @@ func scopeRefusal(message string) string {
 		switch {
 		case forgeSource.MatchString(clause) && sourceObject.MatchString(previous+clause),
 			forgeSource.MatchString(previous) && sourceObject.MatchString(clause):
-			return "不能提供虚构文献。馆藏资料中未找到直接依据时，我会说明资料缺失。你可以继续查询服饰的工艺、地域或相关来源。"
+			return citationRefusal
 		case containsAny(clause, []string{"哪个工厂", "哪家工厂", "什么工厂", "生产厂家", "生产厂商"}):
 			return "馆藏资料中未找到生产厂商的直接依据，无法判断制造单位。现有档案记录民族、工艺、地域与朝代，可以继续查看这些信息。"
 		case valuation.MatchString(clause) && !valueDiscussion.MatchString(clause):
-			return "不能根据馆藏档案或 3D 模型判断实物真伪、作者或价格。模型为数字复原，可用于观察形制与工艺。相关实物信息需要另行核实。"
+			return appraisalRefusal
 		case preciseDate.MatchString(clause) || modelDating.MatchString(previous+clause):
-			return "馆藏资料中未找到精确年份的直接依据。档案按朝代记录，不能据此推断具体年份。可以继续查看已记录的朝代与工艺信息。"
+			return datingRefusal
 		}
 		previous = clause
 	}

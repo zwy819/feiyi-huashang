@@ -272,8 +272,10 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, route chatRoute, me
 			"usage": Usage{}, "latency_ms": latency, "sources_used": []string{},
 		})
 	}
-	if answer := scopeRefusal(message); answer != "" {
-		return notice(answer, "refused")
+	if refusal, err := s.reviewScope(ctx, message, sessionHash, messageID); err != nil {
+		return err
+	} else if refusal != "" {
+		return notice(refusal, "refused")
 	}
 	toolCalls := 0
 	evidence := make([]evidenceItem, 0, 10)
@@ -751,7 +753,7 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, route chatRoute, me
 	} else {
 		quotes := quoteStream{passages: passages, emit: emit}
 		var modelText string
-		modelText, usage, err = s.provider.streamModel(ctx, route.model, messages, quotes.write)
+		modelText, usage, err = s.provider.streamModel(ctx, route.model, messages, chatTokenLimit, quotes.write)
 		outputLimited = errors.Is(err, errChatOutputLimit)
 		if err != nil && !outputLimited {
 			if errors.Is(ctx.Err(), context.DeadlineExceeded) {
