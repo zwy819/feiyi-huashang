@@ -8,7 +8,10 @@
         :class="[exhibit.theme, { active: index === current, leaving: index === previous }]"
         :inert="index !== current"
       >
-        <img ref="slideImages" :src="exhibit.image" :alt="exhibit.alt" :fetchpriority="index === 0 ? 'high' : 'low'" />
+        <picture v-if="requested.has(index)">
+          <source media="(max-width: 700px)" :srcset="exhibit.mobileImage" />
+          <img :src="exhibit.image" :alt="exhibit.alt" :fetchpriority="index === current ? 'high' : 'low'" />
+        </picture>
         <div class="feature-copy">
           <span class="kicker"><i aria-hidden="true"></i>{{ exhibit.region }}</span>
           <div class="title-row flex items-start">
@@ -33,8 +36,9 @@
           type="button"
           class="btn-mogao-icon circle"
           aria-label="上一场特展"
-          @mousedown.left="switchShow(-1)"
-          @click="$event.detail === 0 && switchShow(-1)"
+          @pointerenter="prepare(-1)"
+          @focus="prepare(-1)"
+          @click="switchShow(-1)"
         >
           <AppIcon name="arrowRight" class="rotate-180" />
         </button>
@@ -42,8 +46,9 @@
           type="button"
           class="btn-mogao-icon circle"
           aria-label="下一场特展"
-          @mousedown.left="switchShow(1)"
-          @click="$event.detail === 0 && switchShow(1)"
+          @pointerenter="prepare(1)"
+          @focus="prepare(1)"
+          @click="switchShow(1)"
         >
           <AppIcon name="arrowRight" />
         </button>
@@ -97,8 +102,11 @@ import { useAiChat } from "@/composables/useAiChat";
 import { garmentAPI } from "@/services/api";
 import type { Garment } from "@/types/garment";
 import silver from "./images/silver.webp";
+import silverMobile from "./images/silver-mobile.webp";
 import indigo from "./images/indigo.webp";
+import indigoMobile from "./images/indigo-mobile.webp";
 import phoenix from "./images/phoenix.webp";
+import phoenixMobile from "./images/phoenix-mobile.webp";
 
 const shows = [
   {
@@ -107,6 +115,7 @@ const shows = [
     region: "贵州 · 苗族银饰锻造",
     theme: "silver",
     image: silver,
+    mobileImage: silverMobile,
     alt: "身着刺绣盛装与苗银头饰的女子",
     intro: "从领口的银铃到衣摆的银坠，",
     description: "看苗族银匠如何把一片银锻成一身盛装。",
@@ -117,6 +126,7 @@ const shows = [
     region: "贵州 · 布依族蜡染",
     theme: "indigo",
     image: indigo,
+    mobileImage: indigoMobile,
     alt: "深蓝棉布上的蜡染漩涡与冰裂纹",
     intro: "铜刀蘸蜡，落笔成纹。",
     description: "循着裙上的漩涡，细看靛蓝里自然生长的冰裂纹。",
@@ -127,6 +137,7 @@ const shows = [
     region: "广东 · 潮绣",
     theme: "silk",
     image: phoenix,
+    mobileImage: phoenixMobile,
     alt: "绛红绸面上的金线凤凰与牡丹",
     intro: "以金银线盘出龙凤与牡丹，",
     description: "近看潮绣婚服上如浮雕般隆起的针脚。",
@@ -136,7 +147,7 @@ const current = ref(0);
 const previous = ref<number>();
 const backwards = ref(false);
 const automatic = ref(false);
-const slideImages = ref<HTMLImageElement[]>([]);
+const requested = ref(new Set([0]));
 const paused = ref(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 const linkFocused = ref(false);
 const linkHovered = ref(false);
@@ -151,11 +162,17 @@ const failed = ref(false);
 const request = new AbortController();
 const ai = useAiChat();
 
+function prepare(step: number) {
+  const index = (current.value + step + shows.length) % shows.length;
+  requested.value.add(index);
+  return index;
+}
+
 function switchShow(step: number, source: "manual" | "auto" = "manual") {
   backwards.value = step < 0;
   automatic.value = source === "auto";
   previous.value = current.value;
-  current.value = (current.value + step + shows.length) % shows.length;
+  current.value = prepare(step);
 }
 
 function syncVisibility() {
@@ -164,8 +181,12 @@ function syncVisibility() {
 
 watch([current, paused, hidden, linkFocused, linkHovered, ai.isOpen], (_, __, onCleanup) => {
   if (paused.value || hidden.value || linkFocused.value || linkHovered.value || ai.isOpen.value) return;
+  const preload = window.setTimeout(() => prepare(1), 4000);
   const timer = window.setTimeout(() => switchShow(1, "auto"), 6000);
-  onCleanup(() => window.clearTimeout(timer));
+  onCleanup(() => {
+    window.clearTimeout(preload);
+    window.clearTimeout(timer);
+  });
 }, { immediate: true });
 
 watchEffect(() => {
@@ -201,8 +222,6 @@ function destination(name: string) {
 onMounted(() => {
   document.addEventListener("visibilitychange", syncVisibility);
   void loadCollection();
-  // 隐藏的横幅可能直到首次切换才解码。
-  void Promise.allSettled(slideImages.value.map(image => image.decode()));
 });
 
 onBeforeUnmount(() => {

@@ -40,7 +40,8 @@
   color: #2f251d;
 }
 
-.feature > img, .feature::before {
+.feature > picture { display: contents; }
+.feature img, .feature::before {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -201,7 +202,7 @@ h1 { font: 600 clamp(72px, 6.8vw, 118px)/1.15 var(--serif); letter-spacing: .06e
 
 @media (max-width: 700px) {
   .feature { padding: 0 var(--gutter) 24px; display: flex; flex-direction: column; align-items: flex-start; }
-  .feature > img { position: relative; max-width: none; width: calc(100% + 40px); margin-left: -20px; height: 66vw; object-position: 90% 28%; }
+  .feature img { position: relative; max-width: none; width: calc(100% + 40px); margin-left: -20px; height: 66vw; object-position: 90% 28%; }
   .feature::before { background: linear-gradient(0deg, var(--base), transparent); height: 72px; top: calc(66vw - 72px); }
   .feature-copy, .steps { margin: 0; }
   .feature-copy {

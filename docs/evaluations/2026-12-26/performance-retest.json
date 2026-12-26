@@ -1,0 +1,2142 @@
+{
+  "method": "Windows，回环地址，独立种子库，Vite 生产构建，HTML、JS 和 CSS 经 gzip。每对交替先后，Lighthouse 每次新启无头 Edge + SwiftShader。各项取五次的中位数。初始传输量独立测量。",
+  "summary": [
+    {
+      "device": "mobile",
+      "version": "before",
+      "runs": 5,
+      "medians": {
+        "score": 78,
+        "lcp_ms": 5260.5479,
+        "fcp_ms": 1918.39165,
+        "cls": 0.0006262641835856482,
+        "tbt_ms": 133.5
+      },
+      "lcp_at_most_2500ms": 0
+    },
+    {
+      "device": "mobile",
+      "version": "after",
+      "runs": 5,
+      "medians": {
+        "score": 97,
+        "lcp_ms": 2219.12175,
+        "fcp_ms": 1875.708,
+        "cls": 0.0006262641835856482,
+        "tbt_ms": 106
+      },
+      "lcp_at_most_2500ms": 3
+    },
+    {
+      "device": "desktop",
+      "version": "before",
+      "runs": 5,
+      "medians": {
+        "score": 99,
+        "lcp_ms": 987.0307499999999,
+        "fcp_ms": 462.0038,
+        "cls": 0.0001020138341651344,
+        "tbt_ms": 11.5
+      },
+      "lcp_at_most_2500ms": 5
+    },
+    {
+      "device": "desktop",
+      "version": "after",
+      "runs": 5,
+      "medians": {
+        "score": 99,
+        "lcp_ms": 830.9784999999999,
+        "fcp_ms": 462.0313,
+        "cls": 0.0001020138341651344,
+        "tbt_ms": 11.5
+      },
+      "lcp_at_most_2500ms": 5
+    }
+  ],
+  "config": {
+    "mobile": {
+      "screenEmulation": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      },
+      "throttlingMethod": "simulate",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      }
+    },
+    "desktop": {
+      "screenEmulation": {
+        "mobile": false,
+        "width": 1350,
+        "height": 940,
+        "deviceScaleFactor": 1,
+        "disabled": false
+      },
+      "throttlingMethod": "simulate",
+      "throttling": {
+        "rttMs": 40,
+        "throughputKbps": 10240,
+        "requestLatencyMs": 0,
+        "downloadThroughputKbps": 0,
+        "uploadThroughputKbps": 0,
+        "cpuSlowdownMultiplier": 1
+      }
+    }
+  },
+  "tests": [
+    {
+      "date": "2026-12-26T04:21:46.614Z",
+      "version": "before",
+      "device": "mobile",
+      "round": 1,
+      "edge": "159.0.4402.78",
+      "lighthouse": "13.9.1",
+      "score": 78,
+      "lcp_ms": 5262.261099999999,
+      "fcp_ms": 1918.39165,
+      "cls": 0.0006262641835856482,
+      "tbt_ms": 133.5,
+      "lcp_element": "<img data-v-01a78e9e=\"\" src=\"/assets/silver-BZg9x3Ov.webp\" alt=\"身着刺绣盛装与苗银头饰的女子\" fetchpriority=\"high\">",
+      "banners": [
+        [
+          "/assets/silver-BZg9x3Ov.webp",
+          200,
+          222774
+        ],
+        [
+          "/assets/indigo-CHSUbq5A.webp",
+          200,
+          749428
+        ],
+        [
+          "/assets/phoenix-DU3Krrs9.webp",
+          200,
+          588522
+        ]
+      ],
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "date": "2026-12-26T04:21:53.860Z",
+      "version": "after",
+      "device": "mobile",
+      "round": 1,
+      "edge": "159.0.4402.78",
+      "lighthouse": "13.9.1",
+      "score": 93,
+      "lcp_ms": 2959.0639250000004,
+      "fcp_ms": 1858.37595,
+      "cls": 0.0006262641835856482,
+      "tbt_ms": 116.5,
+      "lcp_element": "<img data-v-de5c4e8c=\"\" src=\"http://127.0.0.1:18151/assets/silver-mobile-CyKWVGo3.webp\" alt=\"身着刺绣盛装与苗银头饰的女子\" fetchpriority=\"high\">",
+      "banners": [
+        [
+          "/assets/silver-mobile-CyKWVGo3.webp",
+          200,
+          78306
+        ]
+      ],
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "date": "2026-12-26T04:22:00.770Z",
+      "version": "before",
+      "device": "desktop",
+      "round": 1,
+      "edge": "159.0.4402.78",
+      "lighthouse": "13.9.1",
+      "score": 98,
+      "lcp_ms": 1088.3365,
+      "fcp_ms": 462.0038,
+      "cls": 0.0001020138341651344,
+      "tbt_ms": 12.5,
+      "lcp_element": "<img data-v-01a78e9e=\"\" src=\"/assets/silver-BZg9x3Ov.webp\" alt=\"身着刺绣盛装与苗银头饰的女子\" fetchpriority=\"high\">",
+      "banners": [
+        [
+          "/assets/silver-BZg9x3Ov.webp",
+          200,
+          222774
+        ],
+        [
+          "/assets/indigo-CHSUbq5A.webp",
+          200,
+          749428
+        ],
+        [
+          "/assets/phoenix-DU3Krrs9.webp",
+          200,
+          588522
+        ]
+      ],
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "date": "2026-12-26T04:22:07.997Z",
+      "version": "after",
+      "device": "desktop",
+      "round": 1,
+      "edge": "159.0.4402.78",
+      "lighthouse": "13.9.1",
+      "score": 99,
+      "lcp_ms": 826.5011999999999,
+      "fcp_ms": 477.7518,
+      "cls": 0.0001020138341651344,
+      "tbt_ms": 18.5,
+      "lcp_element": "<img data-v-de5c4e8c=\"\" src=\"/assets/silver-BZg9x3Ov.webp\" alt=\"身着刺绣盛装与苗银头饰的女子\" fetchpriority=\"high\">",
+      "banners": [
+        [
+          "/assets/silver-BZg9x3Ov.webp",
+          200,
+          222774
+        ]
+      ],
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "date": "2026-12-26T04:22:15.545Z",
+      "version": "after",
+      "device": "mobile",
+      "round": 2,
+      "edge": "159.0.4402.78",
+      "lighthouse": "13.9.1",
+      "score": 97,
+      "lcp_ms": 2216.09,
+      "fcp_ms": 1875.708,
+      "cls": 0.0006262641835856482,
+      "tbt_ms": 106,
+      "lcp_element": "<img data-v-de5c4e8c=\"\" src=\"http://127.0.0.1:18151/assets/silver-mobile-CyKWVGo3.webp\" alt=\"身着刺绣盛装与苗银头饰的女子\" fetchpriority=\"high\">",
+      "banners": [
+        [
+          "/assets/silver-mobile-CyKWVGo3.webp",
+          200,
+          78306
+        ]
+      ],
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "date": "2026-12-26T04:22:22.468Z",
+      "version": "before",
+      "device": "mobile",
+      "round": 2,
+      "edge": "159.0.4402.78",
+      "lighthouse": "13.9.1",
+      "score": 79,
+      "lcp_ms": 5260.6907,
+      "fcp_ms": 1754.0360500000002,
+      "cls": 0.0006262641835856482,
+      "tbt_ms": 72.5,
+      "lcp_element": "<img data-v-01a78e9e=\"\" src=\"/assets/silver-BZg9x3Ov.webp\" alt=\"身着刺绣盛装与苗银头饰的女子\" fetchpriority=\"high\">",
+      "banners": [
+        [
+          "/assets/silver-BZg9x3Ov.webp",
+          200,
+          222774
+        ],
+        [
+          "/assets/indigo-CHSUbq5A.webp",
+          200,
+          749428
+        ],
+        [
+          "/assets/phoenix-DU3Krrs9.webp",
+          200,
+          588522
+        ]
+      ],
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "date": "2026-12-26T04:22:28.731Z",
+      "version": "after",
+      "device": "desktop",
+      "round": 2,
+      "edge": "159.0.4402.78",
+      "lighthouse": "13.9.1",
+      "score": 99,
+      "lcp_ms": 830.9784999999999,
+      "fcp_ms": 450.46775,
+      "cls": 0.0001020138341651344,
+      "tbt_ms": 6.5,
+      "lcp_element": "<img data-v-de5c4e8c=\"\" src=\"/assets/silver-BZg9x3Ov.webp\" alt=\"身着刺绣盛装与苗银头饰的女子\" fetchpriority=\"high\">",
+      "banners": [
+        [
+          "/assets/silver-BZg9x3Ov.webp",
+          200,
+          222774
+        ]
+      ],
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "date": "2026-12-26T04:22:36.127Z",
+      "version": "before",
+      "device": "desktop",
+      "round": 2,
+      "edge": "159.0.4402.78",
+      "lighthouse": "13.9.1",
+      "score": 99,
+      "lcp_ms": 987.0307499999999,
+      "fcp_ms": 507.21844999999996,
+      "cls": 0.0001020138341651344,
+      "tbt_ms": 40.79692499999999,
+      "lcp_element": "<img data-v-01a78e9e=\"\" src=\"/assets/silver-BZg9x3Ov.webp\" alt=\"身着刺绣盛装与苗银头饰的女子\" fetchpriority=\"high\">",
+      "banners": [
+        [
+          "/assets/silver-BZg9x3Ov.webp",
+          200,
+          222774
+        ],
+        [
+          "/assets/indigo-CHSUbq5A.webp",
+          200,
+          749428
+        ],
+        [
+          "/assets/phoenix-DU3Krrs9.webp",
+          200,
+          588522
+        ]
+      ],
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "date": "2026-12-26T04:22:43.530Z",
+      "version": "before",
+      "device": "mobile",
+      "round": 3,
+      "edge": "159.0.4402.78",
+      "lighthouse": "13.9.1",
+      "score": 78,
+      "lcp_ms": 5260.5479,
+      "fcp_ms": 1936.82185,
+      "cls": 0.0006262641835856482,
+      "tbt_ms": 142,
+      "lcp_element": "<img data-v-01a78e9e=\"\" src=\"/assets/silver-BZg9x3Ov.webp\" alt=\"身着刺绣盛装与苗银头饰的女子\" fetchpriority=\"high\">",
+      "banners": [
+        [
+          "/assets/silver-BZg9x3Ov.webp",
+          200,
+          222774
+        ],
+        [
+          "/assets/indigo-CHSUbq5A.webp",
+          200,
+          749428
+        ],
+        [
+          "/assets/phoenix-DU3Krrs9.webp",
+          200,
+          588522
+        ]
+      ],
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "date": "2026-12-26T04:22:49.849Z",
+      "version": "after",
+      "device": "mobile",
+      "round": 3,
+      "edge": "159.0.4402.78",
+      "lighthouse": "13.9.1",
+      "score": 97,
+      "lcp_ms": 2219.12175,
+      "fcp_ms": 1876.9461,
+      "cls": 0.0006262641835856482,
+      "tbt_ms": 103,
+      "lcp_element": "<img data-v-de5c4e8c=\"\" src=\"http://127.0.0.1:18151/assets/silver-mobile-CyKWVGo3.webp\" alt=\"身着刺绣盛装与苗银头饰的女子\" fetchpriority=\"high\">",
+      "banners": [
+        [
+          "/assets/silver-mobile-CyKWVGo3.webp",
+          200,
+          78306
+        ]
+      ],
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "date": "2026-12-26T04:22:56.317Z",
+      "version": "before",
+      "device": "desktop",
+      "round": 3,
+      "edge": "159.0.4402.78",
+      "lighthouse": "13.9.1",
+      "score": 99,
+      "lcp_ms": 965.1433000000002,
+      "fcp_ms": 440.4418,
+      "cls": 0.0001020138341651344,
+      "tbt_ms": 4,
+      "lcp_element": "<img data-v-01a78e9e=\"\" src=\"/assets/silver-BZg9x3Ov.webp\" alt=\"身着刺绣盛装与苗银头饰的女子\" fetchpriority=\"high\">",
+      "banners": [
+        [
+          "/assets/silver-BZg9x3Ov.webp",
+          200,
+          222774
+        ],
+        [
+          "/assets/indigo-CHSUbq5A.webp",
+          200,
+          749428
+        ],
+        [
+          "/assets/phoenix-DU3Krrs9.webp",
+          200,
+          588522
+        ]
+      ],
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "date": "2026-12-26T04:23:03.151Z",
+      "version": "after",
+      "device": "desktop",
+      "round": 3,
+      "edge": "159.0.4402.78",
+      "lighthouse": "13.9.1",
+      "score": 99,
+      "lcp_ms": 830.49,
+      "fcp_ms": 470.58799999999997,
+      "cls": 0.0001020138341651344,
+      "tbt_ms": 18.5,
+      "lcp_element": "<img data-v-de5c4e8c=\"\" src=\"/assets/silver-BZg9x3Ov.webp\" alt=\"身着刺绣盛装与苗银头饰的女子\" fetchpriority=\"high\">",
+      "banners": [
+        [
+          "/assets/silver-BZg9x3Ov.webp",
+          200,
+          222774
+        ]
+      ],
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "date": "2026-12-26T04:23:09.761Z",
+      "version": "after",
+      "device": "mobile",
+      "round": 4,
+      "edge": "159.0.4402.78",
+      "lighthouse": "13.9.1",
+      "score": 90,
+      "lcp_ms": 3125.9219,
+      "fcp_ms": 2037.6145999999999,
+      "cls": 0.0006262641835856482,
+      "tbt_ms": 170,
+      "lcp_element": "<img data-v-de5c4e8c=\"\" src=\"http://127.0.0.1:18151/assets/silver-mobile-CyKWVGo3.webp\" alt=\"身着刺绣盛装与苗银头饰的女子\" fetchpriority=\"high\">",
+      "banners": [
+        [
+          "/assets/silver-mobile-CyKWVGo3.webp",
+          200,
+          78306
+        ]
+      ],
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "date": "2026-12-26T04:23:16.784Z",
+      "version": "before",
+      "device": "mobile",
+      "round": 4,
+      "edge": "159.0.4402.78",
+      "lighthouse": "13.9.1",
+      "score": 76,
+      "lcp_ms": 5259.1878,
+      "fcp_ms": 1996.7817,
+      "cls": 0.0006262641835856482,
+      "tbt_ms": 173.5,
+      "lcp_element": "<img data-v-01a78e9e=\"\" src=\"/assets/silver-BZg9x3Ov.webp\" alt=\"身着刺绣盛装与苗银头饰的女子\" fetchpriority=\"high\">",
+      "banners": [
+        [
+          "/assets/silver-BZg9x3Ov.webp",
+          200,
+          222774
+        ],
+        [
+          "/assets/indigo-CHSUbq5A.webp",
+          200,
+          749428
+        ],
+        [
+          "/assets/phoenix-DU3Krrs9.webp",
+          200,
+          588522
+        ]
+      ],
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "date": "2026-12-26T04:23:23.681Z",
+      "version": "after",
+      "device": "desktop",
+      "round": 4,
+      "edge": "159.0.4402.78",
+      "lighthouse": "13.9.1",
+      "score": 99,
+      "lcp_ms": 831.3542000000001,
+      "fcp_ms": 462.0313,
+      "cls": 0.0001020138341651344,
+      "tbt_ms": 11.5,
+      "lcp_element": "<img data-v-de5c4e8c=\"\" src=\"/assets/silver-BZg9x3Ov.webp\" alt=\"身着刺绣盛装与苗银头饰的女子\" fetchpriority=\"high\">",
+      "banners": [
+        [
+          "/assets/silver-BZg9x3Ov.webp",
+          200,
+          222774
+        ]
+      ],
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "date": "2026-12-26T04:23:30.822Z",
+      "version": "before",
+      "device": "desktop",
+      "round": 4,
+      "edge": "159.0.4402.78",
+      "lighthouse": "13.9.1",
+      "score": 99,
+      "lcp_ms": 949.0416,
+      "fcp_ms": 456.5624,
+      "cls": 0.0001020138341651344,
+      "tbt_ms": 10,
+      "lcp_element": "<img data-v-01a78e9e=\"\" src=\"/assets/silver-BZg9x3Ov.webp\" alt=\"身着刺绣盛装与苗银头饰的女子\" fetchpriority=\"high\">",
+      "banners": [
+        [
+          "/assets/silver-BZg9x3Ov.webp",
+          200,
+          222774
+        ],
+        [
+          "/assets/indigo-CHSUbq5A.webp",
+          200,
+          749428
+        ],
+        [
+          "/assets/phoenix-DU3Krrs9.webp",
+          200,
+          588522
+        ]
+      ],
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "date": "2026-12-26T04:23:38.241Z",
+      "version": "before",
+      "device": "mobile",
+      "round": 5,
+      "edge": "159.0.4402.78",
+      "lighthouse": "13.9.1",
+      "score": 78,
+      "lcp_ms": 5258.963900000001,
+      "fcp_ms": 1872.44585,
+      "cls": 0.0006262641835856482,
+      "tbt_ms": 112,
+      "lcp_element": "<img data-v-01a78e9e=\"\" src=\"/assets/silver-BZg9x3Ov.webp\" alt=\"身着刺绣盛装与苗银头饰的女子\" fetchpriority=\"high\">",
+      "banners": [
+        [
+          "/assets/silver-BZg9x3Ov.webp",
+          200,
+          222774
+        ],
+        [
+          "/assets/indigo-CHSUbq5A.webp",
+          200,
+          749428
+        ],
+        [
+          "/assets/phoenix-DU3Krrs9.webp",
+          200,
+          588522
+        ]
+      ],
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "date": "2026-12-26T04:23:45.037Z",
+      "version": "after",
+      "device": "mobile",
+      "round": 5,
+      "edge": "159.0.4402.78",
+      "lighthouse": "13.9.1",
+      "score": 97,
+      "lcp_ms": 2173.982125,
+      "fcp_ms": 1789.57855,
+      "cls": 0.0006262641835856482,
+      "tbt_ms": 87,
+      "lcp_element": "<img data-v-de5c4e8c=\"\" src=\"http://127.0.0.1:18151/assets/silver-mobile-CyKWVGo3.webp\" alt=\"身着刺绣盛装与苗银头饰的女子\" fetchpriority=\"high\">",
+      "banners": [
+        [
+          "/assets/silver-mobile-CyKWVGo3.webp",
+          200,
+          78306
+        ]
+      ],
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "date": "2026-12-26T04:23:51.597Z",
+      "version": "before",
+      "device": "desktop",
+      "round": 5,
+      "edge": "159.0.4402.78",
+      "lighthouse": "13.9.1",
+      "score": 98,
+      "lcp_ms": 1112.166525,
+      "fcp_ms": 499.27265,
+      "cls": 0.0001020138341651344,
+      "tbt_ms": 11.5,
+      "lcp_element": "<img data-v-01a78e9e=\"\" src=\"/assets/silver-BZg9x3Ov.webp\" alt=\"身着刺绣盛装与苗银头饰的女子\" fetchpriority=\"high\">",
+      "banners": [
+        [
+          "/assets/silver-BZg9x3Ov.webp",
+          200,
+          222774
+        ],
+        [
+          "/assets/indigo-CHSUbq5A.webp",
+          200,
+          749428
+        ],
+        [
+          "/assets/phoenix-DU3Krrs9.webp",
+          200,
+          588522
+        ]
+      ],
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "date": "2026-12-26T04:23:58.711Z",
+      "version": "after",
+      "device": "desktop",
+      "round": 5,
+      "edge": "159.0.4402.78",
+      "lighthouse": "13.9.1",
+      "score": 99,
+      "lcp_ms": 839.2238,
+      "fcp_ms": 452.41785,
+      "cls": 0.0001020138341651344,
+      "tbt_ms": 7,
+      "lcp_element": "<img data-v-de5c4e8c=\"\" src=\"/assets/silver-BZg9x3Ov.webp\" alt=\"身着刺绣盛装与苗银头饰的女子\" fetchpriority=\"high\">",
+      "banners": [
+        [
+          "/assets/silver-BZg9x3Ov.webp",
+          200,
+          222774
+        ]
+      ],
+      "failures": [],
+      "warnings": []
+    }
+  ],
+  "resource_timing": {
+    "started_at": "2026-12-26T04:41:13.463Z",
+    "edge": "159.0.4402.78",
+    "method": "冷启动独立上下文，networkidle 后、4 秒预取前，Navigation Timing 与 Resource Timing 的 encodedBodySize 之和。回环地址，无额外节流。",
+    "initial": [
+      {
+        "timing": 1389,
+        "width": 412,
+        "total_bytes": 2176116,
+        "banner_bytes": 1560724,
+        "banners": [
+          [
+            "/assets/silver-BZg9x3Ov.webp",
+            222774
+          ],
+          [
+            "/assets/indigo-CHSUbq5A.webp",
+            749428
+          ],
+          [
+            "/assets/phoenix-DU3Krrs9.webp",
+            588522
+          ]
+        ],
+        "glb_count": 0,
+        "requests": 28,
+        "version": "before",
+        "height": 823
+      },
+      {
+        "timing": 811,
+        "width": 412,
+        "total_bytes": 754049,
+        "banner_bytes": 78306,
+        "banners": [
+          [
+            "/assets/silver-mobile-CyKWVGo3.webp",
+            78306
+          ]
+        ],
+        "glb_count": 0,
+        "requests": 26,
+        "version": "after",
+        "height": 823
+      },
+      {
+        "timing": 1285,
+        "width": 1350,
+        "total_bytes": 2176116,
+        "banner_bytes": 1560724,
+        "banners": [
+          [
+            "/assets/silver-BZg9x3Ov.webp",
+            222774
+          ],
+          [
+            "/assets/phoenix-DU3Krrs9.webp",
+            588522
+          ],
+          [
+            "/assets/indigo-CHSUbq5A.webp",
+            749428
+          ]
+        ],
+        "glb_count": 0,
+        "requests": 28,
+        "version": "before",
+        "height": 940
+      },
+      {
+        "timing": 916,
+        "width": 1350,
+        "total_bytes": 898517,
+        "banner_bytes": 222774,
+        "banners": [
+          [
+            "/assets/silver-BZg9x3Ov.webp",
+            222774
+          ]
+        ],
+        "glb_count": 0,
+        "requests": 26,
+        "version": "after",
+        "height": 940
+      }
+    ],
+    "controls": [
+      {
+        "width": 412,
+        "first": {
+          "src": "/assets/silver-mobile-CyKWVGo3.webp",
+          "ready": true,
+          "headline": "苗岭银装"
+        },
+        "second": {
+          "src": "/assets/indigo-mobile-BjDVFn1t.webp",
+          "ready": true,
+          "headline": "蜡绘靛蓝"
+        },
+        "third": {
+          "src": "/assets/phoenix-mobile-CBTDYn4d.webp",
+          "ready": true,
+          "headline": "金线绣凤"
+        },
+        "prepare_ms": 4283,
+        "auto_next_ms": 6151,
+        "pause_button": true,
+        "manual_next": true,
+        "keyboard_wrap": true,
+        "resized_to": 1100,
+        "resized": {
+          "src": "/assets/phoenix-DU3Krrs9.webp",
+          "ready": true,
+          "headline": "金线绣凤"
+        }
+      },
+      {
+        "width": 1350,
+        "first": {
+          "src": "/assets/silver-BZg9x3Ov.webp",
+          "ready": true,
+          "headline": "苗岭银装"
+        },
+        "second": {
+          "src": "/assets/indigo-CHSUbq5A.webp",
+          "ready": true,
+          "headline": "蜡绘靛蓝"
+        },
+        "third": {
+          "src": "/assets/phoenix-DU3Krrs9.webp",
+          "ready": true,
+          "headline": "金线绣凤"
+        },
+        "prepare_ms": 4481,
+        "auto_next_ms": 6189,
+        "pause_button": true,
+        "manual_next": true,
+        "keyboard_wrap": true,
+        "resized_to": 390,
+        "resized": {
+          "src": "/assets/phoenix-mobile-CBTDYn4d.webp",
+          "ready": true,
+          "headline": "金线绣凤"
+        }
+      }
+    ],
+    "reduced_motion": {
+      "paused": true,
+      "images_after_6200ms": 1
+    },
+    "finished_at": "2026-12-26T04:41:40.058Z"
+  },
+  "interaction": {
+    "started_at": "2026-12-26T05:22:38.131Z",
+    "library": "web-vitals 6.2.3",
+    "protocol": "每次启动独立无头 Edge，SwiftShader，本机无额外限速。新旧生产构建都使用同一个本地 Mock 后端。桌面鼠标，移动触控。等待 networkidle 后顺序操作，候选交互值由 web-vitals onINP(reportAllChanges) 捕获。",
+    "actions": [
+      "打开织语 AI 导览",
+      "苗族百褶裙",
+      "展开来源",
+      "关闭来源"
+    ],
+    "runs": [
+      {
+        "round": 1,
+        "version": "before",
+        "width": 390,
+        "height": 844,
+        "edge": "159.0.4402.78",
+        "input": "tap",
+        "inp_ms": 344,
+        "slowest_step": 2,
+        "action_times": [
+          870,
+          1202,
+          1804,
+          2214
+        ],
+        "metric_updates": [
+          {
+            "value": 0,
+            "events": [
+              "pointerdown"
+            ],
+            "target": "打开织语 AI 导览",
+            "start": 910.2999999988824,
+            "interaction_id": 2530
+          },
+          {
+            "value": 48,
+            "events": [
+              "click"
+            ],
+            "target": "打开织语 AI 导览",
+            "start": 910.2999999988824,
+            "interaction_id": 2530
+          },
+          {
+            "value": 176,
+            "events": [
+              "pointerdown",
+              "pointerup"
+            ],
+            "target": "◇\n苗族百褶裙的裙褶为什么要压这么多道？",
+            "start": 1353.699999999255,
+            "interaction_id": 2537
+          },
+          {
+            "value": 344,
+            "events": [
+              "click"
+            ],
+            "target": null,
+            "start": 1353.699999999255,
+            "interaction_id": 2537
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "version": "after",
+        "width": 390,
+        "height": 844,
+        "edge": "159.0.4402.78",
+        "input": "tap",
+        "inp_ms": 248,
+        "slowest_step": 3,
+        "action_times": [
+          840,
+          1138,
+          1679,
+          2084
+        ],
+        "metric_updates": [
+          {
+            "value": 0,
+            "events": [
+              "pointerdown"
+            ],
+            "target": "打开织语 AI 导览",
+            "start": 872,
+            "interaction_id": 4161
+          },
+          {
+            "value": 48,
+            "events": [
+              "click"
+            ],
+            "target": "打开织语 AI 导览",
+            "start": 872.0999999996275,
+            "interaction_id": 4161
+          },
+          {
+            "value": 200,
+            "events": [
+              "click"
+            ],
+            "target": null,
+            "start": 1378.2999999988824,
+            "interaction_id": 4168
+          },
+          {
+            "value": 248,
+            "events": [
+              "click"
+            ],
+            "target": "来源 3",
+            "start": 1759.2999999988824,
+            "interaction_id": 4175
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "version": "before",
+        "width": 1440,
+        "height": 900,
+        "edge": "159.0.4402.78",
+        "input": "click",
+        "inp_ms": 624,
+        "slowest_step": 4,
+        "action_times": [
+          849,
+          1208,
+          2046,
+          2678
+        ],
+        "metric_updates": [
+          {
+            "value": 224,
+            "events": [
+              "pointerdown",
+              "pointerup",
+              "click",
+              "pointerdown"
+            ],
+            "target": "打开织语 AI 导览",
+            "start": 948.6999999992549,
+            "interaction_id": 4940
+          },
+          {
+            "value": 464,
+            "events": [
+              "pointerdown"
+            ],
+            "target": null,
+            "start": 1756.5,
+            "interaction_id": 4947
+          },
+          {
+            "value": 496,
+            "events": [
+              "pointerdown"
+            ],
+            "target": "来源 3",
+            "start": 2361.9000000003725,
+            "interaction_id": 4954
+          },
+          {
+            "value": 624,
+            "events": [
+              "pointerdown"
+            ],
+            "target": null,
+            "start": 3099.800000000745,
+            "interaction_id": 4961
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "version": "after",
+        "width": 1440,
+        "height": 900,
+        "edge": "159.0.4402.78",
+        "input": "click",
+        "inp_ms": 624,
+        "slowest_step": 4,
+        "action_times": [
+          877,
+          1298,
+          2082,
+          2722
+        ],
+        "metric_updates": [
+          {
+            "value": 200,
+            "events": [
+              "pointerdown",
+              "pointerdown"
+            ],
+            "target": "打开织语 AI 导览",
+            "start": 1029.9000000003725,
+            "interaction_id": 4706
+          },
+          {
+            "value": 616,
+            "events": [
+              "pointerdown"
+            ],
+            "target": null,
+            "start": 1822.300000000745,
+            "interaction_id": 4713
+          },
+          {
+            "value": 624,
+            "events": [
+              "pointerdown"
+            ],
+            "target": null,
+            "start": 3212.9000000003725,
+            "interaction_id": 4727
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "version": "after",
+        "width": 390,
+        "height": 844,
+        "edge": "159.0.4402.78",
+        "input": "tap",
+        "inp_ms": 216,
+        "slowest_step": 3,
+        "action_times": [
+          843,
+          1142,
+          1711,
+          2108
+        ],
+        "metric_updates": [
+          {
+            "value": 0,
+            "events": [
+              "pointerdown"
+            ],
+            "target": "打开织语 AI 导览",
+            "start": 875,
+            "interaction_id": 6806
+          },
+          {
+            "value": 56,
+            "events": [
+              "click"
+            ],
+            "target": "打开织语 AI 导览",
+            "start": 875.1000000014901,
+            "interaction_id": 6806
+          },
+          {
+            "value": 64,
+            "events": [
+              "pointerdown"
+            ],
+            "target": null,
+            "start": 1381.6000000014901,
+            "interaction_id": 6813
+          },
+          {
+            "value": 160,
+            "events": [
+              "click"
+            ],
+            "target": null,
+            "start": 1381.7000000011176,
+            "interaction_id": 6813
+          },
+          {
+            "value": 216,
+            "events": [
+              "click"
+            ],
+            "target": "来源 3",
+            "start": 1769.4000000003725,
+            "interaction_id": 6820
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "version": "before",
+        "width": 390,
+        "height": 844,
+        "edge": "159.0.4402.78",
+        "input": "tap",
+        "inp_ms": 248,
+        "slowest_step": 2,
+        "action_times": [
+          846,
+          1159,
+          1702,
+          2109
+        ],
+        "metric_updates": [
+          {
+            "value": 0,
+            "events": [
+              "pointerdown"
+            ],
+            "target": "打开织语 AI 导览",
+            "start": 893.0999999996275,
+            "interaction_id": 8568
+          },
+          {
+            "value": 56,
+            "events": [
+              "click"
+            ],
+            "target": "打开织语 AI 导览",
+            "start": 893.0999999996275,
+            "interaction_id": 8568
+          },
+          {
+            "value": 248,
+            "events": [
+              "click"
+            ],
+            "target": null,
+            "start": 1402.0999999996275,
+            "interaction_id": 8575
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "version": "after",
+        "width": 1440,
+        "height": 900,
+        "edge": "159.0.4402.78",
+        "input": "click",
+        "inp_ms": 608,
+        "slowest_step": 4,
+        "action_times": [
+          862,
+          1294,
+          2065,
+          2759
+        ],
+        "metric_updates": [
+          {
+            "value": 192,
+            "events": [
+              "pointerdown",
+              "pointerdown"
+            ],
+            "target": "打开织语 AI 导览",
+            "start": 1040.300000000745,
+            "interaction_id": 6797
+          },
+          {
+            "value": 480,
+            "events": [
+              "pointerdown"
+            ],
+            "target": null,
+            "start": 1806.300000000745,
+            "interaction_id": 6804
+          },
+          {
+            "value": 504,
+            "events": [
+              "pointerdown"
+            ],
+            "target": "来源 3",
+            "start": 2435,
+            "interaction_id": 6811
+          },
+          {
+            "value": 608,
+            "events": [
+              "pointerdown"
+            ],
+            "target": null,
+            "start": 3183.800000000745,
+            "interaction_id": 6818
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "version": "before",
+        "width": 1440,
+        "height": 900,
+        "edge": "159.0.4402.78",
+        "input": "click",
+        "inp_ms": 656,
+        "slowest_step": 4,
+        "action_times": [
+          879,
+          1207,
+          2002,
+          2645
+        ],
+        "metric_updates": [
+          {
+            "value": 320,
+            "events": [
+              "pointerdown",
+              "pointerup",
+              "click",
+              "pointerdown"
+            ],
+            "target": "打开织语 AI 导览",
+            "start": 953.0999999996275,
+            "interaction_id": 3154
+          },
+          {
+            "value": 448,
+            "events": [
+              "pointerdown"
+            ],
+            "target": null,
+            "start": 1720,
+            "interaction_id": 3161
+          },
+          {
+            "value": 488,
+            "events": [
+              "pointerdown",
+              "pointerup",
+              "click"
+            ],
+            "target": "来源 3",
+            "start": 2326.0999999996275,
+            "interaction_id": 3168
+          },
+          {
+            "value": 656,
+            "events": [
+              "pointerdown"
+            ],
+            "target": null,
+            "start": 3055.800000000745,
+            "interaction_id": 3175
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "version": "before",
+        "width": 390,
+        "height": 844,
+        "edge": "159.0.4402.78",
+        "input": "tap",
+        "inp_ms": 248,
+        "slowest_step": 3,
+        "action_times": [
+          832,
+          1126,
+          1650,
+          2062
+        ],
+        "metric_updates": [
+          {
+            "value": 0,
+            "events": [
+              "pointerdown"
+            ],
+            "target": "打开织语 AI 导览",
+            "start": 862.8000000007451,
+            "interaction_id": 3467
+          },
+          {
+            "value": 48,
+            "events": [
+              "click"
+            ],
+            "target": "打开织语 AI 导览",
+            "start": 862.9000000003725,
+            "interaction_id": 3467
+          },
+          {
+            "value": 168,
+            "events": [
+              "click"
+            ],
+            "target": null,
+            "start": 1387.300000000745,
+            "interaction_id": 3474
+          },
+          {
+            "value": 248,
+            "events": [
+              "click"
+            ],
+            "target": "来源 3",
+            "start": 1739.6000000014901,
+            "interaction_id": 3481
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "version": "after",
+        "width": 390,
+        "height": 844,
+        "edge": "159.0.4402.78",
+        "input": "tap",
+        "inp_ms": 304,
+        "slowest_step": 4,
+        "action_times": [
+          913,
+          1239,
+          1792,
+          2220
+        ],
+        "metric_updates": [
+          {
+            "value": 0,
+            "events": [
+              "pointerdown"
+            ],
+            "target": "打开织语 AI 导览",
+            "start": 977.4000000003725,
+            "interaction_id": 1056
+          },
+          {
+            "value": 56,
+            "events": [
+              "click"
+            ],
+            "target": "打开织语 AI 导览",
+            "start": 977.5,
+            "interaction_id": 1056
+          },
+          {
+            "value": 208,
+            "events": [
+              "click"
+            ],
+            "target": null,
+            "start": 1488.5999999996275,
+            "interaction_id": 1063
+          },
+          {
+            "value": 304,
+            "events": [
+              "click"
+            ],
+            "target": null,
+            "start": 2338.5,
+            "interaction_id": 1077
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "version": "before",
+        "width": 1440,
+        "height": 900,
+        "edge": "159.0.4402.78",
+        "input": "click",
+        "inp_ms": 648,
+        "slowest_step": 4,
+        "action_times": [
+          848,
+          1274,
+          2103,
+          2746
+        ],
+        "metric_updates": [
+          {
+            "value": 200,
+            "events": [
+              "pointerdown",
+              "pointerdown"
+            ],
+            "target": "打开织语 AI 导览",
+            "start": 1006.8999999985099,
+            "interaction_id": 1898
+          },
+          {
+            "value": 440,
+            "events": [
+              "pointerdown",
+              "pointerup",
+              "click"
+            ],
+            "target": null,
+            "start": 1842.8999999985099,
+            "interaction_id": 1905
+          },
+          {
+            "value": 528,
+            "events": [
+              "pointerdown"
+            ],
+            "target": "来源 3",
+            "start": 2415.199999999255,
+            "interaction_id": 1912
+          },
+          {
+            "value": 648,
+            "events": [
+              "pointerdown"
+            ],
+            "target": null,
+            "start": 3203.39999999851,
+            "interaction_id": 1919
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "version": "after",
+        "width": 1440,
+        "height": 900,
+        "edge": "159.0.4402.78",
+        "input": "click",
+        "inp_ms": 608,
+        "slowest_step": 4,
+        "action_times": [
+          822,
+          1226,
+          2048,
+          2675
+        ],
+        "metric_updates": [
+          {
+            "value": 176,
+            "events": [
+              "pointerdown",
+              "pointerup",
+              "click",
+              "pointerdown"
+            ],
+            "target": "打开织语 AI 导览",
+            "start": 961,
+            "interaction_id": 8620
+          },
+          {
+            "value": 600,
+            "events": [
+              "pointerdown",
+              "pointerup",
+              "click"
+            ],
+            "target": null,
+            "start": 1758.800000000745,
+            "interaction_id": 8627
+          },
+          {
+            "value": 608,
+            "events": [
+              "pointerdown",
+              "pointerup",
+              "click"
+            ],
+            "target": null,
+            "start": 3137.10000000149,
+            "interaction_id": 8641
+          }
+        ]
+      },
+      {
+        "round": 4,
+        "version": "after",
+        "width": 390,
+        "height": 844,
+        "edge": "159.0.4402.78",
+        "input": "tap",
+        "inp_ms": 216,
+        "slowest_step": 3,
+        "action_times": [
+          862,
+          1158,
+          1671,
+          2086
+        ],
+        "metric_updates": [
+          {
+            "value": 0,
+            "events": [
+              "pointerdown"
+            ],
+            "target": "打开织语 AI 导览",
+            "start": 897.1999999992549,
+            "interaction_id": 7505
+          },
+          {
+            "value": 48,
+            "events": [
+              "click"
+            ],
+            "target": "打开织语 AI 导览",
+            "start": 897.2999999988824,
+            "interaction_id": 7505
+          },
+          {
+            "value": 168,
+            "events": [
+              "click"
+            ],
+            "target": null,
+            "start": 1398.5,
+            "interaction_id": 7512
+          },
+          {
+            "value": 216,
+            "events": [
+              "click"
+            ],
+            "target": "来源 3",
+            "start": 1740.4000000003725,
+            "interaction_id": 7519
+          }
+        ]
+      },
+      {
+        "round": 4,
+        "version": "before",
+        "width": 390,
+        "height": 844,
+        "edge": "159.0.4402.78",
+        "input": "tap",
+        "inp_ms": 216,
+        "slowest_step": 2,
+        "action_times": [
+          846,
+          1140,
+          1722,
+          2112
+        ],
+        "metric_updates": [
+          {
+            "value": 0,
+            "events": [
+              "pointerdown"
+            ],
+            "target": "打开织语 AI 导览",
+            "start": 877.1999999992549,
+            "interaction_id": 5246
+          },
+          {
+            "value": 48,
+            "events": [
+              "click"
+            ],
+            "target": "打开织语 AI 导览",
+            "start": 877.1999999992549,
+            "interaction_id": 5246
+          },
+          {
+            "value": 216,
+            "events": [
+              "click"
+            ],
+            "target": null,
+            "start": 1403.5999999996275,
+            "interaction_id": 5253
+          }
+        ]
+      },
+      {
+        "round": 4,
+        "version": "after",
+        "width": 1440,
+        "height": 900,
+        "edge": "159.0.4402.78",
+        "input": "click",
+        "inp_ms": 856,
+        "slowest_step": 4,
+        "action_times": [
+          835,
+          1245,
+          2057,
+          2543
+        ],
+        "metric_updates": [
+          {
+            "value": 192,
+            "events": [
+              "pointerdown",
+              "pointerdown"
+            ],
+            "target": "打开织语 AI 导览",
+            "start": 984.2999999988824,
+            "interaction_id": 9059
+          },
+          {
+            "value": 712,
+            "events": [
+              "pointerdown",
+              "pointerup",
+              "click"
+            ],
+            "target": null,
+            "start": 1765.5,
+            "interaction_id": 9066
+          },
+          {
+            "value": 856,
+            "events": [
+              "pointerdown",
+              "pointerup",
+              "click"
+            ],
+            "target": null,
+            "start": 2748.39999999851,
+            "interaction_id": 9080
+          }
+        ]
+      },
+      {
+        "round": 4,
+        "version": "before",
+        "width": 1440,
+        "height": 900,
+        "edge": "159.0.4402.78",
+        "input": "click",
+        "inp_ms": 608,
+        "slowest_step": 4,
+        "action_times": [
+          917,
+          1380,
+          2134,
+          2722
+        ],
+        "metric_updates": [
+          {
+            "value": 272,
+            "events": [
+              "pointerdown",
+              "pointerdown"
+            ],
+            "target": "打开织语 AI 导览",
+            "start": 1114.9000000003725,
+            "interaction_id": 3525
+          },
+          {
+            "value": 560,
+            "events": [
+              "pointerdown"
+            ],
+            "target": null,
+            "start": 1829.1000000014901,
+            "interaction_id": 3532
+          },
+          {
+            "value": 608,
+            "events": [
+              "pointerdown"
+            ],
+            "target": null,
+            "start": 3133.7000000011176,
+            "interaction_id": 3546
+          }
+        ]
+      },
+      {
+        "round": 5,
+        "version": "before",
+        "width": 390,
+        "height": 844,
+        "edge": "159.0.4402.78",
+        "input": "tap",
+        "inp_ms": 240,
+        "slowest_step": 3,
+        "action_times": [
+          906,
+          1200,
+          1789,
+          2184
+        ],
+        "metric_updates": [
+          {
+            "value": 0,
+            "events": [
+              "pointerdown"
+            ],
+            "target": "打开织语 AI 导览",
+            "start": 942.3000000007451,
+            "interaction_id": 5466
+          },
+          {
+            "value": 56,
+            "events": [
+              "click"
+            ],
+            "target": "打开织语 AI 导览",
+            "start": 942.3000000007451,
+            "interaction_id": 5466
+          },
+          {
+            "value": 200,
+            "events": [
+              "click"
+            ],
+            "target": null,
+            "start": 1493.300000000745,
+            "interaction_id": 5473
+          },
+          {
+            "value": 240,
+            "events": [
+              "click"
+            ],
+            "target": "来源 3",
+            "start": 1865,
+            "interaction_id": 5480
+          }
+        ]
+      },
+      {
+        "round": 5,
+        "version": "after",
+        "width": 390,
+        "height": 844,
+        "edge": "159.0.4402.78",
+        "input": "tap",
+        "inp_ms": 328,
+        "slowest_step": 3,
+        "action_times": [
+          842,
+          1137,
+          1693,
+          2106
+        ],
+        "metric_updates": [
+          {
+            "value": 0,
+            "events": [
+              "pointerdown"
+            ],
+            "target": "打开织语 AI 导览",
+            "start": 874.5999999996275,
+            "interaction_id": 3822
+          },
+          {
+            "value": 48,
+            "events": [
+              "click"
+            ],
+            "target": "打开织语 AI 导览",
+            "start": 874.5999999996275,
+            "interaction_id": 3822
+          },
+          {
+            "value": 272,
+            "events": [
+              "pointerdown"
+            ],
+            "target": null,
+            "start": 1338,
+            "interaction_id": 3829
+          },
+          {
+            "value": 328,
+            "events": [
+              "click"
+            ],
+            "target": "来源 3",
+            "start": 1752,
+            "interaction_id": 3836
+          }
+        ]
+      },
+      {
+        "round": 5,
+        "version": "before",
+        "width": 1440,
+        "height": 900,
+        "edge": "159.0.4402.78",
+        "input": "click",
+        "inp_ms": 608,
+        "slowest_step": 4,
+        "action_times": [
+          857,
+          1277,
+          2070,
+          2689
+        ],
+        "metric_updates": [
+          {
+            "value": 184,
+            "events": [
+              "pointerdown",
+              "pointerup",
+              "click",
+              "pointerdown"
+            ],
+            "target": "打开织语 AI 导览",
+            "start": 1014,
+            "interaction_id": 8100
+          },
+          {
+            "value": 456,
+            "events": [
+              "pointerdown"
+            ],
+            "target": null,
+            "start": 1784.199999999255,
+            "interaction_id": 8107
+          },
+          {
+            "value": 608,
+            "events": [
+              "pointerdown"
+            ],
+            "target": null,
+            "start": 2978,
+            "interaction_id": 8121
+          }
+        ]
+      },
+      {
+        "round": 5,
+        "version": "after",
+        "width": 1440,
+        "height": 900,
+        "edge": "159.0.4402.78",
+        "input": "click",
+        "inp_ms": 624,
+        "slowest_step": 4,
+        "action_times": [
+          848,
+          1290,
+          2046,
+          2621
+        ],
+        "metric_updates": [
+          {
+            "value": 176,
+            "events": [
+              "pointerdown",
+              "pointerup",
+              "click",
+              "pointerdown"
+            ],
+            "target": "打开织语 AI 导览",
+            "start": 1021.9000000003725,
+            "interaction_id": 5473
+          },
+          {
+            "value": 544,
+            "events": [
+              "pointerdown"
+            ],
+            "target": null,
+            "start": 1756.4000000003725,
+            "interaction_id": 5480
+          },
+          {
+            "value": 624,
+            "events": [
+              "pointerdown",
+              "pointerup",
+              "click"
+            ],
+            "target": null,
+            "start": 3078.5,
+            "interaction_id": 5494
+          }
+        ]
+      }
+    ],
+    "finished_at": "2026-12-26T05:24:04.983Z",
+    "summary": [
+      {
+        "width": 390,
+        "version": "before",
+        "values_ms": [
+          216,
+          240,
+          248,
+          248,
+          344
+        ],
+        "median_ms": 248,
+        "worst_interaction_by_run": [
+          2,
+          2,
+          3,
+          2,
+          3
+        ]
+      },
+      {
+        "width": 390,
+        "version": "after",
+        "values_ms": [
+          216,
+          216,
+          248,
+          304,
+          328
+        ],
+        "median_ms": 248,
+        "worst_interaction_by_run": [
+          3,
+          3,
+          4,
+          3,
+          3
+        ]
+      },
+      {
+        "width": 1440,
+        "version": "before",
+        "values_ms": [
+          608,
+          608,
+          624,
+          648,
+          656
+        ],
+        "median_ms": 624,
+        "worst_interaction_by_run": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "width": 1440,
+        "version": "after",
+        "values_ms": [
+          608,
+          608,
+          624,
+          624,
+          856
+        ],
+        "median_ms": 624,
+        "worst_interaction_by_run": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    ]
+  },
+  "js_chunks": {
+    "method": "重建 Vite 前端，核对 assets 中 66 个文件与复测构建逐个相同。对超过 500 kB 的 JS 文件，核对新版 10 份 Lighthouse 记录中 network-requests 的文件名。",
+    "chunks": [
+      {
+        "file": "ModelLoader-BAP0Q49u.js",
+        "bytes": 599382,
+        "sha256": "cd77a6519ca4895078e89b0177d03f1333ce74bc679f5149dd181992cc1a8be0",
+        "requests_on_home": 0
+      },
+      {
+        "file": "statisticsCharts-BYQD7_eC.js",
+        "bytes": 576581,
+        "sha256": "74c841448ff5dce450994d64804c10ef2745ccf427ef0e979767aae20a064c56",
+        "requests_on_home": 0
+      }
+    ],
+    "home_navigation": [
+      {
+        "round": 1,
+        "device": "desktop",
+        "assets": [
+          "index-DKcvYX7N.js",
+          "Layout-BpaXzjbU.js",
+          "vShowWhenKept-CR5a_Tba.js",
+          "AppIcon.vue_vue_type_script_setup_true_lang-CZwb-6mi.js",
+          "useAiChat-C7LPgtF0.js",
+          "index-DhXgJQ-f.js",
+          "_plugin-vue_export-helper-DlAUqK2U.js",
+          "HomePage-DU3FDYXj.js",
+          "api-DDzEGI_Y.js",
+          "EmptyState.vue_vue_type_script_setup_true_lang-BGmqDdqm.js",
+          "GarmentCover.vue_vue_type_script_setup_true_lang-Rv5qLm9w.js"
+        ]
+      },
+      {
+        "round": 2,
+        "device": "desktop",
+        "assets": [
+          "index-DKcvYX7N.js",
+          "Layout-BpaXzjbU.js",
+          "vShowWhenKept-CR5a_Tba.js",
+          "AppIcon.vue_vue_type_script_setup_true_lang-CZwb-6mi.js",
+          "useAiChat-C7LPgtF0.js",
+          "index-DhXgJQ-f.js",
+          "_plugin-vue_export-helper-DlAUqK2U.js",
+          "HomePage-DU3FDYXj.js",
+          "api-DDzEGI_Y.js",
+          "EmptyState.vue_vue_type_script_setup_true_lang-BGmqDdqm.js",
+          "GarmentCover.vue_vue_type_script_setup_true_lang-Rv5qLm9w.js"
+        ]
+      },
+      {
+        "round": 3,
+        "device": "desktop",
+        "assets": [
+          "index-DKcvYX7N.js",
+          "Layout-BpaXzjbU.js",
+          "vShowWhenKept-CR5a_Tba.js",
+          "AppIcon.vue_vue_type_script_setup_true_lang-CZwb-6mi.js",
+          "useAiChat-C7LPgtF0.js",
+          "index-DhXgJQ-f.js",
+          "_plugin-vue_export-helper-DlAUqK2U.js",
+          "HomePage-DU3FDYXj.js",
+          "api-DDzEGI_Y.js",
+          "EmptyState.vue_vue_type_script_setup_true_lang-BGmqDdqm.js",
+          "GarmentCover.vue_vue_type_script_setup_true_lang-Rv5qLm9w.js"
+        ]
+      },
+      {
+        "round": 4,
+        "device": "desktop",
+        "assets": [
+          "index-DKcvYX7N.js",
+          "Layout-BpaXzjbU.js",
+          "vShowWhenKept-CR5a_Tba.js",
+          "AppIcon.vue_vue_type_script_setup_true_lang-CZwb-6mi.js",
+          "useAiChat-C7LPgtF0.js",
+          "index-DhXgJQ-f.js",
+          "_plugin-vue_export-helper-DlAUqK2U.js",
+          "HomePage-DU3FDYXj.js",
+          "api-DDzEGI_Y.js",
+          "EmptyState.vue_vue_type_script_setup_true_lang-BGmqDdqm.js",
+          "GarmentCover.vue_vue_type_script_setup_true_lang-Rv5qLm9w.js"
+        ]
+      },
+      {
+        "round": 5,
+        "device": "desktop",
+        "assets": [
+          "index-DKcvYX7N.js",
+          "Layout-BpaXzjbU.js",
+          "vShowWhenKept-CR5a_Tba.js",
+          "AppIcon.vue_vue_type_script_setup_true_lang-CZwb-6mi.js",
+          "useAiChat-C7LPgtF0.js",
+          "index-DhXgJQ-f.js",
+          "_plugin-vue_export-helper-DlAUqK2U.js",
+          "HomePage-DU3FDYXj.js",
+          "api-DDzEGI_Y.js",
+          "EmptyState.vue_vue_type_script_setup_true_lang-BGmqDdqm.js",
+          "GarmentCover.vue_vue_type_script_setup_true_lang-Rv5qLm9w.js"
+        ]
+      },
+      {
+        "round": 1,
+        "device": "mobile",
+        "assets": [
+          "index-DKcvYX7N.js",
+          "Layout-BpaXzjbU.js",
+          "vShowWhenKept-CR5a_Tba.js",
+          "AppIcon.vue_vue_type_script_setup_true_lang-CZwb-6mi.js",
+          "useAiChat-C7LPgtF0.js",
+          "index-DhXgJQ-f.js",
+          "_plugin-vue_export-helper-DlAUqK2U.js",
+          "HomePage-DU3FDYXj.js",
+          "api-DDzEGI_Y.js",
+          "EmptyState.vue_vue_type_script_setup_true_lang-BGmqDdqm.js",
+          "GarmentCover.vue_vue_type_script_setup_true_lang-Rv5qLm9w.js"
+        ]
+      },
+      {
+        "round": 2,
+        "device": "mobile",
+        "assets": [
+          "index-DKcvYX7N.js",
+          "Layout-BpaXzjbU.js",
+          "vShowWhenKept-CR5a_Tba.js",
+          "AppIcon.vue_vue_type_script_setup_true_lang-CZwb-6mi.js",
+          "useAiChat-C7LPgtF0.js",
+          "index-DhXgJQ-f.js",
+          "_plugin-vue_export-helper-DlAUqK2U.js",
+          "HomePage-DU3FDYXj.js",
+          "api-DDzEGI_Y.js",
+          "EmptyState.vue_vue_type_script_setup_true_lang-BGmqDdqm.js",
+          "GarmentCover.vue_vue_type_script_setup_true_lang-Rv5qLm9w.js"
+        ]
+      },
+      {
+        "round": 3,
+        "device": "mobile",
+        "assets": [
+          "index-DKcvYX7N.js",
+          "Layout-BpaXzjbU.js",
+          "vShowWhenKept-CR5a_Tba.js",
+          "AppIcon.vue_vue_type_script_setup_true_lang-CZwb-6mi.js",
+          "useAiChat-C7LPgtF0.js",
+          "index-DhXgJQ-f.js",
+          "_plugin-vue_export-helper-DlAUqK2U.js",
+          "HomePage-DU3FDYXj.js",
+          "api-DDzEGI_Y.js",
+          "EmptyState.vue_vue_type_script_setup_true_lang-BGmqDdqm.js",
+          "GarmentCover.vue_vue_type_script_setup_true_lang-Rv5qLm9w.js"
+        ]
+      },
+      {
+        "round": 4,
+        "device": "mobile",
+        "assets": [
+          "index-DKcvYX7N.js",
+          "Layout-BpaXzjbU.js",
+          "vShowWhenKept-CR5a_Tba.js",
+          "AppIcon.vue_vue_type_script_setup_true_lang-CZwb-6mi.js",
+          "useAiChat-C7LPgtF0.js",
+          "index-DhXgJQ-f.js",
+          "_plugin-vue_export-helper-DlAUqK2U.js",
+          "HomePage-DU3FDYXj.js",
+          "api-DDzEGI_Y.js",
+          "EmptyState.vue_vue_type_script_setup_true_lang-BGmqDdqm.js",
+          "GarmentCover.vue_vue_type_script_setup_true_lang-Rv5qLm9w.js"
+        ]
+      },
+      {
+        "round": 5,
+        "device": "mobile",
+        "assets": [
+          "index-DKcvYX7N.js",
+          "Layout-BpaXzjbU.js",
+          "vShowWhenKept-CR5a_Tba.js",
+          "AppIcon.vue_vue_type_script_setup_true_lang-CZwb-6mi.js",
+          "useAiChat-C7LPgtF0.js",
+          "index-DhXgJQ-f.js",
+          "_plugin-vue_export-helper-DlAUqK2U.js",
+          "HomePage-DU3FDYXj.js",
+          "api-DDzEGI_Y.js",
+          "EmptyState.vue_vue_type_script_setup_true_lang-BGmqDdqm.js",
+          "GarmentCover.vue_vue_type_script_setup_true_lang-Rv5qLm9w.js"
+        ]
+      }
+    ]
+  }
+}

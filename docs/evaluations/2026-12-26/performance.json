@@ -1,0 +1,810 @@
+{
+  "version": "159.0.4402.78",
+  "runs": [
+    {
+      "device": "desktop",
+      "i": 0,
+      "lighthouse": "13.9.1",
+      "score": 99,
+      "lcp": 976.3605,
+      "cls": 0.0001020138341651344,
+      "tbt": 20
+    },
+    {
+      "device": "desktop",
+      "i": 1,
+      "lighthouse": "13.9.1",
+      "score": 99,
+      "lcp": 976.545375,
+      "cls": 0.0001020138341651344,
+      "tbt": 13.5
+    },
+    {
+      "device": "desktop",
+      "i": 2,
+      "lighthouse": "13.9.1",
+      "score": 99,
+      "lcp": 957.2575000000002,
+      "cls": 0.0001020138341651344,
+      "tbt": 8.5
+    },
+    {
+      "device": "mobile",
+      "i": 0,
+      "lighthouse": "13.9.1",
+      "score": 79,
+      "lcp": 5262.469799999999,
+      "cls": 0.0006262641835856482,
+      "tbt": 77.5
+    },
+    {
+      "device": "mobile",
+      "i": 1,
+      "lighthouse": "13.9.1",
+      "score": 79,
+      "lcp": 5186.4074,
+      "cls": 0.0006262641835856482,
+      "tbt": 81.5
+    },
+    {
+      "device": "mobile",
+      "i": 2,
+      "lighthouse": "13.9.1",
+      "score": 79,
+      "lcp": 5258.7943,
+      "cls": 0.0006262641835856482,
+      "tbt": 76.5
+    }
+  ],
+  "desktop": {
+    "screenEmulation": {
+      "mobile": false,
+      "width": 1350,
+      "height": 940,
+      "deviceScaleFactor": 1,
+      "disabled": false
+    },
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 40,
+      "throughputKbps": 10240,
+      "requestLatencyMs": 0,
+      "downloadThroughputKbps": 0,
+      "uploadThroughputKbps": 0,
+      "cpuSlowdownMultiplier": 1
+    }
+  },
+  "mobile": {
+    "screenEmulation": {
+      "mobile": true,
+      "width": 412,
+      "height": 823,
+      "deviceScaleFactor": 1.75,
+      "disabled": false
+    },
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    }
+  },
+  "web_vitals": {
+    "version": "6.2.3",
+    "actions": [
+      "打开织语 AI 导览",
+      "苗族百褶裙",
+      "来源",
+      "关闭来源"
+    ],
+    "viewports": [
+      "1440×900",
+      "390×844"
+    ],
+    "runs": [
+      {
+        "device": "desktop",
+        "i": 0,
+        "LCP": 920,
+        "CLS": 9.364551183127572e-05,
+        "encoded": 2184382,
+        "code": 107481,
+        "INP": 856
+      },
+      {
+        "device": "desktop",
+        "i": 1,
+        "LCP": 388,
+        "CLS": 9.364551183127572e-05,
+        "encoded": 2184382,
+        "code": 107481,
+        "INP": 696
+      },
+      {
+        "device": "desktop",
+        "i": 2,
+        "LCP": 384,
+        "CLS": 9.364551183127572e-05,
+        "encoded": 2184382,
+        "code": 107481,
+        "INP": 688
+      },
+      {
+        "device": "mobile",
+        "i": 0,
+        "LCP": 252,
+        "CLS": 0,
+        "encoded": 2184382,
+        "code": 107481,
+        "INP": 168
+      },
+      {
+        "device": "mobile",
+        "i": 1,
+        "LCP": 268,
+        "CLS": 0,
+        "encoded": 2184382,
+        "code": 107481,
+        "INP": 152
+      },
+      {
+        "device": "mobile",
+        "i": 2,
+        "LCP": 272,
+        "CLS": 0,
+        "encoded": 2184382,
+        "code": 107481,
+        "INP": 144
+      }
+    ],
+    "assets": [
+      {
+        "file": "AdminLayout-BRxEDhOu.js",
+        "bytes": 3912,
+        "gzip": 1936,
+        "initial": false
+      },
+      {
+        "file": "AdminLoginPage-C2CkQ2F6.css",
+        "bytes": 177,
+        "gzip": 115,
+        "initial": false
+      },
+      {
+        "file": "AdminLoginPage-Dpu-GLU2.js",
+        "bytes": 3664,
+        "gzip": 1840,
+        "initial": false
+      },
+      {
+        "file": "AdminTableRegion.vue_vue_type_script_setup_true_lang-dEFux4ZR.js",
+        "bytes": 393,
+        "gzip": 286,
+        "initial": false
+      },
+      {
+        "file": "AiPanel-DxjcqGc0.js",
+        "bytes": 27773,
+        "gzip": 10854,
+        "initial": false
+      },
+      {
+        "file": "AiPanel-mtGwr90X.css",
+        "bytes": 1443,
+        "gzip": 550,
+        "initial": false
+      },
+      {
+        "file": "AnnotationAdminPage-4wCLG-8T.js",
+        "bytes": 11030,
+        "gzip": 4444,
+        "initial": false
+      },
+      {
+        "file": "api-D_PC-TZ5.js",
+        "bytes": 4635,
+        "gzip": 1660,
+        "initial": true
+      },
+      {
+        "file": "AppIcon.vue_vue_type_script_setup_true_lang-ChhrOqXI.js",
+        "bytes": 3022,
+        "gzip": 1580,
+        "initial": true
+      },
+      {
+        "file": "AppSheet-Di-NaLUM.js",
+        "bytes": 12644,
+        "gzip": 4297,
+        "initial": false
+      },
+      {
+        "file": "AppSheet-Dyt2lN1w.css",
+        "bytes": 1115,
+        "gzip": 346,
+        "initial": false
+      },
+      {
+        "file": "AuthPage-B-8WjZ1I.css",
+        "bytes": 625,
+        "gzip": 193,
+        "initial": false
+      },
+      {
+        "file": "AuthPage-CL3zV4rD.js",
+        "bytes": 5157,
+        "gzip": 2248,
+        "initial": false
+      },
+      {
+        "file": "comment-BAtRhkWp.js",
+        "bytes": 211,
+        "gzip": 166,
+        "initial": false
+      },
+      {
+        "file": "CommentsPage-mzJN-Hv7.js",
+        "bytes": 28708,
+        "gzip": 10530,
+        "initial": false
+      },
+      {
+        "file": "ComparePage-CcZTX5ge.js",
+        "bytes": 10890,
+        "gzip": 4837,
+        "initial": false
+      },
+      {
+        "file": "DashboardPage-Dz5r2dsX.js",
+        "bytes": 1691,
+        "gzip": 901,
+        "initial": false
+      },
+      {
+        "file": "DetailPage-ByDll2yF.js",
+        "bytes": 56609,
+        "gzip": 20148,
+        "initial": false
+      },
+      {
+        "file": "DetailPage-yo1jFhhI.css",
+        "bytes": 492,
+        "gzip": 241,
+        "initial": false
+      },
+      {
+        "file": "EmptyState.vue_vue_type_script_setup_true_lang-CZS_XWpb.js",
+        "bytes": 1055,
+        "gzip": 597,
+        "initial": true
+      },
+      {
+        "file": "ExplorePage-CPp60-z-.js",
+        "bytes": 25750,
+        "gzip": 9585,
+        "initial": false
+      },
+      {
+        "file": "favorite-C7KHGoEB.js",
+        "bytes": 177,
+        "gzip": 139,
+        "initial": false
+      },
+      {
+        "file": "FavoritesPage-CpSku6T7.js",
+        "bytes": 4640,
+        "gzip": 2166,
+        "initial": false
+      },
+      {
+        "file": "FavoritesPage-hyvz6AxC.css",
+        "bytes": 213,
+        "gzip": 133,
+        "initial": false
+      },
+      {
+        "file": "FocusScope-hLy7L1N-.js",
+        "bytes": 11656,
+        "gzip": 4172,
+        "initial": false
+      },
+      {
+        "file": "GarmentCover.vue_vue_type_script_setup_true_lang-DR_7JC3j.js",
+        "bytes": 1150,
+        "gzip": 722,
+        "initial": true
+      },
+      {
+        "file": "GarmentEditPage-CrR1SMD9.js",
+        "bytes": 6968,
+        "gzip": 2500,
+        "initial": false
+      },
+      {
+        "file": "GarmentsPage-CiQ7lJcI.js",
+        "bytes": 4659,
+        "gzip": 2020,
+        "initial": false
+      },
+      {
+        "file": "HomePage-Dr0CpJhc.css",
+        "bytes": 7323,
+        "gzip": 2086,
+        "initial": true
+      },
+      {
+        "file": "HomePage-yEfc8PHk.js",
+        "bytes": 15243,
+        "gzip": 6397,
+        "initial": true
+      },
+      {
+        "file": "index-C9p09siA.css",
+        "bytes": 58050,
+        "gzip": 10901,
+        "initial": true
+      },
+      {
+        "file": "index-CddPGo8O.js",
+        "bytes": 1284,
+        "gzip": 877,
+        "initial": false
+      },
+      {
+        "file": "index-CxZ3Qxwh.js",
+        "bytes": 123105,
+        "gzip": 47813,
+        "initial": true
+      },
+      {
+        "file": "index-DhXgJQ-f.js",
+        "bytes": 46088,
+        "gzip": 17769,
+        "initial": true
+      },
+      {
+        "file": "Layout-BHFfmcJ5.css",
+        "bytes": 4003,
+        "gzip": 1318,
+        "initial": true
+      },
+      {
+        "file": "Layout-k6mAmm-3.js",
+        "bytes": 14819,
+        "gzip": 6155,
+        "initial": true
+      },
+      {
+        "file": "ModelLoader-BAP0Q49u.js",
+        "bytes": 599382,
+        "gzip": 153844,
+        "initial": false
+      },
+      {
+        "file": "ModelsPage-C-h-BGBP.js",
+        "bytes": 7364,
+        "gzip": 2983,
+        "initial": false
+      },
+      {
+        "file": "ModelViewer-B488IJjg.js",
+        "bytes": 77730,
+        "gzip": 26132,
+        "initial": false
+      },
+      {
+        "file": "ModelViewer-BnySe06e.css",
+        "bytes": 1091,
+        "gzip": 484,
+        "initial": false
+      },
+      {
+        "file": "MySubmissionsPage-DC88Tv5B.js",
+        "bytes": 6692,
+        "gzip": 3049,
+        "initial": false
+      },
+      {
+        "file": "PopoverContentImpl-D2hvb1Wg.js",
+        "bytes": 31410,
+        "gzip": 11385,
+        "initial": false
+      },
+      {
+        "file": "PopoverContentModal-C3975S6a.js",
+        "bytes": 2620,
+        "gzip": 1179,
+        "initial": false
+      },
+      {
+        "file": "PopoverContentNonModal-CvHBbZ2t.js",
+        "bytes": 2590,
+        "gzip": 1117,
+        "initial": false
+      },
+      {
+        "file": "QuizPage-CDNWv-B6.js",
+        "bytes": 10753,
+        "gzip": 4112,
+        "initial": false
+      },
+      {
+        "file": "QuizPage-pNAGhVtm.css",
+        "bytes": 178,
+        "gzip": 116,
+        "initial": false
+      },
+      {
+        "file": "ReportPage-BHKVjvjn.js",
+        "bytes": 7505,
+        "gzip": 3666,
+        "initial": false
+      },
+      {
+        "file": "Skeleton.vue_vue_type_script_setup_true_lang-DfLMV3ms.js",
+        "bytes": 1231,
+        "gzip": 487,
+        "initial": false
+      },
+      {
+        "file": "statisticsCharts-BYQD7_eC.js",
+        "bytes": 576581,
+        "gzip": 191806,
+        "initial": false
+      },
+      {
+        "file": "StatisticsPage-CxRAbgmH.js",
+        "bytes": 14425,
+        "gzip": 5653,
+        "initial": false
+      },
+      {
+        "file": "studyTour-DjNRFW2W.js",
+        "bytes": 1912,
+        "gzip": 1088,
+        "initial": false
+      },
+      {
+        "file": "submission-CSuS4ibt.js",
+        "bytes": 756,
+        "gzip": 476,
+        "initial": false
+      },
+      {
+        "file": "SubmissionsPage-BVN8b-xd.js",
+        "bytes": 15294,
+        "gzip": 4966,
+        "initial": false
+      },
+      {
+        "file": "SubmitPage-C0C8MlrP.css",
+        "bytes": 177,
+        "gzip": 115,
+        "initial": false
+      },
+      {
+        "file": "SubmitPage-Y_Saio3s.js",
+        "bytes": 8022,
+        "gzip": 3140,
+        "initial": false
+      },
+      {
+        "file": "useAiChat-vuRa7UZR.js",
+        "bytes": 9460,
+        "gzip": 4173,
+        "initial": true
+      },
+      {
+        "file": "useDirection-CJifyfVP.js",
+        "bytes": 205,
+        "gzip": 174,
+        "initial": false
+      },
+      {
+        "file": "useHideOthers-CpBbpfS9.js",
+        "bytes": 4399,
+        "gzip": 1997,
+        "initial": false
+      },
+      {
+        "file": "vShowWhenKept-BUHihoTJ.js",
+        "bytes": 13603,
+        "gzip": 5704,
+        "initial": true
+      },
+      {
+        "file": "_plugin-vue_export-helper-DlAUqK2U.js",
+        "bytes": 91,
+        "gzip": 102,
+        "initial": true
+      }
+    ],
+    "desktop": [
+      {
+        "name": "/",
+        "encoded": 504,
+        "decoded": 738
+      },
+      {
+        "name": "/assets/index-CxZ3Qxwh.js",
+        "encoded": 47813,
+        "decoded": 123105
+      },
+      {
+        "name": "/assets/index-C9p09siA.css",
+        "encoded": 10901,
+        "decoded": 58050
+      },
+      {
+        "name": "/assets/Layout-k6mAmm-3.js",
+        "encoded": 6155,
+        "decoded": 14819
+      },
+      {
+        "name": "/assets/vShowWhenKept-BUHihoTJ.js",
+        "encoded": 5704,
+        "decoded": 13603
+      },
+      {
+        "name": "/assets/AppIcon.vue_vue_type_script_setup_true_lang-ChhrOqXI.js",
+        "encoded": 1580,
+        "decoded": 3022
+      },
+      {
+        "name": "/assets/useAiChat-vuRa7UZR.js",
+        "encoded": 4173,
+        "decoded": 9460
+      },
+      {
+        "name": "/assets/index-DhXgJQ-f.js",
+        "encoded": 17769,
+        "decoded": 46088
+      },
+      {
+        "name": "/assets/_plugin-vue_export-helper-DlAUqK2U.js",
+        "encoded": 102,
+        "decoded": 91
+      },
+      {
+        "name": "/assets/Layout-BHFfmcJ5.css",
+        "encoded": 1318,
+        "decoded": 4003
+      },
+      {
+        "name": "/assets/HomePage-yEfc8PHk.js",
+        "encoded": 6397,
+        "decoded": 15243
+      },
+      {
+        "name": "/assets/api-D_PC-TZ5.js",
+        "encoded": 1660,
+        "decoded": 4635
+      },
+      {
+        "name": "/assets/EmptyState.vue_vue_type_script_setup_true_lang-CZS_XWpb.js",
+        "encoded": 597,
+        "decoded": 1055
+      },
+      {
+        "name": "/assets/GarmentCover.vue_vue_type_script_setup_true_lang-DR_7JC3j.js",
+        "encoded": 722,
+        "decoded": 1150
+      },
+      {
+        "name": "/assets/HomePage-Dr0CpJhc.css",
+        "encoded": 2086,
+        "decoded": 7323
+      },
+      {
+        "name": "/logo.webp",
+        "encoded": 2972,
+        "decoded": 2972
+      },
+      {
+        "name": "/assets/silver-BZg9x3Ov.webp",
+        "encoded": 222774,
+        "decoded": 222774
+      },
+      {
+        "name": "/assets/indigo-CHSUbq5A.webp",
+        "encoded": 749428,
+        "decoded": 749428
+      },
+      {
+        "name": "/assets/phoenix-DU3Krrs9.webp",
+        "encoded": 588522,
+        "decoded": 588522
+      },
+      {
+        "name": "/api/garments?page=1&limit=100",
+        "encoded": 28455,
+        "decoded": 28455
+      },
+      {
+        "name": "/api/public-submissions?page=1&limit=8",
+        "encoded": 74,
+        "decoded": 74
+      },
+      {
+        "name": "/api/daily",
+        "encoded": 782,
+        "decoded": 782
+      },
+      {
+        "name": "/logo.webp",
+        "encoded": 2972,
+        "decoded": 2972
+      },
+      {
+        "name": "/covers/museum/miao-silver-garment.webp",
+        "encoded": 123160,
+        "decoded": 123160
+      },
+      {
+        "name": "/covers/museum/buyi-batik-skirt.webp",
+        "encoded": 96538,
+        "decoded": 96538
+      },
+      {
+        "name": "/covers/museum/sichuan-shu-embroidered-bridal-robe.webp",
+        "encoded": 134372,
+        "decoded": 134372
+      },
+      {
+        "name": "/covers/museum/dai-tube-skirt.webp",
+        "encoded": 94230,
+        "decoded": 94230
+      },
+      {
+        "name": "/covers/museum/korean-jeogori-and-chima.webp",
+        "encoded": 32622,
+        "decoded": 32622
+      }
+    ],
+    "mobile": [
+      {
+        "name": "/",
+        "encoded": 504,
+        "decoded": 738
+      },
+      {
+        "name": "/assets/index-CxZ3Qxwh.js",
+        "encoded": 47813,
+        "decoded": 123105
+      },
+      {
+        "name": "/assets/index-C9p09siA.css",
+        "encoded": 10901,
+        "decoded": 58050
+      },
+      {
+        "name": "/assets/Layout-k6mAmm-3.js",
+        "encoded": 6155,
+        "decoded": 14819
+      },
+      {
+        "name": "/assets/vShowWhenKept-BUHihoTJ.js",
+        "encoded": 5704,
+        "decoded": 13603
+      },
+      {
+        "name": "/assets/AppIcon.vue_vue_type_script_setup_true_lang-ChhrOqXI.js",
+        "encoded": 1580,
+        "decoded": 3022
+      },
+      {
+        "name": "/assets/useAiChat-vuRa7UZR.js",
+        "encoded": 4173,
+        "decoded": 9460
+      },
+      {
+        "name": "/assets/index-DhXgJQ-f.js",
+        "encoded": 17769,
+        "decoded": 46088
+      },
+      {
+        "name": "/assets/_plugin-vue_export-helper-DlAUqK2U.js",
+        "encoded": 102,
+        "decoded": 91
+      },
+      {
+        "name": "/assets/Layout-BHFfmcJ5.css",
+        "encoded": 1318,
+        "decoded": 4003
+      },
+      {
+        "name": "/assets/HomePage-yEfc8PHk.js",
+        "encoded": 6397,
+        "decoded": 15243
+      },
+      {
+        "name": "/assets/api-D_PC-TZ5.js",
+        "encoded": 1660,
+        "decoded": 4635
+      },
+      {
+        "name": "/assets/EmptyState.vue_vue_type_script_setup_true_lang-CZS_XWpb.js",
+        "encoded": 597,
+        "decoded": 1055
+      },
+      {
+        "name": "/assets/GarmentCover.vue_vue_type_script_setup_true_lang-DR_7JC3j.js",
+        "encoded": 722,
+        "decoded": 1150
+      },
+      {
+        "name": "/assets/HomePage-Dr0CpJhc.css",
+        "encoded": 2086,
+        "decoded": 7323
+      },
+      {
+        "name": "/logo.webp",
+        "encoded": 2972,
+        "decoded": 2972
+      },
+      {
+        "name": "/assets/silver-BZg9x3Ov.webp",
+        "encoded": 222774,
+        "decoded": 222774
+      },
+      {
+        "name": "/assets/indigo-CHSUbq5A.webp",
+        "encoded": 749428,
+        "decoded": 749428
+      },
+      {
+        "name": "/assets/phoenix-DU3Krrs9.webp",
+        "encoded": 588522,
+        "decoded": 588522
+      },
+      {
+        "name": "/api/garments?page=1&limit=100",
+        "encoded": 28455,
+        "decoded": 28455
+      },
+      {
+        "name": "/api/public-submissions?page=1&limit=8",
+        "encoded": 74,
+        "decoded": 74
+      },
+      {
+        "name": "/api/daily",
+        "encoded": 782,
+        "decoded": 782
+      },
+      {
+        "name": "/covers/museum/miao-silver-garment.webp",
+        "encoded": 123160,
+        "decoded": 123160
+      },
+      {
+        "name": "/covers/museum/buyi-batik-skirt.webp",
+        "encoded": 96538,
+        "decoded": 96538
+      },
+      {
+        "name": "/covers/museum/sichuan-shu-embroidered-bridal-robe.webp",
+        "encoded": 134372,
+        "decoded": 134372
+      },
+      {
+        "name": "/covers/museum/dai-tube-skirt.webp",
+        "encoded": 94230,
+        "decoded": 94230
+      },
+      {
+        "name": "/covers/museum/korean-jeogori-and-chima.webp",
+        "encoded": 32622,
+        "decoded": 32622
+      },
+      {
+        "name": "/logo.webp",
+        "encoded": 2972,
+        "decoded": 2972
+      }
+    ]
+  }
+}
