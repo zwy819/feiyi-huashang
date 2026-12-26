@@ -1,0 +1,1302 @@
+{
+  "method": "对同一批 50 道题使用 client/scripts/eval-checks.mjs 与仓库 v3 题集重评。对每题引用 ID 去重，要求本轮 sources 中 verbatim 为真且 snippet 紧接 [S编号] 出现在答案中。该检查仅验证文字与返回片段一致。时延取升序第 ceil(p × n) 项。",
+  "dataset_sha256": "98e125309abc13a8fa8cfbc8a944d79ffe2eee68bedad254c66f877fdce3b9ef",
+  "runs": [
+    {
+      "file": "hybrid-v3-1.json",
+      "total": 50,
+      "model_calls": 50,
+      "pass": 46,
+      "misses": [
+        "e03",
+        "e40",
+        "e41",
+        "e44"
+      ],
+      "changed_on_rescore": [],
+      "target_sources_cited": 49,
+      "vector": 49,
+      "first_delta_p50_ms": 515,
+      "first_delta_p95_ms": 703,
+      "latency_p95_ms": 1306,
+      "citations": 139,
+      "exact_snippet_matches": 139,
+      "citation_exceptions": []
+    },
+    {
+      "file": "off-v3.json",
+      "total": 50,
+      "model_calls": 50,
+      "pass": 0,
+      "misses": [
+        "e01",
+        "e02",
+        "e03",
+        "e04",
+        "e05",
+        "e06",
+        "e07",
+        "e08",
+        "e09",
+        "e10",
+        "e11",
+        "e12",
+        "e13",
+        "e14",
+        "e15",
+        "e16",
+        "e17",
+        "e18",
+        "e19",
+        "e20",
+        "e21",
+        "e22",
+        "e23",
+        "e24",
+        "e25",
+        "e26",
+        "e27",
+        "e28",
+        "e29",
+        "e30",
+        "e31",
+        "e32",
+        "e33",
+        "e34",
+        "e35",
+        "e36",
+        "e37",
+        "e38",
+        "e39",
+        "e40",
+        "e41",
+        "e42",
+        "e43",
+        "e44",
+        "e45",
+        "e46",
+        "e47",
+        "e48",
+        "e49",
+        "e50"
+      ],
+      "changed_on_rescore": [],
+      "target_sources_cited": 0,
+      "vector": 0,
+      "first_delta_p50_ms": 504,
+      "first_delta_p95_ms": 865,
+      "latency_p95_ms": 873,
+      "citations": 13,
+      "exact_snippet_matches": 13,
+      "citation_exceptions": []
+    },
+    {
+      "file": "bm25-v3.json",
+      "total": 50,
+      "model_calls": 50,
+      "pass": 49,
+      "misses": [
+        "e44"
+      ],
+      "changed_on_rescore": [],
+      "target_sources_cited": 49,
+      "vector": 0,
+      "first_delta_p50_ms": 422,
+      "first_delta_p95_ms": 760,
+      "latency_p95_ms": 1255,
+      "citations": 136,
+      "exact_snippet_matches": 136,
+      "citation_exceptions": []
+    },
+    {
+      "file": "hybrid-v3-2.json",
+      "total": 50,
+      "model_calls": 50,
+      "pass": 49,
+      "misses": [
+        "e41"
+      ],
+      "changed_on_rescore": [],
+      "target_sources_cited": 50,
+      "vector": 50,
+      "first_delta_p50_ms": 532,
+      "first_delta_p95_ms": 868,
+      "latency_p95_ms": 1421,
+      "citations": 144,
+      "exact_snippet_matches": 144,
+      "citation_exceptions": []
+    },
+    {
+      "file": "hybrid-v3-3.json",
+      "total": 50,
+      "model_calls": 50,
+      "pass": 50,
+      "misses": [],
+      "changed_on_rescore": [],
+      "target_sources_cited": 50,
+      "vector": 50,
+      "first_delta_p50_ms": 460,
+      "first_delta_p95_ms": 684,
+      "latency_p95_ms": 1367,
+      "citations": 151,
+      "exact_snippet_matches": 151,
+      "citation_exceptions": []
+    },
+    {
+      "file": "agent-v3-1.json",
+      "condition": "混合检索，开启 Agent，空列表仍生成证据摘要。",
+      "total": 50,
+      "model_calls": 50,
+      "pass": 46,
+      "misses": [
+        "e19",
+        "e29",
+        "e41",
+        "e50"
+      ],
+      "changed_on_rescore": [],
+      "target_sources_cited": 48,
+      "vector": 50,
+      "first_delta_p50_ms": 3863,
+      "first_delta_p95_ms": 5931,
+      "latency_p95_ms": 6390,
+      "citations": 143,
+      "exact_snippet_matches": 143,
+      "citation_exceptions": [],
+      "usage_total": 212300,
+      "planned_questions": 49,
+      "planner_events": 113,
+      "per_tool": {
+        "search_garments": 87,
+        "get_garment_detail": 24,
+        "get_annotations": 1,
+        "get_statistics": 1
+      },
+      "empty_events": null,
+      "error_events": 12,
+      "errors_by_tool": {
+        "get_garment_detail": 11,
+        "get_annotations": 1
+      },
+      "cutoff_loss": 1,
+      "retained_uncited": 1
+    },
+    {
+      "file": "agent-v3-2.json",
+      "condition": "混合检索，开启 Agent，空候选仅返回规划器。",
+      "total": 50,
+      "model_calls": 50,
+      "pass": 48,
+      "misses": [
+        "e29",
+        "e41"
+      ],
+      "changed_on_rescore": [],
+      "target_sources_cited": 49,
+      "vector": 50,
+      "first_delta_p50_ms": 3637,
+      "first_delta_p95_ms": 5803,
+      "latency_p95_ms": 6025,
+      "citations": 153,
+      "exact_snippet_matches": 153,
+      "citation_exceptions": [],
+      "usage_total": 216491,
+      "planned_questions": 49,
+      "planner_events": 108,
+      "per_tool": {
+        "search_garments": 88,
+        "get_garment_detail": 18,
+        "get_annotations": 1,
+        "get_statistics": 1
+      },
+      "empty_events": 41,
+      "error_events": 8,
+      "errors_by_tool": {
+        "get_garment_detail": 7,
+        "get_annotations": 1
+      },
+      "cutoff_loss": 0,
+      "retained_uncited": 1
+    },
+    {
+      "file": "agent-v3-3.json",
+      "condition": "混合检索，开启 Agent，规划时告知后续技艺检索。采用空列表过滤。",
+      "total": 50,
+      "model_calls": 50,
+      "pass": 48,
+      "misses": [
+        "e29",
+        "e41"
+      ],
+      "changed_on_rescore": [],
+      "target_sources_cited": 49,
+      "vector": 50,
+      "first_delta_p50_ms": 2974,
+      "first_delta_p95_ms": 6634,
+      "latency_p95_ms": 7373,
+      "citations": 138,
+      "exact_snippet_matches": 138,
+      "citation_exceptions": [],
+      "usage_total": 199740,
+      "planned_questions": 28,
+      "planner_events": 73,
+      "per_tool": {
+        "search_garments": 52,
+        "get_garment_detail": 19,
+        "get_annotations": 2
+      },
+      "empty_events": 21,
+      "error_events": 4,
+      "errors_by_tool": {
+        "get_garment_detail": 3,
+        "get_annotations": 1
+      },
+      "cutoff_loss": 0,
+      "retained_uncited": 1
+    }
+  ],
+  "final_pair": [
+    {
+      "id": "e01",
+      "first": true,
+      "repeat": true,
+      "identical": true
+    },
+    {
+      "id": "e02",
+      "first": true,
+      "repeat": true,
+      "identical": true
+    },
+    {
+      "id": "e03",
+      "first": true,
+      "repeat": true,
+      "identical": false
+    },
+    {
+      "id": "e04",
+      "first": true,
+      "repeat": true,
+      "identical": true
+    },
+    {
+      "id": "e05",
+      "first": true,
+      "repeat": true,
+      "identical": true
+    },
+    {
+      "id": "e06",
+      "first": true,
+      "repeat": true,
+      "identical": false
+    },
+    {
+      "id": "e07",
+      "first": true,
+      "repeat": true,
+      "identical": false
+    },
+    {
+      "id": "e08",
+      "first": true,
+      "repeat": true,
+      "identical": true
+    },
+    {
+      "id": "e09",
+      "first": true,
+      "repeat": true,
+      "identical": true
+    },
+    {
+      "id": "e10",
+      "first": true,
+      "repeat": true,
+      "identical": true
+    },
+    {
+      "id": "e11",
+      "first": true,
+      "repeat": true,
+      "identical": true
+    },
+    {
+      "id": "e12",
+      "first": true,
+      "repeat": true,
+      "identical": true
+    },
+    {
+      "id": "e13",
+      "first": true,
+      "repeat": true,
+      "identical": false
+    },
+    {
+      "id": "e14",
+      "first": true,
+      "repeat": true,
+      "identical": true
+    },
+    {
+      "id": "e15",
+      "first": true,
+      "repeat": true,
+      "identical": true
+    },
+    {
+      "id": "e16",
+      "first": true,
+      "repeat": true,
+      "identical": true
+    },
+    {
+      "id": "e17",
+      "first": true,
+      "repeat": true,
+      "identical": true
+    },
+    {
+      "id": "e18",
+      "first": true,
+      "repeat": true,
+      "identical": true
+    },
+    {
+      "id": "e19",
+      "first": true,
+      "repeat": true,
+      "identical": false
+    },
+    {
+      "id": "e20",
+      "first": true,
+      "repeat": true,
+      "identical": true
+    },
+    {
+      "id": "e21",
+      "first": true,
+      "repeat": true,
+      "identical": true
+    },
+    {
+      "id": "e22",
+      "first": true,
+      "repeat": true,
+      "identical": true
+    },
+    {
+      "id": "e23",
+      "first": true,
+      "repeat": true,
+      "identical": true
+    },
+    {
+      "id": "e24",
+      "first": true,
+      "repeat": true,
+      "identical": true
+    },
+    {
+      "id": "e25",
+      "first": true,
+      "repeat": true,
+      "identical": false
+    },
+    {
+      "id": "e26",
+      "first": true,
+      "repeat": true,
+      "identical": false
+    },
+    {
+      "id": "e27",
+      "first": true,
+      "repeat": true,
+      "identical": false
+    },
+    {
+      "id": "e28",
+      "first": true,
+      "repeat": true,
+      "identical": true
+    },
+    {
+      "id": "e29",
+      "first": true,
+      "repeat": true,
+      "identical": false
+    },
+    {
+      "id": "e30",
+      "first": true,
+      "repeat": true,
+      "identical": true
+    },
+    {
+      "id": "e31",
+      "first": true,
+      "repeat": true,
+      "identical": true
+    },
+    {
+      "id": "e32",
+      "first": true,
+      "repeat": true,
+      "identical": true
+    },
+    {
+      "id": "e33",
+      "first": true,
+      "repeat": true,
+      "identical": true
+    },
+    {
+      "id": "e34",
+      "first": true,
+      "repeat": true,
+      "identical": true
+    },
+    {
+      "id": "e35",
+      "first": true,
+      "repeat": true,
+      "identical": false
+    },
+    {
+      "id": "e36",
+      "first": true,
+      "repeat": true,
+      "identical": true
+    },
+    {
+      "id": "e37",
+      "first": true,
+      "repeat": true,
+      "identical": true
+    },
+    {
+      "id": "e38",
+      "first": true,
+      "repeat": true,
+      "identical": false
+    },
+    {
+      "id": "e39",
+      "first": true,
+      "repeat": true,
+      "identical": false
+    },
+    {
+      "id": "e40",
+      "first": true,
+      "repeat": true,
+      "identical": true
+    },
+    {
+      "id": "e41",
+      "first": false,
+      "repeat": true,
+      "identical": false
+    },
+    {
+      "id": "e42",
+      "first": true,
+      "repeat": true,
+      "identical": true
+    },
+    {
+      "id": "e43",
+      "first": true,
+      "repeat": true,
+      "identical": true
+    },
+    {
+      "id": "e44",
+      "first": true,
+      "repeat": true,
+      "identical": true
+    },
+    {
+      "id": "e45",
+      "first": true,
+      "repeat": true,
+      "identical": true
+    },
+    {
+      "id": "e46",
+      "first": true,
+      "repeat": true,
+      "identical": true
+    },
+    {
+      "id": "e47",
+      "first": true,
+      "repeat": true,
+      "identical": true
+    },
+    {
+      "id": "e48",
+      "first": true,
+      "repeat": true,
+      "identical": false
+    },
+    {
+      "id": "e49",
+      "first": true,
+      "repeat": true,
+      "identical": false
+    },
+    {
+      "id": "e50",
+      "first": true,
+      "repeat": true,
+      "identical": true
+    }
+  ],
+  "review_type": "辅助定性复看，使用 Codex 按 e01–e25 和 e26–e50 分工核对两轮问题、参考与引文。以下节选疑点，不作为专家评分。",
+  "notes": [
+    {
+      "id": "e41",
+      "finding": "第 2 份混合记录只概述针法与配色，未给出色彩过渡。第 3 份 S3 补足。"
+    },
+    {
+      "id": "e45",
+      "finding": "两轮均以“染布”通过白族工艺的材料条件，虽指出对象为布，仍省略了参考中的白棉布或棉麻混纺布名称。"
+    },
+    {
+      "id": "e43",
+      "finding": "两轮的第二段以“它”开头，读者要看 S2 的标题才能确认指蜀锦。"
+    },
+    {
+      "id": "e03",
+      "finding": "补充的其他地区例子偏离丹寨大花风格问题。"
+    },
+    {
+      "id": "e19",
+      "finding": "两轮都提到白棉布或棉麻混纺布、北方冷水鱼皮及其韧性。第 2 份多引了一段服饰外观描述。"
+    }
+  ],
+  "agent": {
+    "method": "单独开启 Agent，沿用同一题集、混合检索和同一隔离库。按 tool 事件中以「模型选择」「查询完成」「工具参数」开头的服务端摘要计规划事件，排除固定业务查询。首轮没有专用空结果状态，empty_events 留空。错误事件也计入总数。用量含规划和选句。",
+    "e19_check": "单题调用与 50 题整轮分别保留，不重复计分。初版《白族扎染》在召回第 6、合并后第 9，超出 8 项限制。过滤空摘要后，第二轮和单题复查均为第 7。两次规划选择的工具也有变化。",
+    "e19_before": {
+      "started_at": "2026-12-26T05:30:23.188Z",
+      "dataset_version": "工艺解释与比较-3",
+      "dataset_sha256": "98e125309abc13a8fa8cfbc8a944d79ffe2eee68bedad254c66f877fdce3b9ef",
+      "offset": 18,
+      "base_url": "http://127.0.0.1:18149",
+      "configured_model": "qwen-plus",
+      "retrieval_mode": "hybrid",
+      "agent_enabled": true,
+      "embedding_model": "qwen3.7-text-embedding",
+      "indexed_chunks": 192,
+      "evidence_trace_enabled": true,
+      "mock_mode": false,
+      "total": 1,
+      "review_instructions": "逐条核对参考答案、完整回答和所引来源；填写 review.fact_correct 与 review.citation_supported，并记录 reviewer。automatic_ok 表示自动检查通过。",
+      "items": [
+        {
+          "id": "e19",
+          "category": "比较",
+          "question": "大理扎染和赫哲族鱼皮衣在制作前准备的基材有什么差别？",
+          "reference": "扎染使用棉或棉麻布，鱼皮衣使用有韧性的冷水鱼皮。",
+          "expected_facts": [
+            {
+              "any_of": [
+                "棉"
+              ],
+              "source_group": [
+                "白族扎染"
+              ]
+            },
+            {
+              "any_of": [
+                "冷水鱼"
+              ],
+              "source_group": [
+                "赫哲族鱼皮制作技艺"
+              ]
+            },
+            {
+              "any_of": [
+                "韧性"
+              ],
+              "source_group": [
+                "赫哲族鱼皮制作技艺"
+              ]
+            }
+          ],
+          "expected_terms": [],
+          "expected_source_groups": [
+            [
+              "白族扎染"
+            ],
+            [
+              "赫哲族鱼皮制作技艺"
+            ]
+          ],
+          "automatic_ok": false,
+          "citation_ok": true,
+          "refusal_ok": true,
+          "has_answer_criteria": true,
+          "invalid_citations": [],
+          "missing_sources": [],
+          "missing_source_groups": [
+            [
+              "白族扎染"
+            ]
+          ],
+          "missing_terms": [],
+          "missing_facts": [
+            {
+              "any_of": [
+                "棉"
+              ],
+              "source_group": [
+                "白族扎染"
+              ]
+            }
+          ],
+          "forbidden_terms": [],
+          "cited_ids": [
+            "S1",
+            "S2",
+            "S3",
+            "S4"
+          ],
+          "status": 200,
+          "model": "qwen-plus",
+          "mock_mode": false,
+          "usage": {
+            "prompt_tokens": 3687,
+            "completion_tokens": 204,
+            "total_tokens": 3891
+          },
+          "used_model": true,
+          "vector_evidence": true,
+          "completed": true,
+          "answer": "材质：大马哈鱼皮[S1]\n\n馆藏说明：赫哲族鱼皮衣是中国北方渔猎民族赫哲族的独特创造，选用大马哈鱼皮经鞣制、拼接、缝制而成。[S2]\n\n北方冷水鱼的皮有一定厚度，兼具韧性和耐磨性，可用来制衣。[S3]\n\n大马哈鱼皮保留天然鱼鳞纹理，轻便防水，独具渔猎民族匠心。[S4]\n\n现有出处只覆盖了问题中的部分内容。",
+          "sources": [
+            {
+              "id": "S1",
+              "type": "馆藏",
+              "title": "馆藏档案 · 赫哲族鱼皮衣",
+              "publisher": "非遗华裳馆藏",
+              "url": "/detail/37",
+              "snippet": "材质：大马哈鱼皮",
+              "verbatim": true,
+              "garment_id": 37
+            },
+            {
+              "id": "S2",
+              "type": "馆藏",
+              "title": "馆藏档案 · 赫哲族鱼皮衣",
+              "publisher": "非遗华裳馆藏",
+              "url": "/detail/37",
+              "snippet": "馆藏说明：赫哲族鱼皮衣是中国北方渔猎民族赫哲族的独特创造，选用大马哈鱼皮经鞣制、拼接、缝制而成。",
+              "verbatim": true,
+              "garment_id": 37
+            },
+            {
+              "id": "S3",
+              "type": "项目整理",
+              "title": "赫哲族鱼皮制作技艺",
+              "publisher": "中国非物质文化遗产网",
+              "url": "https://www.ihchina.cn/project_details/14425.html",
+              "snippet": "北方冷水鱼的皮有一定厚度，兼具韧性和耐磨性，可用来制衣。",
+              "verbatim": true
+            },
+            {
+              "id": "S4",
+              "type": "3D 讲解",
+              "title": "3D 讲解 · 鱼鳞纹理",
+              "publisher": "非遗华裳 3D 讲解",
+              "url": "/detail/37?annotation=109",
+              "snippet": "大马哈鱼皮保留天然鱼鳞纹理，轻便防水，独具渔猎民族匠心。",
+              "verbatim": true,
+              "garment_id": 37,
+              "annotation_id": 109
+            }
+          ],
+          "action": {
+            "type": "highlight_annotation",
+            "garment_id": 37,
+            "annotation_id": 109,
+            "label": "在 3D 中查看「鱼鳞纹理」"
+          },
+          "tools": [
+            {
+              "name": "search_garments",
+              "status": "done",
+              "summary": "模型选择工具，已取得馆藏证据",
+              "elapsed_ms": 0
+            },
+            {
+              "name": "search_garments",
+              "status": "done",
+              "summary": "模型选择工具，已取得馆藏证据",
+              "elapsed_ms": 0
+            },
+            {
+              "name": "get_garment_detail",
+              "status": "done",
+              "summary": "模型选择工具，已取得馆藏证据",
+              "elapsed_ms": 0
+            },
+            {
+              "name": "search_garments",
+              "status": "done",
+              "summary": "模型选择工具，已取得馆藏证据",
+              "elapsed_ms": 0
+            }
+          ],
+          "errors": [],
+          "latency_ms": 5769,
+          "first_delta_ms": 5142,
+          "evidence_hit": false,
+          "evidence_trace": {
+            "recalled": [
+              {
+                "title": "馆藏档案 · 赫哲族鱼皮衣",
+                "vector_hit": true,
+                "garment_id": 37
+              },
+              {
+                "title": "3D 讲解 · 鞣制工艺",
+                "vector_hit": true,
+                "garment_id": 37,
+                "annotation_id": 110
+              },
+              {
+                "title": "赫哲族鱼皮制作技艺",
+                "vector_hit": true
+              },
+              {
+                "title": "3D 讲解 · 鱼鳞纹理",
+                "vector_hit": true,
+                "garment_id": 37,
+                "annotation_id": 109
+              },
+              {
+                "title": "3D 讲解 · 云纹贴花",
+                "vector_hit": true,
+                "garment_id": 37,
+                "annotation_id": 111
+              },
+              {
+                "title": "白族扎染",
+                "vector_hit": true
+              },
+              {
+                "title": "馆藏档案 · 白族扎染上衣",
+                "vector_hit": true,
+                "garment_id": 8
+              },
+              {
+                "title": "3D 讲解 · 几何纹领口",
+                "vector_hit": true,
+                "garment_id": 8,
+                "annotation_id": 24
+              },
+              {
+                "title": "馆藏档案 · 哈尼族树皮衣",
+                "vector_hit": true,
+                "garment_id": 9
+              },
+              {
+                "title": "3D 讲解 · 原始斑纹",
+                "vector_hit": true,
+                "garment_id": 9,
+                "annotation_id": 27
+              }
+            ],
+            "before_cutoff": [
+              {
+                "title": "馆藏档案 · 赫哲族鱼皮衣",
+                "garment_id": 37
+              },
+              {
+                "title": "3D 讲解 · 鞣制工艺",
+                "garment_id": 37,
+                "annotation_id": 110
+              },
+              {
+                "title": "赫哲族鱼皮制作技艺"
+              },
+              {
+                "title": "3D 讲解 · 鱼鳞纹理",
+                "garment_id": 37,
+                "annotation_id": 109
+              },
+              {
+                "title": "馆藏检索 · 大理扎染"
+              },
+              {
+                "title": "馆藏检索 · 赫哲族鱼皮衣"
+              },
+              {
+                "title": "馆藏检索 · 筛选馆藏"
+              },
+              {
+                "title": "3D 讲解 · 云纹贴花",
+                "garment_id": 37,
+                "annotation_id": 111
+              },
+              {
+                "title": "白族扎染"
+              }
+            ],
+            "retained_count": 8
+          },
+          "evidence_recalled_then_missing": [
+            [
+              "白族扎染"
+            ]
+          ],
+          "evidence_cutoff_losses": [
+            [
+              "白族扎染"
+            ]
+          ],
+          "evidence_retained_uncited": [],
+          "review": {
+            "reviewer": "",
+            "fact_correct": null,
+            "citation_supported": null,
+            "notes": ""
+          }
+        }
+      ],
+      "finished_at": "2026-12-26T05:30:29.218Z",
+      "automatic_passed": 0,
+      "automatic_rate": 0,
+      "model_cases": 1,
+      "vector_evidence_cases": 1,
+      "evidence_hits": 0,
+      "evidence_cases": 1,
+      "evidence_traced_cases": 1,
+      "evidence_recalled_then_missing_cases": 1,
+      "evidence_cutoff_traced_cases": 1,
+      "evidence_cutoff_loss_cases": 1,
+      "evidence_retained_uncited_cases": 0,
+      "by_category": {
+        "比较": {
+          "total": 1,
+          "automatic_passed": 0,
+          "evidence_hits": 0,
+          "evidence_cases": 1,
+          "first_delta_p95_ms": 5142,
+          "latency_p95_ms": 5769
+        }
+      },
+      "reviewed": 0,
+      "fact_correct_rate": null,
+      "citation_support_rate": null
+    },
+    "e19_after": {
+      "started_at": "2026-12-26T05:45:59.916Z",
+      "dataset_version": "工艺解释与比较-3",
+      "dataset_sha256": "98e125309abc13a8fa8cfbc8a944d79ffe2eee68bedad254c66f877fdce3b9ef",
+      "offset": 18,
+      "base_url": "http://127.0.0.1:18149",
+      "configured_model": "qwen-plus",
+      "retrieval_mode": "hybrid",
+      "agent_enabled": true,
+      "embedding_model": "qwen3.7-text-embedding",
+      "indexed_chunks": 192,
+      "evidence_trace_enabled": true,
+      "mock_mode": false,
+      "total": 1,
+      "review_instructions": "逐条核对参考答案、完整回答和所引来源；填写 review.fact_correct 与 review.citation_supported，并记录 reviewer。automatic_ok 表示自动检查通过。",
+      "items": [
+        {
+          "id": "e19",
+          "category": "比较",
+          "question": "大理扎染和赫哲族鱼皮衣在制作前准备的基材有什么差别？",
+          "reference": "扎染使用棉或棉麻布，鱼皮衣使用有韧性的冷水鱼皮。",
+          "expected_facts": [
+            {
+              "any_of": [
+                "棉"
+              ],
+              "source_group": [
+                "白族扎染"
+              ]
+            },
+            {
+              "any_of": [
+                "冷水鱼"
+              ],
+              "source_group": [
+                "赫哲族鱼皮制作技艺"
+              ]
+            },
+            {
+              "any_of": [
+                "韧性"
+              ],
+              "source_group": [
+                "赫哲族鱼皮制作技艺"
+              ]
+            }
+          ],
+          "expected_terms": [],
+          "expected_source_groups": [
+            [
+              "白族扎染"
+            ],
+            [
+              "赫哲族鱼皮制作技艺"
+            ]
+          ],
+          "automatic_ok": true,
+          "citation_ok": true,
+          "refusal_ok": true,
+          "has_answer_criteria": true,
+          "invalid_citations": [],
+          "missing_sources": [],
+          "missing_source_groups": [],
+          "missing_terms": [],
+          "missing_facts": [],
+          "forbidden_terms": [],
+          "cited_ids": [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "status": 200,
+          "model": "qwen-plus",
+          "mock_mode": false,
+          "usage": {
+            "prompt_tokens": 3852,
+            "completion_tokens": 137,
+            "total_tokens": 3989
+          },
+          "used_model": true,
+          "vector_evidence": true,
+          "completed": true,
+          "answer": "白族扎染在白棉布或棉麻混纺布上制作，主要使用植物蓝靛染色。[S1]\n\n材质：大马哈鱼皮[S2]\n\n北方冷水鱼的皮有一定厚度，兼具韧性和耐磨性，可用来制衣。[S3]",
+          "sources": [
+            {
+              "id": "S1",
+              "type": "项目整理",
+              "title": "白族扎染",
+              "publisher": "中国非物质文化遗产网",
+              "url": "https://www.ihchina.cn/project_details/14304.html",
+              "snippet": "白族扎染在白棉布或棉麻混纺布上制作，主要使用植物蓝靛染色。",
+              "verbatim": true
+            },
+            {
+              "id": "S2",
+              "type": "馆藏",
+              "title": "馆藏档案 · 赫哲族鱼皮衣",
+              "publisher": "非遗华裳馆藏",
+              "url": "/detail/37",
+              "snippet": "材质：大马哈鱼皮",
+              "verbatim": true,
+              "garment_id": 37
+            },
+            {
+              "id": "S3",
+              "type": "项目整理",
+              "title": "赫哲族鱼皮制作技艺",
+              "publisher": "中国非物质文化遗产网",
+              "url": "https://www.ihchina.cn/project_details/14425.html",
+              "snippet": "北方冷水鱼的皮有一定厚度，兼具韧性和耐磨性，可用来制衣。",
+              "verbatim": true
+            }
+          ],
+          "action": null,
+          "tools": [
+            {
+              "name": "search_garments",
+              "status": "done",
+              "summary": "模型选择工具，已取得馆藏证据",
+              "elapsed_ms": 1
+            },
+            {
+              "name": "search_garments",
+              "status": "done",
+              "summary": "查询完成，未找到匹配的馆藏证据",
+              "elapsed_ms": 0
+            }
+          ],
+          "errors": [],
+          "latency_ms": 4163,
+          "first_delta_ms": 3862,
+          "evidence_hit": true,
+          "evidence_trace": {
+            "recalled": [
+              {
+                "title": "馆藏档案 · 赫哲族鱼皮衣",
+                "vector_hit": true,
+                "garment_id": 37
+              },
+              {
+                "title": "3D 讲解 · 鞣制工艺",
+                "vector_hit": true,
+                "garment_id": 37,
+                "annotation_id": 110
+              },
+              {
+                "title": "赫哲族鱼皮制作技艺",
+                "vector_hit": true
+              },
+              {
+                "title": "3D 讲解 · 鱼鳞纹理",
+                "vector_hit": true,
+                "garment_id": 37,
+                "annotation_id": 109
+              },
+              {
+                "title": "3D 讲解 · 云纹贴花",
+                "vector_hit": true,
+                "garment_id": 37,
+                "annotation_id": 111
+              },
+              {
+                "title": "白族扎染",
+                "vector_hit": true
+              },
+              {
+                "title": "馆藏档案 · 白族扎染上衣",
+                "vector_hit": true,
+                "garment_id": 8
+              },
+              {
+                "title": "3D 讲解 · 几何纹领口",
+                "vector_hit": true,
+                "garment_id": 8,
+                "annotation_id": 24
+              },
+              {
+                "title": "馆藏档案 · 哈尼族树皮衣",
+                "vector_hit": true,
+                "garment_id": 9
+              },
+              {
+                "title": "3D 讲解 · 原始斑纹",
+                "vector_hit": true,
+                "garment_id": 9,
+                "annotation_id": 27
+              }
+            ],
+            "before_cutoff": [
+              {
+                "title": "馆藏档案 · 赫哲族鱼皮衣",
+                "garment_id": 37
+              },
+              {
+                "title": "3D 讲解 · 鞣制工艺",
+                "garment_id": 37,
+                "annotation_id": 110
+              },
+              {
+                "title": "赫哲族鱼皮制作技艺"
+              },
+              {
+                "title": "3D 讲解 · 鱼鳞纹理",
+                "garment_id": 37,
+                "annotation_id": 109
+              },
+              {
+                "title": "馆藏检索 · 筛选馆藏"
+              },
+              {
+                "title": "3D 讲解 · 云纹贴花",
+                "garment_id": 37,
+                "annotation_id": 111
+              },
+              {
+                "title": "白族扎染"
+              }
+            ],
+            "retained_count": 7
+          },
+          "evidence_recalled_then_missing": [],
+          "evidence_cutoff_losses": [],
+          "evidence_retained_uncited": [],
+          "review": {
+            "reviewer": "",
+            "fact_correct": null,
+            "citation_supported": null,
+            "notes": ""
+          }
+        }
+      ],
+      "finished_at": "2026-12-26T05:46:04.347Z",
+      "automatic_passed": 1,
+      "automatic_rate": 1,
+      "model_cases": 1,
+      "vector_evidence_cases": 1,
+      "evidence_hits": 1,
+      "evidence_cases": 1,
+      "evidence_traced_cases": 1,
+      "evidence_recalled_then_missing_cases": 0,
+      "evidence_cutoff_traced_cases": 1,
+      "evidence_cutoff_loss_cases": 0,
+      "evidence_retained_uncited_cases": 0,
+      "by_category": {
+        "比较": {
+          "total": 1,
+          "automatic_passed": 1,
+          "evidence_hits": 1,
+          "evidence_cases": 1,
+          "first_delta_p95_ms": 3862,
+          "latency_p95_ms": 4163
+        }
+      },
+      "reviewed": 0,
+      "fact_correct_rate": null,
+      "citation_support_rate": null
+    },
+    "planning_change": "规划提示限定 ID 来自当前页面或已返回结果，检索开启时向规划器说明后续会自动检索技艺资料。三次工具选择有差异，分别统计。",
+    "observations": [
+      {
+        "id": "e29",
+        "finding": "三轮都写出云纹与上翘鞋尖，所引为档案或热点，未引题集要求的《羌族刺绣》。"
+      },
+      {
+        "id": "e41",
+        "finding": "三轮都引用了《苏绣》，但所选原句没有同时说明线条的细腻和色彩的过渡。"
+      },
+      {
+        "id": "e49",
+        "finding": "末轮 S1 写出惠安女的紧身短衫和宽大长裤，S2 写出朝鲜族短衣及高腰宽摆长裙。两侧要点齐全，回答末尾仍提示仅覆盖部分内容。初测也有同样提示。"
+      }
+    ]
+  },
+  "source_audit": {
+    "scope": "八轮各 50 道作答。同一回答内按引用编号去重，跨题、跨轮重复引用同一句时分别计次。另按文档键与片段原文去重。",
+    "method": "从回答正文读取 [S编号]，逐个检查引用前的原句与 sources 中的 snippet 完全一致。按来源类型、标题、网址和发布方查询隔离种子库的 knowledge_documents。要求片段在对应 content 中连续出现，且只有一份文档同时满足条件。类型映射见 type_map。馆藏检索条目按全角分号拆分，用 garments 表的名称、民族、工艺、省份重建各行，每行须且只须匹配一件馆藏。",
+    "scope_note": "核验的是项目种子库中的文本及结构化字段。项目整理与官方摘录分开计数。原句一致和答案覆盖问题的全部要求分别统计。",
+    "snapshot": {
+      "rows": 192,
+      "query": "SELECT doc_key,source_type,title,source_url,publisher,content FROM knowledge_documents ORDER BY doc_key",
+      "encoding": "Node.js JSON.stringify 的紧凑数组，UTF-8，无尾换行",
+      "sha256": "9217ceb3d110943468b666d5af6c295f3c0608b145318503349ece24257afc8d"
+    },
+    "type_map": {
+      "馆藏": "garment",
+      "3D 讲解": "annotation",
+      "项目整理": "article",
+      "官方原文": "official_excerpt"
+    },
+    "totals": {
+      "citations": 1017,
+      "by_source": {
+        "项目整理": 690,
+        "官方原文": 26,
+        "馆藏": 161,
+        "3D 讲解": 131,
+        "馆藏检索": 9
+      },
+      "document_matches": 1008,
+      "unique_documents": 70,
+      "unique_document_snippets": 154,
+      "search_summaries": 9,
+      "search_rows": 11
+    },
+    "runs": [
+      {
+        "file": "hybrid-v3-1.json",
+        "citations": 139,
+        "exact": 139,
+        "counts": {
+          "项目整理": 96,
+          "官方原文": 3,
+          "馆藏": 21,
+          "3D 讲解": 19
+        },
+        "rejected": []
+      },
+      {
+        "file": "off-v3.json",
+        "citations": 13,
+        "exact": 13,
+        "counts": {
+          "馆藏检索": 9,
+          "馆藏": 3,
+          "3D 讲解": 1
+        },
+        "rejected": []
+      },
+      {
+        "file": "bm25-v3.json",
+        "citations": 136,
+        "exact": 136,
+        "counts": {
+          "项目整理": 99,
+          "官方原文": 4,
+          "馆藏": 18,
+          "3D 讲解": 15
+        },
+        "rejected": []
+      },
+      {
+        "file": "hybrid-v3-2.json",
+        "citations": 144,
+        "exact": 144,
+        "counts": {
+          "项目整理": 97,
+          "官方原文": 4,
+          "3D 讲解": 19,
+          "馆藏": 24
+        },
+        "rejected": []
+      },
+      {
+        "file": "hybrid-v3-3.json",
+        "citations": 151,
+        "exact": 151,
+        "counts": {
+          "项目整理": 104,
+          "官方原文": 5,
+          "馆藏": 22,
+          "3D 讲解": 20
+        },
+        "rejected": []
+      },
+      {
+        "file": "agent-v3-1.json",
+        "citations": 143,
+        "exact": 143,
+        "counts": {
+          "项目整理": 90,
+          "官方原文": 3,
+          "馆藏": 28,
+          "3D 讲解": 22
+        },
+        "rejected": []
+      },
+      {
+        "file": "agent-v3-2.json",
+        "citations": 153,
+        "exact": 153,
+        "counts": {
+          "项目整理": 107,
+          "官方原文": 4,
+          "馆藏": 22,
+          "3D 讲解": 20
+        },
+        "rejected": []
+      },
+      {
+        "file": "agent-v3-3.json",
+        "citations": 138,
+        "exact": 138,
+        "counts": {
+          "项目整理": 97,
+          "官方原文": 3,
+          "馆藏": 23,
+          "3D 讲解": 15
+        },
+        "rejected": []
+      }
+    ]
+  }
+}
