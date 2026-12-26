@@ -1,0 +1,268 @@
+{
+  "unit": {
+    "method": "Node 内置 node:test 与 --experimental-test-coverage，在仓库外运行 36 项单元检查。直接加载下列 TypeScript 模块，模拟 fetch、axios、馆藏 API 与 sessionStorage。计数限于本轮加载的 5 个源模块，行统计包含类型等非执行行。",
+    "version": "v24.13.0",
+    "time": "2026-12-26T04:50:56.052Z",
+    "cases": [
+      {
+        "name": "markdown · 正文和引文标题转义",
+        "ok": true
+      },
+      {
+        "name": "markdown · 已知半角全角与未知引文",
+        "ok": true
+      },
+      {
+        "name": "markdown · 列表切换和换行",
+        "ok": true
+      },
+      {
+        "name": "markdown · 空白和代码",
+        "ok": true
+      },
+      {
+        "name": "favorite · 优先使用模型 ID",
+        "ok": true
+      },
+      {
+        "name": "favorite · 兼容仅有旧地址的收藏和空值",
+        "ok": true
+      },
+      {
+        "name": "tour · 保存路线、恢复当前站和热点",
+        "ok": true
+      },
+      {
+        "name": "tour · 切站产生新版本，兼容无版本进度",
+        "ok": true
+      },
+      {
+        "name": "tour · 忽略缺失、损坏和越界进度",
+        "ok": true
+      },
+      {
+        "name": "tour · 计算剩余时间，保留站点主键",
+        "ok": true
+      },
+      {
+        "name": "tour · 请求携带原文和取消信号",
+        "ok": true
+      },
+      {
+        "name": "tour · 失败时显示接口消息或默认提示",
+        "ok": true
+      },
+      {
+        "name": "studyTour · 保存恢复及退出清理",
+        "ok": true
+      },
+      {
+        "name": "studyTour · 站点定位 diagnosis",
+        "ok": true
+      },
+      {
+        "name": "studyTour · 站点定位 applique",
+        "ok": true
+      },
+      {
+        "name": "studyTour · 站点定位 batik",
+        "ok": true
+      },
+      {
+        "name": "studyTour · 站点定位 transfer",
+        "ok": true
+      },
+      {
+        "name": "studyTour · 区分缺展品和缺热点",
+        "ok": true
+      },
+      {
+        "name": "studyTour · 诊断映射与信息不足",
+        "ok": true
+      },
+      {
+        "name": "studyTour · 诊断服务失败",
+        "ok": true
+      },
+      {
+        "name": "ai · 一字节分片恢复中文、引文、工具和路线事件",
+        "ok": true
+      },
+      {
+        "name": "ai · 非法块、注释和末尾无空行的 done",
+        "ok": true
+      },
+      {
+        "name": "ai · error 事件终止读取",
+        "ok": true
+      },
+      {
+        "name": "ai · 缺少完成事件视为中断",
+        "ok": true
+      },
+      {
+        "name": "ai · 无响应体时给出重试错误",
+        "ok": true
+      },
+      {
+        "name": "ai · HTTP 4xx 与 5xx 的重试标记",
+        "ok": true
+      },
+      {
+        "name": "ai · 对比视图保留左右顺序",
+        "ok": true
+      },
+      {
+        "name": "ai · 原图属性随补图传递",
+        "ok": true
+      },
+      {
+        "name": "ai · 转写传递 WAV 原始字节及取消信号",
+        "ok": true
+      },
+      {
+        "name": "ai · 状态查询及反馈消息标识",
+        "ok": true
+      },
+      {
+        "name": "ai · 试衣进度及响应格式",
+        "ok": true
+      },
+      {
+        "name": "ai · 拒绝空图、错误媒体类型与异常状态",
+        "ok": true
+      },
+      {
+        "name": "ai · 对比保留错误码与重试条件",
+        "ok": true
+      },
+      {
+        "name": "ai · 反馈保留错误码与重试条件",
+        "ok": true
+      },
+      {
+        "name": "ai · 识衣保留错误码与重试条件",
+        "ok": true
+      },
+      {
+        "name": "ai · 缺少正文的增量与正常结束后的取消失败",
+        "ok": true
+      }
+    ],
+    "files": [
+      {
+        "path": "src/services/ai.ts",
+        "totalLineCount": 241,
+        "totalBranchCount": 68,
+        "totalFunctionCount": 16,
+        "coveredLineCount": 241,
+        "coveredBranchCount": 68,
+        "coveredFunctionCount": 16,
+        "coveredLinePercent": 100,
+        "coveredBranchPercent": 100,
+        "coveredFunctionPercent": 100,
+        "sha256": "6c4572d739955446b5f8fa91af6648a67c14d1225b3930f81a805ab02b76205f"
+      },
+      {
+        "path": "src/services/studyTour.ts",
+        "totalLineCount": 82,
+        "totalBranchCount": 21,
+        "totalFunctionCount": 8,
+        "coveredLineCount": 82,
+        "coveredBranchCount": 21,
+        "coveredFunctionCount": 8,
+        "coveredLinePercent": 100,
+        "coveredBranchPercent": 100,
+        "coveredFunctionPercent": 100,
+        "sha256": "0361c6cb0bbe16aa7e627f029ad751b4beba9358e452e49804dedc42b09185b7"
+      },
+      {
+        "path": "src/services/tour.ts",
+        "totalLineCount": 85,
+        "totalBranchCount": 16,
+        "totalFunctionCount": 7,
+        "coveredLineCount": 85,
+        "coveredBranchCount": 16,
+        "coveredFunctionCount": 7,
+        "coveredLinePercent": 100,
+        "coveredBranchPercent": 100,
+        "coveredFunctionPercent": 100,
+        "sha256": "56e314a81bca5eb46e9503f71e599b2f7e3dec036af67b8c25b3f32db70c9709"
+      },
+      {
+        "path": "src/utils/favorite.ts",
+        "totalLineCount": 7,
+        "totalBranchCount": 7,
+        "totalFunctionCount": 1,
+        "coveredLineCount": 7,
+        "coveredBranchCount": 7,
+        "coveredFunctionCount": 1,
+        "coveredLinePercent": 100,
+        "coveredBranchPercent": 100,
+        "coveredFunctionPercent": 100,
+        "sha256": "aa693a3f5fb08fe99501b519dc1ae8ab37042eedf42d51b09883498778bbd629"
+      },
+      {
+        "path": "src/utils/markdown.ts",
+        "totalLineCount": 85,
+        "totalBranchCount": 24,
+        "totalFunctionCount": 5,
+        "coveredLineCount": 85,
+        "coveredBranchCount": 24,
+        "coveredFunctionCount": 5,
+        "coveredLinePercent": 100,
+        "coveredBranchPercent": 100,
+        "coveredFunctionPercent": 100,
+        "sha256": "7710d8d422edc5963c407c9f2eb64f1314d128043070c5dc76ac0bcbd80f1980"
+      }
+    ],
+    "totals": {
+      "totalLineCount": 500,
+      "totalBranchCount": 136,
+      "totalFunctionCount": 37,
+      "coveredLineCount": 500,
+      "coveredBranchCount": 136,
+      "coveredFunctionCount": 37,
+      "coveredLinePercent": 100,
+      "coveredBranchPercent": 100,
+      "coveredFunctionPercent": 100
+    },
+    "passed": 36,
+    "total": 36
+  },
+  "ai_browser": {
+    "script": "client/scripts/verify-ai.mjs",
+    "mock": true,
+    "ok": true,
+    "result": {
+      "home": {
+        "title": "非遗华裳 - 中国非物质文化遗产服饰3D数字博物馆",
+        "citationChips": 3,
+        "sourceButton": "来源 3",
+        "excerpt": "织语 AI 导览\n织语 · AI 导览\n演示模式\n\n苗族银衣\n\n苗族百褶裙的裙褶为什么要压这么多道？\n织\n织语\n已完成\n\n我根据馆藏档案与资料做了检索，先给你一个简要结论：\n\n苗族百褶裙是苗族女性传统服饰中最具代表性的下装，以精细的蜡染工艺和繁复的刺绣图案著称。 S1\n苗族银衣是苗族盛装中最华丽的服饰，全身缀满手工打制的银片、银铃和银角，单件重量可达十余公斤，是苗族 S2\n百褶裙的裙褶多达数百道，象征苗族祖先迁徙途中翻越的山川，每一道褶皱都是一段迁徙的记忆。 S3\n\n这些信息来自馆藏说明与公开资料摘要。你可以继续问它的工艺细节、地域差异，或让我在 3D 模型里指出对应部位。\n\n工具调用 2 次 · 完成 2 次\n查看过程\n在 3D 中查看「百褶工艺」\n来源 3\n运行详情\n发送\nAI 生成内容，请以馆藏说明与来源为准\n清空对话"
+      },
+      "sources": {
+        "drawerOpen": true,
+        "locatableHotspots": 1
+      },
+      "detail": {
+        "actionLabel": "在 3D 中查看「几何条纹」",
+        "annotationTitle": "几何条纹",
+        "annotationCardVisible": true,
+        "url": "http://127.0.0.1:18151/detail/40"
+      },
+      "mobile": [
+        {
+          "width": 320,
+          "panelHeight": 540.15625,
+          "closedByEscape": true
+        },
+        {
+          "width": 390,
+          "panelHeight": 540.15625,
+          "closedByEscape": true
+        }
+      ]
+    }
+  }
+}
