@@ -1,0 +1,1451 @@
+{
+  "museum": "The Cleveland Museum of Art",
+  "license": "CC0",
+  "api": "https://openaccess-api.clevelandart.org/api/artworks/?type=Garment&has_image=1&cc0=1&limit=1000&fields=id,accession_number,title,share_license_status,culture,images,type,department,creation_date,url,technique",
+  "created_at": "2026-12-26T12:59:52.253Z",
+  "verified_at": "2026-12-26T13:03:28.611Z",
+  "method": "CMA 开放接口中类型为 Garment、有 web 图且 share_license_status=CC0 的记录。排除文化字段为空或含 China、Tibet、Mongol、Chinese、Xinjiang、Korea 的记录及部件或残片，按标题关键词分为头饰、外套、袍服、其他衣裙。每类按 SHA-256('CMA/2026-12-26/' + 十进制藏品 ID) 升序取 15 张，登录号前两段相同者仅留第一件。逐图核对后固定每类前 5 张开发、后 10 张验收。相对图片路径按清单所在目录解析。",
+  "criterion": "馆外样本无项目目标 ID。按张统计成功返回中候选非空的次数，所有请求错误另计。实际下载的 web JPEG 以 image_bytes、dimensions 及 sha256 为准。",
+  "samples": [
+    {
+      "id": "cma-159880",
+      "category": "头饰",
+      "split": "development",
+      "image": "cma-photos/159880.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 159880,
+      "accession_number": "1997.180",
+      "title": "Prestige Cap (mpu ngola)",
+      "culture": [
+        "Africa, Central Africa, Democratic Republic of Congo, Republic of Congo, or Cabinda (Angola), Kongo-style maker, possibly Yombe subgroup"
+      ],
+      "creation_date": "late 1800s–early 1900s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1997.180",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1997.180/1997.180_web.jpg",
+      "dimensions": [
+        591,
+        900
+      ],
+      "image_bytes": 162311,
+      "sha256": "1bc88fc76cf9267cb54ef55ededcc9c063c8574027e516ea34b5d9e4c666b604"
+    },
+    {
+      "id": "cma-117364",
+      "category": "头饰",
+      "split": "development",
+      "image": "cma-photos/117364.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 117364,
+      "accession_number": "1937.921",
+      "title": "Tablita (Dance Headdress)",
+      "culture": [
+        "America, Native North American, Southwest, Pueblo, Rio Grande"
+      ],
+      "creation_date": "early 1900s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1937.921",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1937.921/1937.921_web.jpg",
+      "dimensions": [
+        756,
+        893
+      ],
+      "image_bytes": 110688,
+      "sha256": "0e5265bd15f768758932b78bb8871ddda3f013fc80af698a9806473bcefbfc45"
+    },
+    {
+      "id": "cma-110833",
+      "category": "头饰",
+      "split": "development",
+      "image": "cma-photos/110833.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 110833,
+      "accession_number": "1929.357",
+      "title": "Hat",
+      "culture": [
+        "Africa, Central Africa, Democratic Republic of the Congo, Mangbetu, 20th century"
+      ],
+      "creation_date": "before 1929",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1929.357",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1929.357/1929.357_web.jpg",
+      "dimensions": [
+        900,
+        707
+      ],
+      "image_bytes": 152185,
+      "sha256": "c4bae3fdf5e758fb0d14d62daf99bcda51139b6c1d5d9d5097fac890d5bca14b"
+    },
+    {
+      "id": "cma-160445",
+      "category": "头饰",
+      "split": "development",
+      "image": "cma-photos/160445.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 160445,
+      "accession_number": "1998.278",
+      "title": "Coronet (oríkògbófo)",
+      "culture": [
+        "Africa, West Africa, Nigeria, Yorùbá-style maker"
+      ],
+      "creation_date": "1900s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1998.278",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1998.278/1998.278_web.jpg",
+      "dimensions": [
+        750,
+        678
+      ],
+      "image_bytes": 63617,
+      "sha256": "d8762d7243b9b6adf006e14143a2202789b1646766f6c7c3360b85cf6439ef0f"
+    },
+    {
+      "id": "cma-94912",
+      "category": "头饰",
+      "split": "development",
+      "image": "cma-photos/94912.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 94912,
+      "accession_number": "1915.468",
+      "title": "Hat (laket mishiing) with Pin",
+      "culture": [
+        "Africa, Central Africa, Democratic Republic of Congo, early 20th century"
+      ],
+      "creation_date": "early 1900s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1915.468",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1915.468/1915.468_web.jpg",
+      "dimensions": [
+        900,
+        723
+      ],
+      "image_bytes": 182069,
+      "sha256": "30e7e03f5b71c984b6d86311113cecdecde3e5adb69d82fe54c2bdd00e70a0ae"
+    },
+    {
+      "id": "cma-164422",
+      "category": "头饰",
+      "split": "evaluation",
+      "image": "cma-photos/164422.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 164422,
+      "accession_number": "2005.5.3",
+      "title": "Turban",
+      "culture": [
+        "Peru, North Coast, Chimú style"
+      ],
+      "creation_date": "1485–1640 (radiocarbon date, 95.4% probability)",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/2005.5.3",
+      "image_url": "https://openaccess-cdn.clevelandart.org/2005.5.3/2005.5.3_web.jpg",
+      "dimensions": [
+        417,
+        900
+      ],
+      "image_bytes": 107760,
+      "sha256": "6a6039e2fd97c4310a6dc538318c9882e69db1058d48c191ace50230a5de3207"
+    },
+    {
+      "id": "cma-119265",
+      "category": "头饰",
+      "split": "evaluation",
+      "image": "cma-photos/119265.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 119265,
+      "accession_number": "1940.18",
+      "title": "Cap (kofia ya kiua or barghashia)",
+      "culture": [
+        "Africa, East Africa, Tanzania, Zanzibar"
+      ],
+      "creation_date": "c. 1900s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1940.18",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1940.18/1940.18_web.jpg",
+      "dimensions": [
+        750,
+        605
+      ],
+      "image_bytes": 53660,
+      "sha256": "461eae3d381df4cddf9f497e29f58634c7ffbcb5354f2c4f85c8c5d3172331a8"
+    },
+    {
+      "id": "cma-160469",
+      "category": "头饰",
+      "split": "evaluation",
+      "image": "cma-photos/160469.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 160469,
+      "accession_number": "1998.29",
+      "title": "Hat (Kalyeem)",
+      "culture": [
+        "Africa, Central Africa, Democratic Republic of the Congo, Kuba-style maker"
+      ],
+      "creation_date": "possibly early 1900s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1998.29",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1998.29/1998.29_web.jpg",
+      "dimensions": [
+        718,
+        893
+      ],
+      "image_bytes": 396382,
+      "sha256": "0367b14c5da584ac8cd053e2f31764a75eaeea624b7b53a0706dbb23f95cc5b4"
+    },
+    {
+      "id": "cma-148480",
+      "category": "头饰",
+      "split": "evaluation",
+      "image": "cma-photos/148480.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 148480,
+      "accession_number": "1976.1057",
+      "title": "Headpiece (nlo-o-ngo)",
+      "culture": [
+        "Africa, Central Africa, Gabon, Fang style, unknown maker"
+      ],
+      "creation_date": "early 1900s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1976.1057",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1976.1057/1976.1057_web.jpg",
+      "dimensions": [
+        925,
+        893
+      ],
+      "image_bytes": 476925,
+      "sha256": "5a5ef011c567eb266c60be6bce4df69ffd558e720cb422b3043bf147f05d1b80"
+    },
+    {
+      "id": "cma-95766",
+      "category": "头饰",
+      "split": "evaluation",
+      "image": "cma-photos/95766.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 95766,
+      "accession_number": "1916.1457",
+      "title": "Headdress",
+      "culture": [
+        "probably southeastern Europe, Balkans"
+      ],
+      "creation_date": "1800s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1916.1457",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1916.1457/1916.1457_web.jpg",
+      "dimensions": [
+        298,
+        900
+      ],
+      "image_bytes": 183991,
+      "sha256": "c05317a3f9847d47ff04e9121c2141bc2168238f59a69fbeca6e0227ab303614"
+    },
+    {
+      "id": "cma-100367",
+      "category": "头饰",
+      "split": "evaluation",
+      "image": "cma-photos/100367.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 100367,
+      "accession_number": "1919.852",
+      "title": "Lace Cap",
+      "culture": [
+        "Netherlands"
+      ],
+      "creation_date": "1700s–early 1800s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1919.852",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1919.852/1919.852_web.jpg",
+      "dimensions": [
+        900,
+        802
+      ],
+      "image_bytes": 190804,
+      "sha256": "ca6fbbc11471bc994a66736e596376b4fc7d98686e50f9891e5152e3fd7584a4"
+    },
+    {
+      "id": "cma-121793",
+      "category": "头饰",
+      "split": "evaluation",
+      "image": "cma-photos/121793.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 121793,
+      "accession_number": "1942.166",
+      "title": "Man's Cap",
+      "culture": [
+        "France"
+      ],
+      "creation_date": "1700s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1942.166",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1942.166/1942.166_web.jpg",
+      "dimensions": [
+        900,
+        665
+      ],
+      "image_bytes": 140491,
+      "sha256": "27a52ef3eed7c95ddb257786c7b78d02897844fbc37f9c87f53316a8e1406ca7"
+    },
+    {
+      "id": "cma-131107",
+      "category": "头饰",
+      "split": "evaluation",
+      "image": "cma-photos/131107.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 131107,
+      "accession_number": "1953.706",
+      "title": "Lace Bonnet",
+      "culture": [
+        "Germany, Frankfurt"
+      ],
+      "creation_date": "1900–1925",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1953.706",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1953.706/1953.706_web.jpg",
+      "dimensions": [
+        776,
+        893
+      ],
+      "image_bytes": 574255,
+      "sha256": "832a19d62c9502cbd2287d1d5b23d5373b543170cc70108e6bcc84d31a4f085e"
+    },
+    {
+      "id": "cma-121794",
+      "category": "头饰",
+      "split": "evaluation",
+      "image": "cma-photos/121794.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 121794,
+      "accession_number": "1942.167",
+      "title": "Man's Cap",
+      "culture": [
+        "Denmark"
+      ],
+      "creation_date": "1600s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1942.167",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1942.167/1942.167_web.jpg",
+      "dimensions": [
+        884,
+        900
+      ],
+      "image_bytes": 207300,
+      "sha256": "435d703a948826f3d8ad96202a7f63108146337c1d3de65930160e1aa20bb9fb"
+    },
+    {
+      "id": "cma-100361",
+      "category": "头饰",
+      "split": "evaluation",
+      "image": "cma-photos/100361.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 100361,
+      "accession_number": "1919.847",
+      "title": "Headdress",
+      "culture": [
+        "Germany, Swabia, 18th century"
+      ],
+      "creation_date": "1700s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1919.847",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1919.847/1919.847_web.jpg",
+      "dimensions": [
+        554,
+        900
+      ],
+      "image_bytes": 94852,
+      "sha256": "59202aa9c3298b4913ca6a91ac9018a4b91737480c64d151cdf8710dd1f9a6c6"
+    },
+    {
+      "id": "cma-117504",
+      "category": "外套",
+      "split": "development",
+      "image": "cma-photos/117504.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 117504,
+      "accession_number": "1938.17",
+      "title": "Vest",
+      "culture": [
+        "Dalmatia, Late 19th century"
+      ],
+      "creation_date": "late 19th century",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1938.17",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1938.17/1938.17_web.jpg",
+      "dimensions": [
+        1240,
+        893
+      ],
+      "image_bytes": 1020285,
+      "sha256": "1834b0a73c02e02da2d46887e42487358e0c71e5739dc662add8927f5179ae10"
+    },
+    {
+      "id": "cma-151018",
+      "category": "外套",
+      "split": "development",
+      "image": "cma-photos/151018.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 151018,
+      "accession_number": "1982.62",
+      "title": "Boy's Vest",
+      "culture": [
+        "Plains, Lakota (Sioux), 19th century"
+      ],
+      "creation_date": "c. 1880",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1982.62",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1982.62/1982.62_web.jpg",
+      "dimensions": [
+        783,
+        900
+      ],
+      "image_bytes": 316409,
+      "sha256": "663eae1f83ffbcf691e4cafa6651be91b519a58b1b5b732ccb4283a302880a22"
+    },
+    {
+      "id": "cma-97717",
+      "category": "外套",
+      "split": "development",
+      "image": "cma-photos/97717.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 97717,
+      "accession_number": "1917.36",
+      "title": "Coat",
+      "culture": [
+        "India, Kashmir and probably Avadh"
+      ],
+      "creation_date": "early 1900s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1917.36",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1917.36/1917.36_web.jpg",
+      "dimensions": [
+        1235,
+        893
+      ],
+      "image_bytes": 495329,
+      "sha256": "6c119fd608250b144262a680105f05177632121beb774e26a33d781dc7ef2c51"
+    },
+    {
+      "id": "cma-124559",
+      "category": "外套",
+      "split": "development",
+      "image": "cma-photos/124559.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 124559,
+      "accession_number": "1945.78",
+      "title": "Women's Jacket",
+      "culture": [
+        "Turkey ?, late 19th century (?)"
+      ],
+      "creation_date": "late 19th century",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1945.78",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1945.78/1945.78_web.jpg",
+      "dimensions": [
+        1263,
+        430
+      ],
+      "image_bytes": 349019,
+      "sha256": "a76ff95fb750c9f97206b6f70b16bfe7abe94604ccd7994cb6564035b84d5e62"
+    },
+    {
+      "id": "cma-95709",
+      "category": "外套",
+      "split": "development",
+      "image": "cma-photos/95709.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 95709,
+      "accession_number": "1916.1412",
+      "title": "Man's surcoat (khalat)",
+      "culture": [
+        "Uzbekistan, Shahr-i Sabz"
+      ],
+      "creation_date": "late 1800s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1916.1412",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1916.1412/1916.1412_web.jpg",
+      "dimensions": [
+        1191,
+        893
+      ],
+      "image_bytes": 211967,
+      "sha256": "b19ddf450eb872242a55252d30dbdf42bfe7c307cc5e4e99e8be33900259b95c"
+    },
+    {
+      "id": "cma-115730",
+      "category": "外套",
+      "split": "evaluation",
+      "image": "cma-photos/115730.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 115730,
+      "accession_number": "1936.443",
+      "title": "Man's Morning Coat",
+      "culture": [
+        "India, Mughal"
+      ],
+      "creation_date": "1700–1750",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1936.443",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1936.443/1936.443_web.jpg",
+      "dimensions": [
+        750,
+        675
+      ],
+      "image_bytes": 65947,
+      "sha256": "6649c7303908707a62597648062753d15762b4c166299fe6643e2a79bed04fff"
+    },
+    {
+      "id": "cma-109794",
+      "category": "外套",
+      "split": "evaluation",
+      "image": "cma-photos/109794.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 109794,
+      "accession_number": "1928.405",
+      "title": "Jacket and Skirt",
+      "culture": [
+        "Indonesia, Sulawesi (Celebes), 19th century"
+      ],
+      "creation_date": "19th century",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1928.405",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1928.405/1928.405_web.jpg",
+      "dimensions": [
+        900,
+        616
+      ],
+      "image_bytes": 228659,
+      "sha256": "d9c59376cf064ac57c439e4c701ca4e7acbe3c910a6e6b36b25ab192499a4de2"
+    },
+    {
+      "id": "cma-151624",
+      "category": "外套",
+      "split": "evaluation",
+      "image": "cma-photos/151624.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 151624,
+      "accession_number": "1984.1049",
+      "title": "Beaded Child's Vest",
+      "culture": [
+        "America, Native North American, Plains, Lakota(Sioux), Post-Contact"
+      ],
+      "creation_date": "c 1890–1900",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1984.1049",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1984.1049/1984.1049_web.jpg",
+      "dimensions": [
+        708,
+        893
+      ],
+      "image_bytes": 577323,
+      "sha256": "a85308be9b1433b215c896b782400668457ef83ddf8750b6b86fa1aaedde59b8"
+    },
+    {
+      "id": "cma-95143",
+      "category": "外套",
+      "split": "evaluation",
+      "image": "cma-photos/95143.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 95143,
+      "accession_number": "1915.658",
+      "title": "Jacket for a Child",
+      "culture": [
+        "Iran, 18th century"
+      ],
+      "creation_date": "1700s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1915.658",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1915.658/1915.658_web.jpg",
+      "dimensions": [
+        1263,
+        566
+      ],
+      "image_bytes": 589422,
+      "sha256": "88abd70dbe88d77d933cc1466b59c62136ad54e84b2cdb83e65ea3f891762aeb"
+    },
+    {
+      "id": "cma-143825",
+      "category": "外套",
+      "split": "evaluation",
+      "image": "cma-photos/143825.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 143825,
+      "accession_number": "1968.245",
+      "title": "Jacket",
+      "culture": [
+        "India"
+      ],
+      "creation_date": "1800s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1968.245",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1968.245/1968.245_web.jpg",
+      "dimensions": [
+        1263,
+        559
+      ],
+      "image_bytes": 366256,
+      "sha256": "ecb33ad447480271c8be4d6254166c791a59ed776afca2b9925c6060dcc1bd4a"
+    },
+    {
+      "id": "cma-112966",
+      "category": "外套",
+      "split": "evaluation",
+      "image": "cma-photos/112966.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 112966,
+      "accession_number": "1931.62",
+      "title": "Knitted Hunting Jacket",
+      "culture": [
+        "Italy"
+      ],
+      "creation_date": "1600s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1931.62",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1931.62/1931.62_web.jpg",
+      "dimensions": [
+        736,
+        900
+      ],
+      "image_bytes": 210295,
+      "sha256": "40f012ede287cb81c6b357b335be02cb41a11e50ba877210d8d7514d0c55f21f"
+    },
+    {
+      "id": "cma-114557",
+      "category": "外套",
+      "split": "evaluation",
+      "image": "cma-photos/114557.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 114557,
+      "accession_number": "1934.184",
+      "title": "Man's Coat",
+      "culture": [
+        "India"
+      ],
+      "creation_date": "c. 1800–1825",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1934.184",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1934.184/1934.184_web.jpg",
+      "dimensions": [
+        1263,
+        640
+      ],
+      "image_bytes": 520877,
+      "sha256": "43fe8366cfb258b11598fc2ea6fcdbdbdd149e12e16190c690662ee4af02a5b3"
+    },
+    {
+      "id": "cma-114674",
+      "category": "外套",
+      "split": "evaluation",
+      "image": "cma-photos/114674.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 114674,
+      "accession_number": "1934.275",
+      "title": "Jacket",
+      "culture": [
+        "Macedonia or Albania, 19th century"
+      ],
+      "creation_date": "c. 1800s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1934.275",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1934.275/1934.275_web.jpg",
+      "dimensions": [
+        1263,
+        463
+      ],
+      "image_bytes": 272109,
+      "sha256": "6e4886b80605bf1d95e674ef3dab6e69635e496fabd5a5e0320dd0266f0ef7f4"
+    },
+    {
+      "id": "cma-117212",
+      "category": "外套",
+      "split": "evaluation",
+      "image": "cma-photos/117212.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 117212,
+      "accession_number": "1937.768",
+      "title": "Beaded Vest",
+      "culture": [
+        "America, Native North American, Northern Plains, Pikuni (Blackfeet)"
+      ],
+      "creation_date": "c. 1900",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1937.768",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1937.768/1937.768_web.jpg",
+      "dimensions": [
+        725,
+        893
+      ],
+      "image_bytes": 610287,
+      "sha256": "c7cf92b17ce323b73454019a426db4a5fd32aa2cc121ca4d47d76737e17aa35f"
+    },
+    {
+      "id": "cma-159371",
+      "category": "外套",
+      "split": "evaluation",
+      "image": "cma-photos/159371.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 159371,
+      "accession_number": "1996.2",
+      "title": "A Child’s Coat with Ducks in Pearl Medallions and a Child's Pants",
+      "culture": [
+        "Iran or Central Asia, Sogdiana"
+      ],
+      "creation_date": "700s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1996.2",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1996.2/1996.2_web.jpg",
+      "dimensions": [
+        636,
+        900
+      ],
+      "image_bytes": 248692,
+      "sha256": "ae3f8b9d4af52432babb98b65568e124bbe1d04feedb039e4f1b26830a047f1d"
+    },
+    {
+      "id": "cma-95211",
+      "category": "袍服",
+      "split": "development",
+      "image": "cma-photos/95211.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 95211,
+      "accession_number": "1916.10",
+      "title": "Noh Costume (Surihaku) with Fish-Scale Pattern",
+      "culture": [
+        "Japan, Edo period (1615–1868)"
+      ],
+      "creation_date": "1800–1850",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1916.10",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1916.10/1916.10_web.jpg",
+      "dimensions": [
+        750,
+        704
+      ],
+      "image_bytes": 74875,
+      "sha256": "2e094dd680e75481cfae82c3793530a30d8e7b88b44ff4443a004d78db8d8c70"
+    },
+    {
+      "id": "cma-96785",
+      "category": "袍服",
+      "split": "development",
+      "image": "cma-photos/96785.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 96785,
+      "accession_number": "1916.5",
+      "title": "Noh Robe (Karaori)",
+      "culture": [
+        "Japan, Edo period (1615–1868)"
+      ],
+      "creation_date": "1800–1850",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1916.5",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1916.5/1916.5_web.jpg",
+      "dimensions": [
+        730,
+        893
+      ],
+      "image_bytes": 510921,
+      "sha256": "058e019c59ddb6c8807571eb8f0275826d758c0fec5d31a2314a3135fdb8a678"
+    },
+    {
+      "id": "cma-167454",
+      "category": "袍服",
+      "split": "development",
+      "image": "cma-photos/167454.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 167454,
+      "accession_number": "2009.267",
+      "title": "Woman’s Robe (munisak)",
+      "culture": [
+        "Uzbekistan, Bukhara"
+      ],
+      "creation_date": "1850–75",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/2009.267",
+      "image_url": "https://openaccess-cdn.clevelandart.org/2009.267/2009.267_web.jpg",
+      "dimensions": [
+        1263,
+        852
+      ],
+      "image_bytes": 943648,
+      "sha256": "06ece154bfb966afcff9b3af1acc6b64252aed1459a0999715d2412177d157d2"
+    },
+    {
+      "id": "cma-95627",
+      "category": "袍服",
+      "split": "development",
+      "image": "cma-photos/95627.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 95627,
+      "accession_number": "1916.1342",
+      "title": "Buddhist Vestment (Kesa)",
+      "culture": [
+        "Japan, Edo period (1615–1868)"
+      ],
+      "creation_date": "1700s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1916.1342",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1916.1342/1916.1342_web.jpg",
+      "dimensions": [
+        1206,
+        893
+      ],
+      "image_bytes": 967823,
+      "sha256": "8d08c96f4944b166118d0e8115046ccaaeefe2c16affe0539657b8ccc1a15e3c"
+    },
+    {
+      "id": "cma-97751",
+      "category": "袍服",
+      "split": "development",
+      "image": "cma-photos/97751.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 97751,
+      "accession_number": "1917.384",
+      "title": "Robe",
+      "culture": [
+        "Japan, Edo period (1615–1868)"
+      ],
+      "creation_date": "early 1800s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1917.384",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1917.384/1917.384_web.jpg",
+      "dimensions": [
+        863,
+        893
+      ],
+      "image_bytes": 484397,
+      "sha256": "d83ac870d81045a7d856503e95cc5d1a719f5190ef67694b3eb0758ec4dd9202"
+    },
+    {
+      "id": "cma-95598",
+      "category": "袍服",
+      "split": "evaluation",
+      "image": "cma-photos/95598.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 95598,
+      "accession_number": "1916.1318",
+      "title": "Noh Costume (Karaori) with Dragon and Rice with Dew Roundels",
+      "culture": [
+        "Japan, Edo period (1615–1868)"
+      ],
+      "creation_date": "early 1700s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1916.1318",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1916.1318/1916.1318_web.jpg",
+      "dimensions": [
+        782,
+        893
+      ],
+      "image_bytes": 542950,
+      "sha256": "75efd6cfb8e911695d49eb7630065c3871edb062566127414e0a849c8bb311c4"
+    },
+    {
+      "id": "cma-102502",
+      "category": "袍服",
+      "split": "evaluation",
+      "image": "cma-photos/102502.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 102502,
+      "accession_number": "1921.1145",
+      "title": "Buddhist Priest Robe and Sash",
+      "culture": [
+        "Japan, Edo period (1615–1868) to Meiji period (1868–1912)"
+      ],
+      "creation_date": "1800s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1921.1145",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1921.1145/1921.1145_web.jpg",
+      "dimensions": [
+        900,
+        515
+      ],
+      "image_bytes": 270328,
+      "sha256": "6b3e5064b37d5304716428ea949bf63c3ecd3566f05a8cae0a07e674b2e21636"
+    },
+    {
+      "id": "cma-95577",
+      "category": "袍服",
+      "split": "evaluation",
+      "image": "cma-photos/95577.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 95577,
+      "accession_number": "1916.13",
+      "title": "Noh Robe (Kariginu)",
+      "culture": [
+        "Japan, Edo period (1615–1868)"
+      ],
+      "creation_date": "1800–1850",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1916.13",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1916.13/1916.13_web.jpg",
+      "dimensions": [
+        750,
+        685
+      ],
+      "image_bytes": 97141,
+      "sha256": "2dc5c741937edbf06adc132c4951d8fa36b5827747ef70c16f05d834aa024a0d"
+    },
+    {
+      "id": "cma-95626",
+      "category": "袍服",
+      "split": "evaluation",
+      "image": "cma-photos/95626.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 95626,
+      "accession_number": "1916.1341",
+      "title": "Buddhist Vestment (Kesa)",
+      "culture": [
+        "Japan, Meiji period (1868–1912)"
+      ],
+      "creation_date": "early 1900s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1916.1341",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1916.1341/1916.1341_web.jpg",
+      "dimensions": [
+        1263,
+        672
+      ],
+      "image_bytes": 822983,
+      "sha256": "101dac4ac243fc08a4230a49f068012d9e96720a46625fdad6368a63d635b9e9"
+    },
+    {
+      "id": "cma-95775",
+      "category": "袍服",
+      "split": "evaluation",
+      "image": "cma-photos/95775.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 95775,
+      "accession_number": "1916.1466",
+      "title": "Woman's robe",
+      "culture": [
+        "Turkey"
+      ],
+      "creation_date": "1800s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1916.1466",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1916.1466/1916.1466_web.jpg",
+      "dimensions": [
+        1030,
+        893
+      ],
+      "image_bytes": 791574,
+      "sha256": "30ba5e0c7fde260252ee0e10e2921283cb61f25b555a6f53a26abaa9201b6e96"
+    },
+    {
+      "id": "cma-95625",
+      "category": "袍服",
+      "split": "evaluation",
+      "image": "cma-photos/95625.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 95625,
+      "accession_number": "1916.1340",
+      "title": "Buddhist Vestment (Kesa)",
+      "culture": [
+        "Japan, Meiji period (1868–1912)"
+      ],
+      "creation_date": "early 1900s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1916.1340",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1916.1340/1916.1340_web.jpg",
+      "dimensions": [
+        1263,
+        736
+      ],
+      "image_bytes": 943272,
+      "sha256": "3c2dd92e283828b2fa30efac6a92b717792c67e00ea371fb8f4d7137ca871de9"
+    },
+    {
+      "id": "cma-96670",
+      "category": "袍服",
+      "split": "evaluation",
+      "image": "cma-photos/96670.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 96670,
+      "accession_number": "1916.4",
+      "title": "Noh Robe (Karaori)",
+      "culture": [
+        "Japan, Edo period (1615–1868)"
+      ],
+      "creation_date": "1800–1850",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1916.4",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1916.4/1916.4_web.jpg",
+      "dimensions": [
+        715,
+        893
+      ],
+      "image_bytes": 529848,
+      "sha256": "fbfb05ca5fde01a51e98cd8df4ae486fea0052a8f215f6e6a233b80bc47270b7"
+    },
+    {
+      "id": "cma-171144",
+      "category": "袍服",
+      "split": "evaluation",
+      "image": "cma-photos/171144.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 171144,
+      "accession_number": "2013.6",
+      "title": "Prestige robe (riga)",
+      "culture": [
+        "Africa, West Africa, Nigeria, probably Hausa-style or Nupe-style weavers and embroiders"
+      ],
+      "creation_date": "late 1800s–by 1910",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/2013.6",
+      "image_url": "https://openaccess-cdn.clevelandart.org/2013.6/2013.6_web.jpg",
+      "dimensions": [
+        900,
+        492
+      ],
+      "image_bytes": 185237,
+      "sha256": "88258c7d95ba81e140ef6098d98aa444764c8b7256859b7900c2f2664e695d60"
+    },
+    {
+      "id": "cma-132847",
+      "category": "袍服",
+      "split": "evaluation",
+      "image": "cma-photos/132847.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 132847,
+      "accession_number": "1955.308",
+      "title": "Buddhist Vestment (Kesa)",
+      "culture": [
+        "Japan, Meiji period (1868–1912)"
+      ],
+      "creation_date": "late 1800s-early 1900s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1955.308",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1955.308/1955.308_web.jpg",
+      "dimensions": [
+        1263,
+        726
+      ],
+      "image_bytes": 900233,
+      "sha256": "0d52f00b8b113e93e38e460c147873f2b616a2ce1d74a0bfd0070f7660573aba"
+    },
+    {
+      "id": "cma-168369",
+      "category": "袍服",
+      "split": "evaluation",
+      "image": "cma-photos/168369.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 168369,
+      "accession_number": "2010.192",
+      "title": "Woman’s Mantle (Chyrpy)",
+      "culture": [
+        "Central Asia, Turkmenistan, Tekke tribe"
+      ],
+      "creation_date": "late 1800s–early 1900s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/2010.192",
+      "image_url": "https://openaccess-cdn.clevelandart.org/2010.192/2010.192_web.jpg",
+      "dimensions": [
+        1243,
+        893
+      ],
+      "image_bytes": 1072022,
+      "sha256": "459b20971da9dada01fda498686c7d6fd6981220006e1111a1bd649335d27ad5"
+    },
+    {
+      "id": "cma-97504",
+      "category": "其他衣裙",
+      "split": "development",
+      "image": "cma-photos/97504.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 97504,
+      "accession_number": "1917.1069",
+      "title": "Woman's Dress",
+      "culture": [
+        "Western India, Gujarat, Kachchh"
+      ],
+      "creation_date": "1800s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1917.1069",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1917.1069/1917.1069_web.jpg",
+      "dimensions": [
+        763,
+        900
+      ],
+      "image_bytes": 185666,
+      "sha256": "2a25bc763eec60c769bc2c516485c23adcc77bd94e164d7ced7626ccef364c38"
+    },
+    {
+      "id": "cma-95782",
+      "category": "其他衣裙",
+      "split": "development",
+      "image": "cma-photos/95782.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 95782,
+      "accession_number": "1916.1472",
+      "title": "Garment",
+      "culture": [
+        "Africa, North Africa, Egypt, Aswan, unidentified makers"
+      ],
+      "creation_date": "c. 1890s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1916.1472",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1916.1472/1916.1472_web.jpg",
+      "dimensions": [
+        600,
+        900
+      ],
+      "image_bytes": 231942,
+      "sha256": "dc9eb7fb90dffec8af2d7a2e564483954402de339a2e2d25df538e5fd3ccb713"
+    },
+    {
+      "id": "cma-112838",
+      "category": "其他衣裙",
+      "split": "development",
+      "image": "cma-photos/112838.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 112838,
+      "accession_number": "1931.445.b",
+      "title": "Woman's Costume (Skirt)",
+      "culture": [
+        "Italy, Sicily, 19th century"
+      ],
+      "creation_date": "1800s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1931.445.b",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1931.445.b/1931.445.b_web.jpg",
+      "dimensions": [
+        900,
+        637
+      ],
+      "image_bytes": 328258,
+      "sha256": "cc55a150417d154ee46e28106a97cec98c2f8fca3bfadd5e3c61221daff3997e"
+    },
+    {
+      "id": "cma-97503",
+      "category": "其他衣裙",
+      "split": "development",
+      "image": "cma-photos/97503.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 97503,
+      "accession_number": "1917.1068",
+      "title": "\"Aba\": Woman's Dress",
+      "culture": [
+        "Western India, Gujarat, Kachchh"
+      ],
+      "creation_date": "late 1800s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1917.1068",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1917.1068/1917.1068_web.jpg",
+      "dimensions": [
+        799,
+        900
+      ],
+      "image_bytes": 188654,
+      "sha256": "81530811a1c437a1276217724a11735079219285aed5f938206b412239428b0e"
+    },
+    {
+      "id": "cma-117154",
+      "category": "其他衣裙",
+      "split": "development",
+      "image": "cma-photos/117154.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 117154,
+      "accession_number": "1937.714",
+      "title": "Beaded Shirt",
+      "culture": [
+        "America, Native North American, Plains, Gaigwu (Kiowa)"
+      ],
+      "creation_date": "late 1800s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1937.714",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1937.714/1937.714_web.jpg",
+      "dimensions": [
+        1263,
+        719
+      ],
+      "image_bytes": 611103,
+      "sha256": "3780c5594ac190fac45e9b6fcdd22a4455c3ff7923fe3cab5c8b79999c42a8fb"
+    },
+    {
+      "id": "cma-171076",
+      "category": "其他衣裙",
+      "split": "evaluation",
+      "image": "cma-photos/171076.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 171076,
+      "accession_number": "2013.5",
+      "title": "Woman's Skirt",
+      "culture": [
+        "Africa, Central Africa, Democratic Republic of Congo, Mbuun-style weavers and embroiderers"
+      ],
+      "creation_date": "late 1800s–about 1906–12",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/2013.5",
+      "image_url": "https://openaccess-cdn.clevelandart.org/2013.5/2013.5_web.jpg",
+      "dimensions": [
+        900,
+        635
+      ],
+      "image_bytes": 254172,
+      "sha256": "ce8cf30b43118b45f854981e15f326f7ee68af1b6a4637ef1425a94392262f35"
+    },
+    {
+      "id": "cma-106581",
+      "category": "其他衣裙",
+      "split": "evaluation",
+      "image": "cma-photos/106581.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 106581,
+      "accession_number": "1924.629",
+      "title": "Peasant Blouse",
+      "culture": [
+        "Norway, Hardanger, 19th century"
+      ],
+      "creation_date": "19th century",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1924.629",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1924.629/1924.629_web.jpg",
+      "dimensions": [
+        900,
+        315
+      ],
+      "image_bytes": 74420,
+      "sha256": "eb6ff05707d620aaa0aecaea77d88d768af2b1a170e0fb01d3dfd288c62799a4"
+    },
+    {
+      "id": "cma-97507",
+      "category": "其他衣裙",
+      "split": "evaluation",
+      "image": "cma-photos/97507.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 97507,
+      "accession_number": "1917.1071",
+      "title": "Woman's Dress",
+      "culture": [
+        "Western India, Gujarat, Kachchh"
+      ],
+      "creation_date": "1800s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1917.1071",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1917.1071/1917.1071_web.jpg",
+      "dimensions": [
+        766,
+        900
+      ],
+      "image_bytes": 190005,
+      "sha256": "b9fa2e1a5b3a70e77556a87d57f2c37fa2dc11e8c2db21250b7fed91455e7934"
+    },
+    {
+      "id": "cma-123157",
+      "category": "其他衣裙",
+      "split": "evaluation",
+      "image": "cma-photos/123157.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 123157,
+      "accession_number": "1943.381",
+      "title": "Gold-Thread Embroidered Garment for a Woman",
+      "culture": [
+        "Prizrend, Serbia, or Scutari, Albani, late 19th century"
+      ],
+      "creation_date": "late 1800s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1943.381",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1943.381/1943.381_web.jpg",
+      "dimensions": [
+        1263,
+        849
+      ],
+      "image_bytes": 257298,
+      "sha256": "c9c4e869469e4a8e793b0ff3e8b58fe7049ff7210aefdefaf7108ef2717ab5d7"
+    },
+    {
+      "id": "cma-107888",
+      "category": "其他衣裙",
+      "split": "evaluation",
+      "image": "cma-photos/107888.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 107888,
+      "accession_number": "1925.514",
+      "title": "\"Salwar\": Woman's Trousers",
+      "culture": [
+        "Western India, Gujarat, Kachchh"
+      ],
+      "creation_date": "1800s–early 1900s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1925.514",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1925.514/1925.514_web.jpg",
+      "dimensions": [
+        900,
+        900
+      ],
+      "image_bytes": 340482,
+      "sha256": "8dec8043996a3ae22eb6bf0874632c6f6bdb17f480344af0815cd8f05ba27507"
+    },
+    {
+      "id": "cma-100232",
+      "category": "其他衣裙",
+      "split": "evaluation",
+      "image": "cma-photos/100232.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 100232,
+      "accession_number": "1919.729",
+      "title": "Blouse",
+      "culture": [
+        "Spain"
+      ],
+      "creation_date": "1600s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1919.729",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1919.729/1919.729_web.jpg",
+      "dimensions": [
+        900,
+        316
+      ],
+      "image_bytes": 88415,
+      "sha256": "6042e0005aae95db5b5adba00d88e016b21f4443f0042452e87dc44ee2ce5bda"
+    },
+    {
+      "id": "cma-98903",
+      "category": "其他衣裙",
+      "split": "evaluation",
+      "image": "cma-photos/98903.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 98903,
+      "accession_number": "1918.568",
+      "title": "Linen Blouse",
+      "culture": [
+        "Hungary"
+      ],
+      "creation_date": "early 1900s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1918.568",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1918.568/1918.568_web.jpg",
+      "dimensions": [
+        900,
+        500
+      ],
+      "image_bytes": 124710,
+      "sha256": "94877009823ac140f16f2ad9ffec42f3a5f194b58033c00456e2baae63803508"
+    },
+    {
+      "id": "cma-95776",
+      "category": "其他衣裙",
+      "split": "evaluation",
+      "image": "cma-photos/95776.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 95776,
+      "accession_number": "1916.1467",
+      "title": "Jat Woman's Dress",
+      "culture": [
+        "Western India, Gujarat, possibly Kutch"
+      ],
+      "creation_date": "1800s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1916.1467",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1916.1467/1916.1467_web.jpg",
+      "dimensions": [
+        744,
+        900
+      ],
+      "image_bytes": 200786,
+      "sha256": "b85db960da52b2b046340978be8a996f6f326431158f471103630b980834aed2"
+    },
+    {
+      "id": "cma-163082",
+      "category": "其他衣裙",
+      "split": "evaluation",
+      "image": "cma-photos/163082.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 163082,
+      "accession_number": "2003.90",
+      "title": "Woman's overskirt (ncaka)",
+      "culture": [
+        "Africa, Democratic Republic of the Congo, Kuba makers"
+      ],
+      "creation_date": "late 1800s–early 1900s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/2003.90",
+      "image_url": "https://openaccess-cdn.clevelandart.org/2003.90/2003.90_web.jpg",
+      "dimensions": [
+        1263,
+        223
+      ],
+      "image_bytes": 202797,
+      "sha256": "9c9f35192c112f4756a20ba319b629f9580bfde2e8d60e427bb2dbde1c638291"
+    },
+    {
+      "id": "cma-123184",
+      "category": "其他衣裙",
+      "split": "evaluation",
+      "image": "cma-photos/123184.jpg",
+      "condition": "out_of_catalog",
+      "garment_ids": [],
+      "source_id": 123184,
+      "accession_number": "1943.447",
+      "title": "Baby's Dress",
+      "culture": [
+        "France"
+      ],
+      "creation_date": "1800s",
+      "share_license_status": "CC0",
+      "url": "https://clevelandart.org/art/1943.447",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1943.447/1943.447_web.jpg",
+      "dimensions": [
+        900,
+        750
+      ],
+      "image_bytes": 182452,
+      "sha256": "b83a924832990e5d91d2d93c5028a876f05da8bd8daf845a65c5d12d6324540b"
+    }
+  ]
+}
