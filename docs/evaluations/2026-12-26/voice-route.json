@@ -1,0 +1,844 @@
+{
+  "version": {
+    "before": "a7bcee1",
+    "after": "e82b111"
+  },
+  "method": [
+    "同一隔离种子库结构，bm25，开启 Agent。27 个输入经 POST /api/tour/plan 重放。expected 为分钟数时，核对 HTTP 200、code 0、预算、各站时长之和与总用时。null 时要求 HTTP 400、code 40001。第一条直接取自 asr-options.json 的 itnscript 第 41 句。其余为围绕该问题构造的回归样例。",
+    "在 e82b111 的生产前端和本地服务上，按 client/scripts/verify-tour.mjs 的 3 轮流程运行 Edge，设 1440 × 1000 视口，每种转写配置各一次。虚拟麦克风各播放同一条项目 stella 合成音，非真人。standard 使用 qwen3-asr-flash 默认配置，itn 只通过临时 overlay 增加 enable_itn=true。均使用真实百炼，屏蔽讲解播放。",
+    "申请半小时蜡染和银饰路线，确认后问首站热点并点引文回到模型。到第二站点击录音与转写，核对草稿及聊天请求计数。另将原始草稿送入路线接口核对 10 分钟，再手动追加「请调整余下路线，优先看蜡染。」并发送。核对 SSE 预览、引用、热点、会话存储及确认后保留首站。记录三轮时延与工具名。",
+    "另以无历史图录页短句检查分流。记录工具规划结果，未发出 plan_tour 时不算成功生成路线。"
+  ],
+  "duration": {
+    "before_pass": 9,
+    "after_pass": 27,
+    "n": 27,
+    "rows": [
+      {
+        "query": "现在第一站看完了，临时有事，只剩10min。",
+        "expected": 10,
+        "before": {
+          "http": 200,
+          "code": 0,
+          "minutes": 40,
+          "total": 40,
+          "ok": false
+        },
+        "after": {
+          "http": 200,
+          "code": 0,
+          "minutes": 10,
+          "total": 8,
+          "ok": true
+        }
+      },
+      {
+        "query": "我有10min，想看蜡染",
+        "expected": 10,
+        "before": {
+          "http": 200,
+          "code": 0,
+          "minutes": 40,
+          "total": 24,
+          "ok": false
+        },
+        "after": {
+          "http": 200,
+          "code": 0,
+          "minutes": 10,
+          "total": 8,
+          "ok": true
+        }
+      },
+      {
+        "query": "已经看了六分钟，现在只剩10min，请调整路线",
+        "expected": 10,
+        "before": {
+          "http": 200,
+          "code": 0,
+          "minutes": 6,
+          "total": 4,
+          "ok": false
+        },
+        "after": {
+          "http": 200,
+          "code": 0,
+          "minutes": 10,
+          "total": 8,
+          "ok": true
+        }
+      },
+      {
+        "query": "我有1小时10min，想看蜡染",
+        "expected": 70,
+        "before": {
+          "http": 200,
+          "code": 0,
+          "minutes": 60,
+          "total": 36,
+          "ok": false
+        },
+        "after": {
+          "http": 200,
+          "code": 0,
+          "minutes": 70,
+          "total": 42,
+          "ok": true
+        }
+      },
+      {
+        "query": "只剩 10 MIN，请带我看银饰",
+        "expected": 10,
+        "before": {
+          "http": 200,
+          "code": 0,
+          "minutes": 40,
+          "total": 8,
+          "ok": false
+        },
+        "after": {
+          "http": 200,
+          "code": 0,
+          "minutes": 10,
+          "total": 4,
+          "ok": true
+        }
+      },
+      {
+        "query": "只剩 1小时 30 min",
+        "expected": 90,
+        "before": {
+          "http": 200,
+          "code": 0,
+          "minutes": 60,
+          "total": 60,
+          "ok": false
+        },
+        "after": {
+          "http": 200,
+          "code": 0,
+          "minutes": 90,
+          "total": 90,
+          "ok": true
+        }
+      },
+      {
+        "query": "10Min看扎染",
+        "expected": 10,
+        "before": {
+          "http": 200,
+          "code": 0,
+          "minutes": 40,
+          "total": 16,
+          "ok": false
+        },
+        "after": {
+          "http": 200,
+          "code": 0,
+          "minutes": 10,
+          "total": 8,
+          "ok": true
+        }
+      },
+      {
+        "query": "还剩十五min",
+        "expected": 15,
+        "before": {
+          "http": 200,
+          "code": 0,
+          "minutes": 40,
+          "total": 40,
+          "ok": false
+        },
+        "after": {
+          "http": 200,
+          "code": 0,
+          "minutes": 15,
+          "total": 12,
+          "ok": true
+        }
+      },
+      {
+        "query": "我有十分钟，想看蜡染",
+        "expected": 10,
+        "before": {
+          "http": 200,
+          "code": 0,
+          "minutes": 10,
+          "total": 8,
+          "ok": true
+        },
+        "after": {
+          "http": 200,
+          "code": 0,
+          "minutes": 10,
+          "total": 8,
+          "ok": true
+        }
+      },
+      {
+        "query": "我有1小时30分钟",
+        "expected": 90,
+        "before": {
+          "http": 200,
+          "code": 0,
+          "minutes": 90,
+          "total": 90,
+          "ok": true
+        },
+        "after": {
+          "http": 200,
+          "code": 0,
+          "minutes": 90,
+          "total": 90,
+          "ok": true
+        }
+      },
+      {
+        "query": "我还剩一刻钟",
+        "expected": 15,
+        "before": {
+          "http": 200,
+          "code": 0,
+          "minutes": 15,
+          "total": 12,
+          "ok": true
+        },
+        "after": {
+          "http": 200,
+          "code": 0,
+          "minutes": 15,
+          "total": 12,
+          "ok": true
+        }
+      },
+      {
+        "query": "半小时看蜡染",
+        "expected": 30,
+        "before": {
+          "http": 200,
+          "code": 0,
+          "minutes": 30,
+          "total": 18,
+          "ok": true
+        },
+        "after": {
+          "http": 200,
+          "code": 0,
+          "minutes": 30,
+          "total": 18,
+          "ok": true
+        }
+      },
+      {
+        "query": "一个半小时",
+        "expected": 90,
+        "before": {
+          "http": 200,
+          "code": 0,
+          "minutes": 90,
+          "total": 90,
+          "ok": true
+        },
+        "after": {
+          "http": 200,
+          "code": 0,
+          "minutes": 90,
+          "total": 90,
+          "ok": true
+        }
+      },
+      {
+        "query": "2小时",
+        "expected": 120,
+        "before": {
+          "http": 200,
+          "code": 0,
+          "minutes": 120,
+          "total": 120,
+          "ok": true
+        },
+        "after": {
+          "http": 200,
+          "code": 0,
+          "minutes": 120,
+          "total": 120,
+          "ok": true
+        }
+      },
+      {
+        "query": "120min",
+        "expected": 120,
+        "before": {
+          "http": 200,
+          "code": 0,
+          "minutes": 40,
+          "total": 40,
+          "ok": false
+        },
+        "after": {
+          "http": 200,
+          "code": 0,
+          "minutes": 120,
+          "total": 120,
+          "ok": true
+        }
+      },
+      {
+        "query": "4min",
+        "expected": 4,
+        "before": {
+          "http": 200,
+          "code": 0,
+          "minutes": 40,
+          "total": 40,
+          "ok": false
+        },
+        "after": {
+          "http": 200,
+          "code": 0,
+          "minutes": 4,
+          "total": 4,
+          "ok": true
+        }
+      },
+      {
+        "query": "未指定时长，先看蜡染",
+        "expected": 40,
+        "before": {
+          "http": 200,
+          "code": 0,
+          "minutes": 40,
+          "total": 24,
+          "ok": true
+        },
+        "after": {
+          "http": 200,
+          "code": 0,
+          "minutes": 40,
+          "total": 24,
+          "ok": true
+        }
+      },
+      {
+        "query": "10mini 系列",
+        "expected": 40,
+        "before": {
+          "http": 200,
+          "code": 0,
+          "minutes": 40,
+          "total": 40,
+          "ok": true
+        },
+        "after": {
+          "http": 200,
+          "code": 0,
+          "minutes": 40,
+          "total": 40,
+          "ok": true
+        }
+      },
+      {
+        "query": "现在只剩3min",
+        "expected": null,
+        "before": {
+          "http": 200,
+          "code": 0,
+          "minutes": 40,
+          "total": 40,
+          "ok": false
+        },
+        "after": {
+          "http": 400,
+          "code": 40001,
+          "minutes": null,
+          "total": null,
+          "ok": true
+        }
+      },
+      {
+        "query": "给我0min的参观路线",
+        "expected": null,
+        "before": {
+          "http": 200,
+          "code": 0,
+          "minutes": 40,
+          "total": 40,
+          "ok": false
+        },
+        "after": {
+          "http": 400,
+          "code": 40001,
+          "minutes": null,
+          "total": null,
+          "ok": true
+        }
+      },
+      {
+        "query": "-1min",
+        "expected": null,
+        "before": {
+          "http": 200,
+          "code": 0,
+          "minutes": 40,
+          "total": 40,
+          "ok": false
+        },
+        "after": {
+          "http": 400,
+          "code": 40001,
+          "minutes": null,
+          "total": null,
+          "ok": true
+        }
+      },
+      {
+        "query": "121min",
+        "expected": null,
+        "before": {
+          "http": 200,
+          "code": 0,
+          "minutes": 40,
+          "total": 40,
+          "ok": false
+        },
+        "after": {
+          "http": 400,
+          "code": 40001,
+          "minutes": null,
+          "total": null,
+          "ok": true
+        }
+      },
+      {
+        "query": "120分钟10min",
+        "expected": null,
+        "before": {
+          "http": 200,
+          "code": 0,
+          "minutes": 120,
+          "total": 120,
+          "ok": false
+        },
+        "after": {
+          "http": 400,
+          "code": 40001,
+          "minutes": null,
+          "total": null,
+          "ok": true
+        }
+      },
+      {
+        "query": "10min 或 20min",
+        "expected": null,
+        "before": {
+          "http": 200,
+          "code": 0,
+          "minutes": 40,
+          "total": 40,
+          "ok": false
+        },
+        "after": {
+          "http": 400,
+          "code": 40001,
+          "minutes": null,
+          "total": null,
+          "ok": true
+        }
+      },
+      {
+        "query": "2小时1min",
+        "expected": null,
+        "before": {
+          "http": 200,
+          "code": 0,
+          "minutes": 120,
+          "total": 120,
+          "ok": false
+        },
+        "after": {
+          "http": 400,
+          "code": 40001,
+          "minutes": null,
+          "total": null,
+          "ok": true
+        }
+      },
+      {
+        "query": "0分钟",
+        "expected": null,
+        "before": {
+          "http": 400,
+          "code": 40001,
+          "minutes": null,
+          "total": null,
+          "ok": true
+        },
+        "after": {
+          "http": 400,
+          "code": 40001,
+          "minutes": null,
+          "total": null,
+          "ok": true
+        }
+      },
+      {
+        "query": "1.5min看蜡染",
+        "expected": null,
+        "before": {
+          "http": 200,
+          "code": 0,
+          "minutes": 40,
+          "total": 24,
+          "ok": false
+        },
+        "after": {
+          "http": 400,
+          "code": 40001,
+          "minutes": null,
+          "total": null,
+          "ok": true
+        }
+      }
+    ]
+  },
+  "browser": {
+    "standard": {
+      "mode": "live",
+      "chat_requests": 3,
+      "rounds": {
+        "start": {
+          "total_ms": 3622,
+          "model": "qwen-plus",
+          "usage": {
+            "prompt_tokens": 2424,
+            "completion_tokens": 84,
+            "total_tokens": 2508
+          },
+          "tools": [
+            {
+              "name": "search_garments",
+              "status": "done"
+            },
+            {
+              "name": "search_garments",
+              "status": "done"
+            },
+            {
+              "name": "plan_tour",
+              "status": "done"
+            }
+          ]
+        },
+        "hotspot": {
+          "total_ms": 8509,
+          "model": "qwen-plus",
+          "usage": {
+            "prompt_tokens": 5034,
+            "completion_tokens": 281,
+            "total_tokens": 5315
+          },
+          "tools": [
+            {
+              "name": "get_garment_detail",
+              "status": "done"
+            },
+            {
+              "name": "get_annotations",
+              "status": "done"
+            },
+            {
+              "name": "search_garments",
+              "status": "done"
+            },
+            {
+              "name": "get_annotations",
+              "status": "done"
+            }
+          ]
+        },
+        "adjust": {
+          "total_ms": 1195,
+          "model": "qwen-plus",
+          "usage": {
+            "prompt_tokens": 1169,
+            "completion_tokens": 36,
+            "total_tokens": 1205
+          },
+          "tools": [
+            {
+              "name": "plan_tour",
+              "status": "done"
+            }
+          ]
+        }
+      },
+      "model": "qwen-plus",
+      "agent_enabled": true,
+      "audio_count": 1,
+      "audio": {
+        "source_sha256": "f29fa3b056c1e7148fba01bc0c96dd0b1eb876af438abf6847eca72634b472e7",
+        "http": 200,
+        "submitted_wav_bytes": 151596,
+        "submitted_sha256": "26692fad057ca8397ebd37b92613e355ed89b764a821564ab6e34ab15d8a1c9a",
+        "transcript": "现在第一站看完了，临时有事只剩十分钟。",
+        "draft_equal": true,
+        "chat_requests_before": 2,
+        "chat_requests_after": 2
+      },
+      "direct": {
+        "http": 200,
+        "minutes": 10,
+        "total": 8
+      },
+      "adjustment_text": "现在第一站看完了，临时有事只剩十分钟。请调整余下路线，优先看蜡染。",
+      "before": {
+        "minutes": 30,
+        "total": 24,
+        "remaining": 24
+      },
+      "after": {
+        "minutes": 10,
+        "total": 8
+      },
+      "initial_stops": [
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          7,
+          19
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "adjusted_stops": [
+        [
+          4,
+          10
+        ],
+        [
+          7,
+          19
+        ]
+      ],
+      "hotspot_source": {
+        "id": "S1",
+        "title": "3D 讲解 · 蜡染底纹",
+        "annotation_id": 2
+      },
+      "completed_stop_preserved": true,
+      "started_at": "2026-12-26T15:46:57.552Z",
+      "ended_at": "2026-12-26T15:47:21.698Z",
+      "browser": "159.0.4402.78",
+      "preview_kept_session": true,
+      "applied_matches_preview": true
+    },
+    "itn": {
+      "mode": "live",
+      "chat_requests": 3,
+      "rounds": {
+        "start": {
+          "total_ms": 3685,
+          "model": "qwen-plus",
+          "usage": {
+            "prompt_tokens": 2424,
+            "completion_tokens": 84,
+            "total_tokens": 2508
+          },
+          "tools": [
+            {
+              "name": "search_garments",
+              "status": "done"
+            },
+            {
+              "name": "search_garments",
+              "status": "done"
+            },
+            {
+              "name": "plan_tour",
+              "status": "done"
+            }
+          ]
+        },
+        "hotspot": {
+          "total_ms": 7401,
+          "model": "qwen-plus",
+          "usage": {
+            "prompt_tokens": 4802,
+            "completion_tokens": 233,
+            "total_tokens": 5035
+          },
+          "tools": [
+            {
+              "name": "get_annotations",
+              "status": "done"
+            },
+            {
+              "name": "search_garments",
+              "status": "done"
+            },
+            {
+              "name": "get_annotations",
+              "status": "done"
+            }
+          ]
+        },
+        "adjust": {
+          "total_ms": 1326,
+          "model": "qwen-plus",
+          "usage": {
+            "prompt_tokens": 1172,
+            "completion_tokens": 36,
+            "total_tokens": 1208
+          },
+          "tools": [
+            {
+              "name": "plan_tour",
+              "status": "done"
+            }
+          ]
+        }
+      },
+      "model": "qwen-plus",
+      "agent_enabled": true,
+      "audio_count": 1,
+      "audio": {
+        "source_sha256": "f29fa3b056c1e7148fba01bc0c96dd0b1eb876af438abf6847eca72634b472e7",
+        "http": 200,
+        "submitted_wav_bytes": 151596,
+        "submitted_sha256": "097e8624ccedd6917a55d78609fb8ce442d19ecc5df64d5b17239a31e03630e2",
+        "transcript": "现在第一站看完了，临时有事，只剩10min。",
+        "draft_equal": true,
+        "chat_requests_before": 2,
+        "chat_requests_after": 2
+      },
+      "direct": {
+        "http": 200,
+        "minutes": 10,
+        "total": 8
+      },
+      "adjustment_text": "现在第一站看完了，临时有事，只剩10min。请调整余下路线，优先看蜡染。",
+      "before": {
+        "minutes": 30,
+        "total": 24,
+        "remaining": 24
+      },
+      "after": {
+        "minutes": 10,
+        "total": 8
+      },
+      "initial_stops": [
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          7,
+          19
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "adjusted_stops": [
+        [
+          4,
+          10
+        ],
+        [
+          7,
+          19
+        ]
+      ],
+      "hotspot_source": {
+        "id": "S1",
+        "title": "3D 讲解 · 蜡染底纹",
+        "annotation_id": 2
+      },
+      "completed_stop_preserved": true,
+      "started_at": "2026-12-26T15:47:34.878Z",
+      "ended_at": "2026-12-26T15:47:59.177Z",
+      "browser": "159.0.4402.78",
+      "preview_kept_session": true,
+      "applied_matches_preview": true
+    }
+  },
+  "short_question": [
+    {
+      "version": "before",
+      "agent": true,
+      "mode": "bm25",
+      "message": "10min看扎染",
+      "http": 200,
+      "knowledge_only": true,
+      "model": "qwen-plus",
+      "mock": false,
+      "events": [
+        "meta",
+        "evidence_trace",
+        "sources",
+        "sources",
+        "sources",
+        "sources",
+        "sources",
+        "sources",
+        "action",
+        "done"
+      ],
+      "tools": [],
+      "preview": null
+    },
+    {
+      "version": "after",
+      "agent": true,
+      "mode": "bm25",
+      "message": "10min看扎染",
+      "http": 200,
+      "knowledge_only": false,
+      "model": "qwen-plus",
+      "mock": false,
+      "events": [
+        "meta",
+        "tool",
+        "tool",
+        "tool",
+        "evidence_trace",
+        "sources",
+        "sources",
+        "sources",
+        "sources",
+        "sources",
+        "action",
+        "done"
+      ],
+      "tools": [
+        [
+          "search_garments",
+          "done"
+        ],
+        [
+          "get_garment_detail",
+          "done"
+        ],
+        [
+          "search_garments",
+          "done"
+        ]
+      ],
+      "preview": null
+    }
+  ]
+}
