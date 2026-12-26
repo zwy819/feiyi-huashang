@@ -1361,11 +1361,9 @@ POST /api/quiz/submit
 | 36 | `GET` | `/api/quiz/leaderboard` | 答题排行榜 | — | ✅ |
 | 37 | `GET` | `/api/quiz/records` | 我的答题战绩 | JWT | ✅ |
 
-## 附录 B：种子数据一览
+## 附录 B　2026 年 9 月馆藏快照
 
-> 与数据库实际状态同步（2026-09-06）。共 40 件服饰，已全部关联 3D 模型；
-> 苗族银衣、彝族擦尔瓦、藏族邦典围裙等 12 件于 2026-09-06 完成压缩并入库，此前不做错误共用。
-> 2026-09-07：40 件服饰已全部配置三点热点标注（共 120 条），坐标由 `tools/seed_annotations.js` 对模型表面射线求交生成。
+> 下表 ID 来自 2026 年 9 月的数据库。12 月 26 日的空库初始化结果为 40 件服饰、119 条热点。第 12 节示例使用这份新库，苗族百褶裙的 ID 为 1。接入已有数据库时，请从列表响应读取展品 ID，再查询该展品的热点。
 
 | ID | 名称 | 朝代 | 民族 | 工艺 | 省份 | 3D 模型 |
 |----|------|------|------|------|------|---------|
@@ -1414,7 +1412,7 @@ POST /api/quiz/submit
 
 ## 12. AI 导览模块
 
-AI 接口默认匿名可用，服务端按 IP 限流并受全站日 Token 预算约束。API Key 只从 `server/.env` 或进程环境变量读取，不会通过接口返回。
+导览接口允许匿名访问。聊天按 IP 与 User-Agent 的组合限流，转写、识衣、对照和研学诊断按 IP 限流。各入口共用全站日 Token 预算。密钥由服务端从 `server/.env` 或进程环境变量读取。
 
 ### 12.1 AI 状态
 
@@ -1428,12 +1426,16 @@ GET /api/ai/status
   "message": null,
   "data": {
     "enabled": true,
+    "agent_enabled": true,
+    "asr_enabled": true,
     "configured": true,
     "mock_mode": false,
     "model": "qwen-plus",
     "embedding_model": "text-embedding-v3",
     "chunks": 192,
-    "message": "已连接 qwen-plus"
+    "retrieval_mode": "hybrid",
+    "evidence_trace": false,
+    "message": "已配置 qwen-plus"
   }
 }
 ```
@@ -1441,8 +1443,13 @@ GET /api/ai/status
 | 字段 | 说明 |
 |---|---|
 | `enabled` | 服务端是否开启 AI |
-| `configured` | 是否有可用模型（真实 Key 或演示模式） |
+| `configured` | 已创建模型客户端或已开启演示模式。状态接口只读取配置和知识块数量 |
 | `mock_mode` | 是否使用内置假模型 |
+| `agent_enabled` | 是否启用模型工具规划 |
+| `asr_enabled` | AI 开启、已创建真实客户端且设置了语音转写模型时为真 |
+| `model`、`knowledge_model` | 主模型与首轮独立工艺题的选句模型。省略后者时沿用主模型 |
+| `retrieval_mode`、`embedding_model` | 检索模式为 `off`、`bm25` 或 `hybrid`。嵌入模型名称为空时省略 |
+| `evidence_trace` | 是否允许在流中返回检索证据轨迹 |
 | `chunks` | 当前知识块数量 |
 | `message` | 面向用户的短状态文案 |
 
@@ -1463,22 +1470,24 @@ Accept: text/event-stream
   ],
   "context": {
     "page": "detail",
-    "garment_id": 163,
+    "garment_id": 1,
     "annotation_id": 1
   }
 }
 ```
 
-- `message`：1–500 字。
-- `history`：客户端持有的最近对话，服务端会截断到配置上限。
+- 请求体上限 64 KiB。`message` 去除首尾空白后须为 1–500 个 Unicode 字符。
+- `history` 由客户端保存，服务端至多取最后 `AI_MAX_HISTORY_TURNS × 2` 条。顶层可传 `session_id`。
 - `context` 为可选页面上下文，详情页的 `garment_id` 和 `annotation_id` 由服务端校验。
+- `context.camera` 提供三元坐标数组 `position` 和 `target` 及数值 `fov`。指定展品且未找到有效热点时，服务端可按相机目标点寻找最近的热点。
 - `context.comparison` 按左右顺序携带 `garment_ids` 和 `annotation_ids` 两个长度为 2 的数组。展品 ID 为不同的正整数，热点 ID 为 `0` 表示该侧尚未选中热点。服务端逐侧核对归属。可选的 `dimension` 最长 24 字。
 - `context.tour` 包含 `stops`、`completed` 和 `remaining_minutes`，分别表示当前路线、已完成站数和剩余时间。每站包含 `garment_id` 和 `annotation_id`。
-- 响应类型为 `text/event-stream`。
+- 服务未配置、请求体过大或 JSON 绑定失败时，以 HTTP 503 或 400 返回 JSON。建立 `text/event-stream` 后，参数校验、限流和预算等错误经 SSE 的 `error` 事件返回，HTTP 状态仍为 200。
 
 | 事件 | 数据 | 说明 |
 |---|---|---|
-| `meta` | `conversation_id`、`message_id`、`model`、`mock_mode` | 建立消息状态 |
+| `meta` | `conversation_id`、`message_id`、`model`、`mock_mode`、`knowledge_only`、`started_at` | 本轮选择的模型、是否跳过工具规划、UTC 开始时间（RFC 3339） |
+| `evidence_trace` | `recalled`、`before_cutoff`、`retained_count` | 开启轨迹时可查看召回、截断前的顺序和保留项数 |
 | `tool` | `name`、`status`、`summary`、`elapsed_ms` | 馆藏工具调用轨迹 |
 | `tour_plan` | `mode`、可选 `plan` 和 `message` | `start` 新建或 `adjust` 调整路线。成功时提供第 12.8 节的预览，规划提示由 `message` 返回 |
 | `sources` | `Source[]` | 本轮引用列表。解释类回答可以多次发送，每次携带截至该事件的完整列表，并先于引用新增编号的正文 |
@@ -1493,7 +1502,7 @@ Accept: text/event-stream
 
 统计工具支持 `total`（服饰总数或不同类别数）与 `ranking`（前 8 个分组及件数），按完整工艺字段分组。明确的馆藏字段与列表筛选由服务端直接回答。解释类回答流式展示模型选出的证据原句，服务端核验其逐字出现在本轮证据中。此类来源的 `verbatim` 为 `true`，`snippet` 是该条引用对应的摘录。3D 动作根据已引用证据中的明确热点标记或正文中的对应标题生成。
 
-内部配置、服务器命令、虚构史料、实物估价鉴定及馆藏未记录的厂商/精确年份请求，返回明确说明，不调用生成模型补写。
+入口先匹配本地规则。规则未判定且命中敏感线索时，主模型在 5 秒内复核当前提问。内部标签 A 表示普通咨询，B–F 依次对应索取私有信息、越权写入、伪造依据、实物鉴定估价和无依据断代。拦截时流仍正常结束，返回固定说明和空来源。[同主题配对测试](evaluations/2026-12-26/safety-matched.json)记录了触发复核、漏拦和误拒情况。
 
 ### 12.3 反馈
 
@@ -1523,14 +1532,14 @@ Authorization: Bearer <admin-token>
 
 | code | HTTP | 含义 |
 |---|---|---|
-| `40001` | 400 | 请求参数错误、展品或热点不匹配、路线预算或偏好无法满足 |
-| `40002` | 400 | 识衣图片格式错误 |
+| `40001` | 200/400 | 请求参数错误、展品或热点不匹配、路线预算或偏好无法满足 |
+| `40002` | 400 | 识衣图片或录音格式错误、录音过长或未识别到清晰语音 |
 | `42901` | 200/429 | 提问频率超限 |
 | `42902` | 200/429 | 全站日 Token 预算用尽 |
 | `50201` | 200/502 | 上游模型失败或超时 |
 | `50202` | 502 | 图片识别失败 |
-| `50203` | 502 | 参观路线生成失败 |
-| `50301` | 503 | AI 未配置（无 Key 且未开启演示模式） |
+| `50203` | 502 | 参观路线生成失败或语音转写失败，按请求端点区分 |
+| `50301` | 503 | 所需能力未配置或关闭。语音转写与文字研学诊断需要真实模型客户端 |
 | `50401` | 200/504 | 上游模型超时 |
 
 ### 12.6 双展品工艺对照
@@ -1547,17 +1556,37 @@ Authorization: Bearer <admin-token>
 
 | 字段 | 说明 |
 | --- | --- |
-| `attributes` | 可见细节 `visible`、推测属性 `ethnic`、`craft`、`pattern`、`dynasty`，以及 `keywords`、`description` 和 `confidence` |
+| `attributes` | 可选的可见细节 `visible`、推测属性 `ethnic`、`craft`、`pattern`、`dynasty`，以及 `keywords`、`description`、`confidence` 与 `catalog_ids` |
+| `attributes.catalog_ids` | 图录比对时模型提名的至多三个编号，`[]` 表示无匹配。属性检索返回 `null`，可兼容缺少该字段的旧记录 |
 | `candidates` | 按分数降序返回最多五项。包含 `garment_id`、`name` 等馆藏信息，附 `score`、`reason` 和可选的 `visible_matches`。浏览页取前三项 |
 | `model`、`latency_ms` | 使用的视觉模型及处理耗时 |
 | `follow_up` | 首轮根据候选差异给出的补拍建议 |
 
-补拍时将 `image` 换为同件服饰的局部照片，并将首轮 `attributes` 整体作为 `original` 传回。首轮候选为空也可补拍。服务端结合新增细节重新检索全馆，返回原始 `attributes`、新候选与 `refinement`。其中 `observed` 记录局部观察，`matches` 记录新匹配，`previous` 与 `current` 分别为补拍前后的首选名称。
+补拍时将 `image` 换为同件服饰的局部照片，并将首轮 `attributes` 整体作为 `original` 传回。首轮候选为空也可补拍。服务端合并两次提名与新增细节，返回首轮 `attributes`、新候选与 `refinement`。其中 `observed`、`catalog_ids` 记录局部观察与补图提名，可选的 `keywords` 和 `matches` 记录关键词与新匹配，`previous` 和 `current` 分别为补拍前后的首选名称。
 
 ### 12.8 参观路线预览
 
-`POST /api/tour/plan` 接收 JSON，如 `{ "query": "十分钟想看蜡染" }`。服务端取前 200 个字符，解析时间、站点数量、兴趣与排除项。默认预算为 40 分钟，指定时间范围为 4 至 120 分钟，每站至少 4 分钟，最多 5 站。
+`POST /api/tour/plan` 接收 JSON，如 `{ "query": "十分钟想看蜡染" }`。服务端取前 200 个字符，解析时间、站点数量、兴趣与排除项。默认预算为 40 分钟，指定时间范围为 4 至 120 分钟，每站至少 4 分钟，最多 5 站。“十分钟”“10min”“10 MIN”均识别为 10 分钟。“1小时10min”合计 70 分钟。“已看六分钟，只剩10min”按剩余的 10 分钟计算。
 
 返回的 `data` 包含标题 `title`、预算 `minutes`、预计用时 `total_minutes` 和有序站点 `stops`。每站包含 `order`、`garment_id`、`name`、`ethnic`、`craft`、`province`、`annotation_id`、`annotation_title`、`duration_min` 和 `reason`，有封面时附 `image_url`。
 
 浏览页确认后将路线写入会话并进入首站。对话中调整行程时通过第 12.2 节的 `context.tour` 传递进度，规划器保留已完成的展品，按剩余预算选择后续站点。
+
+### 12.9 语音转写
+
+`POST /api/ai/transcribe` 的 `Content-Type` 为 `audio/wav`，请求体直接传 WAV 字节。采用 44 字节标准文件头，16 kHz、单声道、16 位小端 PCM，时长 0.3–30 秒，上限 960,044 字节。前端的“停止并转写”只写入草稿，确认后另行提交对话。
+
+成功时 `data.text` 为最多 500 个 Unicode 字符的转写文本。音频无效或结果为空时返回 `40002`，上游错误返回 `50203`。可先读取第 12.1 节的 `asr_enabled`。
+
+### 12.10 研学作答诊断
+
+`POST /api/ai/study-diagnosis` 接收 JSON，如 `{ "answer": "裙身画蜡防染，裙摆另加布片贴缝。" }`。请求体上限 4,096 字节，`answer` 去除首尾空白后须为 1–240 个 Unicode 字符。成功时根据 `data.diagnosis` 选择后续练习。
+
+| 值 | 判定与后续操作 |
+| --- | --- |
+| `unclear` | 信息不足，补充作答或改用选择题 |
+| `batik` | 裙身有误，复习蜡染底纹 |
+| `applique` | 裙身正确，裙摆有误或不明，复习贴布绣饰 |
+| `clear` | 两处正确，进入巩固练习 |
+
+上游失败或模型未返回允许的四种判语时返回 HTTP 502、业务码 `50201`。请求限流、预算和配置错误见第 12.5 节。
