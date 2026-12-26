@@ -1,0 +1,93 @@
+{
+  "frozen_at": "2026-12-26T14:10:46.156Z",
+  "version": "cf49792",
+  "model": "qwen-image-3.0",
+  "route": "POST /api/garments/:id/try-on",
+  "protocol": "Edge 无界面运行项目详情页，每件两次，第二轮反序，均用同一张项目 AI 合成人像。仅传浏览器重编码的 JPEG 和服务端读取的单件参考图。每次生成取第一张，保留首轮结果，不挑图。逐张核对三项服饰特征和两项与穿戴部位无关的场景特征，复合项需全部可辨，模糊、遮挡或缺失记 0。接口失败计入总请求分母，视觉核对单列可读图数和总项数。只评估正面可见细节。",
+  "reviewer": "由 Codex 对照原始图片和模型输出，按每项 0 或 1 记录。",
+  "portrait": {
+    "name": "试衣原图.png",
+    "source": "项目演示素材，视频文案 04:32–05:04 标明为 AI 合成全身照。",
+    "sha256": "e7808c8d0128c01f63764fdc595fb1854814aec9d386ebe16db47720afcb4a64",
+    "width": 1024,
+    "height": 1536
+  },
+  "scene": [
+    "画面左侧抬手比 V，另一只手自然下垂",
+    "左侧黑色竖框、灰墙横缝及地面仍可见"
+  ],
+  "samples": [
+    {
+      "id": 25,
+      "name": "苏绣旗袍",
+      "cover": "/covers/museum/suzhou-embroidered-qipao.webp",
+      "sha256": "af7f53ab97858b1e8957f367e4b69c56587af3e92309a001e655c5aea78fb5c9",
+      "checklist": [
+        "白色无袖立领长裙",
+        "可见斜襟和侧边盘扣",
+        "下半部两朵浅黄大花，画面左高右低"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "布依族蜡染裙",
+      "cover": "/covers/museum/buyi-batik-skirt.webp",
+      "sha256": "836718e24c98ee862f9196304fbb3300a9e5283d5991b752f564ab8cbcf43d0c",
+      "checklist": [
+        "白色无袖上身与实色蓝腰带",
+        "蓝底宽裙摆上有白色花朵",
+        "裙摆底部有连续的白色鱼形纹"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "白族扎染上衣",
+      "cover": "/covers/museum/bai-tie-dyed-jacket.webp",
+      "sha256": "ff891e941597cc2c919df35f2ce9d77c33adafb8a46e37df3dc535d0f6302b28",
+      "checklist": [
+        "白底长袖对襟上衣",
+        "蓝色晕染圆斑和领口蓝白几何边",
+        "下摆左右各一只蝴蝶"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "哈萨克族绣花大衣",
+      "cover": "/covers/museum/kazakh-embroidered-coat.webp",
+      "sha256": "4222eb4558f738f3b0757715d30566fe61bfa75859da4fea455197ed03f03fb8",
+      "checklist": [
+        "深绿色长袖长外套",
+        "前襟两侧有成排红金花纹",
+        "袖口和下摆都有卷曲纹饰带"
+      ]
+    },
+    {
+      "id": 18,
+      "name": "柯尔克孜族白毡帽",
+      "cover": "/covers/museum/kyrgyz-white-felt-hat.webp",
+      "sha256": "8fd1d1db1bc17d5768524e64f05126c3e372e4aeb1a56ec2b6ee8227b9965ef3",
+      "checklist": [
+        "白帽戴在头部且帽冠高于额头",
+        "宽帽檐的侧面上翘",
+        "帽冠底部有可辨菱形纹带"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "羌族云云鞋",
+      "cover": "/covers/museum/qiang-cloud-shoes.webp",
+      "sha256": "a295063374fcae59ec1e76c182af00941eff55d4fc1c8cd206ef968e1912a896",
+      "checklist": [
+        "两只脚都穿上深色低帮鞋",
+        "鞋头尖且可以看出上翘",
+        "鞋面有多色卷云纹"
+      ]
+    }
+  ],
+  "implementation_lf_sha256": {
+    "client/src/components/AI/TryOn.vue": "56f2b24e37b757a37664b460ef917d23e4627c741861ed31c5084a02a4163430",
+    "client/src/services/ai.ts": "6c4572d739955446b5f8fa91af6648a67c14d1225b3930f81a805ab02b76205f",
+    "server/internal/service/try_on.go": "53bae5f87fa05096087b6c60f469dde46627efce9b384daddadba421e2fb7d84",
+    "server/internal/handler/try_on.go": "eb884f76d29b5c04a9fdd62d7e3705a8497db659999a796e9ef3f5c781be3460"
+  }
+}
