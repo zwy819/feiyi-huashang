@@ -17,6 +17,7 @@ import (
 
 	"nonlegacy-garment-3d/server/internal/config"
 	"nonlegacy-garment-3d/server/internal/model"
+	"nonlegacy-garment-3d/server/internal/tour"
 )
 
 type ChatError struct {
@@ -166,6 +167,9 @@ func (s *Service) routeChat(req ChatRequest) chatRoute {
 	}
 	question := strings.TrimSpace(req.Message)
 	// 只有自足的工艺问题跳过规划。查展品、排序、定位和参观意图仍走工具路径。
+	if minutes, err := tour.QueryMinutes(question); minutes > 0 || err != nil {
+		return route
+	}
 	if singleGarment.MatchString(question) || isDirectStatistics(question, statsDimension(question), statsMode(question)) || containsAny(question, []string{
 		"参观", "路线", "路程", "行程", "分钟", "小时", "刻钟", "几站", "带我", "想看", "先看", "游览",
 		"馆藏", "展品", "藏品", "本馆", "馆里", "推荐", "类似的", "相似的", "搜索", "找一件", "帮我挑",

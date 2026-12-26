@@ -11,7 +11,7 @@ import (
 const number = `-?[0-9零〇一二两三四五六七八九十百]+`
 
 var (
-	durationRE  = regexp.MustCompile(`(` + number + `|半)\s*(个半小时|个?小时|分钟|刻钟)`)
+	durationRE  = regexp.MustCompile(`(` + number + `(?:[.．][0-9]+)?|半)\s*(个半小时|个?小时|分钟|刻钟|(?i:min(?:ute)?s?)\b)`)
 	remainingRE = regexp.MustCompile(`(?:只剩|还剩|剩下|剩余|改为|改成)(?:时间)?(?:还有|为|是|了)?\s*` + durationRE.String())
 	countRE     = regexp.MustCompile(`(?:只看|最多|不超过|看|安排)\s*(` + number + `)\s*(?:件|站)`)
 	intentRE    = regexp.MustCompile(`不想看|不要看?|不看|排除|跳过|避开|不含|除了|只看|想看|优先|喜欢|再看|看看|[，,。；;]`)
@@ -55,7 +55,9 @@ func QueryMinutes(query string) (int, error) {
 	minutes := 0
 	previousHour := false
 	for _, match := range durationRE.FindAllStringSubmatch(query, -1) {
-		if minutes > 0 && (!previousHour || match[2] != "分钟") {
+		// 语音转写可将“十分钟”规整为“10min”，也可与中文小时连用。
+		isMinute := match[2] == "分钟" || strings.HasPrefix(strings.ToLower(match[2]), "min")
+		if minutes > 0 && (!previousHour || !isMinute) {
 			return 0, ErrInvalidBudget
 		}
 		previousHour = match[2] == "小时" || match[2] == "个小时"
