@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"fmt"
+	"slices"
 	"sort"
 	"strings"
 	"time"
@@ -48,6 +49,7 @@ type VisualSearchResult struct {
 
 type VisualRefinement struct {
 	Observed []string `json:"observed"`
+	Keywords []string `json:"keywords,omitempty"`
 	Matches  []string `json:"matches,omitempty"`
 	Previous string   `json:"previous"`
 	Current  string   `json:"current"`
@@ -157,7 +159,7 @@ func visualFollowUp(candidates []VisualCandidate) string {
 }
 
 func (s *Service) refineVisualCandidates(ctx context.Context, original, closeUp VisualAttributes, candidates []VisualCandidate) ([]VisualCandidate, VisualRefinement, error) {
-	refinement := VisualRefinement{Observed: closeUp.Visible}
+	refinement := VisualRefinement{Observed: closeUp.Visible, Keywords: closeUp.Keywords}
 	if len(candidates) > 0 {
 		refinement.Previous = candidates[0].Name
 	}
@@ -197,6 +199,15 @@ func (s *Service) rankVisualCandidates(ctx context.Context, attrs VisualAttribut
 	return s.rankPhotos(ctx, attrs, nil)
 }
 
+func isVisualKeyword(word string) bool {
+	word = strings.TrimSpace(word)
+	switch word {
+	case "服装", "服饰", "传统服饰", "衣服", "布料", "织物", "黑色", "白色", "红色", "蓝色", "绿色", "黄色":
+		return false
+	}
+	return len([]rune(word)) >= 2
+}
+
 func (s *Service) rankPhotos(ctx context.Context, attrs VisualAttributes, closeUp *VisualAttributes) ([]VisualCandidate, error) {
 	rows, err := s.db.QueryContext(ctx,
 		`SELECT g.id, g.name, g.dynasty, g.ethnic, g.craft, g.material, g.pattern, g.province, g.description,
@@ -208,8 +219,13 @@ func (s *Service) rankPhotos(ctx context.Context, attrs VisualAttributes, closeU
 	defer rows.Close()
 
 	out := make([]VisualCandidate, 0)
-	originalText := visualAliases.Replace(strings.Join(attrs.Visible, " ") + " " + strings.Join(attrs.Keywords, " "))
-	observed := uniqueTerms(visualAliases.Replace(strings.Join(attrs.Visible, " ")))
+	visibleText := visualAliases.Replace(strings.Join(attrs.Visible, " "))
+	originalText := visibleText + " " + visualAliases.Replace(strings.Join(attrs.Keywords, " "))
+	// 无检索词时须有明确服饰部位，避免单靠颜色和描述触发低频词加分。
+	hasStructure := slices.ContainsFunc(attrs.Keywords, isVisualKeyword) || containsAny(visibleText, []string{
+		"衣领", "衣襟", "袖口", "帽檐", "帽顶", "裙摆", "裤脚", "领口", "头帕", "披肩",
+	})
+	terms := uniqueTerms(originalText + " " + visualAliases.Replace(attrs.Description))
 	matches := make(map[string][]int)
 	for rows.Next() {
 		var item VisualCandidate
@@ -223,10 +239,17 @@ func (s *Service) rankPhotos(ctx context.Context, attrs VisualAttributes, closeU
 			item.ModelID = &modelID.Int64
 		}
 		score, reasons, visible := visualScore(attrs, item, material, item.Pattern, description)
-		if len(attrs.Keywords) > 0 {
+		if hasStructure {
+			for _, kind := range []string{"帽", "袍", "裙", "鞋", "裤"} {
+				if strings.HasSuffix(item.Name, kind) && strings.Contains(visibleText, kind) {
+					score++
+					reasons = append(reasons, "形制与藏品名称相符："+kind)
+					break
+				}
+			}
 			archive := visualAliases.Replace(strings.Join([]string{item.Name, material, item.Pattern, description, hotspots}, " "))
-			for _, term := range observed {
-				if len([]rune(term)) == 2 && strings.Contains(archive, term) {
+			for _, term := range terms {
+				if len([]rune(term)) == 2 && isVisualKeyword(term) && strings.Contains(archive, term) {
 					matches[term] = append(matches[term], len(out))
 				}
 			}
@@ -251,7 +274,7 @@ func (s *Service) rankPhotos(ctx context.Context, attrs VisualAttributes, closeU
 	}
 
 	bonus := make([]float64, len(out))
-	for _, term := range observed {
+	for _, term := range terms {
 		indices := matches[term]
 		if len(indices) > max(1, len(out)/5) {
 			continue
@@ -267,7 +290,7 @@ func (s *Service) rankPhotos(ctx context.Context, attrs VisualAttributes, closeU
 			continue
 		}
 		if bonus[index] > 0 && item.Reason == "" && len(item.VisibleMatches) == 0 {
-			item.Reason = "可见特征与馆藏档案或热点讲解有相近表述"
+			item.Reason = "图像描述与馆藏档案或热点讲解有相近表述"
 		}
 		ranked = append(ranked, item)
 	}
@@ -328,11 +351,7 @@ func visualScore(attrs VisualAttributes, item VisualCandidate, material, pattern
 	fallback := 0.0
 	for _, keyword := range attrs.Keywords {
 		keyword = visualAliases.Replace(strings.TrimSpace(keyword))
-		if len([]rune(keyword)) < 2 || seen[keyword] {
-			continue
-		}
-		switch keyword {
-		case "服装", "服饰", "传统服饰", "衣服", "布料", "织物", "黑色", "白色", "红色", "蓝色", "绿色", "黄色":
+		if !isVisualKeyword(keyword) || seen[keyword] {
 			continue
 		}
 		seen[keyword] = true

@@ -85,6 +85,7 @@ export interface AiVisionResult {
   follow_up?: string;
   refinement?: {
     observed: string[];
+    keywords?: string[];
     matches?: string[];
     previous: string;
     current: string;
