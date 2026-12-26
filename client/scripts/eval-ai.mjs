@@ -8,14 +8,52 @@ function arg(name, fallback) {
   const i = args.indexOf(`--${name}`);
   return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
 }
+
+function rescoreArchive(saved, datasetText, questions) {
+  const digest = createHash("sha256").update(datasetText.replaceAll("\r\n", "\n")).digest("hex");
+  const dataset = (saved.datasets ?? [saved.method]).find(entry => entry.sha256 === digest);
+  if (!dataset) throw new Error("题集摘要与归档不一致，请使用归档对应的题集版本");
+  const runs = saved.runs.filter(run => (run.dataset ?? saved.method?.path) === dataset.path);
+  if (!runs.length) throw new Error(`归档没有对应轮次：${dataset.path}`);
+
+  return runs.map(run => {
+    const ids = new Set(run.items.map(item => item.id));
+    if (ids.size !== questions.size || ids.size !== run.items.length) {
+      throw new Error(`归档题号缺失或重复：${dataset.path} 第 ${run.round} 轮`);
+    }
+    const results = run.items.map(item => {
+      const question = questions.get(item.id);
+      const response = saved.responses[item.response];
+      if (!question || response?.id !== item.id) throw new Error(`归档答复与题号不对应：${item.id}`);
+      const key = createHash("sha256").update(JSON.stringify(response)).digest("hex").slice(0, 16);
+      if (key !== item.response) throw new Error(`归档答复摘要不一致：${item.id}`);
+      const checks = checkAnswer(question, {
+        content: response.content, sources: response.citations, done: item.completed, errors: item.errors ?? [],
+      }, item.http);
+      return {
+        phase: run.phase, knowledge_model: run.knowledge_model, round: run.round,
+        id: item.id, previous: item.pass, current: checks.automatic_ok,
+      };
+    });
+    const misses = results.filter(item => !item.current).map(item => item.id);
+    const summary = {
+      phase: run.phase, knowledge_model: run.knowledge_model, round: run.round,
+      total: results.length, passed: results.length - misses.length, misses,
+    };
+    return { results, summary };
+  });
+}
+
 const rescorePath = arg("rescore", null);
 if (rescorePath) {
   const datasetFile = arg("dataset", null);
   if (!datasetFile) throw new Error("离线重评需要 --dataset 指定评分题集");
   const saved = JSON.parse(await readFile(rescorePath, "utf8"));
-  const rules = JSON.parse(await readFile(datasetFile, "utf8"));
+  const datasetText = await readFile(datasetFile, "utf8");
+  const rules = JSON.parse(datasetText);
   const questions = new Map(rules.questions.map(item => [item.id, item]));
-  const results = saved.items.map(item => {
+  const archive = saved.runs && saved.responses ? rescoreArchive(saved, datasetText, questions) : null;
+  const results = archive?.flatMap(run => run.results) ?? saved.items.map(item => {
     const question = questions.get(item.id);
     if (!question || question.question !== item.question) throw new Error(`题目与留存报告不一致：${item.id}`);
     const checks = checkAnswer(question, {
@@ -28,6 +66,7 @@ if (rescorePath) {
     previous_passed: results.filter(item => item.previous).length,
     rescored_passed: results.filter(item => item.current).length,
     changed: results.filter(item => item.previous !== item.current),
+    by_run: archive?.map(run => run.summary),
   }, null, 2));
   process.exit(0);
 }
