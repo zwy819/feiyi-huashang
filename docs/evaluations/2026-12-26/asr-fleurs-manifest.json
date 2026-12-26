@@ -1,0 +1,926 @@
+{
+  "source": "Google FLEURS, cmn_hans_cn / test",
+  "url": "https://huggingface.co/datasets/google/fleurs/tree/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/cmn_hans_cn",
+  "license": "CC BY 4.0",
+  "test_tsv_sha256": "5734461648f816181d7dab5fc79204b18c4b9bc2cd5138225b25c72d18385d21",
+  "test_tar_gz_sha256": "09d19ad18f5d7e91076880807e866cd16abd924c7052b55f71cdae91714fc166",
+  "eligible_sentences": 200,
+  "selection": "选择具有 FEMALE 和 MALE 两类录音且第三列原始文本一致的句子编号，范围 4,800 至 480,000 采样点。将前缀 feiyi/fleurs-2026-12-26/ 与句子编号字符串拼接后按 SHA-256 升序取前 50。每句按同一前缀加文件名的 SHA-256 顺序，各类取首条。按句、先 FEMALE 后 MALE 顺序发起请求。",
+  "format": "公开的 16 kHz 单声道 WAV 为 32 位浮点。样本裁到 [-1,1]，负值乘 32768，其余乘 32767，向零取整，封装 44 字节头的 16-bit PCM WAV。",
+  "created_at": "2026-12-26T13:33:45.961719+00:00",
+  "items": [
+    {
+      "text_id": "1946",
+      "recording": "2262167164760496473.wav",
+      "label": "FEMALE",
+      "samples": 183360,
+      "source_sha256": "1eb8e5c98e2d1dcf23bd3068e5a3f054c2c56d23370313d1ef904b6e385dadd2",
+      "wav_sha256": "05d6f48245a49ebcebbd1623adbe60eb65af1564d1393361d54dd3870c308ec1",
+      "reference_sha256": "3dafe66e0596dc209c43f1cbd31dfbcbe41d6464435e3197ec86e1361eb265ca"
+    },
+    {
+      "text_id": "1946",
+      "recording": "4594399919180475667.wav",
+      "label": "MALE",
+      "samples": 323520,
+      "source_sha256": "b182d51d6f9be58351cb3d1e85faef4e7ae6dc71a716e48ae0508ca5f53df6e6",
+      "wav_sha256": "604cfcbc1e58ddee957fb4d9b17f482cc6d35847fef64d5193665c81e46718ef",
+      "reference_sha256": "3dafe66e0596dc209c43f1cbd31dfbcbe41d6464435e3197ec86e1361eb265ca"
+    },
+    {
+      "text_id": "1926",
+      "recording": "7604155064174114277.wav",
+      "label": "FEMALE",
+      "samples": 131520,
+      "source_sha256": "e623cd989d77142c6cc724d4e11e9f0dd6f2e9e756fdf028ef674765940b2cd2",
+      "wav_sha256": "0c02c2bf115d1b8a5b9bf3dee130124c86f36056f640762b3105e3a45b4afcd5",
+      "reference_sha256": "3623df012b46853bf02575b1dad4ebbec69669c4e99edc41f87fd7f347367ccb"
+    },
+    {
+      "text_id": "1926",
+      "recording": "17603482970487299598.wav",
+      "label": "MALE",
+      "samples": 156480,
+      "source_sha256": "46ff0d0479112299fed0e727af751b5ebe1c86b30256ba7519bb74d7d815a8c3",
+      "wav_sha256": "267e50e3c68db903bca4babd7f7a9d56f4254fe1f32a1336f0c295d25a38880d",
+      "reference_sha256": "3623df012b46853bf02575b1dad4ebbec69669c4e99edc41f87fd7f347367ccb"
+    },
+    {
+      "text_id": "1819",
+      "recording": "11229316681957753488.wav",
+      "label": "FEMALE",
+      "samples": 144000,
+      "source_sha256": "2a289dee1beae1b26b5bd604f6e20c6e6c0a3423490189ab1ae25d3f67c3dbe3",
+      "wav_sha256": "539640f018a1f62da418c87939f4af3b7440c3d986e80a9bc3d414f007de952b",
+      "reference_sha256": "d192fd862920b87431f3b12b71229d8462eaed9d3d0f14a7b05e4d3b98a72aea"
+    },
+    {
+      "text_id": "1819",
+      "recording": "2726540722471460586.wav",
+      "label": "MALE",
+      "samples": 165120,
+      "source_sha256": "ccd254e2e796f855b73407e4fb5e86b1263f54030304a50a8ce242f55c1b255b",
+      "wav_sha256": "3a2c4516111f6afc05a9b0d1455063a400d910c66954de3354b3c1e2e08d6a26",
+      "reference_sha256": "d192fd862920b87431f3b12b71229d8462eaed9d3d0f14a7b05e4d3b98a72aea"
+    },
+    {
+      "text_id": "1806",
+      "recording": "4527058471786347963.wav",
+      "label": "FEMALE",
+      "samples": 170880,
+      "source_sha256": "8da0273f97de9344ef9504e86b38c76334efd086fa3803c2311da8d5beeb5ab5",
+      "wav_sha256": "7e43d002cc83d46b48e34898b20cc9277a63f1237ff218a0296f10bcc4fc8318",
+      "reference_sha256": "1d689f15ddc6e365414ffdbd72499a1090378afa32b9b6ba7ae8695f54442412"
+    },
+    {
+      "text_id": "1806",
+      "recording": "4135933177284898962.wav",
+      "label": "MALE",
+      "samples": 214080,
+      "source_sha256": "29f7b8b31c2964c9d982d4b27849a641d489445e343fbadaf3a37580b7070193",
+      "wav_sha256": "c8942668a3c41e65e2a6ae863eea9a5b783691477fc576b818efc929fbd44467",
+      "reference_sha256": "1d689f15ddc6e365414ffdbd72499a1090378afa32b9b6ba7ae8695f54442412"
+    },
+    {
+      "text_id": "1759",
+      "recording": "4719524538529342597.wav",
+      "label": "FEMALE",
+      "samples": 266880,
+      "source_sha256": "d9df08b11c056a423a77525a1cd199f24d2f243e28102772c7f52b2b063c19b4",
+      "wav_sha256": "e7ed299db50f90f400ff69d6cb26da06603c2f0a0118eea3bf89db23f5a828b3",
+      "reference_sha256": "9b806bb2feb1880d1446c58ee73356b83c408806cc7f91cb00a3487b321ada7d"
+    },
+    {
+      "text_id": "1759",
+      "recording": "5962326943674921180.wav",
+      "label": "MALE",
+      "samples": 400320,
+      "source_sha256": "9344fb430424b9294e7dd746e61e4c7aba0a0d18b5a71bbcc5cfb3774923ee2c",
+      "wav_sha256": "2738bcbad337098fb86c16270052452ff048fa059a52c8ad22c2ba27a7f98b96",
+      "reference_sha256": "9b806bb2feb1880d1446c58ee73356b83c408806cc7f91cb00a3487b321ada7d"
+    },
+    {
+      "text_id": "2009",
+      "recording": "3616010404551000657.wav",
+      "label": "FEMALE",
+      "samples": 188160,
+      "source_sha256": "0d75fb8fc9bead9fad907c7a75d23b0bb3e8c91eb194d76bbd6bd5c1dcae5dfd",
+      "wav_sha256": "d9d535dbeb44968b1131152a58aecc0ae59af26116ad3a1be3576c94c49a604b",
+      "reference_sha256": "6007cef2600716c8bfc9ae8d3d1c8912fda3414482ddea4e8fbb5e76cb3d7aeb"
+    },
+    {
+      "text_id": "2009",
+      "recording": "7621495799107471411.wav",
+      "label": "MALE",
+      "samples": 227520,
+      "source_sha256": "d4870dbc744bbb7545fd1b8d728c2e0249da66b15cbdec0f330ec9618f4fd27c",
+      "wav_sha256": "c5af27895e77f9166fe925ca67b0a4b44495d4d490946b0d09bd2e735fb4582d",
+      "reference_sha256": "6007cef2600716c8bfc9ae8d3d1c8912fda3414482ddea4e8fbb5e76cb3d7aeb"
+    },
+    {
+      "text_id": "1937",
+      "recording": "11278675788774853859.wav",
+      "label": "FEMALE",
+      "samples": 337920,
+      "source_sha256": "06ad435587de722afbf18bc0ec467e22bfa6ebdfdfafe7ead43943c5d7d14f99",
+      "wav_sha256": "9900a84675d00b993f71c4df7bb3889a27c4ed3318f793a95c23eb432a220da9",
+      "reference_sha256": "4290db828fcdc6e66fdfd954df0bc36c1ee5e893e068d5c857600994080ad16a"
+    },
+    {
+      "text_id": "1937",
+      "recording": "18282771913457226026.wav",
+      "label": "MALE",
+      "samples": 378240,
+      "source_sha256": "0e6c5ddd003f96e5e165c61ea66dcfc80fafca9b921523fba177b71279b1d6db",
+      "wav_sha256": "c7bf279b76426412ff5a6a70d3f78631f1e736448f05a07c454975bbc24383f1",
+      "reference_sha256": "4290db828fcdc6e66fdfd954df0bc36c1ee5e893e068d5c857600994080ad16a"
+    },
+    {
+      "text_id": "1695",
+      "recording": "12472899299695985973.wav",
+      "label": "FEMALE",
+      "samples": 212160,
+      "source_sha256": "31acd8e1a61aab39ed28bfa4d5cd3d324f455490caac36729934a6b2dacffe54",
+      "wav_sha256": "4140a9f7c1205f4607fd85a50f2b8d657047fd48477021754c70cab2a3982f8a",
+      "reference_sha256": "4638c3b448fe1c416e6dc9503c4b25fb4948a3ad283159cbdcbb10443dc06896"
+    },
+    {
+      "text_id": "1695",
+      "recording": "7584839622746771875.wav",
+      "label": "MALE",
+      "samples": 253120,
+      "source_sha256": "1106f0fa48c4793728d4573c3b48ce47221900c8edfac231d158c70b417fce4b",
+      "wav_sha256": "3d85b9920cd27f51266d40b5648670cf9ac946265e2d76f20aca72c901a8ffe5",
+      "reference_sha256": "4638c3b448fe1c416e6dc9503c4b25fb4948a3ad283159cbdcbb10443dc06896"
+    },
+    {
+      "text_id": "1820",
+      "recording": "16785823246087242981.wav",
+      "label": "FEMALE",
+      "samples": 96960,
+      "source_sha256": "98d82aea3342fcefbe9ce61848570763bd89c902c2cc0fbffa95e5be9f0a432e",
+      "wav_sha256": "5fafe5756accd1848f862cefd4f5bd53ad3bd9362740c71b6b3dfb5738645dca",
+      "reference_sha256": "f925b63641b004d18525e2701adf08115907cdc80d6a3a604348d2ca5af3f91f"
+    },
+    {
+      "text_id": "1820",
+      "recording": "7286380243700566982.wav",
+      "label": "MALE",
+      "samples": 128640,
+      "source_sha256": "d43e0618e3dd3548001464d81191644274efa00f8b83e3f679eec2f920e4b0e5",
+      "wav_sha256": "8d9faf9232f28a3d1c542ccb7906a3896ec2b0ef8f99f6d72940d1e40282a645",
+      "reference_sha256": "f925b63641b004d18525e2701adf08115907cdc80d6a3a604348d2ca5af3f91f"
+    },
+    {
+      "text_id": "1805",
+      "recording": "10112798408996336578.wav",
+      "label": "FEMALE",
+      "samples": 121920,
+      "source_sha256": "714a1785c636060d6a8f284abcf786c876f70b07e0a8ea966c476abf1e890fe7",
+      "wav_sha256": "e60a2194d387ff663be1247ef487cca4ea49ee67cd614405383a44f1a2de291b",
+      "reference_sha256": "b2d3760db370e8d162fc1bc59ee31f60d9e3b2746300a69ee380163eaaf05792"
+    },
+    {
+      "text_id": "1805",
+      "recording": "17625326964148946060.wav",
+      "label": "MALE",
+      "samples": 194880,
+      "source_sha256": "045233559ac43042647f4dc6ff8661bf57ea0f62c6af2094d50f042b845202ca",
+      "wav_sha256": "a55b58208e3efd0dd6a4bf6a64d87cf12034931cb3b542b7c14fabf2ca81f434",
+      "reference_sha256": "b2d3760db370e8d162fc1bc59ee31f60d9e3b2746300a69ee380163eaaf05792"
+    },
+    {
+      "text_id": "2001",
+      "recording": "7769305805697259437.wav",
+      "label": "FEMALE",
+      "samples": 110400,
+      "source_sha256": "05a2f5e1c01ae7e32e832fcbd94f6acba23b81f2517a61b9371a777a2e4d66fa",
+      "wav_sha256": "66f75e56da809e42062a68070d4f827d8f2692c861c99e6a5180ebb06d159541",
+      "reference_sha256": "52c884ae474223cb20c6853fa638ef8daaf9853fa9cf5f16562ba22de2b140fe"
+    },
+    {
+      "text_id": "2001",
+      "recording": "3701454187093730515.wav",
+      "label": "MALE",
+      "samples": 146880,
+      "source_sha256": "718260d7c52e7b809eb579b029426e7f04d88644b2a8e4bb799c482c279dac8a",
+      "wav_sha256": "92b66a70aeaa651fb242e7eed863124ec8ba321538f1b5328db8c9d2d028000c",
+      "reference_sha256": "52c884ae474223cb20c6853fa638ef8daaf9853fa9cf5f16562ba22de2b140fe"
+    },
+    {
+      "text_id": "1843",
+      "recording": "14716260585206763911.wav",
+      "label": "FEMALE",
+      "samples": 138240,
+      "source_sha256": "565ac6c79e751d7924666ad3144d9baa6814dbadc1fd7fe150066c22f317d9de",
+      "wav_sha256": "2e317c177f93207e7bdfdbfc2badc2717cea62121aa0e122abc7d4e556392116",
+      "reference_sha256": "589467f279c525a06f0771935334050ad58af691a31ca57932a86f95647655c5"
+    },
+    {
+      "text_id": "1843",
+      "recording": "18085818397836204673.wav",
+      "label": "MALE",
+      "samples": 241280,
+      "source_sha256": "764e0b764c7cefa9c47d10ad43a0a5829fe8a7a46a90b1f9c8a96c5f47b58d5e",
+      "wav_sha256": "507d128cf54041570c5b7d0bb8747aa1bb323ffdf879fd204d123b8d5043e1d7",
+      "reference_sha256": "589467f279c525a06f0771935334050ad58af691a31ca57932a86f95647655c5"
+    },
+    {
+      "text_id": "1667",
+      "recording": "206679170921238609.wav",
+      "label": "FEMALE",
+      "samples": 174720,
+      "source_sha256": "bfb31ce16815484f3bb46f8592c0569d49ce8fcc6ee513f42d1009cac4642baf",
+      "wav_sha256": "b0f4e68bbdab199f0b218c91597ceb541f0db653d0513c0b6697997f9b30cd8f",
+      "reference_sha256": "670b20a9d6ba6693363c536a397f7455b3b5873d5f02057497e6ca8076f27d81"
+    },
+    {
+      "text_id": "1667",
+      "recording": "7118855371224214736.wav",
+      "label": "MALE",
+      "samples": 199680,
+      "source_sha256": "7c8ad662487ca9aba23a56ca871c547b41b9a8e4004eb944bb95aa439ccab36b",
+      "wav_sha256": "9f8d1f8a7a1c5fad3489ace47139b61ac633851093c7fcd80488f21a8fff5b1e",
+      "reference_sha256": "670b20a9d6ba6693363c536a397f7455b3b5873d5f02057497e6ca8076f27d81"
+    },
+    {
+      "text_id": "1691",
+      "recording": "10970596972697016742.wav",
+      "label": "FEMALE",
+      "samples": 110400,
+      "source_sha256": "f91156de186f25d6b3c0815d4956b4e0f81964eebfd3d1088910367c21fe06b0",
+      "wav_sha256": "3c618d052b4257d5ff672aee6dd0199de4a2974f931b0add2aa33c90546bd769",
+      "reference_sha256": "655907c521b286542ee4b754797ec091ae9e77364d63ce21296403d740600991"
+    },
+    {
+      "text_id": "1691",
+      "recording": "1212046656299271869.wav",
+      "label": "MALE",
+      "samples": 229120,
+      "source_sha256": "5d936fb14a5398eed90691c79e6ab788fbabb19412879d152a6e133338861a18",
+      "wav_sha256": "3ff89d0b235ab0dea81e5b79629cf3d01178dec9c0d5e1a2af22d8cbd73b1341",
+      "reference_sha256": "655907c521b286542ee4b754797ec091ae9e77364d63ce21296403d740600991"
+    },
+    {
+      "text_id": "2008",
+      "recording": "6411322251569488676.wav",
+      "label": "FEMALE",
+      "samples": 156480,
+      "source_sha256": "64bee3501e03fe1386086c78c98ed6e293812dc01c5e61ad3c97b309ef1dbbb0",
+      "wav_sha256": "b763d0ba52e0df37adfb62f22a5f3864f73d2bec84344f65e63b0416e427a3b0",
+      "reference_sha256": "aea1e8b5d1f2ec8be37e8a7679fae94ff4410b3097a34e6604de2a41c9c4137b"
+    },
+    {
+      "text_id": "2008",
+      "recording": "15447215796746514653.wav",
+      "label": "MALE",
+      "samples": 214080,
+      "source_sha256": "969b386040a9075f19336607f0034bf005ab2e2b7a19d65d24a86c3e4734c7e0",
+      "wav_sha256": "e54290be6a7b37dc243115128830e6c95670c1fac749d4304491bb3cefe649d3",
+      "reference_sha256": "aea1e8b5d1f2ec8be37e8a7679fae94ff4410b3097a34e6604de2a41c9c4137b"
+    },
+    {
+      "text_id": "1730",
+      "recording": "9268582573288932440.wav",
+      "label": "FEMALE",
+      "samples": 235200,
+      "source_sha256": "a446b967d32a0745d58375f5f00d271284906d3fde5dec7e40d8fe6e8a428542",
+      "wav_sha256": "e03a2cb1dfd86f186cdb5e0544913ab09dd4f7042da9487e24a591ca3a623bea",
+      "reference_sha256": "e7becd2f25b30ef68af8e18797b48cb34c6df0fd5129852d851b6a227aa2c897"
+    },
+    {
+      "text_id": "1730",
+      "recording": "16122645321793286284.wav",
+      "label": "MALE",
+      "samples": 276480,
+      "source_sha256": "2ceb58f4d4e81457c98267e92c7890e287ab8b88ca37abdc07eb6a5ac1a2fcf5",
+      "wav_sha256": "fe58761ede171a78a569e27ea8ff8973615d8082d570eb3cb5176877296ecfe9",
+      "reference_sha256": "e7becd2f25b30ef68af8e18797b48cb34c6df0fd5129852d851b6a227aa2c897"
+    },
+    {
+      "text_id": "1782",
+      "recording": "4934556178869851145.wav",
+      "label": "FEMALE",
+      "samples": 214080,
+      "source_sha256": "19888ac67d7b02405f77312ca9836f4402f982c14029a4c60892d640bb5f9d22",
+      "wav_sha256": "a46b18b858ece94d662f3b3199a58287e2619e4582ff91833d256b6bd3082bb4",
+      "reference_sha256": "ed872c8529a9d1bc360912a1e8c514e8fd7fcaf300d268e52b25fcbf76f6b8bf"
+    },
+    {
+      "text_id": "1782",
+      "recording": "7507638493814869010.wav",
+      "label": "MALE",
+      "samples": 251520,
+      "source_sha256": "8ec31c9b192670ed7d4e73449773a77c07bb6273e98f45937dfdf92272fa6e0e",
+      "wav_sha256": "3ecce37b1e20490f5b6966029310d224ad344cb10633db23953969743d5ebad8",
+      "reference_sha256": "ed872c8529a9d1bc360912a1e8c514e8fd7fcaf300d268e52b25fcbf76f6b8bf"
+    },
+    {
+      "text_id": "1793",
+      "recording": "16661739592848306669.wav",
+      "label": "FEMALE",
+      "samples": 139200,
+      "source_sha256": "ce7117efb290a3bdb335f542d5eaedbac02d405faceb0e32c7e24ad3213a6b8f",
+      "wav_sha256": "44846cdeaf8ff07d84ac48f394ce9cbe7eb0a50008709b2b347dacf645083c8d",
+      "reference_sha256": "d6b79d39272184d06859c8b2f0717beeb7576e5fc55bbd1bde168496eabe402b"
+    },
+    {
+      "text_id": "1793",
+      "recording": "7307792880988283491.wav",
+      "label": "MALE",
+      "samples": 283840,
+      "source_sha256": "1bd095660bd7b2e8dbe69f530d20258cd36c43371d2a086b6469945d0844d3fb",
+      "wav_sha256": "274bfdf7e67f64c4645d293f8f40108bae12bb4966f00ba13db73ad2601f8e81",
+      "reference_sha256": "d6b79d39272184d06859c8b2f0717beeb7576e5fc55bbd1bde168496eabe402b"
+    },
+    {
+      "text_id": "1956",
+      "recording": "4545927783250873766.wav",
+      "label": "FEMALE",
+      "samples": 98880,
+      "source_sha256": "2280cf3062e04c61eabb2e9b28939be60179c7ae75e007210acf6387ab88c054",
+      "wav_sha256": "6340229d7a6be7697bba34af0ee4fcb688851ef3361ffdba256751a8601b2724",
+      "reference_sha256": "4278d1ece792f64c0b9cf32a2b056e71033c6148f34aee1616385cb33fca390f"
+    },
+    {
+      "text_id": "1956",
+      "recording": "2143864787210000265.wav",
+      "label": "MALE",
+      "samples": 230720,
+      "source_sha256": "01e5e811708918cbc396b27d702f8e64b304157d31cc3ed11815007a2f24ec47",
+      "wav_sha256": "e1beeca1106423b821ad8cdaa69c8b957f015854887281ce364a9789078c4999",
+      "reference_sha256": "4278d1ece792f64c0b9cf32a2b056e71033c6148f34aee1616385cb33fca390f"
+    },
+    {
+      "text_id": "1686",
+      "recording": "10852536777113131618.wav",
+      "label": "FEMALE",
+      "samples": 131520,
+      "source_sha256": "7c36072de9d8c3583db3101e5695c163a27a424c22263c0d956cfc4a3101304a",
+      "wav_sha256": "d7983bf4154da8f0cbae209ea6ec278fe0655d27ab2b0b4667c49f74b1df2937",
+      "reference_sha256": "80c7e8c210d7e6f22227a4d5a17518335473337e9c006d70aad440b44388cf7e"
+    },
+    {
+      "text_id": "1686",
+      "recording": "16705376166490597497.wav",
+      "label": "MALE",
+      "samples": 181440,
+      "source_sha256": "5442967424bd06095163878bc801e0f7549901435ca888de40c5f2f8fa0c49d8",
+      "wav_sha256": "8c67689151ae74d11b63cba8385c68b6076be55851af66026c205fec9c70be72",
+      "reference_sha256": "80c7e8c210d7e6f22227a4d5a17518335473337e9c006d70aad440b44388cf7e"
+    },
+    {
+      "text_id": "1909",
+      "recording": "7442542662425587139.wav",
+      "label": "FEMALE",
+      "samples": 99840,
+      "source_sha256": "9a91f35663744adac01613d9cf77fbba377dfc6d374e3864bb4667a20ed8209e",
+      "wav_sha256": "f24995a779291c96d980286ecfc1072b2ff2f8407e7922b33c53f673d8b01c42",
+      "reference_sha256": "c73275784ea8dc2e70eb396767560bb40348b1116a5828448f263348603b03c9"
+    },
+    {
+      "text_id": "1909",
+      "recording": "15550211393496644769.wav",
+      "label": "MALE",
+      "samples": 154560,
+      "source_sha256": "e0cb6e8d8feb809662d7f1d3bb3921e89051808d6edfbdba16baed7f48453b1d",
+      "wav_sha256": "d98f915cec015cbc3c44811468282977a43a32d1f7779dd1535db454f581ee67",
+      "reference_sha256": "c73275784ea8dc2e70eb396767560bb40348b1116a5828448f263348603b03c9"
+    },
+    {
+      "text_id": "1962",
+      "recording": "10388181945260949729.wav",
+      "label": "FEMALE",
+      "samples": 135360,
+      "source_sha256": "ae22ba9aae5bbaa3cbf6357c3c77c28fc287dd19972694273264397497fb7c07",
+      "wav_sha256": "7aba28abf5ce8664d14d81c70428883235fd19dfaa19a81c8d5f1277faa42121",
+      "reference_sha256": "0bd1d6d1dbfc33da1241914bc7e882643958ddb751f8cee582725de9a2403414"
+    },
+    {
+      "text_id": "1962",
+      "recording": "14673610579908951121.wav",
+      "label": "MALE",
+      "samples": 155520,
+      "source_sha256": "4964f5f8b9aaf6686308b89ae4bf8a2623053d8de5dc1c956883010be463afeb",
+      "wav_sha256": "aad8c3d9fbb077bef6098afa1739c5264d27091bfc5dc76ab56334dafef8e61f",
+      "reference_sha256": "0bd1d6d1dbfc33da1241914bc7e882643958ddb751f8cee582725de9a2403414"
+    },
+    {
+      "text_id": "1703",
+      "recording": "18120266869857192615.wav",
+      "label": "FEMALE",
+      "samples": 120000,
+      "source_sha256": "d3a1f92dc4f4e2a94d8b0e998028791372806eb00882b558e0a6a6557edfa988",
+      "wav_sha256": "e3ea195a59f579d2dbf5d81d9f06f332a0efc9843398e0ad08103f67a74dfb7f",
+      "reference_sha256": "71d72d57b9d9cde2b81abac396606dbfa16397c6a621a22e2d79d8611990be50"
+    },
+    {
+      "text_id": "1703",
+      "recording": "11231516927974266547.wav",
+      "label": "MALE",
+      "samples": 149760,
+      "source_sha256": "d698e50415d32eb004af0d54736f6cbc3eb32bbfbde4054a588ca77e76a2e61b",
+      "wav_sha256": "41029e9f149458ab9d14d43835696ffc17ca8c15f6f417093f9e5806bd391a4e",
+      "reference_sha256": "71d72d57b9d9cde2b81abac396606dbfa16397c6a621a22e2d79d8611990be50"
+    },
+    {
+      "text_id": "1877",
+      "recording": "16788292943109515420.wav",
+      "label": "FEMALE",
+      "samples": 274560,
+      "source_sha256": "63eb54f0b8f0e0a32425a25989141b9f74e2458405803ba9b3ca25876995ff58",
+      "wav_sha256": "404abb80a44595221f8bd29d7a824db5193a3cc25330da3d5bc705dd5b8a5dd3",
+      "reference_sha256": "4c89aeffcd17425ac13775b93305093aa1f0b8977f561a5c3a2289b69fb6f2f8"
+    },
+    {
+      "text_id": "1877",
+      "recording": "2092177770984099604.wav",
+      "label": "MALE",
+      "samples": 323520,
+      "source_sha256": "f1f251a3b1549ae7e9e71ed3f91bbb60c4e5591e98592ff8cc898025ef038889",
+      "wav_sha256": "feb8155ac0a9c64b6f2ef31a157b7dca64af498dae5711d6577b269087240a9b",
+      "reference_sha256": "4c89aeffcd17425ac13775b93305093aa1f0b8977f561a5c3a2289b69fb6f2f8"
+    },
+    {
+      "text_id": "1662",
+      "recording": "13372204995113843403.wav",
+      "label": "FEMALE",
+      "samples": 120000,
+      "source_sha256": "b75aabdac9cad2115e28da41eb6c2c7763286e7362610b91f870f844bafd8898",
+      "wav_sha256": "3236265bf9f1fd5fb6a26d23f885adb7f505479b4037f9cc579e79096f98511e",
+      "reference_sha256": "9777e0cc3ee251d7cdbb2dd37d0316199dd7dc1a6f33214cab3a0f0b23c6518a"
+    },
+    {
+      "text_id": "1662",
+      "recording": "2806736376206509940.wav",
+      "label": "MALE",
+      "samples": 240320,
+      "source_sha256": "7d4eaf9f6ebbf610cad779d6647a75478637043419066e8c34022f470ad198e2",
+      "wav_sha256": "8eef9d1029a86a7633ab37deaa005d9db4359d3f641592ba61b3ee0b033555a8",
+      "reference_sha256": "9777e0cc3ee251d7cdbb2dd37d0316199dd7dc1a6f33214cab3a0f0b23c6518a"
+    },
+    {
+      "text_id": "1858",
+      "recording": "11405581964812220670.wav",
+      "label": "FEMALE",
+      "samples": 150720,
+      "source_sha256": "fe9abb725b4f3ac7bde2669d7648dc9817f5bf2c5a46097e572db038498322ed",
+      "wav_sha256": "8f15b40bfb72e09209e2aa698fcae7be28cb432930cbfb8939f8c7d7bd57e4c8",
+      "reference_sha256": "1c525a1c886f3ad7d5a8e9146d121e5490685e2099c49e900b47284ee9930547"
+    },
+    {
+      "text_id": "1858",
+      "recording": "2932636263941166076.wav",
+      "label": "MALE",
+      "samples": 273920,
+      "source_sha256": "7c93f094ac4298d611ef83a55db7a0c3265bc4164b1f4c566b7efb6a77874c92",
+      "wav_sha256": "5bf026e51c34e15dfb7f591f06111da98cd42eb39f7c957fae4f47570c013437",
+      "reference_sha256": "1c525a1c886f3ad7d5a8e9146d121e5490685e2099c49e900b47284ee9930547"
+    },
+    {
+      "text_id": "1800",
+      "recording": "6484078875722223530.wav",
+      "label": "FEMALE",
+      "samples": 135360,
+      "source_sha256": "091e6d8f2fe84ea8e11cf65c4e1ba289e8cde8e3ae965ff745b4c0433c8d089f",
+      "wav_sha256": "793b7c41d93bb7c4321e316144fe5a33f9ee27a1c45f102a8cafa0c4fada86a4",
+      "reference_sha256": "8837f227c1a87219163d8354d20eb4fcec80aa1cc16163b4e24ca98c0077a1d6"
+    },
+    {
+      "text_id": "1800",
+      "recording": "7047901157411502722.wav",
+      "label": "MALE",
+      "samples": 176640,
+      "source_sha256": "d52c49db15f87b949366cd494f105175b55b2aebd55eab68297aca0493736c84",
+      "wav_sha256": "2c19d997ce6c0356f053a6f03f023c2ebc22be795405f39ec5afdca45c1ae057",
+      "reference_sha256": "8837f227c1a87219163d8354d20eb4fcec80aa1cc16163b4e24ca98c0077a1d6"
+    },
+    {
+      "text_id": "1830",
+      "recording": "10147383166642115307.wav",
+      "label": "FEMALE",
+      "samples": 101760,
+      "source_sha256": "3f4b1c4d04301904d8f33fad773e71ba13cc5adb69d96d241c3867ba6c13495e",
+      "wav_sha256": "a8cd019adeb3f29560455a54a8b2db30013364680c568f815f114d7185d7e510",
+      "reference_sha256": "2bd10a5a05006a8c2db021a7007c40a185e54564eed365544cfac4f31658b3b4"
+    },
+    {
+      "text_id": "1830",
+      "recording": "2403432062444092968.wav",
+      "label": "MALE",
+      "samples": 190720,
+      "source_sha256": "765810af7ceba671657442705ce636b8e8c23411a90d6096b26a832243810e22",
+      "wav_sha256": "bd1872d7c15fd03fde0129af8c47b7774a5dd133a07a70674154829b3cc7e923",
+      "reference_sha256": "2bd10a5a05006a8c2db021a7007c40a185e54564eed365544cfac4f31658b3b4"
+    },
+    {
+      "text_id": "1736",
+      "recording": "1221606771815724286.wav",
+      "label": "FEMALE",
+      "samples": 105600,
+      "source_sha256": "af8e0b5b1c3d670f95385b6ca69a96cf7185a622c0c9b9490e255e5e66102d04",
+      "wav_sha256": "9ead564535dbe570b4986451c603558092059cffe6f32490e693342a9b4b33da",
+      "reference_sha256": "f6fd667012f2f23254b6446a0a6d7c2feeb8f0f4d9899a174d8c9514c5357b8e"
+    },
+    {
+      "text_id": "1736",
+      "recording": "16805243708514836615.wav",
+      "label": "MALE",
+      "samples": 131520,
+      "source_sha256": "9f15c3f29344b002cd68d4566bde0ec8a178a91577b714aeee39d3dcf25e87d1",
+      "wav_sha256": "3dd264efa4ae224ecb5716768e6d88a23ff1d31075a7f177738327c8bc67ad47",
+      "reference_sha256": "f6fd667012f2f23254b6446a0a6d7c2feeb8f0f4d9899a174d8c9514c5357b8e"
+    },
+    {
+      "text_id": "1744",
+      "recording": "17583737491396833597.wav",
+      "label": "FEMALE",
+      "samples": 99840,
+      "source_sha256": "4eacbee703e3a8d0cf15b541e97633326934d2b45530f14eef1904eceacdc5d6",
+      "wav_sha256": "a9113976c231717543a693aa18c80e08a51187572600f55aefa04fd1e0c3dbbb",
+      "reference_sha256": "3ea8e3f1fb7eacc3baeb233eccb82192aca11688c57e5c197c4bee4d0ad2ba77"
+    },
+    {
+      "text_id": "1744",
+      "recording": "16608907880210830910.wav",
+      "label": "MALE",
+      "samples": 130560,
+      "source_sha256": "330174a90642886af82d656f474a34a0da8611879e92cd17d94e868451dce99b",
+      "wav_sha256": "7f77f11aa97a2fc1125b0a71622514738dc66c2249c86a46f41b6bdcf86d4170",
+      "reference_sha256": "3ea8e3f1fb7eacc3baeb233eccb82192aca11688c57e5c197c4bee4d0ad2ba77"
+    },
+    {
+      "text_id": "1681",
+      "recording": "14066003160545361452.wav",
+      "label": "FEMALE",
+      "samples": 213120,
+      "source_sha256": "6cd9c8019accd4b3fad799c8faf41770341085f5cb7b75b3bf8123b3abf3779b",
+      "wav_sha256": "aa6a7eb4bae74770989c704868bc976db0712f7eb46032d42afa3cd1b495b6a9",
+      "reference_sha256": "f957823a069c8f0878c1f86fa714ab8bf2b25b379fab6a20579cdaed07ac4404"
+    },
+    {
+      "text_id": "1681",
+      "recording": "17007874517292352300.wav",
+      "label": "MALE",
+      "samples": 381760,
+      "source_sha256": "b2beb49fe9c5fbae17398c38a4729d8411f55bd84ca8a2f79312fa37aa3c69fa",
+      "wav_sha256": "f653c7444f5ce96582f5aebf3519d3824d1c5c85770883ae34f4e243e1feb02e",
+      "reference_sha256": "f957823a069c8f0878c1f86fa714ab8bf2b25b379fab6a20579cdaed07ac4404"
+    },
+    {
+      "text_id": "1795",
+      "recording": "15565667203519061493.wav",
+      "label": "FEMALE",
+      "samples": 264000,
+      "source_sha256": "d515633e866354209806689171fa298a6308e822a05c75c8f607bbd8ef31872c",
+      "wav_sha256": "3ceb6bf064b62f4aaafca16e3b9f6e105f479368cdb3776741fc0dab8d7d326d",
+      "reference_sha256": "0d1aa7f4ef5be157f31176ffee4659e4b095780158ce905b88de086f31c36140"
+    },
+    {
+      "text_id": "1795",
+      "recording": "1425508424982654623.wav",
+      "label": "MALE",
+      "samples": 342720,
+      "source_sha256": "79de0aa527e668a7615c09eb11eaa974bfe8cb7120e895fce81f1296c08732de",
+      "wav_sha256": "ee1d4daa9e37eaa1bea5610f47a4be7ca840e9a656c9619b74233a6c55e7e7cc",
+      "reference_sha256": "0d1aa7f4ef5be157f31176ffee4659e4b095780158ce905b88de086f31c36140"
+    },
+    {
+      "text_id": "1991",
+      "recording": "14288669610334440124.wav",
+      "label": "FEMALE",
+      "samples": 126720,
+      "source_sha256": "60b65f7dc458d918025634584f47fb07c4b673b62853043b11abc2ddb2bc14f4",
+      "wav_sha256": "52ea15eef92830b0d09677de489a82b4ebf92a419c97122af38da8d8dab2f217",
+      "reference_sha256": "d72067c936e67e92948a996d99839ae58db2e00ef2a33a03a5641fe132271db3"
+    },
+    {
+      "text_id": "1991",
+      "recording": "2910705462929474039.wav",
+      "label": "MALE",
+      "samples": 217920,
+      "source_sha256": "fe47778a9f46a118ad0da466c74154915df8e510b0328f9834d7839844601315",
+      "wav_sha256": "e76c487f120f4fc584efb9182319aacebe1f6a35cc7010ae795c53bfaa56de3b",
+      "reference_sha256": "d72067c936e67e92948a996d99839ae58db2e00ef2a33a03a5641fe132271db3"
+    },
+    {
+      "text_id": "1726",
+      "recording": "15699015126903156742.wav",
+      "label": "FEMALE",
+      "samples": 144000,
+      "source_sha256": "b4652690832bfeba7c7a9622747dd2867082b9cdc2780b1cad6c9fac2a37ba92",
+      "wav_sha256": "aa0beecd44ed0c2daea0c51ec405ea6c391369692352d51b75fb05ca199dccfc",
+      "reference_sha256": "27be3c2cb2cc293f7c15ef967e931573006d7e1c1da81145f1c338a6286c1215"
+    },
+    {
+      "text_id": "1726",
+      "recording": "11663875758188666245.wav",
+      "label": "MALE",
+      "samples": 211200,
+      "source_sha256": "11e0d4fda3ad7894c0f9985a56376be709c06d8536c1f1cdf91c224d7158f2bb",
+      "wav_sha256": "7f0e3bdc8415d8dfd472ee4d4988e769fcd2c96d9187f7cb2f5a86039a8cb84c",
+      "reference_sha256": "27be3c2cb2cc293f7c15ef967e931573006d7e1c1da81145f1c338a6286c1215"
+    },
+    {
+      "text_id": "1715",
+      "recording": "6389647066374133474.wav",
+      "label": "FEMALE",
+      "samples": 181440,
+      "source_sha256": "b75feb3ffd0338e168288d452d778b3540462582ece3c07daede2a0685e0c830",
+      "wav_sha256": "86627e65dac1036f588cec0ec84a4508270341e869008936498897f1cc14087a",
+      "reference_sha256": "3e9dfab65133498f09095e28189860cf9cc2c149f2dd405966187736f367784e"
+    },
+    {
+      "text_id": "1715",
+      "recording": "16257967934208170307.wav",
+      "label": "MALE",
+      "samples": 232320,
+      "source_sha256": "c64b8d88d1ab345126817f8f1b297c43a6a2536363586e7a9d638f2a617e0f59",
+      "wav_sha256": "48c1e07b6859e1020fc313a31da744e6324f76039d411333c26212e56b648d84",
+      "reference_sha256": "3e9dfab65133498f09095e28189860cf9cc2c149f2dd405966187736f367784e"
+    },
+    {
+      "text_id": "1780",
+      "recording": "13272278541372870938.wav",
+      "label": "FEMALE",
+      "samples": 182400,
+      "source_sha256": "db0630764c066c262bda92b7bec7ba486c5f9f15721491b2efc6ace006c44d5c",
+      "wav_sha256": "405234b83816008f41161fc7ef9009a3beb4efa36b7808ff2e54844a40d68f4c",
+      "reference_sha256": "dfb35ab76cebd78e118f5d0c57f20fab2126a384b2fae73f26e923ccee22ba4e"
+    },
+    {
+      "text_id": "1780",
+      "recording": "10369927130798325266.wav",
+      "label": "MALE",
+      "samples": 250880,
+      "source_sha256": "7fe486fad6f5d25438efa3d201d4c95b1654ccd836985200e9f7dd6eeefbeaba",
+      "wav_sha256": "bb67e4d1a2484bc6b951dd6f72fefe8a60cb7326f5cfac07a80559cd6bf2b2e4",
+      "reference_sha256": "dfb35ab76cebd78e118f5d0c57f20fab2126a384b2fae73f26e923ccee22ba4e"
+    },
+    {
+      "text_id": "1910",
+      "recording": "10154699825088384418.wav",
+      "label": "FEMALE",
+      "samples": 81600,
+      "source_sha256": "49a1d118b44c83e35ce60df9ea90f54a89740551be65730728ea3175894f1ed1",
+      "wav_sha256": "d1498c2256c13e581e38aabf419a479089e97cd1c6bb1e38eedcf5b05504dda3",
+      "reference_sha256": "e47b85da46fe9b951271c1abf110feff89d4a77d38d96766b09185d246ae5379"
+    },
+    {
+      "text_id": "1910",
+      "recording": "7891476436795192215.wav",
+      "label": "MALE",
+      "samples": 106560,
+      "source_sha256": "5f8537648630c9d951a22d35ed791e7da9b150d646aa21046531e76db5925ae3",
+      "wav_sha256": "e70cc5774af9f257e3fb5864aa52af98c78048871db76a96dc109e787b23f059",
+      "reference_sha256": "e47b85da46fe9b951271c1abf110feff89d4a77d38d96766b09185d246ae5379"
+    },
+    {
+      "text_id": "1685",
+      "recording": "12214278322285118031.wav",
+      "label": "FEMALE",
+      "samples": 181440,
+      "source_sha256": "e8fa23dbcc406f830c490c6dda43f36e9e1613ae0073a053a01dff47cec4fdce",
+      "wav_sha256": "71079c4d26f0906e043911d66523719fcb246f57e3f135d4887edd794265d041",
+      "reference_sha256": "52c87f4fa87ac0509554024160e0da9c9ed1f23601f75f42b00d5ce9fc7fc1c3"
+    },
+    {
+      "text_id": "1685",
+      "recording": "8502084330070500277.wav",
+      "label": "MALE",
+      "samples": 215040,
+      "source_sha256": "822c689fedbe7fa7f1c46660ed67ce53322192a9b115aed0251736ce78e3a807",
+      "wav_sha256": "8d32d0f36660651d5f7779a58de6aecebf36c214c69af352c28b51ee4fe5a961",
+      "reference_sha256": "52c87f4fa87ac0509554024160e0da9c9ed1f23601f75f42b00d5ce9fc7fc1c3"
+    },
+    {
+      "text_id": "1925",
+      "recording": "14192991371425576281.wav",
+      "label": "FEMALE",
+      "samples": 133440,
+      "source_sha256": "3783cd617aeb503b956b2de87e512724178fdb7973ec8117b882bfe0ebc205f1",
+      "wav_sha256": "572ba0dcea39a278cedd6abc95768a37fc45037161f403408b29888428ebe128",
+      "reference_sha256": "035b86ae61c681a50d9e03caaa8a4e5fe80182fbf7a6402dbec5d5e25acab46c"
+    },
+    {
+      "text_id": "1925",
+      "recording": "3968524272588286820.wav",
+      "label": "MALE",
+      "samples": 143040,
+      "source_sha256": "075358c16b4bee406a054e26e717274267bb2668adb123e0cf8480411cd2b0dc",
+      "wav_sha256": "ffa91e69635a7a375aa22cf3fa8692af17780195b73bdc8eb58a0c49e685804a",
+      "reference_sha256": "035b86ae61c681a50d9e03caaa8a4e5fe80182fbf7a6402dbec5d5e25acab46c"
+    },
+    {
+      "text_id": "1849",
+      "recording": "3726616410307281378.wav",
+      "label": "FEMALE",
+      "samples": 122880,
+      "source_sha256": "f86e29a1fc2d5cd8534f8c48a79381abf21a880025ecc3f853a1977e55dce277",
+      "wav_sha256": "abef4883ce3e48a82d7ca3f5364a60360a33ce66de078a375b3b4df410726df9",
+      "reference_sha256": "5b0633535ba2997aaf557b30f2fb599cb69103f839c38ad9aeded304171b1d92"
+    },
+    {
+      "text_id": "1849",
+      "recording": "2292633987909823712.wav",
+      "label": "MALE",
+      "samples": 137280,
+      "source_sha256": "21204330bf03ab3513ef2de9831ce6c778939c74824e5c73d0f06b04e8701b91",
+      "wav_sha256": "b81924b3fddba025f0bff36a79e0bb23914acf4cb71deac21cc81ca249c111ef",
+      "reference_sha256": "5b0633535ba2997aaf557b30f2fb599cb69103f839c38ad9aeded304171b1d92"
+    },
+    {
+      "text_id": "1860",
+      "recording": "7237570981628024762.wav",
+      "label": "FEMALE",
+      "samples": 94080,
+      "source_sha256": "5daf3fe4645ce423a1d845ee225282feb89b99985b2d739da8dcd42ebcf962a7",
+      "wav_sha256": "5813c445bba9cbb2c451f1d1ee35c98f7f38ea3735ad4943fd3f0b5c2564f69f",
+      "reference_sha256": "86132d580d5ac01810d53eacc7fa0ba4eda8987b5413b7a5e7b238590f931993"
+    },
+    {
+      "text_id": "1860",
+      "recording": "16170678538190250419.wav",
+      "label": "MALE",
+      "samples": 96000,
+      "source_sha256": "564dab51d240c07aa8706cc11ac775f7c177e78da59af00c446be2628ebd7526",
+      "wav_sha256": "fa2401a13132e127125229a48712d389431bf36b678ef1fb6f53561c2b4c5061",
+      "reference_sha256": "86132d580d5ac01810d53eacc7fa0ba4eda8987b5413b7a5e7b238590f931993"
+    },
+    {
+      "text_id": "1940",
+      "recording": "14668767792184526546.wav",
+      "label": "FEMALE",
+      "samples": 169920,
+      "source_sha256": "cb5f1bc6f4b374a182600512713f7fef25712e850f978cf20827a49883e341e0",
+      "wav_sha256": "fa5bdc887c35c1bfe5d308a239be5d78328cf6908df3991c19e1cd2a204e841a",
+      "reference_sha256": "a889dfb0ba7e954fa7d15f65cef44bc4bc499c059c1192c29ba08af0f955efcd"
+    },
+    {
+      "text_id": "1940",
+      "recording": "13574931655876528840.wav",
+      "label": "MALE",
+      "samples": 219840,
+      "source_sha256": "a5cb1580bb79ec60d08761c0c1ce6fd94e675454596fafaa4eb801014ed3187f",
+      "wav_sha256": "0acd2cfe4609838fc1cc08b61f293eee22bae46e2ff31f4e1b1d7c52712ae9fa",
+      "reference_sha256": "a889dfb0ba7e954fa7d15f65cef44bc4bc499c059c1192c29ba08af0f955efcd"
+    },
+    {
+      "text_id": "1883",
+      "recording": "6493157281990579385.wav",
+      "label": "FEMALE",
+      "samples": 148800,
+      "source_sha256": "72dee20484d527df50ac86762920daef6f8373e2c1fc6215cea95f3c062e110d",
+      "wav_sha256": "f40e500e57ce8cfa74d99862418d95b064839f5b94cf88e23ba09246634ef7d6",
+      "reference_sha256": "acddf7b33dba632b9346b3d9c273c766288203af0ff1bca9f542b0b4c1636aad"
+    },
+    {
+      "text_id": "1883",
+      "recording": "10048525650290665384.wav",
+      "label": "MALE",
+      "samples": 221760,
+      "source_sha256": "aeb95366f4907daf8797d66797c87f6e002f10704e78e87a0c4b4521756a1616",
+      "wav_sha256": "81ce6961ffb7de5fba3fd4249ddb205c767d8af6a2280481586af9791d296d1f",
+      "reference_sha256": "acddf7b33dba632b9346b3d9c273c766288203af0ff1bca9f542b0b4c1636aad"
+    },
+    {
+      "text_id": "1965",
+      "recording": "10134195680525011353.wav",
+      "label": "FEMALE",
+      "samples": 109440,
+      "source_sha256": "52cd9b630b984ed486d69f8ee8dd841a57f875c752e1af411e0a39dabd3e00cb",
+      "wav_sha256": "c2d55e0351a04532a1f9c8fe0a7bf3885413d7ea009941b0596dce87b7301134",
+      "reference_sha256": "11aa3503283ebe9e53823411bd8e625b6774627b4052767a2025fae1e44d6149"
+    },
+    {
+      "text_id": "1965",
+      "recording": "15898916310547946633.wav",
+      "label": "MALE",
+      "samples": 145920,
+      "source_sha256": "f4d003349307a655a49e24fd91099613866f4c53bf6650452f3696454894e602",
+      "wav_sha256": "24d64f8a679eb5aab7c2938a0991e5b091edfa583f36213bd2cd4051707aba27",
+      "reference_sha256": "11aa3503283ebe9e53823411bd8e625b6774627b4052767a2025fae1e44d6149"
+    },
+    {
+      "text_id": "1996",
+      "recording": "13052451262942351603.wav",
+      "label": "FEMALE",
+      "samples": 230400,
+      "source_sha256": "5064b0020c1b04634c81e348a04760f0609feed1fa6bb8d5e6c692e244de6a44",
+      "wav_sha256": "eb22fcd3e15c9fed7c6977be80a6c3927825f647f0a8bdf0e9385bbe8adc3e78",
+      "reference_sha256": "f19b7a4d274ef87be2db69f1ba261e6d1fa3805092ccd95d4c8b2ea442a813d0"
+    },
+    {
+      "text_id": "1996",
+      "recording": "13937391727051089822.wav",
+      "label": "MALE",
+      "samples": 328320,
+      "source_sha256": "d688951b2ba8161d8c1df471f04e9cdc83f20454ae925181c64a044066c36462",
+      "wav_sha256": "633d227181257c3e3628bef3a2e1902eb9ec62dae99de459b2ec8a7175c9b2fa",
+      "reference_sha256": "f19b7a4d274ef87be2db69f1ba261e6d1fa3805092ccd95d4c8b2ea442a813d0"
+    },
+    {
+      "text_id": "1827",
+      "recording": "4910819615532149691.wav",
+      "label": "FEMALE",
+      "samples": 79680,
+      "source_sha256": "45fbceb42311ae98af5651867c030af404da71965cfd25f7bdd2f73c307fa998",
+      "wav_sha256": "9e4832d0618672400527cacb8a317f4e2ee298001d2ae0286c7d3933e0811d85",
+      "reference_sha256": "6a0a67946632c1e696d99d43dd417840501d8a5aee5558f0d3c8fcc554e2351f"
+    },
+    {
+      "text_id": "1827",
+      "recording": "474628238482097702.wav",
+      "label": "MALE",
+      "samples": 122880,
+      "source_sha256": "be391d53d0b8aa775c80f8b55e29aefe80d93dbc87763a885e794ee1a4db1bd2",
+      "wav_sha256": "d15a8e97c55c3d743654cba1c798a8bf550f7b2bd4d4144c0a3c4f984c2ddba2",
+      "reference_sha256": "6a0a67946632c1e696d99d43dd417840501d8a5aee5558f0d3c8fcc554e2351f"
+    },
+    {
+      "text_id": "1853",
+      "recording": "9643962543472370350.wav",
+      "label": "FEMALE",
+      "samples": 153600,
+      "source_sha256": "784de29359e52a49c4307e7becfaf2dd9528186161b166e3df1a0c420acdeb5f",
+      "wav_sha256": "5e225107ea4f1656354d4e0f87d96f516957927a3fe4aae59b429d2957d7bb95",
+      "reference_sha256": "82c406bbb78f471f2e55dbc13dcf78b90211ebde6c0ad0d6f869757bb0fe7442"
+    },
+    {
+      "text_id": "1853",
+      "recording": "8409019300386154943.wav",
+      "label": "MALE",
+      "samples": 218880,
+      "source_sha256": "f2568aabc24b302fdbcd8292a044c3e29fe4e433d6d510e83bace3a71cd621df",
+      "wav_sha256": "0aea3974fcdf56b34822911a7e26799d363f3dada3a78382a41cd5c7e191aa8c",
+      "reference_sha256": "82c406bbb78f471f2e55dbc13dcf78b90211ebde6c0ad0d6f869757bb0fe7442"
+    },
+    {
+      "text_id": "1993",
+      "recording": "7967145515566592128.wav",
+      "label": "FEMALE",
+      "samples": 136320,
+      "source_sha256": "74aa468d2f3a1dac219c92f3f69712fb0281796dddadc4c2a4aec1df15f7ac4e",
+      "wav_sha256": "ba5e5f30313aeea4bd39d31181c7de621ee5bfe15a9b66ac258cf4f4d57e6a0c",
+      "reference_sha256": "51cb478c8af49437e6cfa26ce6756d18320cc5050e3e3fff855cdaa750e893fe"
+    },
+    {
+      "text_id": "1993",
+      "recording": "9839934036118569221.wav",
+      "label": "MALE",
+      "samples": 240000,
+      "source_sha256": "c7055d4470616cd1c0759ce9e807f1801962def3d97a667f9f4e37a476b439d8",
+      "wav_sha256": "ab40255650ec3e76d5c179cf8391b00b6079dcad36be5c0d11e7808e6e51bcb7",
+      "reference_sha256": "51cb478c8af49437e6cfa26ce6756d18320cc5050e3e3fff855cdaa750e893fe"
+    },
+    {
+      "text_id": "1847",
+      "recording": "16984178234391746055.wav",
+      "label": "FEMALE",
+      "samples": 129600,
+      "source_sha256": "d2e7b5e53fe35e07996e13de02e51a48fc264cfbaf1b04e82c32defcbf1b805d",
+      "wav_sha256": "5bc123199f928e5584330a535b26184466a7dfdd6229486b61f1adde10ce316a",
+      "reference_sha256": "05b929f37b5b19bcb753849cc461bb035e8bbfdc6b614baa6168a9c4dd6e48fc"
+    },
+    {
+      "text_id": "1847",
+      "recording": "7669819575583671099.wav",
+      "label": "MALE",
+      "samples": 189120,
+      "source_sha256": "652051e69758e2c24199f90df9ab21deff6612efe105226bd13730e40be30d9a",
+      "wav_sha256": "d3c577b11a2b34784802efd62d13342669b722415b8bf5d3870909d611f121ab",
+      "reference_sha256": "05b929f37b5b19bcb753849cc461bb035e8bbfdc6b614baa6168a9c4dd6e48fc"
+    },
+    {
+      "text_id": "1905",
+      "recording": "1461590807118917333.wav",
+      "label": "FEMALE",
+      "samples": 121920,
+      "source_sha256": "7bc1070cc693cf2f2ec54d29d92c2f64b6bdb150fcdaa350788eac2ee4fec3e2",
+      "wav_sha256": "01fffcfe9ba4ac8b0055ac409e8a3f41e9f04e501f4f049e987a71cefa66ea1f",
+      "reference_sha256": "2fb176791286d0040d14b1420b1e5c7cba3ca824c7494778ac2f2706de19e59d"
+    },
+    {
+      "text_id": "1905",
+      "recording": "13169325977809206912.wav",
+      "label": "MALE",
+      "samples": 168960,
+      "source_sha256": "96cecbfe4d910c072cbc701b88ce687f96ec7610f7a054cf2b1871039457938e",
+      "wav_sha256": "dc5d2ad13924b1a36a66cb18ce8bbec8fb3c4d9896ddb024f498138f745a58e5",
+      "reference_sha256": "2fb176791286d0040d14b1420b1e5c7cba3ca824c7494778ac2f2706de19e59d"
+    }
+  ],
+  "metric": "用 TSV 第三列作参考，逐条去除 Unicode 标点、空白并转小写。保留数字、同音字。字符错误率分子为 Levenshtein 编辑距离之和，分母为成功转写的参考字符总数。原始录音、参考与转写以摘要而非内容归档。",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "commit": "33294f5",
+  "archive_credit": "FLEURS: Few-shot Learning Evaluation of Universal Representations of Speech. Alexis Conneau et al. (2022).",
+  "processed_at": "2026-12-26T13:34:12.282Z",
+  "variants": {
+    "baseline": "以 e19b287 的父版本替换 asr.go，无领域词",
+    "current": "保留 e19b287 的领域词"
+  },
+  "code_lf_sha256": {
+    "baseline": "42798beb63b1f249a1d2a5af641333fcfe87f58633dbace72192ade41cec70ff",
+    "current": "25edd8b148b94ed57ef1ce84426b155df49cc2101678f08baf41637684bbfcb3"
+  }
+}
