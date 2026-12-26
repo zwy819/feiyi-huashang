@@ -67,15 +67,19 @@ func (p *OpenAIProvider) ChatStream(
 	messages []Message,
 	onDelta func(string) error,
 ) (string, Usage, error) {
+	return p.streamModel(ctx, p.chatModel, messages, onDelta)
+}
+
+func (p *OpenAIProvider) streamModel(ctx context.Context, model string, messages []Message, onDelta func(string) error) (string, Usage, error) {
 	payload := map[string]any{
-		"model":          p.chatModel,
+		"model":          model,
 		"messages":       messages,
 		"stream":         true,
 		"stream_options": map[string]bool{"include_usage": true},
 		"temperature":    0.3,
 		"max_tokens":     900,
 	}
-	disableQwenThinking(payload, p.chatModel)
+	disableQwenThinking(payload, model)
 	body, err := json.Marshal(payload)
 	if err != nil {
 		return "", Usage{}, err

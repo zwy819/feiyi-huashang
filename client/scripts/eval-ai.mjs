@@ -84,8 +84,11 @@ function parseSSE(text) {
     if (!data.length) continue;
     let payload;
     try { payload = JSON.parse(data.join("\n")); } catch { continue; }
-    if (event === "meta") { result.model = payload.model; result.mock_mode = payload.mock_mode; }
-    else if (event === "sources") result.sources = payload;
+    if (event === "meta") {
+      result.model = payload.model;
+      result.knowledge_only = payload.knowledge_only;
+      result.mock_mode = payload.mock_mode;
+    } else if (event === "sources") result.sources = payload;
     else if (event === "evidence_trace") result.evidence_trace = payload;
     else if (event === "tool") result.tools.push(payload);
     else if (event === "delta") result.content += payload.text || "";
@@ -103,6 +106,7 @@ const report = {
   offset,
   base_url: baseURL,
   configured_model: service.model,
+  knowledge_model: service.knowledge_model || service.model,
   retrieval_mode: service.retrieval_mode,
   agent_enabled: service.agent_enabled,
   embedding_model: service.embedding_model,
@@ -169,6 +173,7 @@ for (const item of questions) {
     ...checks,
     status,
     model: parsed.model || null,
+    knowledge_only: parsed.knowledge_only ?? null,
     mock_mode: parsed.mock_mode ?? null,
     usage: parsed.done?.usage || null,
     used_model: !service.mock_mode && (parsed.done?.usage?.total_tokens ?? 0) > 0,
@@ -196,6 +201,7 @@ report.finished_at = new Date().toISOString();
 report.automatic_passed = report.items.filter(item => item.automatic_ok).length;
 report.automatic_rate = report.total ? report.automatic_passed / report.total : 0;
 report.model_cases = report.items.filter(item => item.used_model).length;
+report.knowledge_model_cases = report.items.filter(item => item.used_model && item.knowledge_only).length;
 report.vector_evidence_cases = report.items.filter(item => item.vector_evidence).length;
 const evidenceCases = report.items.filter(item => item.evidence_hit !== null);
 report.evidence_hits = evidenceCases.filter(item => item.evidence_hit).length;

@@ -39,6 +39,7 @@ export interface AiStatus {
   agent_enabled?: boolean;
   asr_enabled?: boolean;
   model: string
+  knowledge_model?: string;
   embedding_model?: string
   chunks: number
   message: string

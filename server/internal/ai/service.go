@@ -122,6 +122,7 @@ func (s *Service) Status(ctx context.Context) Status {
 		Configured:     s.Configured() || s.cfg.AIMockMode,
 		MockMode:       s.cfg.AIMockMode,
 		Model:          s.cfg.AIChatModel,
+		KnowledgeModel: s.cfg.AIKnowledgeModel,
 		EmbeddingModel: s.cfg.AIEmbeddingModel,
 		Chunks:         chunks,
 		RetrievalMode:  s.retrievalMode(),
@@ -151,6 +152,44 @@ func (s *Service) retrievalMode() string {
 	}
 }
 
+type chatRoute struct {
+	model         string
+	knowledgeOnly bool
+}
+
+func (s *Service) routeChat(req ChatRequest) chatRoute {
+	route := chatRoute{model: s.cfg.AIChatModel}
+	c := req.Context
+	if s.retrievalMode() == "off" || len(req.History) != 0 || c.GarmentID != 0 || c.AnnotationID != 0 ||
+		c.Comparison != nil || c.Tour != nil || c.Camera != nil || (c.Page != "" && c.Page != "home" && c.Page != "explore") {
+		return route
+	}
+	question := strings.TrimSpace(req.Message)
+	// 只有自足的工艺问题跳过规划。查展品、排序、定位和参观意图仍走工具路径。
+	if singleGarment.MatchString(question) || isDirectStatistics(question, statsDimension(question), statsMode(question)) || containsAny(question, []string{
+		"参观", "路线", "路程", "行程", "分钟", "小时", "刻钟", "几站", "带我", "想看", "先看", "游览",
+		"馆藏", "展品", "藏品", "本馆", "馆里", "推荐", "类似的", "相似的", "搜索", "找一件", "帮我挑",
+		"服饰有哪些", "有哪些服饰", "哪个民族", "什么工艺", "工艺是什么", "复原依据",
+		"热点", "模型", "镜头", "定位", "打开", "统计", "多少件", "几件", "排名", "数量", "最多",
+	}) {
+		return route
+	}
+	if containsAny(question, []string{"找出", "帮我找"}) &&
+		!containsAny(question, []string{"资料", "出处", "依据", "原文", "分别找出", "工序", "区别", "共同点"}) {
+		return route
+	}
+	if containsAny(question, []string{
+		"绣", "染", "织", "锦", "衣", "服饰", "袍", "绸", "丝", "裙", "纹样", "头饰", "腰带", "鱼皮",
+		"工艺", "技艺", "针法", "经线", "纬线", "面料", "布料", "印花", "斗笠", "西兰卡普",
+	}) {
+		route.knowledgeOnly = true
+		if s.cfg.AIKnowledgeModel != "" {
+			route.model = s.cfg.AIKnowledgeModel
+		}
+	}
+	return route
+}
+
 func (s *Service) Chat(ctx context.Context, req ChatRequest, clientKey string, emit EmitFunc) error {
 	start := time.Now()
 	if !s.Available() {
@@ -176,10 +215,12 @@ func (s *Service) Chat(ctx context.Context, req ChatRequest, clientKey string, e
 	conversationID := randomID("conv_")
 	messageID := randomID("msg_")
 	sessionHash := hashKey(clientKey)
+	route := s.routeChat(req)
 	if err := emit("meta", map[string]any{
 		"conversation_id": conversationID,
 		"message_id":      messageID,
-		"model":           s.cfg.AIChatModel,
+		"model":           route.model,
+		"knowledge_only":  route.knowledgeOnly,
 		"mock_mode":       s.cfg.AIMockMode,
 		"started_at":      start.UTC().Format(time.RFC3339),
 	}); err != nil {
@@ -189,7 +230,7 @@ func (s *Service) Chat(ctx context.Context, req ChatRequest, clientKey string, e
 	runCtx, cancel := context.WithTimeout(ctx, s.cfg.AIRequestTimeout)
 	defer cancel()
 
-	if err := s.chat(runCtx, req, message, conversationID, sessionHash, messageID, emit); err != nil {
+	if err := s.chat(runCtx, req, route, message, conversationID, sessionHash, messageID, emit); err != nil {
 		var chatErr *ChatError
 		var usage Usage
 		if errors.As(err, &chatErr) {
@@ -197,7 +238,7 @@ func (s *Service) Chat(ctx context.Context, req ChatRequest, clientKey string, e
 		}
 		latency := time.Since(start).Milliseconds()
 		_ = s.usage.Record(ctx, UsageRecord{
-			SessionHash: sessionHash, MessageID: messageID, Endpoint: "chat", Model: s.cfg.AIChatModel,
+			SessionHash: sessionHash, MessageID: messageID, Endpoint: "chat", Model: route.model,
 			PromptTokens: usage.PromptTokens, CompletionTokens: usage.CompletionTokens,
 			LatencyMS: latency, Status: statusForError(err),
 		})
@@ -215,7 +256,7 @@ func (s *Service) Chat(ctx context.Context, req ChatRequest, clientKey string, e
 	return nil
 }
 
-func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversationID, sessionHash, messageID string, emit EmitFunc) error {
+func (s *Service) chat(ctx context.Context, req ChatRequest, route chatRoute, message, conversationID, sessionHash, messageID string, emit EmitFunc) error {
 	start := time.Now()
 	notice := func(answer, status string) error {
 		if err := emit("sources", []Source{}); err != nil {
@@ -225,7 +266,7 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 			return err
 		}
 		latency := time.Since(start).Milliseconds()
-		_ = s.usage.Record(ctx, UsageRecord{SessionHash: sessionHash, MessageID: messageID, Endpoint: "chat", Model: s.cfg.AIChatModel, LatencyMS: latency, Status: status})
+		_ = s.usage.Record(ctx, UsageRecord{SessionHash: sessionHash, MessageID: messageID, Endpoint: "chat", Model: route.model, LatencyMS: latency, Status: status})
 		return emit("done", map[string]any{
 			"conversation_id": conversationID, "message_id": messageID, "content": answer,
 			"usage": Usage{}, "latency_ms": latency, "sources_used": []string{},
@@ -428,7 +469,7 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 	var planningUsage Usage
 	var routeReply string
 	mockTour := s.cfg.AIMockMode && containsAny(message, []string{"参观路线", "规划路线", "安排路线", "调整路线", "调整余下", "调整剩余", "安排参观"})
-	if mockTour || (s.provider != nil && s.cfg.AIAgentEnabled) {
+	if mockTour || (s.provider != nil && s.cfg.AIAgentEnabled && !route.knowledgeOnly) {
 		items, used, calls, err := s.collectAgentEvidence(ctx, req, history, emit)
 		if err != nil {
 			if errors.Is(ctx.Err(), context.DeadlineExceeded) {
@@ -468,7 +509,7 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 		}
 		latency := time.Since(start).Milliseconds()
 		_ = s.usage.Record(context.Background(), UsageRecord{
-			SessionHash: sessionHash, MessageID: messageID, Endpoint: "chat", Model: s.cfg.AIChatModel,
+			SessionHash: sessionHash, MessageID: messageID, Endpoint: "chat", Model: route.model,
 			PromptTokens: planningUsage.PromptTokens, CompletionTokens: planningUsage.CompletionTokens,
 			LatencyMS: latency, ToolCalls: toolCalls, Status: "ok",
 		})
@@ -497,7 +538,7 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 		}
 	}
 
-	if !filters.Empty() || namedGarment != nil {
+	if namedGarment != nil || (!filters.Empty() && !route.knowledgeOnly) {
 		toolStart := time.Now()
 		items, err := s.toolbox.SearchGarments(ctx, filters, nameForSearch(namedGarment), 8)
 		if err == nil && len(items) > 0 {
@@ -659,7 +700,7 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 		}
 		latency := time.Since(start).Milliseconds()
 		_ = s.usage.Record(ctx, UsageRecord{
-			SessionHash: sessionHash, MessageID: messageID, Endpoint: "chat", Model: s.cfg.AIChatModel,
+			SessionHash: sessionHash, MessageID: messageID, Endpoint: "chat", Model: route.model,
 			PromptTokens: planningUsage.PromptTokens, CompletionTokens: planningUsage.CompletionTokens,
 			LatencyMS: latency, ToolCalls: toolCalls, Status: "no_evidence",
 		})
@@ -674,7 +715,11 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 		annotationForPrompt = contextAnnotation.Title
 	}
 	userPrompt, passages := buildUserPrompt(message, req.Context, evidence, garmentName(contextGarment), annotationForPrompt)
-	messages := buildMessages(systemPrompt(), userPrompt, history)
+	system := systemPrompt()
+	if route.knowledgeOnly && queryGarment == nil {
+		system += "\n请优先引用项目整理或官方原文。逐项核对提问中的特征、工具、用途和原因，比较时为每一方选出直接说明该特征的句子。单件展品的讲解只适用于该件。"
+	}
+	messages := buildMessages(system, userPrompt, history)
 
 	var (
 		answer string
@@ -691,7 +736,7 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 	} else {
 		quotes := quoteStream{passages: passages, emit: emit}
 		var modelText string
-		modelText, usage, err = s.provider.ChatStream(ctx, messages, quotes.write)
+		modelText, usage, err = s.provider.streamModel(ctx, route.model, messages, quotes.write)
 		outputLimited = errors.Is(err, errChatOutputLimit)
 		if err != nil && !outputLimited {
 			if errors.Is(ctx.Err(), context.DeadlineExceeded) {
@@ -753,7 +798,7 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 	}
 	latency := time.Since(start).Milliseconds()
 	_ = s.usage.Record(context.Background(), UsageRecord{
-		SessionHash: sessionHash, MessageID: messageID, Endpoint: "chat", Model: s.cfg.AIChatModel,
+		SessionHash: sessionHash, MessageID: messageID, Endpoint: "chat", Model: route.model,
 		PromptTokens: usage.PromptTokens, CompletionTokens: usage.CompletionTokens,
 		LatencyMS: latency, ToolCalls: toolCalls, Status: "ok",
 	})

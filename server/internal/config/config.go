@@ -32,6 +32,7 @@ type Config struct {
 	AIBaseURL          string
 	AIAPIKey           string
 	AIChatModel        string
+	AIKnowledgeModel   string
 	AIVisionModel      string
 	AIASRModel         string
 	AIEmbeddingModel   string
@@ -81,6 +82,7 @@ func Load() *Config {
 		AIBaseURL:          strings.TrimRight(getEnv("AI_BASE_URL", "https://dashscope.aliyuncs.com/compatible-mode/v1"), "/"),
 		AIAPIKey:           strings.TrimSpace(getEnv("AI_API_KEY", "")),
 		AIChatModel:        getEnv("AI_CHAT_MODEL", "qwen-plus"),
+		AIKnowledgeModel:   strings.TrimSpace(getEnv("AI_KNOWLEDGE_MODEL", "")),
 		AIVisionModel:      getEnv("AI_VISION_MODEL", "qwen3-vl-plus"),
 		AIASRModel:         getEnv("AI_ASR_MODEL", "qwen3-asr-flash"),
 		AIEmbeddingModel:   getEnv("AI_EMBEDDING_MODEL", "text-embedding-v3"),

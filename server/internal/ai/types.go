@@ -71,6 +71,7 @@ type Status struct {
 	Configured     bool   `json:"configured"`
 	MockMode       bool   `json:"mock_mode"`
 	Model          string `json:"model"`
+	KnowledgeModel string `json:"knowledge_model,omitempty"`
 	EmbeddingModel string `json:"embedding_model,omitempty"`
 	Chunks         int    `json:"chunks"`
 	RetrievalMode  string `json:"retrieval_mode"`
