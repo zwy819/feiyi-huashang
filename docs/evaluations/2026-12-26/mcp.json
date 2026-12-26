@@ -1,0 +1,1000 @@
+{
+  "clients": [
+    {
+      "transport": "streamable-http",
+      "initialize": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "logging": {},
+          "tools": {
+            "listChanged": true
+          }
+        },
+        "serverInfo": {
+          "name": "feiyi-huashang",
+          "version": "1.0.0"
+        }
+      },
+      "tools/list": [
+        {
+          "name": "find_similar",
+          "description": "查询与指定馆藏相似的真实服饰。",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "garment_id": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "garment_id"
+            ],
+            "type": "object"
+          },
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": false
+          }
+        },
+        {
+          "name": "get_annotations",
+          "description": "查询真实馆藏ID的3D热点ID、标题与讲解，用于指认细节。",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "garment_id": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "garment_id"
+            ],
+            "type": "object"
+          },
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": false
+          }
+        },
+        {
+          "name": "get_current_time",
+          "description": "读取北京时间，供访客换算参观结束时间。",
+          "inputSchema": {
+            "type": "object",
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": false
+          }
+        },
+        {
+          "name": "get_garment_detail",
+          "description": "查询真实馆藏ID的工艺、材质、文化寓意与说明。",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "garment_id": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "garment_id"
+            ],
+            "type": "object"
+          },
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": false
+          }
+        },
+        {
+          "name": "get_statistics",
+          "description": "查询本馆数据库统计。total返回类别总数或服饰总数；ranking返回前8名的分类及件数，包含并列项。",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "craft": {
+                "type": "string"
+              },
+              "dimension": {
+                "enum": [
+                  "province",
+                  "ethnic",
+                  "craft",
+                  "dynasty",
+                  "garment"
+                ],
+                "type": "string"
+              },
+              "dynasty": {
+                "type": "string"
+              },
+              "ethnic": {
+                "type": "string"
+              },
+              "mode": {
+                "enum": [
+                  "total",
+                  "ranking"
+                ],
+                "type": "string"
+              },
+              "province": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "dimension",
+              "mode"
+            ],
+            "type": "object"
+          },
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": false
+          }
+        },
+        {
+          "name": "plan_tour",
+          "description": "根据可用时间和兴趣生成参观路线预览，mode 填 start。",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "exclude": {
+                "description": "用户要求跳过的工艺、馆藏名、地区或民族。",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 5,
+                "type": "array"
+              },
+              "interests": {
+                "description": "馆藏可检索的简短偏好词，如刺绣、蜡染、贵州。代表性路线可省略。",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 5,
+                "type": "array"
+              },
+              "minutes": {
+                "description": "用户明确给出的可用分钟数，半小时填30。未指定则省略。",
+                "maximum": 120,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "mode": {
+                "enum": [
+                  "start"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "mode"
+            ],
+            "type": "object"
+          },
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": false
+          }
+        },
+        {
+          "name": "search_garments",
+          "description": "按名称、民族、省份、工艺、朝代检索本馆服饰，最多8件。先搜索获取真实ID，再查详情或热点。",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "craft": {
+                "type": "string"
+              },
+              "dynasty": {
+                "type": "string"
+              },
+              "ethnic": {
+                "type": "string"
+              },
+              "province": {
+                "type": "string"
+              },
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [],
+            "type": "object"
+          },
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": false
+          }
+        }
+      ],
+      "tools/call": {
+        "search_garments": {
+          "result": [
+            {
+              "id": 7,
+              "name": "彝族蜡染百褶裙",
+              "dynasty": "清",
+              "ethnic": "彝族",
+              "craft": "蜡染+贴布绣",
+              "province": "云南",
+              "model_id": 7
+            },
+            {
+              "id": 4,
+              "name": "布依族蜡染裙",
+              "dynasty": "清",
+              "ethnic": "布依族",
+              "craft": "蜡染",
+              "province": "贵州",
+              "model_id": 4
+            },
+            {
+              "id": 1,
+              "name": "苗族百褶裙",
+              "dynasty": "清",
+              "ethnic": "苗族",
+              "craft": "蜡染+刺绣",
+              "province": "贵州",
+              "model_id": 1
+            }
+          ]
+        },
+        "get_annotations": {
+          "result": [
+            {
+              "id": 10,
+              "garment_id": 4,
+              "title": "蜡染漩涡纹",
+              "content": "裙身漩涡纹以铜刀蘸蜡绘就，象征布依族对水的崇拜，蓝靛浸染脱蜡后纹样清雅古朴。",
+              "position_x": 0,
+              "position_y": 0.126,
+              "position_z": 0.0984,
+              "sort_order": 0,
+              "created_at": "2026-12-26T02:35:28Z",
+              "updated_at": "2026-12-26T02:35:28Z"
+            },
+            {
+              "id": 11,
+              "garment_id": 4,
+              "title": "冰裂纹理",
+              "content": "蜡层靛染时自然龟裂，形成独特的冰裂状晕纹，每一条裙子的裂纹都独一无二。",
+              "position_x": 0,
+              "position_y": -0.1575,
+              "position_z": 0.183,
+              "sort_order": 1,
+              "created_at": "2026-12-26T02:35:28Z",
+              "updated_at": "2026-12-26T02:35:28Z"
+            },
+            {
+              "id": 12,
+              "garment_id": 4,
+              "title": "鱼纹裙摆",
+              "content": "裙摆鱼纹饰带寓意丰收与富足，蓝底白花相映成趣，展现布依族与自然的和谐共生。",
+              "position_x": 0,
+              "position_y": -0.4725,
+              "position_z": 0.2264,
+              "sort_order": 2,
+              "created_at": "2026-12-26T02:35:28Z",
+              "updated_at": "2026-12-26T02:35:28Z"
+            }
+          ]
+        },
+        "get_garment_detail": {
+          "result": {
+            "id": 4,
+            "name": "布依族蜡染裙",
+            "dynasty": "清",
+            "ethnic": "布依族",
+            "craft": "蜡染",
+            "material": "棉麻",
+            "pattern": "漩涡纹+鱼纹",
+            "cultural_meaning": "蜡染中的漩涡纹象征布依族对水的崇拜，鱼纹代表丰收与富足，蓝白相间的图案是布依族人与自然和谐共生的写照",
+            "province": "贵州",
+            "description": "布依族蜡染裙以铜刀蘸熔蜡在布面绘制图案，经蓝靛浸染后脱蜡显花，蓝底白花的纹样清雅古朴。布依族女性从小学习蜡染技艺，每条裙子都是独一无二的艺术品。",
+            "image_url": "/covers/museum/buyi-batik-skirt.webp",
+            "model_url": "",
+            "model_id": 4,
+            "created_at": "2026-12-26T02:35:28Z",
+            "updated_at": "2026-12-26T02:35:28Z"
+          }
+        },
+        "find_similar": {
+          "result": []
+        },
+        "get_statistics": {
+          "result": "本项目馆藏服饰总数为 40。按数据库当前记录统计。"
+        },
+        "plan_tour": {
+          "result": {
+            "mode": "start",
+            "plan": {
+              "title": "30 分钟 · 蜡染 + 银饰路线",
+              "minutes": 30,
+              "total_minutes": 24,
+              "stops": [
+                {
+                  "order": 1,
+                  "garment_id": 1,
+                  "name": "苗族百褶裙",
+                  "ethnic": "苗族",
+                  "craft": "蜡染+刺绣",
+                  "province": "贵州",
+                  "image_url": "/covers/museum/miao-pleated-skirt.webp",
+                  "annotation_id": 2,
+                  "annotation_title": "蜡染底纹",
+                  "duration_min": 6,
+                  "reason": "匹配「蜡染」 · 可 3D 观看"
+                },
+                {
+                  "order": 2,
+                  "garment_id": 4,
+                  "name": "布依族蜡染裙",
+                  "ethnic": "布依族",
+                  "craft": "蜡染",
+                  "province": "贵州",
+                  "image_url": "/covers/museum/buyi-batik-skirt.webp",
+                  "annotation_id": 10,
+                  "annotation_title": "蜡染漩涡纹",
+                  "duration_min": 6,
+                  "reason": "匹配「蜡染」 · 可 3D 观看"
+                },
+                {
+                  "order": 3,
+                  "garment_id": 7,
+                  "name": "彝族蜡染百褶裙",
+                  "ethnic": "彝族",
+                  "craft": "蜡染+贴布绣",
+                  "province": "云南",
+                  "image_url": "/covers/museum/yi-batik-pleated-skirt.webp",
+                  "annotation_id": 19,
+                  "annotation_title": "蜡染火焰纹",
+                  "duration_min": 6,
+                  "reason": "匹配「蜡染」 · 可 3D 观看"
+                },
+                {
+                  "order": 4,
+                  "garment_id": 2,
+                  "name": "苗族银衣",
+                  "ethnic": "苗族",
+                  "craft": "银饰锻造+刺绣",
+                  "province": "贵州",
+                  "image_url": "/covers/museum/miao-silver-garment.webp",
+                  "annotation_id": 4,
+                  "annotation_title": "银角银铃",
+                  "duration_min": 6,
+                  "reason": "匹配「银饰」 · 可 3D 观看"
+                }
+              ]
+            }
+          }
+        },
+        "get_current_time": {
+          "timezone": "Asia/Shanghai",
+          "datetime": "2026-12-26T10:39:44+08:00",
+          "day_of_week": "Saturday",
+          "is_dst": false
+        }
+      }
+    },
+    {
+      "transport": "stdio",
+      "initialize": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "logging": {},
+          "tools": {
+            "listChanged": true
+          }
+        },
+        "serverInfo": {
+          "name": "feiyi-huashang",
+          "version": "1.0.0"
+        }
+      },
+      "tools/list": [
+        {
+          "name": "find_similar",
+          "description": "查询与指定馆藏相似的真实服饰。",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "garment_id": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "garment_id"
+            ],
+            "type": "object"
+          },
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": false
+          }
+        },
+        {
+          "name": "get_annotations",
+          "description": "查询真实馆藏ID的3D热点ID、标题与讲解，用于指认细节。",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "garment_id": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "garment_id"
+            ],
+            "type": "object"
+          },
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": false
+          }
+        },
+        {
+          "name": "get_current_time",
+          "description": "读取北京时间，供访客换算参观结束时间。",
+          "inputSchema": {
+            "type": "object",
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": false
+          }
+        },
+        {
+          "name": "get_garment_detail",
+          "description": "查询真实馆藏ID的工艺、材质、文化寓意与说明。",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "garment_id": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "garment_id"
+            ],
+            "type": "object"
+          },
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": false
+          }
+        },
+        {
+          "name": "get_statistics",
+          "description": "查询本馆数据库统计。total返回类别总数或服饰总数；ranking返回前8名的分类及件数，包含并列项。",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "craft": {
+                "type": "string"
+              },
+              "dimension": {
+                "enum": [
+                  "province",
+                  "ethnic",
+                  "craft",
+                  "dynasty",
+                  "garment"
+                ],
+                "type": "string"
+              },
+              "dynasty": {
+                "type": "string"
+              },
+              "ethnic": {
+                "type": "string"
+              },
+              "mode": {
+                "enum": [
+                  "total",
+                  "ranking"
+                ],
+                "type": "string"
+              },
+              "province": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "dimension",
+              "mode"
+            ],
+            "type": "object"
+          },
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": false
+          }
+        },
+        {
+          "name": "plan_tour",
+          "description": "根据可用时间和兴趣生成参观路线预览，mode 填 start。",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "exclude": {
+                "description": "用户要求跳过的工艺、馆藏名、地区或民族。",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 5,
+                "type": "array"
+              },
+              "interests": {
+                "description": "馆藏可检索的简短偏好词，如刺绣、蜡染、贵州。代表性路线可省略。",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 5,
+                "type": "array"
+              },
+              "minutes": {
+                "description": "用户明确给出的可用分钟数，半小时填30。未指定则省略。",
+                "maximum": 120,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "mode": {
+                "enum": [
+                  "start"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "mode"
+            ],
+            "type": "object"
+          },
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": false
+          }
+        },
+        {
+          "name": "search_garments",
+          "description": "按名称、民族、省份、工艺、朝代检索本馆服饰，最多8件。先搜索获取真实ID，再查详情或热点。",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "craft": {
+                "type": "string"
+              },
+              "dynasty": {
+                "type": "string"
+              },
+              "ethnic": {
+                "type": "string"
+              },
+              "province": {
+                "type": "string"
+              },
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [],
+            "type": "object"
+          },
+          "annotations": {
+            "readOnlyHint": true,
+            "idempotentHint": false
+          }
+        }
+      ],
+      "tools/call": {
+        "search_garments": {
+          "result": [
+            {
+              "id": 7,
+              "name": "彝族蜡染百褶裙",
+              "dynasty": "清",
+              "ethnic": "彝族",
+              "craft": "蜡染+贴布绣",
+              "province": "云南",
+              "model_id": 7
+            },
+            {
+              "id": 4,
+              "name": "布依族蜡染裙",
+              "dynasty": "清",
+              "ethnic": "布依族",
+              "craft": "蜡染",
+              "province": "贵州",
+              "model_id": 4
+            },
+            {
+              "id": 1,
+              "name": "苗族百褶裙",
+              "dynasty": "清",
+              "ethnic": "苗族",
+              "craft": "蜡染+刺绣",
+              "province": "贵州",
+              "model_id": 1
+            }
+          ]
+        },
+        "get_annotations": {
+          "result": [
+            {
+              "id": 10,
+              "garment_id": 4,
+              "title": "蜡染漩涡纹",
+              "content": "裙身漩涡纹以铜刀蘸蜡绘就，象征布依族对水的崇拜，蓝靛浸染脱蜡后纹样清雅古朴。",
+              "position_x": 0,
+              "position_y": 0.126,
+              "position_z": 0.0984,
+              "sort_order": 0,
+              "created_at": "2026-12-26T02:35:28Z",
+              "updated_at": "2026-12-26T02:35:28Z"
+            },
+            {
+              "id": 11,
+              "garment_id": 4,
+              "title": "冰裂纹理",
+              "content": "蜡层靛染时自然龟裂，形成独特的冰裂状晕纹，每一条裙子的裂纹都独一无二。",
+              "position_x": 0,
+              "position_y": -0.1575,
+              "position_z": 0.183,
+              "sort_order": 1,
+              "created_at": "2026-12-26T02:35:28Z",
+              "updated_at": "2026-12-26T02:35:28Z"
+            },
+            {
+              "id": 12,
+              "garment_id": 4,
+              "title": "鱼纹裙摆",
+              "content": "裙摆鱼纹饰带寓意丰收与富足，蓝底白花相映成趣，展现布依族与自然的和谐共生。",
+              "position_x": 0,
+              "position_y": -0.4725,
+              "position_z": 0.2264,
+              "sort_order": 2,
+              "created_at": "2026-12-26T02:35:28Z",
+              "updated_at": "2026-12-26T02:35:28Z"
+            }
+          ]
+        },
+        "get_garment_detail": {
+          "result": {
+            "id": 4,
+            "name": "布依族蜡染裙",
+            "dynasty": "清",
+            "ethnic": "布依族",
+            "craft": "蜡染",
+            "material": "棉麻",
+            "pattern": "漩涡纹+鱼纹",
+            "cultural_meaning": "蜡染中的漩涡纹象征布依族对水的崇拜，鱼纹代表丰收与富足，蓝白相间的图案是布依族人与自然和谐共生的写照",
+            "province": "贵州",
+            "description": "布依族蜡染裙以铜刀蘸熔蜡在布面绘制图案，经蓝靛浸染后脱蜡显花，蓝底白花的纹样清雅古朴。布依族女性从小学习蜡染技艺，每条裙子都是独一无二的艺术品。",
+            "image_url": "/covers/museum/buyi-batik-skirt.webp",
+            "model_url": "",
+            "model_id": 4,
+            "created_at": "2026-12-26T02:35:28Z",
+            "updated_at": "2026-12-26T02:35:28Z"
+          }
+        },
+        "find_similar": {
+          "result": []
+        },
+        "get_statistics": {
+          "result": "本项目馆藏服饰总数为 40。按数据库当前记录统计。"
+        },
+        "plan_tour": {
+          "result": {
+            "mode": "start",
+            "plan": {
+              "title": "30 分钟 · 蜡染 + 银饰路线",
+              "minutes": 30,
+              "total_minutes": 24,
+              "stops": [
+                {
+                  "order": 1,
+                  "garment_id": 1,
+                  "name": "苗族百褶裙",
+                  "ethnic": "苗族",
+                  "craft": "蜡染+刺绣",
+                  "province": "贵州",
+                  "image_url": "/covers/museum/miao-pleated-skirt.webp",
+                  "annotation_id": 2,
+                  "annotation_title": "蜡染底纹",
+                  "duration_min": 6,
+                  "reason": "匹配「蜡染」 · 可 3D 观看"
+                },
+                {
+                  "order": 2,
+                  "garment_id": 4,
+                  "name": "布依族蜡染裙",
+                  "ethnic": "布依族",
+                  "craft": "蜡染",
+                  "province": "贵州",
+                  "image_url": "/covers/museum/buyi-batik-skirt.webp",
+                  "annotation_id": 10,
+                  "annotation_title": "蜡染漩涡纹",
+                  "duration_min": 6,
+                  "reason": "匹配「蜡染」 · 可 3D 观看"
+                },
+                {
+                  "order": 3,
+                  "garment_id": 7,
+                  "name": "彝族蜡染百褶裙",
+                  "ethnic": "彝族",
+                  "craft": "蜡染+贴布绣",
+                  "province": "云南",
+                  "image_url": "/covers/museum/yi-batik-pleated-skirt.webp",
+                  "annotation_id": 19,
+                  "annotation_title": "蜡染火焰纹",
+                  "duration_min": 6,
+                  "reason": "匹配「蜡染」 · 可 3D 观看"
+                },
+                {
+                  "order": 4,
+                  "garment_id": 2,
+                  "name": "苗族银衣",
+                  "ethnic": "苗族",
+                  "craft": "银饰锻造+刺绣",
+                  "province": "贵州",
+                  "image_url": "/covers/museum/miao-silver-garment.webp",
+                  "annotation_id": 4,
+                  "annotation_title": "银角银铃",
+                  "duration_min": 6,
+                  "reason": "匹配「银饰」 · 可 3D 观看"
+                }
+              ]
+            }
+          }
+        },
+        "get_current_time": {
+          "timezone": "Asia/Shanghai",
+          "datetime": "2026-12-26T10:39:48+08:00",
+          "day_of_week": "Saturday",
+          "is_dst": false
+        }
+      }
+    }
+  ],
+  "audit": [
+    {
+      "time": "2026-12-26T10:39:44.1156447+08:00",
+      "level": "INFO",
+      "msg": "tools/list",
+      "transport": "streamable-http",
+      "tool": "",
+      "status": "ok",
+      "ms": 0
+    },
+    {
+      "time": "2026-12-26T10:39:44.2745238+08:00",
+      "level": "INFO",
+      "msg": "tools/call",
+      "transport": "streamable-http",
+      "tool": "search_garments",
+      "status": "ok",
+      "ms": 11
+    },
+    {
+      "time": "2026-12-26T10:39:44.3042309+08:00",
+      "level": "INFO",
+      "msg": "tools/call",
+      "transport": "streamable-http",
+      "tool": "get_annotations",
+      "status": "ok",
+      "ms": 5
+    },
+    {
+      "time": "2026-12-26T10:39:44.3306119+08:00",
+      "level": "INFO",
+      "msg": "tools/call",
+      "transport": "streamable-http",
+      "tool": "get_garment_detail",
+      "status": "ok",
+      "ms": 0
+    },
+    {
+      "time": "2026-12-26T10:39:44.3526225+08:00",
+      "level": "INFO",
+      "msg": "tools/call",
+      "transport": "streamable-http",
+      "tool": "find_similar",
+      "status": "ok",
+      "ms": 0
+    },
+    {
+      "time": "2026-12-26T10:39:44.3718932+08:00",
+      "level": "INFO",
+      "msg": "tools/call",
+      "transport": "streamable-http",
+      "tool": "get_statistics",
+      "status": "ok",
+      "ms": 1
+    },
+    {
+      "time": "2026-12-26T10:39:44.3957375+08:00",
+      "level": "INFO",
+      "msg": "tools/call",
+      "transport": "streamable-http",
+      "tool": "plan_tour",
+      "status": "ok",
+      "ms": 11
+    },
+    {
+      "time": "2026-12-26T10:39:44.4376148+08:00",
+      "level": "INFO",
+      "msg": "tools/call",
+      "transport": "streamable-http",
+      "tool": "get_current_time",
+      "status": "ok",
+      "ms": 20
+    },
+    {
+      "time": "2026-12-26T10:39:44.4543858+08:00",
+      "level": "INFO",
+      "msg": "tools/call",
+      "transport": "streamable-http",
+      "tool": "delete_garment",
+      "status": "rejected",
+      "ms": 0
+    },
+    {
+      "time": "2026-12-26T10:39:44.4612727+08:00",
+      "level": "INFO",
+      "msg": "tools/call",
+      "transport": "streamable-http",
+      "tool": "get_statistics",
+      "status": "error",
+      "ms": 0
+    },
+    {
+      "time": "2026-12-26T10:39:44.4672127+08:00",
+      "level": "INFO",
+      "msg": "tools/call",
+      "transport": "streamable-http",
+      "tool": "plan_tour",
+      "status": "error",
+      "ms": 0
+    },
+    {
+      "time": "2026-12-26T10:39:44.4718907+08:00",
+      "level": "INFO",
+      "msg": "tools/call",
+      "transport": "streamable-http",
+      "tool": "get_current_time",
+      "status": "error",
+      "ms": 0
+    },
+    {
+      "time": "2026-12-26T10:39:44.4779302+08:00",
+      "level": "INFO",
+      "msg": "tools/call",
+      "transport": "streamable-http",
+      "tool": "get_garment_detail",
+      "status": "error",
+      "ms": 0
+    },
+    {
+      "time": "2026-12-26T10:39:48.294978+08:00",
+      "level": "INFO",
+      "msg": "tools/list",
+      "transport": "stdio",
+      "tool": "",
+      "status": "ok",
+      "ms": 0
+    },
+    {
+      "time": "2026-12-26T10:39:48.3949397+08:00",
+      "level": "INFO",
+      "msg": "tools/call",
+      "transport": "stdio",
+      "tool": "search_garments",
+      "status": "ok",
+      "ms": 8
+    },
+    {
+      "time": "2026-12-26T10:39:48.3973036+08:00",
+      "level": "INFO",
+      "msg": "tools/call",
+      "transport": "stdio",
+      "tool": "get_annotations",
+      "status": "ok",
+      "ms": 0
+    },
+    {
+      "time": "2026-12-26T10:39:48.406281+08:00",
+      "level": "INFO",
+      "msg": "tools/call",
+      "transport": "stdio",
+      "tool": "get_garment_detail",
+      "status": "ok",
+      "ms": 0
+    },
+    {
+      "time": "2026-12-26T10:39:48.4083771+08:00",
+      "level": "INFO",
+      "msg": "tools/call",
+      "transport": "stdio",
+      "tool": "find_similar",
+      "status": "ok",
+      "ms": 0
+    },
+    {
+      "time": "2026-12-26T10:39:48.414182+08:00",
+      "level": "INFO",
+      "msg": "tools/call",
+      "transport": "stdio",
+      "tool": "get_statistics",
+      "status": "ok",
+      "ms": 1
+    },
+    {
+      "time": "2026-12-26T10:39:48.4270136+08:00",
+      "level": "INFO",
+      "msg": "tools/call",
+      "transport": "stdio",
+      "tool": "plan_tour",
+      "status": "ok",
+      "ms": 9
+    },
+    {
+      "time": "2026-12-26T10:39:48.4394296+08:00",
+      "level": "INFO",
+      "msg": "tools/call",
+      "transport": "stdio",
+      "tool": "get_current_time",
+      "status": "ok",
+      "ms": 10
+    },
+    {
+      "time": "2026-12-26T10:39:48.4404682+08:00",
+      "level": "INFO",
+      "msg": "tools/call",
+      "transport": "stdio",
+      "tool": "delete_garment",
+      "status": "rejected",
+      "ms": 0
+    },
+    {
+      "time": "2026-12-26T10:39:48.4415659+08:00",
+      "level": "INFO",
+      "msg": "tools/call",
+      "transport": "stdio",
+      "tool": "get_statistics",
+      "status": "error",
+      "ms": 0
+    },
+    {
+      "time": "2026-12-26T10:39:48.4420919+08:00",
+      "level": "INFO",
+      "msg": "tools/call",
+      "transport": "stdio",
+      "tool": "plan_tour",
+      "status": "error",
+      "ms": 0
+    },
+    {
+      "time": "2026-12-26T10:39:48.442703+08:00",
+      "level": "INFO",
+      "msg": "tools/call",
+      "transport": "stdio",
+      "tool": "get_current_time",
+      "status": "error",
+      "ms": 0
+    },
+    {
+      "time": "2026-12-26T10:39:48.443222+08:00",
+      "level": "INFO",
+      "msg": "tools/call",
+      "transport": "stdio",
+      "tool": "get_garment_detail",
+      "status": "error",
+      "ms": 0
+    }
+  ]
+}

@@ -35,7 +35,7 @@ type toolMessage struct {
 func (p *OpenAIProvider) planTools(ctx context.Context, messages []toolMessage) (toolMessage, Usage, error) {
 	body, err := json.Marshal(map[string]any{
 		"model": p.chatModel, "messages": messages,
-		"tools": agentTools(), "tool_choice": "auto",
+		"tools": AgentTools(), "tool_choice": "auto",
 		"stream": false, "temperature": 0.1, "max_tokens": 600,
 	})
 	if err != nil {
@@ -72,7 +72,8 @@ func (p *OpenAIProvider) planTools(ctx context.Context, messages []toolMessage) 
 	return message, result.Usage, nil
 }
 
-func agentTools() []map[string]any {
+// AgentTools returns the function schemas shared with the read-only MCP server.
+func AgentTools() []map[string]any {
 	tools := make([]map[string]any, 0, 6)
 	for _, spec := range []struct {
 		name, description string
@@ -202,6 +203,15 @@ func (s *Service) collectAgentEvidence(ctx context.Context, req ChatRequest, his
 		}
 	}
 	return evidence, usage, calls, nil
+}
+
+// CallCatalogTool executes a standalone request without a visitor's active route.
+func (s *Service) CallCatalogTool(ctx context.Context, name string, arguments json.RawMessage) (any, error) {
+	call := toolCall{Type: "function", ID: "catalog"}
+	call.Function.Name = name
+	call.Function.Arguments = string(arguments)
+	_, result, err := s.executeAgentTool(ctx, call, nil)
+	return result, err
 }
 
 func (s *Service) executeAgentTool(ctx context.Context, call toolCall, activeRoute *tour.ActiveRoute) ([]evidenceItem, any, error) {
