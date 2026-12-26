@@ -592,7 +592,8 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 	}
 	var recalled []evidenceTraceSource
 	var retrieved []evidenceItem
-	if statsIntent == "" && s.retrievalMode() != "off" {
+	// 纯统计请求已在上方返回，混合问题仍需检索工艺与地域依据。
+	if s.retrievalMode() != "off" {
 		for _, chunk := range s.retriever.Search(ctx, query, 10) {
 			meta := chunkMeta(chunk)
 			if pair != nil && meta.GarmentID > 0 && meta.GarmentID != pair.GarmentIDs[0] && meta.GarmentID != pair.GarmentIDs[1] {
