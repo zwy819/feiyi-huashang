@@ -1,0 +1,159 @@
+{
+  "version": "33294f5",
+  "inputs": "vision-controlled.json / experiment.samples，按 id 取遮挡首图和原图中央的裁剪图",
+  "method": [
+    "Edge 无界面模式，从 /explore 的文件选择器输入照片。逐次核对用户确认前请求计数、重编码后的图像字节、补拍 original 与首图 attributes 一致、候选顺序与首项名称。390 像素为触屏视口，1440 像素为桌面视口。",
+    "replay 在浏览器拦截两次识衣请求，从 vision-catalog.json / runs.vl_occluded 获取属性、候选编号、补拍结果，结合本地馆藏生成 HTTP 200 固定响应，验证首次无候选、补拍找回及三项候选的界面行为。live 使用本地 Go API 和百炼。各项均为功能验证，不计入识衣命中率。",
+    "有三项候选时选中前两项，验证第三项禁选、对照表与 3D 对照链接的 left 和 right。点击首项进入详情页，核对草稿包含首图观察、局部观察及藏品名。在线继续发送，核对问题文本和展品 ID，读取 SSE done 的引用数与答复。errors 只记录页面未捕获的异常。"
+  ],
+  "replay": {
+    "started_at": "2026-12-26T13:44:49.474Z",
+    "browser": "159.0.4402.78",
+    "cases": [
+      {
+        "mode": "replay",
+        "id": "fujian-huian-womens-outfit",
+        "width": 390,
+        "errors": [],
+        "first": {
+          "status": 200,
+          "model": "qwen3-vl-plus",
+          "encoded_bytes": 64703,
+          "candidates": []
+        },
+        "detail": {
+          "status": 200,
+          "model": "qwen3-vl-plus",
+          "encoded_bytes": 41450,
+          "candidates": [
+            30
+          ]
+        },
+        "before_confirmation_requests": 0,
+        "original_equal": true,
+        "detail_path": "/detail/30",
+        "draft_chars": 219,
+        "draft_matches": [
+          "首图观察",
+          "补拍观察",
+          "首位藏品名"
+        ]
+      },
+      {
+        "mode": "replay",
+        "id": "miao-pleated-skirt",
+        "width": 1440,
+        "errors": [],
+        "first": {
+          "status": 200,
+          "model": "qwen3-vl-plus",
+          "encoded_bytes": 107960,
+          "candidates": [
+            1,
+            7,
+            22
+          ]
+        },
+        "detail": {
+          "status": 200,
+          "model": "qwen3-vl-plus",
+          "encoded_bytes": 45623,
+          "candidates": [
+            1,
+            7,
+            22
+          ]
+        },
+        "before_confirmation_requests": 0,
+        "original_equal": true,
+        "comparison": "/compare?left=1&right=7",
+        "third_disabled": true,
+        "detail_path": "/detail/1",
+        "draft_chars": 174,
+        "draft_matches": [
+          "首图观察",
+          "补拍观察",
+          "首位藏品名"
+        ]
+      }
+    ],
+    "finished_at": "2026-12-26T13:44:58.668Z"
+  },
+  "live": {
+    "started_at": "2026-12-26T13:54:17.001Z",
+    "browser": "159.0.4402.78",
+    "cases": [
+      {
+        "mode": "live",
+        "id": "miao-pleated-skirt",
+        "width": 1440,
+        "errors": [],
+        "first": {
+          "status": 200,
+          "model": "qwen3-vl-plus",
+          "encoded_bytes": 107960,
+          "candidates": [
+            1,
+            7,
+            22
+          ]
+        },
+        "detail": {
+          "status": 200,
+          "model": "qwen3-vl-plus",
+          "encoded_bytes": 45623,
+          "candidates": [
+            1,
+            7,
+            22
+          ]
+        },
+        "before_confirmation_requests": 0,
+        "original_equal": true,
+        "comparison": "/compare?left=1&right=7",
+        "third_disabled": true,
+        "detail_path": "/detail/1",
+        "draft_chars": 174,
+        "draft_matches": [
+          "首图观察",
+          "补拍观察",
+          "首位藏品名"
+        ],
+        "chat": {
+          "page": "detail",
+          "garment_id": 1,
+          "status": 200,
+          "sources": 6,
+          "answer": "名称：苗族百褶裙[S1]\n\n工艺：蜡染+刺绣[S2]\n\n纹样：几何纹+花卉纹[S3]\n\n以铜刀蘸熔蜡绘于布面，经蓝靛浸染后脱蜡显花，几何纹代表星空与大地，蓝白相间清雅古朴。[S4]\n\n花卉纹绣于裙摆之上，寓意生命繁衍，与蜡染底纹相映成趣，是蜡染与刺绣双重工艺的结晶。[S5]\n\n百褶裙的裙褶多达数百道，象征苗族祖先迁徙途中翻越的山川，每一道褶皱都是一段迁徙的记忆。[S6]"
+        }
+      }
+    ],
+    "finished_at": "2026-12-26T13:54:57.029Z",
+    "ledger": [
+      {
+        "endpoint": "vision-search",
+        "status": "ok",
+        "model": "qwen3-vl-plus",
+        "prompt_tokens": 3149,
+        "completion_tokens": 147,
+        "latency_ms": 4022
+      },
+      {
+        "endpoint": "vision-search",
+        "status": "ok",
+        "model": "qwen3-vl-plus",
+        "prompt_tokens": 1896,
+        "completion_tokens": 104,
+        "latency_ms": 2030
+      },
+      {
+        "endpoint": "chat",
+        "status": "ok",
+        "model": "qwen-plus",
+        "prompt_tokens": 5341,
+        "completion_tokens": 385,
+        "latency_ms": 9845
+      }
+    ]
+  }
+}
