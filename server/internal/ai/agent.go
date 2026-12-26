@@ -161,6 +161,12 @@ func (s *Service) collectAgentEvidence(ctx context.Context, req ChatRequest, his
 	if req.Context.Comparison != nil {
 		input += "\n" + req.Context.Comparison.description()
 	}
+	if req.Context.Tour == nil && containsAny(req.Message, []string{"看", "逛", "参观", "游览"}) &&
+		!containsAny(req.Message, []string{"看了", "看过", "逛了", "逛过", "不要", "不用", "无需", "别"}) {
+		if minutes, err := tour.QueryMinutes(req.Message); err == nil && minutes > 0 {
+			input += fmt.Sprintf("\n本轮提到 %d 分钟。若用户用简短的话给出参观时间和想看的内容，直接调用 plan_tour，按原话提取偏好。", minutes)
+		}
+	}
 	if route := req.Context.Tour; route != nil {
 		input += fmt.Sprintf("\n当前路线已有 %d/%d 站完成，上次的剩余预算为 %d 分钟。", route.Completed, len(route.Stops), route.RemainingMinutes)
 		if wantsTourAdjustment(req) {
