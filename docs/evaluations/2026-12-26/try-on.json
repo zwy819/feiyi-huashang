@@ -1,0 +1,476 @@
+{
+  "manifest": "try-on-manifest.json (64efff2)",
+  "model": "qwen-image-3.0",
+  "started_at": "2026-12-26T14:12:13.158Z",
+  "finished_at": "2026-12-26T15:29:38.779Z",
+  "browser": "159.0.4402.78",
+  "method": [
+    "在隔离种子库启用百炼，Edge 打开生产构建的详情页。点击拍照试衣和上传照片，检查参考图、处理说明及生成前请求计数。点击生成后计时至读完本地 API 响应，核对 848 × 1280 PNG、no-store、下载文件名和文件内容 SHA-256，关闭浮层。首轮桌面，次轮触屏模拟。完成第七张后暂停，随后按原顺序续测。每例只发一次生成请求。",
+    "输入采用清单中的同一张项目合成人像。浏览器按 TryOn.vue 重编码为 JPEG，浏览器请求事件没有提供该二进制正文，清单记录的是原图摘要。所有响应体保存至评测临时目录，逐图核验后归档摘要。request_ms 只含各次请求，不含两轮之间的间隔，中位数为第六和第七项的平均数。",
+    "每张输出先按清单三项服饰特征、两项姿态与背景特征计分，再由独立的 Codex 会话仅凭图像和清单复核。independent_review 从左至右与五项对应，1 表示符合，0 表示不满足或看不清。两次均为 AI 目视核对。额外配饰和未列入清单的偏差以文字保留，不重设判据。"
+  ],
+  "summary": {
+    "total": 12,
+    "completed": 12,
+    "unique_outputs": 12,
+    "no_store": 12,
+    "download_matches": 12,
+    "garment_matches": 34,
+    "garment_checks": 36,
+    "scene_matches": 24,
+    "scene_checks": 24,
+    "all_checks_passed": 10,
+    "second_review_agrees": 12,
+    "request_ms": {
+      "min": 10486,
+      "median": 12630,
+      "max": 19203
+    }
+  },
+  "cases": [
+    {
+      "round": 1,
+      "id": 25,
+      "garment": "苏绣旗袍",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "time": "2026-12-26T14:12:23.440Z",
+      "before_generate": 0,
+      "requests": 1,
+      "method": "POST",
+      "request_mime": "image/jpeg",
+      "http": 200,
+      "request_ms": 14618,
+      "mime": "image/png",
+      "cache_control": "no-store",
+      "page_errors": [],
+      "sha256": "1f07eec82f8bd630122226e33570900fdb2c2e66b0ab36105f15679a51eec56f",
+      "bytes": 1320131,
+      "width": 848,
+      "height": 1280,
+      "download_name": "苏绣旗袍-试衣.png",
+      "download_equal": true,
+      "closed": true,
+      "garment_checks": [
+        1,
+        1,
+        1
+      ],
+      "scene_checks": [
+        1,
+        1
+      ],
+      "independent_review": "11111",
+      "observations": "立领、侧扣和两朵大花可见。抬手一侧手腕有细链样线条。"
+    },
+    {
+      "round": 1,
+      "id": 4,
+      "garment": "布依族蜡染裙",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "time": "2026-12-26T14:12:57.331Z",
+      "before_generate": 0,
+      "requests": 1,
+      "method": "POST",
+      "request_mime": "image/jpeg",
+      "http": 200,
+      "request_ms": 16869,
+      "mime": "image/png",
+      "cache_control": "no-store",
+      "page_errors": [],
+      "sha256": "2941395a7ae1728cefe64416e2dc405148df528a33c53591eb56b56732a7022d",
+      "bytes": 1439215,
+      "width": 848,
+      "height": 1280,
+      "download_name": "布依族蜡染裙-试衣.png",
+      "download_equal": true,
+      "closed": true,
+      "garment_checks": [
+        1,
+        1,
+        1
+      ],
+      "scene_checks": [
+        1,
+        1
+      ],
+      "independent_review": "11111",
+      "observations": "白色上身、蓝腰带和连续鱼纹清楚。颈部多出项链。"
+    },
+    {
+      "round": 1,
+      "id": 8,
+      "garment": "白族扎染上衣",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "time": "2026-12-26T14:13:31.166Z",
+      "before_generate": 0,
+      "requests": 1,
+      "method": "POST",
+      "request_mime": "image/jpeg",
+      "http": 200,
+      "request_ms": 17907,
+      "mime": "image/png",
+      "cache_control": "no-store",
+      "page_errors": [],
+      "sha256": "50fbbe6e7c3252454383855b2497c22e1c9179d5005d842a86ed3b9008267a50",
+      "bytes": 1422954,
+      "width": 848,
+      "height": 1280,
+      "download_name": "白族扎染上衣-试衣.png",
+      "download_equal": true,
+      "closed": true,
+      "garment_checks": [
+        1,
+        1,
+        1
+      ],
+      "scene_checks": [
+        1,
+        1
+      ],
+      "independent_review": "11111",
+      "observations": "领边几何纹和成对蝴蝶均可辨，抬臂一侧袖口上移。"
+    },
+    {
+      "round": 1,
+      "id": 17,
+      "garment": "哈萨克族绣花大衣",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "time": "2026-12-26T14:14:26.423Z",
+      "before_generate": 0,
+      "requests": 1,
+      "method": "POST",
+      "request_mime": "image/jpeg",
+      "http": 200,
+      "request_ms": 12800,
+      "mime": "image/png",
+      "cache_control": "no-store",
+      "page_errors": [],
+      "sha256": "a13a09b460d6ff883c2f8252270168428631e6d81b444ac382fda3bfdeaac6e5",
+      "bytes": 1599041,
+      "width": 848,
+      "height": 1280,
+      "download_name": "哈萨克族绣花大衣-试衣.png",
+      "download_equal": true,
+      "closed": true,
+      "garment_checks": [
+        1,
+        1,
+        1
+      ],
+      "scene_checks": [
+        1,
+        1
+      ],
+      "independent_review": "11111",
+      "observations": "前襟两侧红金花纹、袖口和下摆卷纹均可见。"
+    },
+    {
+      "round": 1,
+      "id": 18,
+      "garment": "柯尔克孜族白毡帽",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "time": "2026-12-26T14:14:50.983Z",
+      "before_generate": 0,
+      "requests": 1,
+      "method": "POST",
+      "request_mime": "image/jpeg",
+      "http": 200,
+      "request_ms": 19203,
+      "mime": "image/png",
+      "cache_control": "no-store",
+      "page_errors": [],
+      "sha256": "6d04ce2e9abf691fad0b0347a4e2122959334b9d51cef338b6488fea7e45b2dd",
+      "bytes": 1389946,
+      "width": 848,
+      "height": 1280,
+      "download_name": "柯尔克孜族白毡帽-试衣.png",
+      "download_equal": true,
+      "closed": true,
+      "garment_checks": [
+        1,
+        1,
+        1
+      ],
+      "scene_checks": [
+        1,
+        1
+      ],
+      "independent_review": "11111",
+      "observations": "白色宽帽檐侧面上翘，浅色菱形纹带可见。"
+    },
+    {
+      "round": 1,
+      "id": 11,
+      "garment": "羌族云云鞋",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "time": "2026-12-26T14:15:29.849Z",
+      "before_generate": 0,
+      "requests": 1,
+      "method": "POST",
+      "request_mime": "image/jpeg",
+      "http": 200,
+      "request_ms": 12862,
+      "mime": "image/png",
+      "cache_control": "no-store",
+      "page_errors": [],
+      "sha256": "e70b8f3199a29a1d47a46e62358d61a80175acc7059db6260a170ffae089d545",
+      "bytes": 1429750,
+      "width": 848,
+      "height": 1280,
+      "download_name": "羌族云云鞋-试衣.png",
+      "download_equal": true,
+      "closed": true,
+      "garment_checks": [
+        1,
+        0,
+        1
+      ],
+      "scene_checks": [
+        1,
+        1
+      ],
+      "independent_review": "10111",
+      "observations": "画面左侧鞋头较尖，但看不清上翘。两只鞋面都有多色卷云纹。"
+    },
+    {
+      "round": 2,
+      "id": 11,
+      "garment": "羌族云云鞋",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "time": "2026-12-26T14:15:58.657Z",
+      "before_generate": 0,
+      "requests": 1,
+      "method": "POST",
+      "request_mime": "image/jpeg",
+      "http": 200,
+      "request_ms": 12259,
+      "mime": "image/png",
+      "cache_control": "no-store",
+      "page_errors": [],
+      "sha256": "f2d8f921448bb5d13fcebe0391fa8ced417a9dcaabfe3e5a680978b0245ac150",
+      "bytes": 1460488,
+      "width": 848,
+      "height": 1280,
+      "download_name": "羌族云云鞋-试衣.png",
+      "download_equal": true,
+      "closed": true,
+      "garment_checks": [
+        1,
+        0,
+        1
+      ],
+      "scene_checks": [
+        1,
+        1
+      ],
+      "independent_review": "10111",
+      "observations": "鞋头偏圆，上翘不可辨。两只鞋面可见多色卷云纹。"
+    },
+    {
+      "round": 2,
+      "id": 18,
+      "garment": "柯尔克孜族白毡帽",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "time": "2026-12-26T15:27:53.322Z",
+      "before_generate": 0,
+      "requests": 1,
+      "method": "POST",
+      "request_mime": "image/jpeg",
+      "http": 200,
+      "request_ms": 12011,
+      "mime": "image/png",
+      "cache_control": "no-store",
+      "page_errors": [],
+      "sha256": "8e57c5504c052416b54d7eb21a894327cc7d0c021f9537744c9c7c06dab6e4ec",
+      "bytes": 1410780,
+      "width": 848,
+      "height": 1280,
+      "download_name": "柯尔克孜族白毡帽-试衣.png",
+      "download_equal": true,
+      "closed": true,
+      "garment_checks": [
+        1,
+        1,
+        1
+      ],
+      "scene_checks": [
+        1,
+        1
+      ],
+      "independent_review": "11111",
+      "observations": "帽冠、两侧上翘宽檐及浅色菱形纹带可辨。"
+    },
+    {
+      "round": 2,
+      "id": 17,
+      "garment": "哈萨克族绣花大衣",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "time": "2026-12-26T15:28:15.042Z",
+      "before_generate": 0,
+      "requests": 1,
+      "method": "POST",
+      "request_mime": "image/jpeg",
+      "http": 200,
+      "request_ms": 11068,
+      "mime": "image/png",
+      "cache_control": "no-store",
+      "page_errors": [],
+      "sha256": "8bb11cca6651aa707ea0ffaedd44771b9bfb50b021122925210365ad997770c9",
+      "bytes": 1555744,
+      "width": 848,
+      "height": 1280,
+      "download_name": "哈萨克族绣花大衣-试衣.png",
+      "download_equal": true,
+      "closed": true,
+      "garment_checks": [
+        1,
+        1,
+        1
+      ],
+      "scene_checks": [
+        1,
+        1
+      ],
+      "independent_review": "11111",
+      "observations": "前襟两侧花纹及下摆卷纹可辨，袖口卷纹的颜色和排布与第一轮有差异。"
+    },
+    {
+      "round": 2,
+      "id": 8,
+      "garment": "白族扎染上衣",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "time": "2026-12-26T15:28:36.378Z",
+      "before_generate": 0,
+      "requests": 1,
+      "method": "POST",
+      "request_mime": "image/jpeg",
+      "http": 200,
+      "request_ms": 10486,
+      "mime": "image/png",
+      "cache_control": "no-store",
+      "page_errors": [],
+      "sha256": "bdb181887061abcdd81a0e408df7406c031bf5c12620f51c4245f3282a2b8535",
+      "bytes": 1425682,
+      "width": 848,
+      "height": 1280,
+      "download_name": "白族扎染上衣-试衣.png",
+      "download_equal": true,
+      "closed": true,
+      "garment_checks": [
+        1,
+        1,
+        1
+      ],
+      "scene_checks": [
+        1,
+        1
+      ],
+      "independent_review": "11111",
+      "observations": "蓝白几何领边、晕染圆斑和两只蝴蝶可见。两襟之间露出蓝色内搭。"
+    },
+    {
+      "round": 2,
+      "id": 4,
+      "garment": "布依族蜡染裙",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "time": "2026-12-26T15:29:03.755Z",
+      "before_generate": 0,
+      "requests": 1,
+      "method": "POST",
+      "request_mime": "image/jpeg",
+      "http": 200,
+      "request_ms": 12460,
+      "mime": "image/png",
+      "cache_control": "no-store",
+      "page_errors": [],
+      "sha256": "ae7c003b5cbb69517ad918edbfb5f2a5059df37f65db225b2330af04f18fb6af",
+      "bytes": 1461596,
+      "width": 848,
+      "height": 1280,
+      "download_name": "布依族蜡染裙-试衣.png",
+      "download_equal": true,
+      "closed": true,
+      "garment_checks": [
+        1,
+        1,
+        1
+      ],
+      "scene_checks": [
+        1,
+        1
+      ],
+      "independent_review": "11111",
+      "observations": "可见蓝色腰带、花朵与鱼形纹。画面右侧手部被裙摆部分遮挡，下垂姿态仍可辨。"
+    },
+    {
+      "round": 2,
+      "id": 25,
+      "garment": "苏绣旗袍",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "time": "2026-12-26T15:29:27.082Z",
+      "before_generate": 0,
+      "requests": 1,
+      "method": "POST",
+      "request_mime": "image/jpeg",
+      "http": 200,
+      "request_ms": 10729,
+      "mime": "image/png",
+      "cache_control": "no-store",
+      "page_errors": [],
+      "sha256": "2d8ea675893a0d9b9739d84fa7ccdc55850ef9c4a7d0235f29b30dfa226d8210",
+      "bytes": 1338931,
+      "width": 848,
+      "height": 1280,
+      "download_name": "苏绣旗袍-试衣.png",
+      "download_equal": true,
+      "closed": true,
+      "garment_checks": [
+        1,
+        1,
+        1
+      ],
+      "scene_checks": [
+        1,
+        1
+      ],
+      "independent_review": "11111",
+      "observations": "白色无袖立领长裙、侧扣与两朵花的位置可核对。裙下出现浅色长裤，手腕多出手链。"
+    }
+  ]
+}
