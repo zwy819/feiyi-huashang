@@ -39,6 +39,28 @@ pnpm eval:ai --review ../docs/evaluation-current.json
 
 ## 检索对照
 
+### 2026 年 12 月 26 日 · 换一种问法还能答全吗？
+
+固定题和首批追加题参与过调优。在 `ecf6615` 冻结选句代码后，四个独立 AI 会话按分配的技艺资料拟题。校对问题指代和原文片段后，在 `2f9ff3e` 保存 [12 组配对题](../server/knowledge/eval/explanations-pairs.json)，再进行在线测试。4 组单篇、8 组跨篇，涉及 20 篇资料。同组 a、b 共享必要事实与出处，41 项事实各检查两次。测试衡量同一知识库内的措辞变化，部分事实在旧题出现过。
+
+两组配置共发起 592 次独立请求，全部完成。题号、HTTP 状态、正文、引文、分流和用量逐项归档。各列取两轮通过题号的交集，末列按组要求 a、b 两问在两轮中均通过。[完整答复、判分及耗时](evaluations/2026-12-26/answer-release.json)
+
+| 配置 | 固定 100 题 | 追加 24 题 | 配对 24 问 | 四次均过 |
+| --- | ---: | ---: | ---: | ---: |
+| 全程 `qwen-plus` | 99/100 | 23/24 | 23/24 | 11/12 组 |
+| 独立选句改用 `qwen4-35b-a3b` | 94/100 | 21/24 | 23/24 | 11/12 组 |
+
+主模型在三组的第一轮依次通过 99、23、23 题，第二轮为 100、24、24。对 h04，服务端将“处理布料”识别为工序，模型选中染前画样、绞扎。对 h20，模型按制作依据、精度和用途选句，指出细节可能经过简化、补全或艺术处理。两题均由前一版两轮漏答变为两轮通过。e19 两轮也都答全。
+
+第一轮的 e45 引到捆扎和晕纹，漏掉指定资料中的绞扎、拆线。h21 引到安顺两类蜡染工序相近的概述，缺少两者用铜制蜡刀在白布绘蜡后浸染的原句。p03a 在六句中用了四句介绍南京云锦，漏掉蜀锦的图案循环与经纬组织。候选配置的 p10a 第二轮只答了多层腰带，缺少拼合方法和图案。
+
+| 固定题，每组 200 次 | 两轮通过数 | 正文与引文相同 | 原句可定位 | 首段 P50 / P95 | 完成 P95 | 输入 / 输出 Token |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 全程 `qwen-plus` | 99、100 | 83/100 | 502/502 | 546 / 905 ms | 1,359 ms | 449,458 / 3,620 |
+| 选句改用 35B | 96、96 | 72/100 | 424/424 | 620 / 2,095 ms | 2,203 ms | 424,642 / 7,667 |
+
+两组均有 198/200 次固定题、46/48 次追加题、48/48 次配对问法走独立选句。聊天与规划用量按实际模型保存在 `summary[].fixed.usage_by_model` 等字段。候选配置在固定题上的 200 次里，198 次使用 35B，其余 2 次使用主模型。
+
 ### 2026 年 12 月 26 日 · 100 道固定题
 
 固定题由 [e01–e50](../server/knowledge/eval/explanations.json) 和 [e51–e100](../server/knowledge/eval/explanations-extra.json) 组成，共 61 道解释题、39 道比较题。调用 `/api/ai/chat`，每题从首页独立提问。自动检查要求 HTTP 200、SSE 正常结束、引文编号有效、指定来源齐全，并命中题目要求的事实及关键词。324 项事实中，313 项带 `source_group`，需与相应出处出现在同一引用段。其余 11 项和 25 个关键词在整份答复内查找，题目所需来源另行检查。
@@ -66,7 +88,7 @@ pnpm eval:ai --review ../docs/evaluation-current.json
 - **e19 的候选被挤出。** 早期查馆藏得到空列表，空摘要占掉一个证据名额。《白族扎染》从召回第 6 退至合并第 9。去掉空摘要后，两侧原文都能保留。末阶段两轮均引出白棉布或棉麻混纺布，以及冷水鱼皮的韧性和耐磨性。
 - **e92 的原句选择不全。** 黎锦与苗族服饰两篇资料都入选，回答仍漏掉两处记忆线索。服务端提取问题中的双字词，只提示出现在至少两篇资料、合计至多三个原句中的词及对应编号，最多八组。末阶段两轮均选中族群记忆和迁徙记忆的原句。
 
-### 代码冻结后另测 24 道新问法
+### 首次冻结后的 24 道追加题 · f154114
 
 四个独立 AI 会话分别只读 27 篇项目资料中的一组，出题时未提供程序或旧题。核对原文后，在 `edcd01a` 固定 [h01–h24 及 82 项判据](../server/knowledge/eval/explanations-followup.json)，再发起问答。单篇、跨篇各 12 道，部分问题复用了固定题涉及的事实。每种配置 46/48 次走独立选句，h20 两轮均用主模型。[在线答复和复核摘录](evaluations/2026-12-26/answer-followup.json)
 
@@ -137,18 +159,28 @@ pnpm eval:ai --review ../docs/evaluation-current.json
 
 ### 运行与离线重评
 
-在 `client/` 用 PowerShell 7 重评现有归档，只需要 Node.js 和 pnpm。前两条命令各复算 1,200 次固定题作答，第三条复算 96 次新问法，第四条读取一份早期单轮报告。
+在 `client/` 用 PowerShell 7 和 Node.js 重评。下面的循环复算修订后的 592 次答复，并直接从种子库核对 1,569 处引文。将 `$db` 指向已完成知识摄取的对应数据库。只复算判分时可省略 `--source-db $db`。
 
 ```powershell
 $archive = "../docs/evaluations/2026-12-26"
 $sets = "../server/knowledge/eval"
+$db = "../server/data/nonlegacy.db"
+foreach ($suffix in @("", "-extra", "-followup", "-pairs")) {
+  pnpm eval:ai --rescore "$archive/answer-release.json" `
+    --dataset "$sets/explanations$suffix.json" --source-db $db
+}
+```
+
+以下命令复算历史归档。前两条各检查 1,200 次固定题，第三条检查 96 次追加题，第四条读取一份早期单轮报告。
+
+```powershell
 pnpm eval:ai --rescore "$archive/routing-audit.json" --dataset "$sets/explanations.json"
 pnpm eval:ai --rescore "$archive/routing-audit.json" --dataset "$sets/explanations-extra.json"
 pnpm eval:ai --rescore "$archive/answer-followup.json" --dataset "$sets/explanations-followup.json"
 pnpm eval:ai --rescore "$archive/hybrid-v3-2.json" --dataset "$sets/explanations.json"
 ```
 
-多轮归档用 `runs[].items[].response` 指向 `responses` 中去重的答复。重评先核对题集 SHA-256（UTF-8、LF 换行）、每轮题号和答复摘要，再按存档的 HTTP 状态、结束标记、正文及引文标题调用 `checkAnswer`。查看 `by_run` 的阶段、模型、轮次、通过数与失分题号。`changed` 列出与存档判分不同的题目。52 组共 2,496 次作答复算后判分变化 0 次。
+多轮归档用 `runs[].items[].response` 指向 `responses` 中去重的答复。重评先核对题集 SHA-256（UTF-8、LF 换行）、每轮题号和答复摘要，再按存档的 HTTP 状态、结束标记、正文及引文标题调用 `checkAnswer`。查看 `by_run` 的阶段、模型、轮次、通过数与失分题号。`changed` 列出与存档判分不同的题目。历史 52 组加修订后 16 组共 3,088 次作答，逐条复算后判分变化 0 次。
 
 要核对引用的原句，在前三条命令后追加 `--source-db ../server/data/nonlegacy.db`，也可指定保留当时资料的隔离库。此步骤使用 Node.js 的 `node:sqlite` 模块，本轮使用 24.13.0。服务端先完成种子资料摄取，复核工具以只读方式连接 SQLite。它核对 192 份文档的快照摘要，再根据 `doc_key`、类型和标题检查引用编号前的文本是否连续出现在原文中。两份独立数据库的核对结果一致，三份题集分别有 3,004、2,597、319 处原句通过核验。另有 3 处动态统计，按 `citations.statistics` 单列。
 
@@ -170,7 +202,7 @@ AI_EMBEDDING_DIM=1024
 
 ```powershell
 $batch = "plus"
-foreach ($suffix in @("", "-extra", "-followup")) {
+foreach ($suffix in @("", "-extra", "-followup", "-pairs")) {
   foreach ($round in 1, 2) {
     $data = "../server/knowledge/eval/explanations$suffix.json"
     pnpm eval:ai --dataset $data --retrieval hybrid --evidence-trace `

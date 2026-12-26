@@ -251,7 +251,7 @@ pnpm eval:ai --limit 10
 
 报告检查民族/工艺事实关键词、实际被引用的来源、编号有效性、完整结束事件、拒答与注入禁词，并保留完整回答、来源和工具轨迹。`automatic_rate` 是自动检查通过率；逐题填写 `review.fact_correct`、`review.citation_supported` 和审核人后，才能汇总事实正确率与引用支持率。评测集在 `server/knowledge/eval/questions.json`，基于 40 件种子馆藏；改变馆藏后须更新参考答案。详见 [评测说明](docs/EVALUATION.md)。
 
-工艺问答另测 [e01–e50](server/knowledge/eval/explanations.json) 和 [e51–e100](server/knowledge/eval/explanations-extra.json)，逐段核对必要事实和出处。代码冻结后又根据同一批资料编写了 [24 道新问题](server/knowledge/eval/explanations-followup.json)。`qwen-plus` 在两轮均通过的题数分别为固定题 100/100、新问法 22/24。复测命令和失败样例见 [答案级评测](docs/EVALUATION.md#检索对照)和 [30 页技术文档](docs/非遗华裳-技术文档.pdf)。
+工艺问答按必要事实、出处和引用段落自动判分。在 `ecf6615` 的两轮百炼复测中，`qwen-plus` 两轮都答全的有固定题 99/100、首批追加题 23/24。再用 12 组同义问法检验稳定性，11 组的两种问法在两轮中都通过。题集与复现步骤见 [答案级评测](docs/EVALUATION.md#检索对照)和 [30 页技术文档](docs/非遗华裳-技术文档.pdf)。
 
 ### 本地模拟模型接口
 
