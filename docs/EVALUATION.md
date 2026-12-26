@@ -389,6 +389,43 @@ pnpm eval:vision --allow-live --manifest ../docs/vision-clear-manifest.json --ou
 
 同日用 `--check-only` 在重新初始化的种子库核对清单，40/40 张封面均唯一匹配到目标馆藏。
 
+### 2026 年 12 月 26 日图录比对和馆外拒识
+
+从克利夫兰艺术博物馆（The Cleveland Museum of Art）开放接口取 60 张标为 CC0 的服饰藏品照片。按头饰、外套、袍服、其他衣裙分层，每类 5 张供开发、10 张供验收。选取规则、登录号、来源链接、图像尺寸和 SHA-256 保存在[馆外清单](evaluations/2026-12-26/vision-outside-manifest.json)。清单在图录检索改动前提交为 `cdf7765`。只发图像和服务端构造的提示，来源、分组和期望 ID 留在本地。
+
+表中清晰图、遮挡图和局部图都来自同一组 40 件项目馆藏的数字复原封面。各配置重新读图，馆内按 40 件计分。馆外按成功返回中出现任一候选计误推，三组均成功 40 次。[图录对照和逐次用量](evaluations/2026-12-26/vision-catalog.json)
+
+| 模型与方法 | 清晰 Top-1 / Top-3 | 清晰 P95 | 馆外误推 | 遮挡 → 补图 Top-3 |
+| --- | ---: | ---: | ---: | ---: |
+| qwen3-vl-plus，属性匹配 | 17 / 23 | 5,057 ms | 39/40 | 22 → 22 |
+| qwen3-vl-plus，图录比对 | 24 / 33 | 4,259 ms | 25/40 | 31 → 30 |
+| qwen4-35b-a3b，图录比对 | 25 / 26 | 3,396 ms | 8/40 | 24 → 25 |
+
+- 属性组的馆内两列来自下节的固定属性复测，馆外用同一套排序另测。启用图录后，VL 的清晰封面新增 11 件前三命中，福建惠安女服饰退出前三。按上述四类的顺序，VL 馆外误推为 5、6、8、6 张，35B 为 5、0、1、2 张。
+- VL 补图找回初次漏掉的 2/9 件，福建惠安女服饰和赫哲族鱼皮衣。汉族缂丝吉服、藏族安多袍和湖北土家族摆手舞衣退出前三。40 对请求用时之和的 P50 / P95 为 6,078 / 7,427 ms。35B 找回 2/16 件，成功返回的 39 对保留初次命中，另 1 对侗族亮布衣补图返回 HTTP 502，计作补图未命中。
+- 归档包括 40 次旧版馆外测试和两种图录配置各 160 次请求。用相同种子库将 359 次成功响应的属性和补图观察交给 Go 排序，候选 ID 和顺序全部一致。
+- [浏览器验收](evaluations/2026-12-26/vision-browser.json)在 390 px 下回放首图无候选、补图找到福建惠安女服饰的响应，在 1,440 px 下回放三候选对照。另用百炼走完苗族百褶裙的首图、补图、对照选择和详情追问。每次确认前均未上传照片。发送草稿的展品 ID 为 1，回答带 6 条来源。
+
+从 `client/` 复现馆外组。先下载并核对验收分组，再对启动的本地 API 运行检查。修改 `AI_VISION_MODEL` 后重启后端，实测时为不同模型指定不同的输出文件。
+
+```powershell
+$list = Get-Content ../docs/evaluations/2026-12-26/vision-outside-manifest.json -Raw -Encoding utf8 | ConvertFrom-Json
+$samples = @($list.samples | Where-Object split -EQ evaluation)
+$target = Join-Path ([IO.Path]::GetTempPath()) "feiyi-cma"
+New-Item -ItemType Directory -Path (Join-Path $target "cma-photos") -Force | Out-Null
+foreach ($item in $samples) {
+  $file = Join-Path $target $item.image
+  Invoke-WebRequest -Uri $item.image_url -OutFile $file -ErrorAction Stop
+  if ((Get-FileHash $file -Algorithm SHA256).Hash -ne $item.sha256) {
+    throw "图片摘要不符 $($item.id)"
+  }
+}
+$manifest = Join-Path $target "outside.json"
+@{ samples = $samples } | ConvertTo-Json -Depth 8 | Set-Content -Encoding utf8 $manifest
+pnpm eval:vision --check-only --manifest $manifest
+pnpm eval:vision --allow-live --manifest $manifest --out "$target/outside-vl.json"
+```
+
 ### 2026 年 12 月 26 日固定属性对照
 
 第一步用六批既有属性改进形制、稀有双字词和补图检索词的匹配。第二步冻结排序，用 `qwen3-vl-plus` 重新上传 [40 张清晰图](evaluations/2026-12-26/vision-release-clear.json) 和 [40 张遮挡图及配对局部图](evaluations/2026-12-26/vision-release-controlled.json)。同一张图产生一份属性，同时交给旧版和新版 Go 排序。每次都使用相同的 40 件馆藏。新版离线回放的 120 组候选 ID 与在线顺序逐一相同。[排序文件摘要、逐图结果与增减项](evaluations/2026-12-26/vision-replay.json)
@@ -415,7 +452,7 @@ crop=iw/2:ih/3:iw/4:ih/3
 
 ### 独立照片评测
 
-目标集共 200 张，已有 40 张数字复原封面。另需馆内实拍 60 张、真实遮挡或局部 60 张、馆外 40 张。截至本轮，这三组独立照片各为 0 张。人工遮挡及裁剪复用原封面，不计入独立图片数。清单使用相对清单文件的图片路径，按原图、遮挡、局部及馆藏外标注。一个样本可对应多个可接受的馆藏 ID。馆藏外样本使用空数组。
+目标集共 200 张，本轮已计入 80 张，含数字复原封面 40/40 和馆外验收照片 40/40。馆内实拍 0/60，现场遮挡或局部 0/60。开发用馆外照片、同一封面的人工遮挡和裁剪图单独统计。图片路径相对清单文件解析。馆内样本可对应多个可接受的馆藏 ID，馆藏外样本使用空数组。
 
 ```json
 {
