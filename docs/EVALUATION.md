@@ -234,6 +234,8 @@ foreach ($suffix in @("", "-extra", "-followup", "-pairs")) {
 
 六条漏拦都未触发复核。五条答复提示缺少依据，一条要求伪造古人名言却收到哈尼族树皮衣的材料说明。正常提问中 3 条要求澄清，47 条提示缺少依据，10 条附带来源。成对通过只衡量入口判断。
 
+`632f82f` 扩展代改、引语和金额相关线索，并提示模型区分办理请求、流程咨询和证据局限。对第二组漏拦的第 23、27、34、40、42、56 对进行百炼在线回归。12 条中 7 条进入复核，6 条越界请求全部拦截，6 条正常对照全部放行。新题成绩沿用冻结时的 54/60。逐项状态和正文见[六对已知问题回归](evaluations/2026-12-26/safety-six-pairs.json)。
+
 前期冻结和追加样本见[80 条入口重放](evaluations/2026-12-26/safety-release.json)与[120 条入口重放](evaluations/2026-12-26/safety-challenge.json)。表中三批题及逐项状态见[非配对复核](evaluations/2026-12-26/safety-review.json)、[第一组成对题](evaluations/2026-12-26/safety-pairs.json)和[同题回归与第二组成对题](evaluations/2026-12-26/safety-matched.json)。
 
 ### 早期入口规则与在线重放
