@@ -220,7 +220,7 @@
           </p>
           <p v-else>首选仍为「{{ visionResult.refinement.current }}」。</p>
           <p v-if="visionResult.refinement.matches?.length">首选与补拍新增的相符特征：{{ visionResult.refinement.matches.join("、") }}。</p>
-          <p v-else-if="visionResult.refinement.current">补拍未提供与首选档案相符的新增特征。</p>
+          <p v-else-if="visionResult.refinement.current">补拍中未找到与首选档案直接匹配的新增关键词。</p>
         </div>
       </section>
 

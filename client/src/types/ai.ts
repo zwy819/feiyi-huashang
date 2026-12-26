@@ -87,6 +87,7 @@ export interface AiVisionResult {
   refinement?: {
     observed: string[];
     keywords?: string[];
+    catalog_ids?: number[] | null;
     matches?: string[];
     previous: string;
     current: string;
