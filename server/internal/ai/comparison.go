@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"fmt"
+	"regexp"
 	"strings"
 	"time"
 
@@ -57,7 +58,11 @@ func (s *Service) comparisonGarments(ctx context.Context, ids [2]int64) ([2]*mod
 	return garments, nil
 }
 
+// “处理布料”问工序，只有另外询问材质时才读用料字段。
+var fabricOperation = regexp.MustCompile(`(处理|整理|折叠|浸泡|捆扎|裁剪)(这些|这种|整块)?[布面]料|[布面]料(怎么|如何|怎样)(处理|整理|折叠|浸泡|捆扎|裁剪)`)
+
 func asksMaterial(question string) bool {
+	question = fabricOperation.ReplaceAllString(question, "")
 	return containsAny(question, []string{"用料", "材质", "材料", "面料", "布料", "什么料子", "基材"})
 }
 
@@ -67,6 +72,8 @@ func asksCraft(question string) bool {
 
 func comparisonTerms(question string) (string, []string) {
 	switch {
+	case containsAny(question, []string{"染色前", "浸染前", "染前", "入染前"}):
+		return "染前处理", []string{"绘蜡", "蘸蜡", "上蜡", "画样", "绞扎", "捆扎", "扎结", "防染"}
 	case containsAny(question, []string{"纹样", "纹路", "花纹", "图案", "晕染", "裂纹"}):
 		if containsAny(question, []string{"边缘", "过渡", "晕染", "裂纹"}) {
 			return "纹样边缘", []string{"冰裂", "龟裂", "裂纹", "晕纹", "晕染", "过渡", "轮廓"}
@@ -106,7 +113,8 @@ func (s *Service) comparisonEvidence(ctx context.Context, pair *ComparisonContex
 			}
 		}
 	}
-	direct := (material || craft) && !containsAny(question, []string{"为什么", "如何", "怎么", "路线", "哪里", "哪处"})
+	direct := (material || craft) && !fabricOperation.MatchString(question) &&
+		!containsAny(question, []string{"为什么", "如何", "怎么", "怎样", "路线", "哪里", "哪处"})
 	var hotspots, archives []evidenceItem
 	for side, garment := range garments {
 		label := [2]string{"左侧", "右侧"}[side] + "「" + garment.Name + "」"
