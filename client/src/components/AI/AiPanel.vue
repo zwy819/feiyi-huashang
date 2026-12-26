@@ -7,6 +7,7 @@
     :content-class="panelClasses"
     :content-style="panelStyle"
     slide
+    plain-backdrop
     @close="close"
     @focus-open.prevent
     @focus-close.prevent

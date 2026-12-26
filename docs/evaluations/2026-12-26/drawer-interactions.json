@@ -1,0 +1,1443 @@
+{
+  "config": {
+    "before": "dc78c22 的前端组件，两层使用 blur(2px)。",
+    "after": "织语与回答来源使用 plain-backdrop，深色遮罩透明度 30%，其他面板保留模糊。",
+    "controls": "每种视口运行五对，轮换先后顺序。每对使用同一份隔离种子库与同一 Mock 服务。每项启动新的无头浏览器。此前优化首屏图片的实验另见 performance-retest.json。",
+    "measurement": "记录四个 pointerdown 的时间与按钮名。以 web-vitals 最后一次更新为该次四步会话 INP，按事件开始时间匹配最后一个已触发的按钮，容许 2 ms 时间误差。backdrop_filters 为两个遮罩的计算样式。关闭来源后核对焦点是否返回打开它的按钮。",
+    "steps": "slowest_step 从 1 起，对应 actions。键盘验收另外使用 S3 引用入口，按 Esc 返回，再用空格打开全部来源、回车关闭，按 Esc 返回首页入口。"
+  },
+  "after_sha256_utf8_lf": {
+    "client/src/components/AI/AiPanel.vue": "4d07d3fd5715affc33463a50cf874d69592351ac9272087b1171a7986d6e9bc5",
+    "client/src/components/AI/SourceDrawer.vue": "5ef2cc5bb48d9fa6927dc1b74b3b9c2aea0336bf25cc41357cb71b0cd80edb0d",
+    "client/src/components/Common/AppSheet.vue": "1b146f2d39cc563f9227bdc51d5dcbd240f476ad24087e6a7ac701b5d6443e5c"
+  },
+  "summary": [
+    {
+      "width": 390,
+      "results": [
+        {
+          "version": "before",
+          "samples": [
+            432,
+            424,
+            432,
+            440,
+            400
+          ],
+          "median_ms": 432,
+          "restored_focus": 5
+        },
+        {
+          "version": "after",
+          "samples": [
+            144,
+            152,
+            136,
+            144,
+            144
+          ],
+          "median_ms": 144,
+          "restored_focus": 5
+        }
+      ],
+      "faster_pairs": 5
+    },
+    {
+      "width": 1440,
+      "results": [
+        {
+          "version": "before",
+          "samples": [
+            752,
+            848,
+            592,
+            1040,
+            752
+          ],
+          "median_ms": 752,
+          "restored_focus": 5
+        },
+        {
+          "version": "after",
+          "samples": [
+            232,
+            536,
+            368,
+            168,
+            200
+          ],
+          "median_ms": 232,
+          "restored_focus": 5
+        }
+      ],
+      "faster_pairs": 5
+    }
+  ],
+  "keyboard": [
+    {
+      "width": 1440,
+      "highlighted": "S3",
+      "focus_after_escape": true,
+      "focus_after_button": true,
+      "outer_escape_return": true,
+      "scroll_y": 0,
+      "page_errors": []
+    },
+    {
+      "width": 390,
+      "highlighted": "S3",
+      "focus_after_escape": true,
+      "focus_after_button": true,
+      "outer_escape_return": true,
+      "scroll_y": 0,
+      "page_errors": []
+    },
+    {
+      "width": 320,
+      "highlighted": "S3",
+      "focus_after_escape": true,
+      "focus_after_button": true,
+      "outer_escape_return": true,
+      "scroll_y": 0,
+      "page_errors": []
+    }
+  ],
+  "started_at": "2026-12-26T11:39:32.455Z",
+  "library": "web-vitals 6.2.3",
+  "protocol": "每项新建无头 Edge，SwiftShader，设备缩放移动 2、桌面 1。生产构建与回环 Mock API，连接同一服务，无额外限速。页面 networkidle 后依次执行四项操作，每项后等待 240 ms，关闭来源后再等待 700 ms。记录 onINP(reportAllChanges) 最后一次更新及触发事件。",
+  "actions": [
+    "打开织语 AI 导览",
+    "苗族百褶裙",
+    "展开来源",
+    "关闭来源"
+  ],
+  "runs": [
+    {
+      "round": 1,
+      "version": "before",
+      "width": 390,
+      "height": 844,
+      "edge": "159.0.4402.78",
+      "input": "tap",
+      "inp_ms": 432,
+      "slowest_step": 4,
+      "backdrop_filters": [
+        "blur(2px)",
+        "blur(2px)"
+      ],
+      "focus_restored": true,
+      "actions": [
+        {
+          "time": 1106.9000000059605,
+          "button": "打开织语 AI 导览"
+        },
+        {
+          "time": 1985.6000000014901,
+          "button": "◇\n苗族百褶裙的裙褶为什么要压这么多道？"
+        },
+        {
+          "time": 2575.4000000059605,
+          "button": "来源 3"
+        },
+        {
+          "time": 3185.8000000044703,
+          "button": "关闭来源"
+        }
+      ],
+      "metric_updates": [
+        {
+          "value": 8,
+          "events": [
+            "pointerdown"
+          ],
+          "start": 1106.9000000059605,
+          "interaction_id": 9436,
+          "input_delay": 7,
+          "processing_ms": 1
+        },
+        {
+          "value": 72,
+          "events": [
+            "click"
+          ],
+          "start": 1107,
+          "interaction_id": 9436,
+          "input_delay": 16,
+          "processing_ms": 5
+        },
+        {
+          "value": 320,
+          "events": [
+            "pointerdown"
+          ],
+          "start": 1985.6000000014901,
+          "interaction_id": 9443,
+          "input_delay": 76,
+          "processing_ms": 1
+        },
+        {
+          "value": 336,
+          "events": [
+            "click"
+          ],
+          "start": 2575.5,
+          "interaction_id": 9450,
+          "input_delay": 55,
+          "processing_ms": 92
+        },
+        {
+          "value": 432,
+          "events": [
+            "click"
+          ],
+          "start": 3185.8000000044703,
+          "interaction_id": 9457,
+          "input_delay": 125,
+          "processing_ms": 22
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "version": "after",
+      "width": 390,
+      "height": 844,
+      "edge": "159.0.4402.78",
+      "input": "tap",
+      "inp_ms": 144,
+      "slowest_step": 2,
+      "backdrop_filters": [
+        "none",
+        "none"
+      ],
+      "focus_restored": true,
+      "actions": [
+        {
+          "time": 1178.8999999985099,
+          "button": "打开织语 AI 导览"
+        },
+        {
+          "time": 1897,
+          "button": "◇\n苗族百褶裙的裙褶为什么要压这么多道？"
+        },
+        {
+          "time": 2274,
+          "button": "来源 3"
+        },
+        {
+          "time": 2716.10000000149,
+          "button": "关闭来源"
+        }
+      ],
+      "metric_updates": [
+        {
+          "value": 0,
+          "events": [
+            "pointerdown"
+          ],
+          "start": 1178.8999999985099,
+          "interaction_id": 3518,
+          "input_delay": 2,
+          "processing_ms": 1
+        },
+        {
+          "value": 72,
+          "events": [
+            "click"
+          ],
+          "start": 1179,
+          "interaction_id": 3518,
+          "input_delay": 6,
+          "processing_ms": 7
+        },
+        {
+          "value": 144,
+          "events": [
+            "click"
+          ],
+          "start": 1897.1000000014901,
+          "interaction_id": 3525,
+          "input_delay": 41,
+          "processing_ms": 36
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "version": "before",
+      "width": 1440,
+      "height": 900,
+      "edge": "159.0.4402.78",
+      "input": "click",
+      "inp_ms": 752,
+      "slowest_step": 3,
+      "backdrop_filters": [
+        "blur(2px)",
+        "blur(2px)"
+      ],
+      "focus_restored": true,
+      "actions": [
+        {
+          "time": 1639.9000000059605,
+          "button": "打开织语 AI 导览"
+        },
+        {
+          "time": 2714.5,
+          "button": "◇\n苗族百褶裙的裙褶为什么要压这么多道？"
+        },
+        {
+          "time": 3698.3000000044703,
+          "button": "来源 3"
+        },
+        {
+          "time": 4850.9000000059605,
+          "button": "关闭来源"
+        }
+      ],
+      "metric_updates": [
+        {
+          "value": 536,
+          "events": [
+            "pointerdown",
+            "pointerup",
+            "click",
+            "pointerdown"
+          ],
+          "start": 1639.9000000059605,
+          "interaction_id": 5295,
+          "input_delay": 3,
+          "processing_ms": 2
+        },
+        {
+          "value": 736,
+          "events": [
+            "pointerdown"
+          ],
+          "start": 2714.5,
+          "interaction_id": 5302,
+          "input_delay": 8,
+          "processing_ms": 1
+        },
+        {
+          "value": 752,
+          "events": [
+            "pointerdown"
+          ],
+          "start": 3698.3000000044703,
+          "interaction_id": 5309,
+          "input_delay": 1,
+          "processing_ms": 2
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "version": "after",
+      "width": 1440,
+      "height": 900,
+      "edge": "159.0.4402.78",
+      "input": "click",
+      "inp_ms": 232,
+      "slowest_step": 1,
+      "backdrop_filters": [
+        "none",
+        "none"
+      ],
+      "focus_restored": true,
+      "actions": [
+        {
+          "time": 1585.3000000044703,
+          "button": "打开织语 AI 导览"
+        },
+        {
+          "time": 2191.9000000059605,
+          "button": "◇\n苗族百褶裙的裙褶为什么要压这么多道？"
+        },
+        {
+          "time": 2664.4000000059605,
+          "button": "来源 3"
+        },
+        {
+          "time": 3018.9000000059605,
+          "button": "关闭来源"
+        }
+      ],
+      "metric_updates": [
+        {
+          "value": 232,
+          "events": [
+            "pointerdown",
+            "pointerdown"
+          ],
+          "start": 1585.3000000044703,
+          "interaction_id": 3185,
+          "input_delay": 1,
+          "processing_ms": 1
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "version": "after",
+      "width": 390,
+      "height": 844,
+      "edge": "159.0.4402.78",
+      "input": "tap",
+      "inp_ms": 152,
+      "slowest_step": 3,
+      "backdrop_filters": [
+        "none",
+        "none"
+      ],
+      "focus_restored": true,
+      "actions": [
+        {
+          "time": 1306.4000000059605,
+          "button": "打开织语 AI 导览"
+        },
+        {
+          "time": 2095.8000000044703,
+          "button": "◇\n苗族百褶裙的裙褶为什么要压这么多道？"
+        },
+        {
+          "time": 2495.8000000044703,
+          "button": "来源 3"
+        },
+        {
+          "time": 2953.3000000044703,
+          "button": "关闭来源"
+        }
+      ],
+      "metric_updates": [
+        {
+          "value": 0,
+          "events": [
+            "pointerdown"
+          ],
+          "start": 1306.4000000059605,
+          "interaction_id": 7466,
+          "input_delay": 2,
+          "processing_ms": 1
+        },
+        {
+          "value": 80,
+          "events": [
+            "click"
+          ],
+          "start": 1306.4000000059605,
+          "interaction_id": 7466,
+          "input_delay": 12,
+          "processing_ms": 10
+        },
+        {
+          "value": 128,
+          "events": [
+            "click"
+          ],
+          "start": 2095.9000000059605,
+          "interaction_id": 7473,
+          "input_delay": 23,
+          "processing_ms": 57
+        },
+        {
+          "value": 152,
+          "events": [
+            "click"
+          ],
+          "start": 2496.10000000149,
+          "interaction_id": 7480,
+          "input_delay": 22,
+          "processing_ms": 45
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "version": "before",
+      "width": 390,
+      "height": 844,
+      "edge": "159.0.4402.78",
+      "input": "tap",
+      "inp_ms": 424,
+      "slowest_step": 4,
+      "backdrop_filters": [
+        "blur(2px)",
+        "blur(2px)"
+      ],
+      "focus_restored": true,
+      "actions": [
+        {
+          "time": 1280.2000000029802,
+          "button": "打开织语 AI 导览"
+        },
+        {
+          "time": 2298.5,
+          "button": "◇\n苗族百褶裙的裙褶为什么要压这么多道？"
+        },
+        {
+          "time": 2897.3000000044703,
+          "button": "来源 3"
+        },
+        {
+          "time": 3491.10000000149,
+          "button": "关闭来源"
+        }
+      ],
+      "metric_updates": [
+        {
+          "value": 8,
+          "events": [
+            "pointerdown"
+          ],
+          "start": 1280.2000000029802,
+          "interaction_id": 4390,
+          "input_delay": 3,
+          "processing_ms": 1
+        },
+        {
+          "value": 80,
+          "events": [
+            "click"
+          ],
+          "start": 1280.3000000044703,
+          "interaction_id": 4390,
+          "input_delay": 11,
+          "processing_ms": 6
+        },
+        {
+          "value": 112,
+          "events": [
+            "pointerdown",
+            "pointerup"
+          ],
+          "start": 2298.5,
+          "interaction_id": 4397,
+          "input_delay": 113,
+          "processing_ms": 1
+        },
+        {
+          "value": 344,
+          "events": [
+            "click"
+          ],
+          "start": 2298.5,
+          "interaction_id": 4397,
+          "input_delay": 121,
+          "processing_ms": 59
+        },
+        {
+          "value": 424,
+          "events": [
+            "click"
+          ],
+          "start": 3491.2000000029802,
+          "interaction_id": 4411,
+          "input_delay": 116,
+          "processing_ms": 24
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "version": "after",
+      "width": 1440,
+      "height": 900,
+      "edge": "159.0.4402.78",
+      "input": "click",
+      "inp_ms": 536,
+      "slowest_step": 1,
+      "backdrop_filters": [
+        "none",
+        "none"
+      ],
+      "focus_restored": true,
+      "actions": [
+        {
+          "time": 1609.5,
+          "button": "打开织语 AI 导览"
+        },
+        {
+          "time": 2354.7000000029802,
+          "button": "◇\n苗族百褶裙的裙褶为什么要压这么多道？"
+        },
+        {
+          "time": 2850.7999999970198,
+          "button": "来源 3"
+        },
+        {
+          "time": 3227.10000000149,
+          "button": "关闭来源"
+        }
+      ],
+      "metric_updates": [
+        {
+          "value": 536,
+          "events": [
+            "pointerdown",
+            "pointerdown"
+          ],
+          "start": 1609.5,
+          "interaction_id": 405,
+          "input_delay": 2,
+          "processing_ms": 3
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "version": "before",
+      "width": 1440,
+      "height": 900,
+      "edge": "159.0.4402.78",
+      "input": "click",
+      "inp_ms": 848,
+      "slowest_step": 2,
+      "backdrop_filters": [
+        "blur(2px)",
+        "blur(2px)"
+      ],
+      "focus_restored": true,
+      "actions": [
+        {
+          "time": 1516.6000000014901,
+          "button": "打开织语 AI 导览"
+        },
+        {
+          "time": 2927.2000000029802,
+          "button": "◇\n苗族百褶裙的裙褶为什么要压这么多道？"
+        },
+        {
+          "time": 3798.2999999970198,
+          "button": "来源 3"
+        },
+        {
+          "time": 4981.79999999702,
+          "button": "关闭来源"
+        }
+      ],
+      "metric_updates": [
+        {
+          "value": 816,
+          "events": [
+            "pointerdown",
+            "pointerdown"
+          ],
+          "start": 1516.6000000014901,
+          "interaction_id": 1092,
+          "input_delay": 2,
+          "processing_ms": 4
+        },
+        {
+          "value": 848,
+          "events": [
+            "pointerdown"
+          ],
+          "start": 2927.2000000029802,
+          "interaction_id": 1099,
+          "input_delay": 2,
+          "processing_ms": 1
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "version": "before",
+      "width": 390,
+      "height": 844,
+      "edge": "159.0.4402.78",
+      "input": "tap",
+      "inp_ms": 432,
+      "slowest_step": 4,
+      "backdrop_filters": [
+        "blur(2px)",
+        "blur(2px)"
+      ],
+      "focus_restored": true,
+      "actions": [
+        {
+          "time": 1100.7000000029802,
+          "button": "打开织语 AI 导览"
+        },
+        {
+          "time": 1982.8000000044703,
+          "button": "◇\n苗族百褶裙的裙褶为什么要压这么多道？"
+        },
+        {
+          "time": 2629.2000000029802,
+          "button": "来源 3"
+        },
+        {
+          "time": 3242,
+          "button": "关闭来源"
+        }
+      ],
+      "metric_updates": [
+        {
+          "value": 0,
+          "events": [
+            "pointerdown"
+          ],
+          "start": 1100.7000000029802,
+          "interaction_id": 1871,
+          "input_delay": 2,
+          "processing_ms": 1
+        },
+        {
+          "value": 72,
+          "events": [
+            "click"
+          ],
+          "start": 1100.8999999985099,
+          "interaction_id": 1871,
+          "input_delay": 10,
+          "processing_ms": 4
+        },
+        {
+          "value": 120,
+          "events": [
+            "pointerdown",
+            "pointerup"
+          ],
+          "start": 1982.8000000044703,
+          "interaction_id": 1878,
+          "input_delay": 114,
+          "processing_ms": 2
+        },
+        {
+          "value": 360,
+          "events": [
+            "click"
+          ],
+          "start": 1982.8000000044703,
+          "interaction_id": 1878,
+          "input_delay": 142,
+          "processing_ms": 67
+        },
+        {
+          "value": 432,
+          "events": [
+            "click"
+          ],
+          "start": 3242.10000000149,
+          "interaction_id": 1892,
+          "input_delay": 108,
+          "processing_ms": 22
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "version": "after",
+      "width": 390,
+      "height": 844,
+      "edge": "159.0.4402.78",
+      "input": "tap",
+      "inp_ms": 136,
+      "slowest_step": 2,
+      "backdrop_filters": [
+        "none",
+        "none"
+      ],
+      "focus_restored": true,
+      "actions": [
+        {
+          "time": 1078.5,
+          "button": "打开织语 AI 导览"
+        },
+        {
+          "time": 1807.7999999970198,
+          "button": "◇\n苗族百褶裙的裙褶为什么要压这么多道？"
+        },
+        {
+          "time": 2273.39999999851,
+          "button": "来源 3"
+        },
+        {
+          "time": 2682.1999999955297,
+          "button": "关闭来源"
+        }
+      ],
+      "metric_updates": [
+        {
+          "value": 0,
+          "events": [
+            "pointerdown"
+          ],
+          "start": 1078.5,
+          "interaction_id": 6992,
+          "input_delay": 2,
+          "processing_ms": 1
+        },
+        {
+          "value": 64,
+          "events": [
+            "click"
+          ],
+          "start": 1078.5999999940395,
+          "interaction_id": 6992,
+          "input_delay": 8,
+          "processing_ms": 5
+        },
+        {
+          "value": 136,
+          "events": [
+            "click"
+          ],
+          "start": 1808,
+          "interaction_id": 6999,
+          "input_delay": 23,
+          "processing_ms": 57
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "version": "before",
+      "width": 1440,
+      "height": 900,
+      "edge": "159.0.4402.78",
+      "input": "click",
+      "inp_ms": 592,
+      "slowest_step": 3,
+      "backdrop_filters": [
+        "blur(2px)",
+        "blur(2px)"
+      ],
+      "focus_restored": true,
+      "actions": [
+        {
+          "time": 1712.2000000029802,
+          "button": "打开织语 AI 导览"
+        },
+        {
+          "time": 2902.9000000059605,
+          "button": "◇\n苗族百褶裙的裙褶为什么要压这么多道？"
+        },
+        {
+          "time": 3772.8000000044703,
+          "button": "来源 3"
+        },
+        {
+          "time": 4849.10000000149,
+          "button": "关闭来源"
+        }
+      ],
+      "metric_updates": [
+        {
+          "value": 152,
+          "events": [
+            "pointerdown",
+            "pointerdown"
+          ],
+          "start": 1712.2000000029802,
+          "interaction_id": 3181,
+          "input_delay": 12,
+          "processing_ms": 2
+        },
+        {
+          "value": 424,
+          "events": [
+            "pointerdown",
+            "pointerup",
+            "click"
+          ],
+          "start": 2902.9000000059605,
+          "interaction_id": 3188,
+          "input_delay": 2,
+          "processing_ms": 3
+        },
+        {
+          "value": 592,
+          "events": [
+            "pointerdown"
+          ],
+          "start": 3772.8000000044703,
+          "interaction_id": 3195,
+          "input_delay": 3,
+          "processing_ms": 2
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "version": "after",
+      "width": 1440,
+      "height": 900,
+      "edge": "159.0.4402.78",
+      "input": "click",
+      "inp_ms": 368,
+      "slowest_step": 1,
+      "backdrop_filters": [
+        "none",
+        "none"
+      ],
+      "focus_restored": true,
+      "actions": [
+        {
+          "time": 1826.7999999970198,
+          "button": "打开织语 AI 导览"
+        },
+        {
+          "time": 2648.89999999851,
+          "button": "◇\n苗族百褶裙的裙褶为什么要压这么多道？"
+        },
+        {
+          "time": 3161.5,
+          "button": "来源 3"
+        },
+        {
+          "time": 3629.89999999851,
+          "button": "关闭来源"
+        }
+      ],
+      "metric_updates": [
+        {
+          "value": 368,
+          "events": [
+            "pointerdown",
+            "pointerdown"
+          ],
+          "start": 1826.7999999970198,
+          "interaction_id": 1514,
+          "input_delay": 2,
+          "processing_ms": 5
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "version": "after",
+      "width": 390,
+      "height": 844,
+      "edge": "159.0.4402.78",
+      "input": "tap",
+      "inp_ms": 144,
+      "slowest_step": 2,
+      "backdrop_filters": [
+        "none",
+        "none"
+      ],
+      "focus_restored": true,
+      "actions": [
+        {
+          "time": 1148.7999999970198,
+          "button": "打开织语 AI 导览"
+        },
+        {
+          "time": 1835,
+          "button": "◇\n苗族百褶裙的裙褶为什么要压这么多道？"
+        },
+        {
+          "time": 2255.2999999970198,
+          "button": "来源 3"
+        },
+        {
+          "time": 2626.6999999955297,
+          "button": "关闭来源"
+        }
+      ],
+      "metric_updates": [
+        {
+          "value": 8,
+          "events": [
+            "pointerdown"
+          ],
+          "start": 1148.7999999970198,
+          "interaction_id": 9070,
+          "input_delay": 3,
+          "processing_ms": 1
+        },
+        {
+          "value": 72,
+          "events": [
+            "click"
+          ],
+          "start": 1148.8999999985099,
+          "interaction_id": 9070,
+          "input_delay": 10,
+          "processing_ms": 7
+        },
+        {
+          "value": 144,
+          "events": [
+            "click"
+          ],
+          "start": 1835,
+          "interaction_id": 9077,
+          "input_delay": 56,
+          "processing_ms": 25
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "version": "before",
+      "width": 390,
+      "height": 844,
+      "edge": "159.0.4402.78",
+      "input": "tap",
+      "inp_ms": 440,
+      "slowest_step": 4,
+      "backdrop_filters": [
+        "blur(2px)",
+        "blur(2px)"
+      ],
+      "focus_restored": true,
+      "actions": [
+        {
+          "time": 1048.6000000014901,
+          "button": "打开织语 AI 导览"
+        },
+        {
+          "time": 1846.3000000044703,
+          "button": "◇\n苗族百褶裙的裙褶为什么要压这么多道？"
+        },
+        {
+          "time": 2409.8000000044703,
+          "button": "来源 3"
+        },
+        {
+          "time": 3054.5,
+          "button": "关闭来源"
+        }
+      ],
+      "metric_updates": [
+        {
+          "value": 8,
+          "events": [
+            "pointerdown"
+          ],
+          "start": 1048.6000000014901,
+          "interaction_id": 5572,
+          "input_delay": 3,
+          "processing_ms": 1
+        },
+        {
+          "value": 64,
+          "events": [
+            "click"
+          ],
+          "start": 1048.7000000029802,
+          "interaction_id": 5572,
+          "input_delay": 9,
+          "processing_ms": 7
+        },
+        {
+          "value": 112,
+          "events": [
+            "pointerdown"
+          ],
+          "start": 1846.3000000044703,
+          "interaction_id": 5579,
+          "input_delay": 110,
+          "processing_ms": 1
+        },
+        {
+          "value": 336,
+          "events": [
+            "click"
+          ],
+          "start": 1846.3999999985099,
+          "interaction_id": 5579,
+          "input_delay": 122,
+          "processing_ms": 59
+        },
+        {
+          "value": 408,
+          "events": [
+            "click"
+          ],
+          "start": 2409.89999999851,
+          "interaction_id": 5586,
+          "input_delay": 59,
+          "processing_ms": 87
+        },
+        {
+          "value": 440,
+          "events": [
+            "click"
+          ],
+          "start": 3054.5,
+          "interaction_id": 5593,
+          "input_delay": 122,
+          "processing_ms": 24
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "version": "after",
+      "width": 1440,
+      "height": 900,
+      "edge": "159.0.4402.78",
+      "input": "click",
+      "inp_ms": 168,
+      "slowest_step": 2,
+      "backdrop_filters": [
+        "none",
+        "none"
+      ],
+      "focus_restored": true,
+      "actions": [
+        {
+          "time": 1737.1999999955297,
+          "button": "打开织语 AI 导览"
+        },
+        {
+          "time": 2292.1999999955297,
+          "button": "◇\n苗族百褶裙的裙褶为什么要压这么多道？"
+        },
+        {
+          "time": 2714,
+          "button": "来源 3"
+        },
+        {
+          "time": 3065.7999999970198,
+          "button": "关闭来源"
+        }
+      ],
+      "metric_updates": [
+        {
+          "value": 136,
+          "events": [
+            "pointerdown",
+            "pointerdown"
+          ],
+          "start": 1737.1999999955297,
+          "interaction_id": 3320,
+          "input_delay": 6,
+          "processing_ms": 8
+        },
+        {
+          "value": 168,
+          "events": [
+            "pointerdown"
+          ],
+          "start": 2292.1999999955297,
+          "interaction_id": 3327,
+          "input_delay": 1,
+          "processing_ms": 1
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "version": "before",
+      "width": 1440,
+      "height": 900,
+      "edge": "159.0.4402.78",
+      "input": "click",
+      "inp_ms": 1040,
+      "slowest_step": 2,
+      "backdrop_filters": [
+        "blur(2px)",
+        "blur(2px)"
+      ],
+      "focus_restored": true,
+      "actions": [
+        {
+          "time": 1955.1999999955297,
+          "button": "打开织语 AI 导览"
+        },
+        {
+          "time": 3153.10000000149,
+          "button": "◇\n苗族百褶裙的裙褶为什么要压这么多道？"
+        },
+        {
+          "time": 4017.89999999851,
+          "button": "来源 3"
+        },
+        {
+          "time": 5063.19999999553,
+          "button": "关闭来源"
+        }
+      ],
+      "metric_updates": [
+        {
+          "value": 384,
+          "events": [
+            "pointerdown",
+            "pointerdown"
+          ],
+          "start": 1955.1999999955297,
+          "interaction_id": 2618,
+          "input_delay": 9,
+          "processing_ms": 12
+        },
+        {
+          "value": 1040,
+          "events": [
+            "pointerdown"
+          ],
+          "start": 3153.10000000149,
+          "interaction_id": 2625,
+          "input_delay": 1,
+          "processing_ms": 1
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "version": "before",
+      "width": 390,
+      "height": 844,
+      "edge": "159.0.4402.78",
+      "input": "tap",
+      "inp_ms": 400,
+      "slowest_step": 4,
+      "backdrop_filters": [
+        "blur(2px)",
+        "blur(2px)"
+      ],
+      "focus_restored": true,
+      "actions": [
+        {
+          "time": 1016.7000000029802,
+          "button": "打开织语 AI 导览"
+        },
+        {
+          "time": 1885.3000000044703,
+          "button": "◇\n苗族百褶裙的裙褶为什么要压这么多道？"
+        },
+        {
+          "time": 2425.39999999851,
+          "button": "来源 3"
+        },
+        {
+          "time": 3031.3000000044703,
+          "button": "关闭来源"
+        }
+      ],
+      "metric_updates": [
+        {
+          "value": 0,
+          "events": [
+            "pointerdown"
+          ],
+          "start": 1016.7000000029802,
+          "interaction_id": 3426,
+          "input_delay": 3,
+          "processing_ms": 1
+        },
+        {
+          "value": 64,
+          "events": [
+            "click"
+          ],
+          "start": 1016.7000000029802,
+          "interaction_id": 3426,
+          "input_delay": 6,
+          "processing_ms": 4
+        },
+        {
+          "value": 280,
+          "events": [
+            "click"
+          ],
+          "start": 1886.7000000029802,
+          "interaction_id": 3433,
+          "input_delay": 60,
+          "processing_ms": 64
+        },
+        {
+          "value": 344,
+          "events": [
+            "click"
+          ],
+          "start": 2425.5,
+          "interaction_id": 3440,
+          "input_delay": 67,
+          "processing_ms": 84
+        },
+        {
+          "value": 400,
+          "events": [
+            "click"
+          ],
+          "start": 3031.60000000149,
+          "interaction_id": 3447,
+          "input_delay": 104,
+          "processing_ms": 17
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "version": "after",
+      "width": 390,
+      "height": 844,
+      "edge": "159.0.4402.78",
+      "input": "tap",
+      "inp_ms": 144,
+      "slowest_step": 2,
+      "backdrop_filters": [
+        "none",
+        "none"
+      ],
+      "focus_restored": true,
+      "actions": [
+        {
+          "time": 1053.5,
+          "button": "打开织语 AI 导览"
+        },
+        {
+          "time": 1694.7999999970198,
+          "button": "◇\n苗族百褶裙的裙褶为什么要压这么多道？"
+        },
+        {
+          "time": 2078.2999999970198,
+          "button": "来源 3"
+        },
+        {
+          "time": 2487.7000000029802,
+          "button": "关闭来源"
+        }
+      ],
+      "metric_updates": [
+        {
+          "value": 0,
+          "events": [
+            "pointerdown"
+          ],
+          "start": 1053.5,
+          "interaction_id": 146,
+          "input_delay": 1,
+          "processing_ms": 1
+        },
+        {
+          "value": 72,
+          "events": [
+            "click"
+          ],
+          "start": 1053.5,
+          "interaction_id": 146,
+          "input_delay": 11,
+          "processing_ms": 4
+        },
+        {
+          "value": 144,
+          "events": [
+            "click"
+          ],
+          "start": 1695,
+          "interaction_id": 153,
+          "input_delay": 45,
+          "processing_ms": 35
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "version": "before",
+      "width": 1440,
+      "height": 900,
+      "edge": "159.0.4402.78",
+      "input": "click",
+      "inp_ms": 752,
+      "slowest_step": 3,
+      "backdrop_filters": [
+        "blur(2px)",
+        "blur(2px)"
+      ],
+      "focus_restored": true,
+      "actions": [
+        {
+          "time": 1567.3999999985099,
+          "button": "打开织语 AI 导览"
+        },
+        {
+          "time": 2728.5,
+          "button": "◇\n苗族百褶裙的裙褶为什么要压这么多道？"
+        },
+        {
+          "time": 3358.2999999970198,
+          "button": "来源 3"
+        },
+        {
+          "time": 4136.29999999702,
+          "button": "关闭来源"
+        }
+      ],
+      "metric_updates": [
+        {
+          "value": 448,
+          "events": [
+            "pointerdown",
+            "pointerdown"
+          ],
+          "start": 1567.3999999985099,
+          "interaction_id": 5214,
+          "input_delay": 1,
+          "processing_ms": 1
+        },
+        {
+          "value": 592,
+          "events": [
+            "pointerdown"
+          ],
+          "start": 2728.5,
+          "interaction_id": 5221,
+          "input_delay": 1,
+          "processing_ms": 1
+        },
+        {
+          "value": 752,
+          "events": [
+            "pointerdown"
+          ],
+          "start": 3358.2999999970198,
+          "interaction_id": 5228,
+          "input_delay": 1,
+          "processing_ms": 1
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "version": "after",
+      "width": 1440,
+      "height": 900,
+      "edge": "159.0.4402.78",
+      "input": "click",
+      "inp_ms": 200,
+      "slowest_step": 1,
+      "backdrop_filters": [
+        "none",
+        "none"
+      ],
+      "focus_restored": true,
+      "actions": [
+        {
+          "time": 1679.7000000029802,
+          "button": "打开织语 AI 导览"
+        },
+        {
+          "time": 2261.60000000149,
+          "button": "◇\n苗族百褶裙的裙褶为什么要压这么多道？"
+        },
+        {
+          "time": 2629.2999999970198,
+          "button": "来源 3"
+        },
+        {
+          "time": 2925.2999999970198,
+          "button": "关闭来源"
+        }
+      ],
+      "metric_updates": [
+        {
+          "value": 200,
+          "events": [
+            "pointerdown",
+            "pointerdown"
+          ],
+          "start": 1679.7000000029802,
+          "interaction_id": 354,
+          "input_delay": 2,
+          "processing_ms": 1
+        }
+      ]
+    }
+  ],
+  "finished_at": "2026-12-26T11:41:38.560Z"
+}

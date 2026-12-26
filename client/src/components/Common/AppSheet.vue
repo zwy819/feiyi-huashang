@@ -8,8 +8,8 @@
       >
         <DialogOverlay
           v-if="!dockTarget"
-          class="absolute inset-0 bg-mogao-lapis-900/30 backdrop-blur-[2px]"
-          :class="{ 'sheet-slide-overlay': slide }"
+          class="absolute inset-0 bg-mogao-lapis-900/30"
+          :class="{ 'backdrop-blur-[2px]': !plainBackdrop, 'sheet-slide-overlay': slide }"
         />
         <DialogContent
           as-child
@@ -43,6 +43,7 @@ const props = withDefaults(defineProps<{
   contentClass: string;
   contentStyle?: CSSProperties;
   slide?: boolean;
+  plainBackdrop?: boolean;
   dockTarget?: HTMLElement | null;
   zIndex?: number;
   streaming?: "true" | "false";

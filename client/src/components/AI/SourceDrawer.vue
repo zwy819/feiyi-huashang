@@ -3,6 +3,7 @@
     :open="open"
     title="回答来源"
     :z-index="70"
+    plain-backdrop
     content-class="absolute inset-x-0 bottom-0 flex h-[min(72dvh,42rem)] w-full flex-col rounded-t-2xl bg-mogao-leadwhite-50 shadow-2xl md:inset-y-0 md:left-auto md:h-full md:max-w-md md:rounded-none"
     @close="$emit('close')"
     @focus-open="focusSource"
