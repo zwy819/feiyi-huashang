@@ -8,5 +8,6 @@ await build({
 });
 
 cpSync("public/logo.png", `${output}/logo.png`);
+cpSync("public/logo.webp", `${output}/logo.webp`);
 cpSync("public/geojson", `${output}/geojson`, { recursive: true });
 cpSync("public/covers", `${output}/covers`, { recursive: true });
