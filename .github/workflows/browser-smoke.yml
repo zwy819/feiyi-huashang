@@ -100,7 +100,9 @@ jobs:
             await page.screenshot({ path: "test-results/browser-sources.png" });
 
             await page.setViewportSize({ width: 390, height: 844 });
+            await page.emulateMedia({ reducedMotion: "reduce" });
             await page.goto(base);
+            await page.getByRole("heading", { name: "苗岭银装", exact: true }).waitFor();
             await page.getByRole("button", { name: "打开织语 AI 导览", exact: true }).click();
             await dialog.waitFor();
             await dialog.getByRole("textbox", { name: "输入你的问题" }).click();
@@ -111,12 +113,15 @@ jobs:
             await dialog.waitFor({ state: "hidden" });
 
             await page.setViewportSize({ width: 360, height: 740 });
-            await page.getByRole("textbox", { name: "向织语提问" }).fill("这件服饰用了哪些工艺？");
+            await page.getByRole("button", { name: "打开织语 AI 导览", exact: true }).click();
+            await dialog.getByRole("textbox", { name: "输入你的问题" }).fill("这件服饰用了哪些工艺？");
             const [question] = await Promise.all([
               page.waitForRequest(request => new URL(request.url()).pathname === "/api/ai/chat"),
-              page.getByRole("button", { name: "问织语", exact: true }).click(),
+              dialog.getByRole("button", { name: "发送", exact: true }).click(),
             ]);
-            assert.equal(question.postDataJSON().context.garment_name, "苗族百褶裙");
+            const { context } = question.postDataJSON();
+            assert.equal(context.page, "home");
+            assert.equal(context.garment_name, "苗族银衣");
 
             await page.setViewportSize({ width: 320, height: 844 });
             await page.goto(`${base}/explore`);
