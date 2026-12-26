@@ -80,14 +80,23 @@ func validRecording(audio []byte) bool {
 
 func (p *OpenAIProvider) transcribe(ctx context.Context, model string, audio []byte) (string, Usage, error) {
 	data := "data:audio/wav;base64," + base64.StdEncoding.EncodeToString(audio)
+	var messages []map[string]any
+	if strings.HasPrefix(model, "qwen3-asr-flash") {
+		// ASR 上下文只提供馆名和领域词，不传入访客问题或对话记录。
+		const glossary = "非遗华裳数字博物馆，智能导览织语。馆藏工艺有蜡染、扎染、苏绣、潮绣、缂丝、黎锦、马尾绣、银饰锻造。相关术语有绘蜡、浸染、脱蜡、冰裂纹、晕纹、绞扎、蓝靛、防染、盘扣、通经断纬。"
+		messages = append(messages, map[string]any{
+			"role": "system", "content": []map[string]string{{"type": "text", "text": glossary}},
+		})
+	}
+	messages = append(messages, map[string]any{
+		"role": "user", "content": []map[string]any{
+			{"type": "input_audio", "input_audio": map[string]string{"data": data}},
+		},
+	})
 	body, err := json.Marshal(map[string]any{
 		"model": model, "stream": false,
 		"asr_options": map[string]any{"language": "zh"},
-		"messages": []map[string]any{
-			{"role": "user", "content": []map[string]any{
-				{"type": "input_audio", "input_audio": map[string]string{"data": data}},
-			}},
-		},
+		"messages":    messages,
 	})
 	if err != nil {
 		return "", Usage{}, err
