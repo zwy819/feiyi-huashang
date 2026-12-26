@@ -11,10 +11,11 @@ import (
 const number = `-?[0-9零〇一二两三四五六七八九十百]+`
 
 var (
-	durationRE = regexp.MustCompile(`(` + number + `|半)\s*(个半小时|个?小时|分钟|刻钟)`)
-	countRE    = regexp.MustCompile(`(?:只看|最多|不超过|看|安排)\s*(` + number + `)\s*(?:件|站)`)
-	intentRE   = regexp.MustCompile(`不想看|不要看?|不看|排除|跳过|避开|不含|除了|只看|想看|优先|喜欢|再看|看看|[，,。；;]`)
-	digits     = strings.NewReplacer("零", "0", "〇", "0", "一", "1", "二", "2", "两", "2", "三", "3", "四", "4", "五", "5", "六", "6", "七", "7", "八", "8", "九", "9")
+	durationRE  = regexp.MustCompile(`(` + number + `|半)\s*(个半小时|个?小时|分钟|刻钟)`)
+	remainingRE = regexp.MustCompile(`(?:只剩|还剩|剩下|剩余|改为|改成)(?:时间)?(?:还有|为|是|了)?\s*` + durationRE.String())
+	countRE     = regexp.MustCompile(`(?:只看|最多|不超过|看|安排)\s*(` + number + `)\s*(?:件|站)`)
+	intentRE    = regexp.MustCompile(`不想看|不要看?|不看|排除|跳过|避开|不含|除了|只看|想看|优先|喜欢|再看|看看|[，,。；;]`)
+	digits      = strings.NewReplacer("零", "0", "〇", "0", "一", "1", "二", "2", "两", "2", "三", "3", "四", "4", "五", "5", "六", "6", "七", "7", "八", "8", "九", "9")
 )
 
 func parseNumber(text string) int {
@@ -45,7 +46,12 @@ func parseNumber(text string) int {
 	return total + value
 }
 
-func queryMinutes(query string) (int, error) {
+// QueryMinutes 解析本轮明确给出的时长。零表示没有指定，沿用规划器的默认预算。
+func QueryMinutes(query string) (int, error) {
+	// “已经看了六分钟，现在只剩十分钟”只按后面的可用时间规划。
+	if remaining := remainingRE.FindStringIndex(query); remaining != nil {
+		query = query[remaining[0]:]
+	}
 	minutes := 0
 	previousHour := false
 	for _, match := range durationRE.FindAllStringSubmatch(query, -1) {
@@ -70,12 +76,15 @@ func queryMinutes(query string) (int, error) {
 			}
 		}
 		minutes += value
+		if minutes > maxMinutes {
+			return 0, ErrInvalidBudget
+		}
 	}
 	return minutes, nil
 }
 
 func (s *Service) PlanQuery(ctx context.Context, query string, active *ActiveRoute) (Plan, error) {
-	minutes, err := queryMinutes(query)
+	minutes, err := QueryMinutes(query)
 	if err != nil {
 		return Plan{}, err
 	}

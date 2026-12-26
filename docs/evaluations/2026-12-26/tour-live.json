@@ -1,0 +1,96 @@
+{
+  "ok": true,
+  "mode": "live",
+  "chat_requests": 3,
+  "rounds": {
+    "start": {
+      "total_ms": 2700,
+      "model": "qwen-plus",
+      "usage": {
+        "prompt_tokens": 1059,
+        "completion_tokens": 39,
+        "total_tokens": 1098
+      },
+      "tools": [
+        {
+          "name": "plan_tour",
+          "status": "done"
+        }
+      ]
+    },
+    "hotspot": {
+      "total_ms": 7688,
+      "model": "qwen-plus",
+      "usage": {
+        "prompt_tokens": 4556,
+        "completion_tokens": 243,
+        "total_tokens": 4799
+      },
+      "tools": [
+        {
+          "name": "get_annotations",
+          "status": "done"
+        },
+        {
+          "name": "search_garments",
+          "status": "done"
+        },
+        {
+          "name": "get_annotations",
+          "status": "done"
+        }
+      ]
+    },
+    "adjust": {
+      "total_ms": 2542,
+      "model": "qwen-plus",
+      "usage": {
+        "prompt_tokens": 1078,
+        "completion_tokens": 35,
+        "total_tokens": 1113
+      },
+      "tools": [
+        {
+          "name": "plan_tour",
+          "status": "done"
+        }
+      ]
+    }
+  },
+  "model": "qwen-plus",
+  "agent_enabled": true,
+  "initial_stops": [
+    [
+      1,
+      2
+    ],
+    [
+      4,
+      10
+    ],
+    [
+      7,
+      19
+    ],
+    [
+      2,
+      4
+    ]
+  ],
+  "adjusted_stops": [
+    [
+      4,
+      10
+    ],
+    [
+      7,
+      19
+    ]
+  ],
+  "hotspot_source": {
+    "id": "S1",
+    "title": "3D 讲解 · 蜡染底纹",
+    "annotation_id": 2
+  },
+  "completed_stop_preserved": true
+}

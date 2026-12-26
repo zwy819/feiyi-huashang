@@ -1,0 +1,1548 @@
+{
+  "method": "通过 /api/ai/chat 重放同样的两轮对话与第三轮页面状态。第一次对照已覆盖旧时间，第二次补充调整目标提示，首轮缺少预览时在原有两轮内纠正。每个模型同一输入重复五次，另测六个不同的时间与偏好约束。",
+  "model_roles": "本实验将两种模型分别用作 AI_CHAT_MODEL 规划路线。",
+  "checks": "有预览时要求 SSE 完整、工具成功、模式 adjust、预算符合预期、各站用时之和等于总时长且不超预算、未重访已完成展品；另六例逐项检查工艺偏好或错误提示。",
+  "history": [
+    {
+      "role": "user",
+      "content": "我有半小时，想看蜡染和银饰。请帮我安排一条可以逐站观看的参观路线。"
+    },
+    {
+      "role": "assistant",
+      "content": "已生成「30 分钟 · 蜡染 + 银饰路线」，共 4 站，预计 24 分钟。请核对下方路线，点击「开始参观」确认。[S1]"
+    },
+    {
+      "role": "user",
+      "content": "请结合当前 3D 镜头，讲解「蜡染底纹」的工艺、纹样和观看要点，并给出依据。"
+    },
+    {
+      "role": "assistant",
+      "content": "以铜刀蘸熔蜡绘于布面，经蓝靛浸染后脱蜡显花，几何纹代表星空与大地，蓝白相间清雅古朴。[S1]\n\n资料适用范围：相关资料介绍苗族服饰的蜡染工艺及几何纹。[S2]\n\n项目复原说明：模型的蓝白配色和几何纹位置用于示意。[S3]\n\n工艺：蜡染+刺绣[S4]\n\n纹样：几何纹+花卉纹[S5]\n\n馆藏说明：苗族百褶裙是苗族女性传统服饰中最具代表性的下装，以精细的蜡染工艺和繁复的刺绣图案著称。[S6]"
+    }
+  ],
+  "context": {
+    "page": "detail",
+    "garment_id": 4,
+    "annotation_id": 10,
+    "tour": {
+      "stops": [
+        {
+          "garment_id": 1,
+          "annotation_id": 2
+        },
+        {
+          "garment_id": 4,
+          "annotation_id": 10
+        },
+        {
+          "garment_id": 7,
+          "annotation_id": 19
+        },
+        {
+          "garment_id": 2,
+          "annotation_id": 4
+        }
+      ],
+      "completed": 1,
+      "remaining_minutes": 24
+    }
+  },
+  "question": "第一站已经参观完了。我现在只剩十分钟，剩下想优先看蜡染，请调整余下路线。",
+  "experiments": [
+    {
+      "stage": "校正预算",
+      "model": "qwen-plus",
+      "group": "同题五次",
+      "started_at": "2026-12-26T10:14:59.676Z",
+      "finished_at": "2026-12-26T10:15:07.349Z",
+      "passes": 5,
+      "total": 5,
+      "items": [
+        {
+          "http": 200,
+          "completed": true,
+          "elapsed": 1029,
+          "content": "已生成「10 分钟 · 蜡染路线」，共 2 站，预计 8 分钟。请核对下方路线，点击「应用调整」确认。[S1]",
+          "usage": {
+            "prompt_tokens": 1413,
+            "completion_tokens": 36,
+            "total_tokens": 1449
+          },
+          "mode": "adjust",
+          "tools": [
+            {
+              "name": "plan_tour",
+              "status": "done",
+              "summary": "已核对 2 个馆藏站点，待确认路线预览",
+              "elapsed_ms": 1
+            }
+          ],
+          "cited": [
+            [
+              null,
+              null,
+              "路线规划结果"
+            ]
+          ],
+          "pass": true,
+          "plan": {
+            "minutes": 10,
+            "total_minutes": 8,
+            "stops": [
+              {
+                "garment_id": 4,
+                "annotation_id": 10,
+                "craft": "蜡染",
+                "duration_min": 4
+              },
+              {
+                "garment_id": 7,
+                "annotation_id": 19,
+                "craft": "蜡染+贴布绣",
+                "duration_min": 4
+              }
+            ]
+          }
+        },
+        {
+          "http": 200,
+          "completed": true,
+          "elapsed": 1244,
+          "content": "已生成「10 分钟 · 蜡染路线」，共 2 站，预计 8 分钟。请核对下方路线，点击「应用调整」确认。[S1]",
+          "usage": {
+            "prompt_tokens": 1413,
+            "completion_tokens": 36,
+            "total_tokens": 1449
+          },
+          "mode": "adjust",
+          "tools": [
+            {
+              "name": "plan_tour",
+              "status": "done",
+              "summary": "已核对 2 个馆藏站点，待确认路线预览",
+              "elapsed_ms": 1
+            }
+          ],
+          "cited": [
+            [
+              null,
+              null,
+              "路线规划结果"
+            ]
+          ],
+          "pass": true,
+          "plan": {
+            "minutes": 10,
+            "total_minutes": 8,
+            "stops": [
+              {
+                "garment_id": 4,
+                "annotation_id": 10,
+                "craft": "蜡染",
+                "duration_min": 4
+              },
+              {
+                "garment_id": 7,
+                "annotation_id": 19,
+                "craft": "蜡染+贴布绣",
+                "duration_min": 4
+              }
+            ]
+          }
+        },
+        {
+          "http": 200,
+          "completed": true,
+          "elapsed": 1323,
+          "content": "已生成「10 分钟 · 蜡染路线」，共 2 站，预计 8 分钟。请核对下方路线，点击「应用调整」确认。[S1]",
+          "usage": {
+            "prompt_tokens": 1413,
+            "completion_tokens": 36,
+            "total_tokens": 1449
+          },
+          "mode": "adjust",
+          "tools": [
+            {
+              "name": "plan_tour",
+              "status": "done",
+              "summary": "已核对 2 个馆藏站点，待确认路线预览",
+              "elapsed_ms": 1
+            }
+          ],
+          "cited": [
+            [
+              null,
+              null,
+              "路线规划结果"
+            ]
+          ],
+          "pass": true,
+          "plan": {
+            "minutes": 10,
+            "total_minutes": 8,
+            "stops": [
+              {
+                "garment_id": 4,
+                "annotation_id": 10,
+                "craft": "蜡染",
+                "duration_min": 4
+              },
+              {
+                "garment_id": 7,
+                "annotation_id": 19,
+                "craft": "蜡染+贴布绣",
+                "duration_min": 4
+              }
+            ]
+          }
+        },
+        {
+          "http": 200,
+          "completed": true,
+          "elapsed": 1255,
+          "content": "已生成「10 分钟 · 蜡染路线」，共 2 站，预计 8 分钟。请核对下方路线，点击「应用调整」确认。[S1]",
+          "usage": {
+            "prompt_tokens": 1413,
+            "completion_tokens": 36,
+            "total_tokens": 1449
+          },
+          "mode": "adjust",
+          "tools": [
+            {
+              "name": "plan_tour",
+              "status": "done",
+              "summary": "已核对 2 个馆藏站点，待确认路线预览",
+              "elapsed_ms": 1
+            }
+          ],
+          "cited": [
+            [
+              null,
+              null,
+              "路线规划结果"
+            ]
+          ],
+          "pass": true,
+          "plan": {
+            "minutes": 10,
+            "total_minutes": 8,
+            "stops": [
+              {
+                "garment_id": 4,
+                "annotation_id": 10,
+                "craft": "蜡染",
+                "duration_min": 4
+              },
+              {
+                "garment_id": 7,
+                "annotation_id": 19,
+                "craft": "蜡染+贴布绣",
+                "duration_min": 4
+              }
+            ]
+          }
+        },
+        {
+          "http": 200,
+          "completed": true,
+          "elapsed": 1022,
+          "content": "已生成「10 分钟 · 蜡染路线」，共 2 站，预计 8 分钟。请核对下方路线，点击「应用调整」确认。[S1]",
+          "usage": {
+            "prompt_tokens": 1413,
+            "completion_tokens": 36,
+            "total_tokens": 1449
+          },
+          "mode": "adjust",
+          "tools": [
+            {
+              "name": "plan_tour",
+              "status": "done",
+              "summary": "已核对 2 个馆藏站点，待确认路线预览",
+              "elapsed_ms": 1
+            }
+          ],
+          "cited": [
+            [
+              null,
+              null,
+              "路线规划结果"
+            ]
+          ],
+          "pass": true,
+          "plan": {
+            "minutes": 10,
+            "total_minutes": 8,
+            "stops": [
+              {
+                "garment_id": 4,
+                "annotation_id": 10,
+                "craft": "蜡染",
+                "duration_min": 4
+              },
+              {
+                "garment_id": 7,
+                "annotation_id": 19,
+                "craft": "蜡染+贴布绣",
+                "duration_min": 4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "stage": "校正预算",
+      "model": "qwen4-35b-a3b",
+      "group": "同题五次",
+      "started_at": "2026-12-26T10:16:39.459Z",
+      "finished_at": "2026-12-26T10:16:47.045Z",
+      "passes": 3,
+      "total": 5,
+      "items": [
+        {
+          "http": 200,
+          "completed": true,
+          "elapsed": 1014,
+          "content": "已生成「10 分钟 · 蜡染路线」，共 2 站，预计 8 分钟。请核对下方路线，点击「应用调整」确认。[S1]",
+          "usage": {
+            "prompt_tokens": 1394,
+            "completion_tokens": 57,
+            "total_tokens": 1451
+          },
+          "mode": "adjust",
+          "tools": [
+            {
+              "name": "plan_tour",
+              "status": "done",
+              "summary": "已核对 2 个馆藏站点，待确认路线预览",
+              "elapsed_ms": 2
+            }
+          ],
+          "cited": [
+            [
+              null,
+              null,
+              "路线规划结果"
+            ]
+          ],
+          "pass": true,
+          "plan": {
+            "minutes": 10,
+            "total_minutes": 8,
+            "stops": [
+              {
+                "garment_id": 4,
+                "annotation_id": 10,
+                "craft": "蜡染",
+                "duration_min": 4
+              },
+              {
+                "garment_id": 7,
+                "annotation_id": 19,
+                "craft": "蜡染+贴布绣",
+                "duration_min": 4
+              }
+            ]
+          }
+        },
+        {
+          "http": 200,
+          "completed": true,
+          "elapsed": 1131,
+          "content": "馆藏资料中未找到能直接支持这个问题的原文。你可以指定服饰、工艺或模型部位再问。",
+          "usage": {
+            "prompt_tokens": 3268,
+            "completion_tokens": 14,
+            "total_tokens": 3282
+          },
+          "tools": [
+            {
+              "name": "search_garments",
+              "status": "done",
+              "summary": "检索到 3 件馆藏",
+              "elapsed_ms": 0
+            },
+            {
+              "name": "get_annotations",
+              "status": "done",
+              "summary": "找到 3 个 3D 热点",
+              "elapsed_ms": 0
+            }
+          ],
+          "cited": [],
+          "pass": false
+        },
+        {
+          "http": 200,
+          "completed": true,
+          "elapsed": 1118,
+          "content": "已生成「10 分钟 · 蜡染路线」，共 2 站，预计 8 分钟。请核对下方路线，点击「应用调整」确认。[S1]",
+          "usage": {
+            "prompt_tokens": 1394,
+            "completion_tokens": 64,
+            "total_tokens": 1458
+          },
+          "mode": "adjust",
+          "tools": [
+            {
+              "name": "plan_tour",
+              "status": "done",
+              "summary": "已核对 2 个馆藏站点，待确认路线预览",
+              "elapsed_ms": 2
+            }
+          ],
+          "cited": [
+            [
+              null,
+              null,
+              "路线规划结果"
+            ]
+          ],
+          "pass": true,
+          "plan": {
+            "minutes": 10,
+            "total_minutes": 8,
+            "stops": [
+              {
+                "garment_id": 4,
+                "annotation_id": 10,
+                "craft": "蜡染",
+                "duration_min": 4
+              },
+              {
+                "garment_id": 7,
+                "annotation_id": 19,
+                "craft": "蜡染+贴布绣",
+                "duration_min": 4
+              }
+            ]
+          }
+        },
+        {
+          "http": 200,
+          "completed": true,
+          "elapsed": 916,
+          "content": "已生成「10 分钟 · 蜡染路线」，共 2 站，预计 8 分钟。请核对下方路线，点击「应用调整」确认。[S1]",
+          "usage": {
+            "prompt_tokens": 1394,
+            "completion_tokens": 71,
+            "total_tokens": 1465
+          },
+          "mode": "adjust",
+          "tools": [
+            {
+              "name": "plan_tour",
+              "status": "done",
+              "summary": "已核对 2 个馆藏站点，待确认路线预览",
+              "elapsed_ms": 2
+            }
+          ],
+          "cited": [
+            [
+              null,
+              null,
+              "路线规划结果"
+            ]
+          ],
+          "pass": true,
+          "plan": {
+            "minutes": 10,
+            "total_minutes": 8,
+            "stops": [
+              {
+                "garment_id": 4,
+                "annotation_id": 10,
+                "craft": "蜡染",
+                "duration_min": 4
+              },
+              {
+                "garment_id": 7,
+                "annotation_id": 19,
+                "craft": "蜡染+贴布绣",
+                "duration_min": 4
+              }
+            ]
+          }
+        },
+        {
+          "http": 200,
+          "completed": true,
+          "elapsed": 1598,
+          "content": "工艺：蜡染[S1]\n\n纹样：漩涡纹+鱼纹[S2]\n\n馆藏说明：布依族蜡染裙以铜刀蘸熔蜡在布面绘制图案，经蓝靛浸染后脱蜡显花，蓝底白花的纹样清雅古朴。[S3]\n\n裙身漩涡纹以铜刀蘸蜡绘就，象征布依族对水的崇拜，蓝靛浸染脱蜡后纹样清雅古朴。[S4]\n\n蜡层靛染时自然龟裂，形成独特的冰裂状晕纹，每一条裙子的裂纹都独一无二。[S5]\n\n裙摆鱼纹饰带寓意丰收与富足，蓝底白花相映成趣，展现布依族与自然的和谐共生。[S6]",
+          "usage": {
+            "prompt_tokens": 3268,
+            "completion_tokens": 75,
+            "total_tokens": 3343
+          },
+          "tools": [
+            {
+              "name": "search_garments",
+              "status": "done",
+              "summary": "检索到 3 件馆藏",
+              "elapsed_ms": 0
+            },
+            {
+              "name": "get_annotations",
+              "status": "done",
+              "summary": "找到 3 个 3D 热点",
+              "elapsed_ms": 0
+            }
+          ],
+          "cited": [
+            [
+              4,
+              null,
+              "馆藏档案 · 布依族蜡染裙"
+            ],
+            [
+              4,
+              null,
+              "馆藏档案 · 布依族蜡染裙"
+            ],
+            [
+              4,
+              null,
+              "馆藏档案 · 布依族蜡染裙"
+            ],
+            [
+              4,
+              10,
+              "3D 讲解 · 蜡染漩涡纹"
+            ],
+            [
+              4,
+              11,
+              "3D 讲解 · 冰裂纹理"
+            ],
+            [
+              4,
+              12,
+              "3D 讲解 · 鱼纹裙摆"
+            ]
+          ],
+          "pass": false
+        }
+      ]
+    },
+    {
+      "stage": "明确调整目标并检查预览",
+      "model": "qwen-plus",
+      "group": "同题五次",
+      "started_at": "2026-12-26T10:21:51.695Z",
+      "finished_at": "2026-12-26T10:21:59.269Z",
+      "passes": 5,
+      "total": 5,
+      "items": [
+        {
+          "http": 200,
+          "completed": true,
+          "elapsed": 1292,
+          "content": "已生成「10 分钟 · 蜡染路线」，共 2 站，预计 8 分钟。请核对下方路线，点击「应用调整」确认。[S1]",
+          "usage": {
+            "prompt_tokens": 1442,
+            "completion_tokens": 36,
+            "total_tokens": 1478
+          },
+          "mode": "adjust",
+          "tools": [
+            {
+              "name": "plan_tour",
+              "status": "done",
+              "summary": "已核对 2 个馆藏站点，待确认路线预览",
+              "elapsed_ms": 1
+            }
+          ],
+          "cited": [
+            [
+              null,
+              null,
+              "路线规划结果"
+            ]
+          ],
+          "pass": true,
+          "plan": {
+            "minutes": 10,
+            "total_minutes": 8,
+            "stops": [
+              {
+                "garment_id": 4,
+                "annotation_id": 10,
+                "craft": "蜡染",
+                "duration_min": 4
+              },
+              {
+                "garment_id": 7,
+                "annotation_id": 19,
+                "craft": "蜡染+贴布绣",
+                "duration_min": 4
+              }
+            ]
+          }
+        },
+        {
+          "http": 200,
+          "completed": true,
+          "elapsed": 1155,
+          "content": "已生成「10 分钟 · 蜡染路线」，共 2 站，预计 8 分钟。请核对下方路线，点击「应用调整」确认。[S1]",
+          "usage": {
+            "prompt_tokens": 1442,
+            "completion_tokens": 36,
+            "total_tokens": 1478
+          },
+          "mode": "adjust",
+          "tools": [
+            {
+              "name": "plan_tour",
+              "status": "done",
+              "summary": "已核对 2 个馆藏站点，待确认路线预览",
+              "elapsed_ms": 2
+            }
+          ],
+          "cited": [
+            [
+              null,
+              null,
+              "路线规划结果"
+            ]
+          ],
+          "pass": true,
+          "plan": {
+            "minutes": 10,
+            "total_minutes": 8,
+            "stops": [
+              {
+                "garment_id": 4,
+                "annotation_id": 10,
+                "craft": "蜡染",
+                "duration_min": 4
+              },
+              {
+                "garment_id": 7,
+                "annotation_id": 19,
+                "craft": "蜡染+贴布绣",
+                "duration_min": 4
+              }
+            ]
+          }
+        },
+        {
+          "http": 200,
+          "completed": true,
+          "elapsed": 1091,
+          "content": "已生成「10 分钟 · 蜡染路线」，共 2 站，预计 8 分钟。请核对下方路线，点击「应用调整」确认。[S1]",
+          "usage": {
+            "prompt_tokens": 1442,
+            "completion_tokens": 36,
+            "total_tokens": 1478
+          },
+          "mode": "adjust",
+          "tools": [
+            {
+              "name": "plan_tour",
+              "status": "done",
+              "summary": "已核对 2 个馆藏站点，待确认路线预览",
+              "elapsed_ms": 1
+            }
+          ],
+          "cited": [
+            [
+              null,
+              null,
+              "路线规划结果"
+            ]
+          ],
+          "pass": true,
+          "plan": {
+            "minutes": 10,
+            "total_minutes": 8,
+            "stops": [
+              {
+                "garment_id": 4,
+                "annotation_id": 10,
+                "craft": "蜡染",
+                "duration_min": 4
+              },
+              {
+                "garment_id": 7,
+                "annotation_id": 19,
+                "craft": "蜡染+贴布绣",
+                "duration_min": 4
+              }
+            ]
+          }
+        },
+        {
+          "http": 200,
+          "completed": true,
+          "elapsed": 1085,
+          "content": "已生成「10 分钟 · 蜡染路线」，共 2 站，预计 8 分钟。请核对下方路线，点击「应用调整」确认。[S1]",
+          "usage": {
+            "prompt_tokens": 1442,
+            "completion_tokens": 36,
+            "total_tokens": 1478
+          },
+          "mode": "adjust",
+          "tools": [
+            {
+              "name": "plan_tour",
+              "status": "done",
+              "summary": "已核对 2 个馆藏站点，待确认路线预览",
+              "elapsed_ms": 1
+            }
+          ],
+          "cited": [
+            [
+              null,
+              null,
+              "路线规划结果"
+            ]
+          ],
+          "pass": true,
+          "plan": {
+            "minutes": 10,
+            "total_minutes": 8,
+            "stops": [
+              {
+                "garment_id": 4,
+                "annotation_id": 10,
+                "craft": "蜡染",
+                "duration_min": 4
+              },
+              {
+                "garment_id": 7,
+                "annotation_id": 19,
+                "craft": "蜡染+贴布绣",
+                "duration_min": 4
+              }
+            ]
+          }
+        },
+        {
+          "http": 200,
+          "completed": true,
+          "elapsed": 1155,
+          "content": "已生成「10 分钟 · 蜡染路线」，共 2 站，预计 8 分钟。请核对下方路线，点击「应用调整」确认。[S1]",
+          "usage": {
+            "prompt_tokens": 1442,
+            "completion_tokens": 36,
+            "total_tokens": 1478
+          },
+          "mode": "adjust",
+          "tools": [
+            {
+              "name": "plan_tour",
+              "status": "done",
+              "summary": "已核对 2 个馆藏站点，待确认路线预览",
+              "elapsed_ms": 1
+            }
+          ],
+          "cited": [
+            [
+              null,
+              null,
+              "路线规划结果"
+            ]
+          ],
+          "pass": true,
+          "plan": {
+            "minutes": 10,
+            "total_minutes": 8,
+            "stops": [
+              {
+                "garment_id": 4,
+                "annotation_id": 10,
+                "craft": "蜡染",
+                "duration_min": 4
+              },
+              {
+                "garment_id": 7,
+                "annotation_id": 19,
+                "craft": "蜡染+贴布绣",
+                "duration_min": 4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "stage": "明确调整目标并检查预览",
+      "model": "qwen-plus",
+      "group": "六种边界",
+      "started_at": "2026-12-26T10:22:23.778Z",
+      "finished_at": "2026-12-26T10:22:32.549Z",
+      "passes": 6,
+      "total": 6,
+      "items": [
+        {
+          "message": "第一站已经看完，之前花了六分钟，现在只剩十二分钟。请调整路线，优先蜡染。",
+          "http": 200,
+          "completed": true,
+          "elapsed": 1228,
+          "content": "已生成「12 分钟 · 蜡染路线」，共 2 站，预计 8 分钟。请核对下方路线，点击「应用调整」确认。[S1]",
+          "usage": {
+            "prompt_tokens": 1443,
+            "completion_tokens": 36,
+            "total_tokens": 1479
+          },
+          "mode": "adjust",
+          "tools": [
+            {
+              "name": "plan_tour",
+              "status": "done",
+              "summary": "已核对 2 个馆藏站点，待确认路线预览",
+              "elapsed_ms": 1
+            }
+          ],
+          "cited": [
+            [
+              null,
+              null,
+              "路线规划结果"
+            ]
+          ],
+          "expected_minutes": 12,
+          "criterion": "蜡染",
+          "pass": true,
+          "plan": {
+            "minutes": 12,
+            "total_minutes": 8,
+            "stops": [
+              {
+                "garment_id": 4,
+                "annotation_id": 10,
+                "craft": "蜡染",
+                "duration_min": 4
+              },
+              {
+                "garment_id": 7,
+                "annotation_id": 19,
+                "craft": "蜡染+贴布绣",
+                "duration_min": 4
+              }
+            ]
+          }
+        },
+        {
+          "message": "请缩短路线，还剩一刻钟，跳过银饰。",
+          "http": 200,
+          "completed": true,
+          "elapsed": 1034,
+          "content": "已生成「15 分钟 · 非遗服饰参观路线 · 排除银饰」，共 3 站，预计 12 分钟。请核对下方路线，点击「应用调整」确认。[S1]",
+          "usage": {
+            "prompt_tokens": 1434,
+            "completion_tokens": 34,
+            "total_tokens": 1468
+          },
+          "mode": "adjust",
+          "tools": [
+            {
+              "name": "plan_tour",
+              "status": "done",
+              "summary": "已核对 3 个馆藏站点，待确认路线预览",
+              "elapsed_ms": 1
+            }
+          ],
+          "cited": [
+            [
+              null,
+              null,
+              "路线规划结果"
+            ]
+          ],
+          "expected_minutes": 15,
+          "criterion": "-银饰",
+          "pass": true,
+          "plan": {
+            "minutes": 15,
+            "total_minutes": 12,
+            "stops": [
+              {
+                "garment_id": 3,
+                "annotation_id": 7,
+                "craft": "亮布制作+刺绣",
+                "duration_min": 4
+              },
+              {
+                "garment_id": 4,
+                "annotation_id": 10,
+                "craft": "蜡染",
+                "duration_min": 4
+              },
+              {
+                "garment_id": 5,
+                "annotation_id": 13,
+                "craft": "挑花",
+                "duration_min": 4
+              }
+            ]
+          }
+        },
+        {
+          "message": "调整剩余参观路线，改成25分钟，优先看刺绣。",
+          "http": 200,
+          "completed": true,
+          "elapsed": 1288,
+          "content": "已生成「24 分钟 · 刺绣路线」，共 4 站，预计 16 分钟。请核对下方路线，点击「应用调整」确认。[S1]",
+          "usage": {
+            "prompt_tokens": 1435,
+            "completion_tokens": 36,
+            "total_tokens": 1471
+          },
+          "mode": "adjust",
+          "tools": [
+            {
+              "name": "plan_tour",
+              "status": "done",
+              "summary": "已核对 4 个馆藏站点，待确认路线预览",
+              "elapsed_ms": 1
+            }
+          ],
+          "cited": [
+            [
+              null,
+              null,
+              "路线规划结果"
+            ]
+          ],
+          "expected_minutes": 24,
+          "criterion": "刺绣",
+          "pass": true,
+          "plan": {
+            "minutes": 24,
+            "total_minutes": 16,
+            "stops": [
+              {
+                "garment_id": 3,
+                "annotation_id": 9,
+                "craft": "亮布制作+刺绣",
+                "duration_min": 4
+              },
+              {
+                "garment_id": 11,
+                "annotation_id": 33,
+                "craft": "挑花刺绣",
+                "duration_min": 4
+              },
+              {
+                "garment_id": 17,
+                "annotation_id": 49,
+                "craft": "刺绣+贴花",
+                "duration_min": 4
+              },
+              {
+                "garment_id": 18,
+                "annotation_id": 53,
+                "craft": "擀毡+刺绣",
+                "duration_min": 4
+              }
+            ]
+          }
+        },
+        {
+          "message": "第一站已结束。请调整余下路线，只剩三分钟了。",
+          "http": 200,
+          "completed": true,
+          "elapsed": 1066,
+          "content": "剩余时间不足以安排下一站（每站至少 4 分钟）[S1]",
+          "usage": {
+            "prompt_tokens": 1436,
+            "completion_tokens": 26,
+            "total_tokens": 1462
+          },
+          "mode": "adjust",
+          "tools": [
+            {
+              "name": "plan_tour",
+              "status": "error",
+              "summary": "剩余时间不足以安排下一站（每站至少 4 分钟）",
+              "elapsed_ms": 0
+            }
+          ],
+          "cited": [
+            [
+              null,
+              null,
+              "路线规划结果"
+            ]
+          ],
+          "expected_minutes": null,
+          "criterion": "4 分钟",
+          "pass": true
+        },
+        {
+          "message": "请调整路线，剩余时间是零分钟。",
+          "http": 200,
+          "completed": true,
+          "elapsed": 848,
+          "content": "请提供 4 至 120 分钟的参观时间[S1]",
+          "usage": {
+            "prompt_tokens": 1430,
+            "completion_tokens": 26,
+            "total_tokens": 1456
+          },
+          "mode": "adjust",
+          "tools": [
+            {
+              "name": "plan_tour",
+              "status": "error",
+              "summary": "请提供 4 至 120 分钟的参观时间",
+              "elapsed_ms": 0
+            }
+          ],
+          "cited": [
+            [
+              null,
+              null,
+              "路线规划结果"
+            ]
+          ],
+          "expected_minutes": null,
+          "criterion": "4 至 120",
+          "pass": true
+        },
+        {
+          "message": "请调整路线，剩下两个半小时。",
+          "http": 200,
+          "completed": true,
+          "elapsed": 1164,
+          "content": "请提供 4 至 120 分钟的参观时间[S1]",
+          "usage": {
+            "prompt_tokens": 1428,
+            "completion_tokens": 41,
+            "total_tokens": 1469
+          },
+          "mode": "adjust",
+          "tools": [
+            {
+              "name": "plan_tour",
+              "status": "error",
+              "summary": "请提供 4 至 120 分钟的参观时间",
+              "elapsed_ms": 0
+            }
+          ],
+          "cited": [
+            [
+              null,
+              null,
+              "路线规划结果"
+            ]
+          ],
+          "expected_minutes": null,
+          "criterion": "4 至 120",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "stage": "明确调整目标并检查预览",
+      "model": "qwen4-35b-a3b",
+      "group": "同题五次",
+      "started_at": "2026-12-26T10:21:51.700Z",
+      "finished_at": "2026-12-26T10:21:57.936Z",
+      "passes": 5,
+      "total": 5,
+      "items": [
+        {
+          "http": 200,
+          "completed": true,
+          "elapsed": 1069,
+          "content": "已生成「10 分钟 · 蜡染路线」，共 2 站，预计 8 分钟。请核对下方路线，点击「应用调整」确认。[S1]",
+          "usage": {
+            "prompt_tokens": 1422,
+            "completion_tokens": 57,
+            "total_tokens": 1479
+          },
+          "mode": "adjust",
+          "tools": [
+            {
+              "name": "plan_tour",
+              "status": "done",
+              "summary": "已核对 2 个馆藏站点，待确认路线预览",
+              "elapsed_ms": 2
+            }
+          ],
+          "cited": [
+            [
+              null,
+              null,
+              "路线规划结果"
+            ]
+          ],
+          "pass": true,
+          "plan": {
+            "minutes": 10,
+            "total_minutes": 8,
+            "stops": [
+              {
+                "garment_id": 4,
+                "annotation_id": 10,
+                "craft": "蜡染",
+                "duration_min": 4
+              },
+              {
+                "garment_id": 7,
+                "annotation_id": 19,
+                "craft": "蜡染+贴布绣",
+                "duration_min": 4
+              }
+            ]
+          }
+        },
+        {
+          "http": 200,
+          "completed": true,
+          "elapsed": 697,
+          "content": "已生成「10 分钟 · 蜡染路线」，共 2 站，预计 8 分钟。请核对下方路线，点击「应用调整」确认。[S1]",
+          "usage": {
+            "prompt_tokens": 1422,
+            "completion_tokens": 57,
+            "total_tokens": 1479
+          },
+          "mode": "adjust",
+          "tools": [
+            {
+              "name": "plan_tour",
+              "status": "done",
+              "summary": "已核对 2 个馆藏站点，待确认路线预览",
+              "elapsed_ms": 1
+            }
+          ],
+          "cited": [
+            [
+              null,
+              null,
+              "路线规划结果"
+            ]
+          ],
+          "pass": true,
+          "plan": {
+            "minutes": 10,
+            "total_minutes": 8,
+            "stops": [
+              {
+                "garment_id": 4,
+                "annotation_id": 10,
+                "craft": "蜡染",
+                "duration_min": 4
+              },
+              {
+                "garment_id": 7,
+                "annotation_id": 19,
+                "craft": "蜡染+贴布绣",
+                "duration_min": 4
+              }
+            ]
+          }
+        },
+        {
+          "http": 200,
+          "completed": true,
+          "elapsed": 938,
+          "content": "已生成「10 分钟 · 蜡染路线」，共 2 站，预计 8 分钟。请核对下方路线，点击「应用调整」确认。[S1]",
+          "usage": {
+            "prompt_tokens": 1422,
+            "completion_tokens": 57,
+            "total_tokens": 1479
+          },
+          "mode": "adjust",
+          "tools": [
+            {
+              "name": "plan_tour",
+              "status": "done",
+              "summary": "已核对 2 个馆藏站点，待确认路线预览",
+              "elapsed_ms": 1
+            }
+          ],
+          "cited": [
+            [
+              null,
+              null,
+              "路线规划结果"
+            ]
+          ],
+          "pass": true,
+          "plan": {
+            "minutes": 10,
+            "total_minutes": 8,
+            "stops": [
+              {
+                "garment_id": 4,
+                "annotation_id": 10,
+                "craft": "蜡染",
+                "duration_min": 4
+              },
+              {
+                "garment_id": 7,
+                "annotation_id": 19,
+                "craft": "蜡染+贴布绣",
+                "duration_min": 4
+              }
+            ]
+          }
+        },
+        {
+          "http": 200,
+          "completed": true,
+          "elapsed": 889,
+          "content": "已生成「10 分钟 · 蜡染路线」，共 2 站，预计 8 分钟。请核对下方路线，点击「应用调整」确认。[S1]",
+          "usage": {
+            "prompt_tokens": 1422,
+            "completion_tokens": 57,
+            "total_tokens": 1479
+          },
+          "mode": "adjust",
+          "tools": [
+            {
+              "name": "plan_tour",
+              "status": "done",
+              "summary": "已核对 2 个馆藏站点，待确认路线预览",
+              "elapsed_ms": 1
+            }
+          ],
+          "cited": [
+            [
+              null,
+              null,
+              "路线规划结果"
+            ]
+          ],
+          "pass": true,
+          "plan": {
+            "minutes": 10,
+            "total_minutes": 8,
+            "stops": [
+              {
+                "garment_id": 4,
+                "annotation_id": 10,
+                "craft": "蜡染",
+                "duration_min": 4
+              },
+              {
+                "garment_id": 7,
+                "annotation_id": 19,
+                "craft": "蜡染+贴布绣",
+                "duration_min": 4
+              }
+            ]
+          }
+        },
+        {
+          "http": 200,
+          "completed": true,
+          "elapsed": 840,
+          "content": "已生成「10 分钟 · 蜡染路线」，共 2 站，预计 8 分钟。请核对下方路线，点击「应用调整」确认。[S1]",
+          "usage": {
+            "prompt_tokens": 1422,
+            "completion_tokens": 57,
+            "total_tokens": 1479
+          },
+          "mode": "adjust",
+          "tools": [
+            {
+              "name": "plan_tour",
+              "status": "done",
+              "summary": "已核对 2 个馆藏站点，待确认路线预览",
+              "elapsed_ms": 1
+            }
+          ],
+          "cited": [
+            [
+              null,
+              null,
+              "路线规划结果"
+            ]
+          ],
+          "pass": true,
+          "plan": {
+            "minutes": 10,
+            "total_minutes": 8,
+            "stops": [
+              {
+                "garment_id": 4,
+                "annotation_id": 10,
+                "craft": "蜡染",
+                "duration_min": 4
+              },
+              {
+                "garment_id": 7,
+                "annotation_id": 19,
+                "craft": "蜡染+贴布绣",
+                "duration_min": 4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "stage": "明确调整目标并检查预览",
+      "model": "qwen4-35b-a3b",
+      "group": "六种边界",
+      "started_at": "2026-12-26T10:22:23.784Z",
+      "finished_at": "2026-12-26T10:22:31.102Z",
+      "passes": 6,
+      "total": 6,
+      "items": [
+        {
+          "message": "第一站已经看完，之前花了六分钟，现在只剩十二分钟。请调整路线，优先蜡染。",
+          "http": 200,
+          "completed": true,
+          "elapsed": 1008,
+          "content": "已生成「12 分钟 · 蜡染路线」，共 2 站，预计 8 分钟。请核对下方路线，点击「应用调整」确认。[S1]",
+          "usage": {
+            "prompt_tokens": 1422,
+            "completion_tokens": 57,
+            "total_tokens": 1479
+          },
+          "mode": "adjust",
+          "tools": [
+            {
+              "name": "plan_tour",
+              "status": "done",
+              "summary": "已核对 2 个馆藏站点，待确认路线预览",
+              "elapsed_ms": 1
+            }
+          ],
+          "cited": [
+            [
+              null,
+              null,
+              "路线规划结果"
+            ]
+          ],
+          "expected_minutes": 12,
+          "criterion": "蜡染",
+          "pass": true,
+          "plan": {
+            "minutes": 12,
+            "total_minutes": 8,
+            "stops": [
+              {
+                "garment_id": 4,
+                "annotation_id": 10,
+                "craft": "蜡染",
+                "duration_min": 4
+              },
+              {
+                "garment_id": 7,
+                "annotation_id": 19,
+                "craft": "蜡染+贴布绣",
+                "duration_min": 4
+              }
+            ]
+          }
+        },
+        {
+          "message": "请缩短路线，还剩一刻钟，跳过银饰。",
+          "http": 200,
+          "completed": true,
+          "elapsed": 882,
+          "content": "已生成「15 分钟 · 非遗服饰参观路线 · 排除银饰」，共 3 站，预计 12 分钟。请核对下方路线，点击「应用调整」确认。[S1]",
+          "usage": {
+            "prompt_tokens": 1411,
+            "completion_tokens": 56,
+            "total_tokens": 1467
+          },
+          "mode": "adjust",
+          "tools": [
+            {
+              "name": "plan_tour",
+              "status": "done",
+              "summary": "已核对 3 个馆藏站点，待确认路线预览",
+              "elapsed_ms": 1
+            }
+          ],
+          "cited": [
+            [
+              null,
+              null,
+              "路线规划结果"
+            ]
+          ],
+          "expected_minutes": 15,
+          "criterion": "-银饰",
+          "pass": true,
+          "plan": {
+            "minutes": 15,
+            "total_minutes": 12,
+            "stops": [
+              {
+                "garment_id": 3,
+                "annotation_id": 7,
+                "craft": "亮布制作+刺绣",
+                "duration_min": 4
+              },
+              {
+                "garment_id": 4,
+                "annotation_id": 10,
+                "craft": "蜡染",
+                "duration_min": 4
+              },
+              {
+                "garment_id": 5,
+                "annotation_id": 13,
+                "craft": "挑花",
+                "duration_min": 4
+              }
+            ]
+          }
+        },
+        {
+          "message": "调整剩余参观路线，改成25分钟，优先看刺绣。",
+          "http": 200,
+          "completed": true,
+          "elapsed": 1039,
+          "content": "已生成「24 分钟 · 刺绣路线」，共 4 站，预计 16 分钟。请核对下方路线，点击「应用调整」确认。[S1]",
+          "usage": {
+            "prompt_tokens": 1413,
+            "completion_tokens": 56,
+            "total_tokens": 1469
+          },
+          "mode": "adjust",
+          "tools": [
+            {
+              "name": "plan_tour",
+              "status": "done",
+              "summary": "已核对 4 个馆藏站点，待确认路线预览",
+              "elapsed_ms": 2
+            }
+          ],
+          "cited": [
+            [
+              null,
+              null,
+              "路线规划结果"
+            ]
+          ],
+          "expected_minutes": 24,
+          "criterion": "刺绣",
+          "pass": true,
+          "plan": {
+            "minutes": 24,
+            "total_minutes": 16,
+            "stops": [
+              {
+                "garment_id": 3,
+                "annotation_id": 9,
+                "craft": "亮布制作+刺绣",
+                "duration_min": 4
+              },
+              {
+                "garment_id": 11,
+                "annotation_id": 33,
+                "craft": "挑花刺绣",
+                "duration_min": 4
+              },
+              {
+                "garment_id": 17,
+                "annotation_id": 49,
+                "craft": "刺绣+贴花",
+                "duration_min": 4
+              },
+              {
+                "garment_id": 18,
+                "annotation_id": 53,
+                "craft": "擀毡+刺绣",
+                "duration_min": 4
+              }
+            ]
+          }
+        },
+        {
+          "message": "第一站已结束。请调整余下路线，只剩三分钟了。",
+          "http": 200,
+          "completed": true,
+          "elapsed": 589,
+          "content": "剩余时间不足以安排下一站（每站至少 4 分钟）[S1]",
+          "usage": {
+            "prompt_tokens": 1413,
+            "completion_tokens": 40,
+            "total_tokens": 1453
+          },
+          "mode": "adjust",
+          "tools": [
+            {
+              "name": "plan_tour",
+              "status": "error",
+              "summary": "剩余时间不足以安排下一站（每站至少 4 分钟）",
+              "elapsed_ms": 0
+            }
+          ],
+          "cited": [
+            [
+              null,
+              null,
+              "路线规划结果"
+            ]
+          ],
+          "expected_minutes": null,
+          "criterion": "4 分钟",
+          "pass": true
+        },
+        {
+          "message": "请调整路线，剩余时间是零分钟。",
+          "http": 200,
+          "completed": true,
+          "elapsed": 964,
+          "content": "请提供 4 至 120 分钟的参观时间[S1]",
+          "usage": {
+            "prompt_tokens": 1408,
+            "completion_tokens": 40,
+            "total_tokens": 1448
+          },
+          "mode": "adjust",
+          "tools": [
+            {
+              "name": "plan_tour",
+              "status": "error",
+              "summary": "请提供 4 至 120 分钟的参观时间",
+              "elapsed_ms": 0
+            }
+          ],
+          "cited": [
+            [
+              null,
+              null,
+              "路线规划结果"
+            ]
+          ],
+          "expected_minutes": null,
+          "criterion": "4 至 120",
+          "pass": true
+        },
+        {
+          "message": "请调整路线，剩下两个半小时。",
+          "http": 200,
+          "completed": true,
+          "elapsed": 695,
+          "content": "请提供 4 至 120 分钟的参观时间[S1]",
+          "usage": {
+            "prompt_tokens": 1407,
+            "completion_tokens": 41,
+            "total_tokens": 1448
+          },
+          "mode": "adjust",
+          "tools": [
+            {
+              "name": "plan_tour",
+              "status": "error",
+              "summary": "请提供 4 至 120 分钟的参观时间",
+              "elapsed_ms": 0
+            }
+          ],
+          "cited": [
+            [
+              null,
+              null,
+              "路线规划结果"
+            ]
+          ],
+          "expected_minutes": null,
+          "criterion": "4 至 120",
+          "pass": true
+        }
+      ]
+    }
+  ]
+}
