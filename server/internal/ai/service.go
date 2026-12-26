@@ -676,6 +676,18 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, route chatRoute, me
 		}
 	}
 
+	// 明确要求引述技艺资料时，先让模型从条目正文选句，避免把单件展品的讲解当作工艺通例。
+	if route.knowledgeOnly && queryGarment == nil && containsAny(message, []string{"资料", "条目", "引述", "出处", "依据", "原文"}) {
+		var articles []evidenceItem
+		for _, item := range retrieved {
+			if item.Source.Type == "项目整理" || item.Source.Type == "官方原文" {
+				articles = append(articles, item)
+			}
+		}
+		if len(articles) > 0 {
+			retrieved = articles
+		}
+	}
 	evidence = prioritizeEvidence(evidence[:directEvidenceCount], evidence[directEvidenceCount:], retrieved)
 	if err := s.emitEvidenceTrace(emit, recalled, evidence); err != nil {
 		return err
