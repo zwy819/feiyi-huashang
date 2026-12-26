@@ -78,30 +78,47 @@ func validRecording(audio []byte) bool {
 		binary.LittleEndian.Uint32(audio[40:]) == uint32(len(audio)-headerBytes)
 }
 
+// 两种转写协议共用固定词表，不上传访客问题或对话记录。
+const asrGlossary = "非遗华裳数字博物馆，智能导览织语。馆藏工艺有蜡染、扎染、苏绣、潮绣、缂丝、黎锦、马尾绣、银饰锻造。相关术语有绘蜡、浸染、脱蜡、冰裂纹、晕纹、绞扎、蓝靛、防染、盘扣、通经断纬。"
+
 func (p *OpenAIProvider) transcribe(ctx context.Context, model string, audio []byte) (string, Usage, error) {
 	data := "data:audio/wav;base64," + base64.StdEncoding.EncodeToString(audio)
-	var messages []map[string]any
-	if strings.HasPrefix(model, "qwen3-asr-flash") {
-		// ASR 上下文只提供馆名和领域词，不传入访客问题或对话记录。
-		const glossary = "非遗华裳数字博物馆，智能导览织语。馆藏工艺有蜡染、扎染、苏绣、潮绣、缂丝、黎锦、马尾绣、银饰锻造。相关术语有绘蜡、浸染、脱蜡、冰裂纹、晕纹、绞扎、蓝靛、防染、盘扣、通经断纬。"
-		messages = append(messages, map[string]any{
-			"role": "system", "content": []map[string]string{{"type": "text", "text": glossary}},
-		})
-	}
-	messages = append(messages, map[string]any{
+	audioMessage := map[string]any{
 		"role": "user", "content": []map[string]any{
 			{"type": "input_audio", "input_audio": map[string]string{"data": data}},
 		},
-	})
-	body, err := json.Marshal(map[string]any{
-		"model": model, "stream": false,
-		"asr_options": map[string]any{"language": "zh"},
-		"messages":    messages,
-	})
+	}
+	endpoint := p.baseURL + "/chat/completions"
+	native := model == "qwen-audio-3.1-asr-flash" && strings.HasSuffix(p.baseURL, "/compatible-mode/v1")
+	var payload map[string]any
+	if native {
+		endpoint = strings.TrimSuffix(p.baseURL, "/compatible-mode/v1") + "/api/v1/services/aigc/multimodal-generation/generation"
+		payload = map[string]any{
+			"model": model,
+			"input": map[string]any{"messages": []map[string]any{
+				{"role": "user", "content": []map[string]string{{"type": "input_text", "text": asrGlossary}}},
+				audioMessage,
+			}},
+			"parameters": map[string]any{"format": "wav", "language_hints": []string{"zh"}},
+		}
+	} else {
+		var messages []map[string]any
+		if strings.HasPrefix(model, "qwen3-asr-flash") {
+			messages = append(messages, map[string]any{
+				"role": "system", "content": []map[string]string{{"type": "text", "text": asrGlossary}},
+			})
+		}
+		payload = map[string]any{
+			"model": model, "stream": false,
+			"asr_options": map[string]any{"language": "zh"},
+			"messages":    append(messages, audioMessage),
+		}
+	}
+	body, err := json.Marshal(payload)
 	if err != nil {
 		return "", Usage{}, err
 	}
-	req, err := http.NewRequestWithContext(ctx, http.MethodPost, p.baseURL+"/chat/completions", bytes.NewReader(body))
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, endpoint, bytes.NewReader(body))
 	if err != nil {
 		return "", Usage{}, err
 	}
@@ -115,13 +132,29 @@ func (p *OpenAIProvider) transcribe(ctx context.Context, model string, audio []b
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
 		return "", Usage{}, providerHTTPError(resp)
 	}
+	decoder := json.NewDecoder(io.LimitReader(resp.Body, 1<<20))
+	if native {
+		var result struct {
+			Output struct{ Text string } `json:"output"`
+			Usage  struct {
+				Input  int `json:"input_tokens"`
+				Output int `json:"output_tokens"`
+				Total  int `json:"total_tokens"`
+			} `json:"usage"`
+		}
+		if err := decoder.Decode(&result); err != nil {
+			return "", Usage{}, err
+		}
+		usage := Usage{PromptTokens: result.Usage.Input, CompletionTokens: result.Usage.Output, TotalTokens: result.Usage.Total}
+		return strings.TrimSpace(result.Output.Text), usage, nil
+	}
 	var result struct {
 		Choices []struct {
 			Message struct{ Content string } `json:"message"`
 		} `json:"choices"`
 		Usage Usage `json:"usage"`
 	}
-	if err := json.NewDecoder(io.LimitReader(resp.Body, 1<<20)).Decode(&result); err != nil {
+	if err := decoder.Decode(&result); err != nil {
 		return "", Usage{}, err
 	}
 	if len(result.Choices) == 0 {
