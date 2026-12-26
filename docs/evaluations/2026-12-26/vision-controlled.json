@@ -1,0 +1,3666 @@
+{
+  "started_at": "2026-12-26T04:26:08.558Z",
+  "total": 40,
+  "items": [
+    {
+      "id": "miao-pleated-skirt",
+      "condition": "occluded",
+      "garment_ids": [
+        1
+      ],
+      "image_bytes": 432892,
+      "candidate_ids": [
+        7,
+        1,
+        33,
+        19,
+        22
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 3647,
+      "request_ms": 3661,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [
+          "百褶裙",
+          "菱形纹",
+          "刺绣腰带",
+          "深蓝裙"
+        ],
+        "confidence": 0,
+        "description": "深蓝色A字形百褶裙，腰部饰有多彩刺绣带，上部为菱形网格纹样；整体风格具西南少数民族服饰特征，但具体民族与工艺无法仅凭图像确认。",
+        "visible": [
+          "A字形裙摆",
+          "深蓝色底色",
+          "腰间彩色刺绣带（含红、橙、绿等色花卉与几何纹）",
+          "上部菱形网格纹样"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 222698,
+        "candidate_ids": [
+          7,
+          1,
+          33,
+          19,
+          22
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 2221,
+        "request_ms": 2254,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [
+            "百褶裙",
+            "菱形纹",
+            "刺绣腰带",
+            "深蓝裙"
+          ],
+          "confidence": 0,
+          "description": "深蓝色A字形百褶裙，腰部饰有多彩刺绣带，上部为菱形网格纹样；整体风格具西南少数民族服饰特征，但具体民族与工艺无法仅凭图像确认。",
+          "visible": [
+            "A字形裙摆",
+            "深蓝色底色",
+            "腰间彩色刺绣带（含红、橙、绿等色花卉与几何纹）",
+            "上部菱形网格纹样"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "顶部窄幅彩色织带",
+            "织带含红白蓝几何小单元",
+            "深蓝褶皱裙身无纹样",
+            "织带下缘有细密锯齿状边线"
+          ],
+          "previous": "彝族蜡染百褶裙",
+          "current": "彝族蜡染百褶裙"
+        }
+      }
+    },
+    {
+      "id": "miao-silver-garment",
+      "condition": "occluded",
+      "garment_ids": [
+        2
+      ],
+      "image_bytes": 340574,
+      "candidate_ids": [
+        8,
+        2,
+        18,
+        3,
+        9
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 2216,
+      "request_ms": 2233,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [
+          "银饰龙纹",
+          "铜铃装饰",
+          "立领对襟",
+          "浮雕银饰"
+        ],
+        "confidence": 0,
+        "description": "",
+        "visible": [
+          "立领对襟廓形",
+          "银质龙纹浮雕装饰",
+          "衣襟与袖口缀满小铜铃",
+          "领口及前襟饰银质卷草纹边饰"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 217224,
+        "candidate_ids": [
+          8,
+          2,
+          18,
+          3,
+          9
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 1498,
+        "request_ms": 1516,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [
+            "银饰龙纹",
+            "铜铃装饰",
+            "立领对襟",
+            "浮雕银饰"
+          ],
+          "confidence": 0,
+          "description": "",
+          "visible": [
+            "立领对襟廓形",
+            "银质龙纹浮雕装饰",
+            "衣襟与袖口缀满小铜铃",
+            "领口及前襟饰银质卷草纹边饰"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "双龙对称盘绕纹样",
+            "圆形涡旋纹饰牌",
+            "金属圆钮与月牙形缀饰",
+            "龙首细节清晰可见"
+          ],
+          "previous": "白族扎染上衣",
+          "current": "白族扎染上衣"
+        }
+      }
+    },
+    {
+      "id": "dong-glossy-cloth-jacket",
+      "condition": "occluded",
+      "garment_ids": [
+        3
+      ],
+      "image_bytes": 311088,
+      "candidate_ids": [
+        3,
+        19,
+        24,
+        9,
+        25
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 2549,
+      "request_ms": 2555,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [
+          "立领对襟",
+          "太阳纹",
+          "几何镶边"
+        ],
+        "confidence": 0,
+        "description": "",
+        "visible": [
+          "立领对襟廓形",
+          "紫棕双色拼接",
+          "胸前太阳纹金属饰片",
+          "肩部与前襟三角几何纹镶边"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 205572,
+        "candidate_ids": [
+          3,
+          19,
+          24,
+          9,
+          25
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 1992,
+        "request_ms": 2002,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [
+            "立领对襟",
+            "太阳纹",
+            "几何镶边"
+          ],
+          "confidence": 0,
+          "description": "",
+          "visible": [
+            "立领对襟廓形",
+            "紫棕双色拼接",
+            "胸前太阳纹金属饰片",
+            "肩部与前襟三角几何纹镶边"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "金色放射状太阳纹饰居中",
+            "两侧对称三角形几何织带边饰",
+            "紫色缎面衣襟中央纵向接缝",
+            "织带边缘有细密斜向编织线"
+          ],
+          "previous": "侗族亮布衣",
+          "current": "侗族亮布衣"
+        }
+      }
+    },
+    {
+      "id": "buyi-batik-skirt",
+      "condition": "occluded",
+      "garment_ids": [
+        4
+      ],
+      "image_bytes": 319977,
+      "candidate_ids": [
+        1,
+        30,
+        4,
+        2,
+        26
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 2582,
+      "request_ms": 2592,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [
+          "鱼纹",
+          "花卉纹",
+          "无袖裙",
+          "蓝白配色"
+        ],
+        "confidence": 0,
+        "description": "现代设计连衣裙，上身为浅蓝底白裂纹肌理无袖上衣，腰部有蓝色横带；下裙为宝蓝色A字裙，印有白色鱼形与花卉图案，整体风格非传统民族服饰。",
+        "visible": [
+          "无袖直身廓形上衣",
+          "蓝白双色拼接腰线",
+          "裙摆饰白色鱼形纹样",
+          "裙身饰白色花卉纹样"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 215482,
+        "candidate_ids": [
+          1,
+          30,
+          4,
+          2,
+          26
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 690,
+        "request_ms": 707,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [
+            "鱼纹",
+            "花卉纹",
+            "无袖裙",
+            "蓝白配色"
+          ],
+          "confidence": 0,
+          "description": "现代设计连衣裙，上身为浅蓝底白裂纹肌理无袖上衣，腰部有蓝色横带；下裙为宝蓝色A字裙，印有白色鱼形与花卉图案，整体风格非传统民族服饰。",
+          "visible": [
+            "无袖直身廓形上衣",
+            "蓝白双色拼接腰线",
+            "裙摆饰白色鱼形纹样",
+            "裙身饰白色花卉纹样"
+          ]
+        },
+        "refinement": {
+          "observed": [],
+          "previous": "苗族百褶裙",
+          "current": "苗族百褶裙"
+        }
+      }
+    },
+    {
+      "id": "miao-counted-thread-headcloth",
+      "condition": "occluded",
+      "garment_ids": [
+        5
+      ],
+      "image_bytes": 372421,
+      "candidate_ids": [
+        5,
+        38,
+        39,
+        9
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 2103,
+      "request_ms": 2135,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [
+          "蝴蝶纹",
+          "六边形",
+          "缝线装饰"
+        ],
+        "confidence": 0,
+        "description": "",
+        "visible": [
+          "六边形廓形",
+          "黑白对比色彩",
+          "蝴蝶纹样形状",
+          "边缘锯齿状缝线装饰"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 95711,
+        "candidate_ids": [
+          5,
+          38,
+          39,
+          9
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 1852,
+        "request_ms": 1859,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [
+            "蝴蝶纹",
+            "六边形",
+            "缝线装饰"
+          ],
+          "confidence": 0,
+          "description": "",
+          "visible": [
+            "六边形廓形",
+            "黑白对比色彩",
+            "蝴蝶纹样形状",
+            "边缘锯齿状缝线装饰"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "八角形轮廓线（虚线缝缀）",
+            "蝴蝶纹（黑底白边，四翅对称，触角清晰）",
+            "蝴蝶纹位于八角形内侧角落",
+            "相邻八角形共用缝缀边线"
+          ],
+          "previous": "苗族挑花头帕",
+          "current": "苗族挑花头帕"
+        }
+      }
+    },
+    {
+      "id": "dai-tube-skirt",
+      "condition": "occluded",
+      "garment_ids": [
+        6
+      ],
+      "image_bytes": 198662,
+      "candidate_ids": [
+        18,
+        16,
+        15,
+        6,
+        32
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 3362,
+      "request_ms": 3370,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [
+          "塔尖纹",
+          "回纹",
+          "几何纹",
+          "垂饰纹"
+        ],
+        "confidence": 0,
+        "description": "红色织物裙装局部，上下两段饰有不同风格的金色/米色传统纹样：中段为细密锯齿与波浪组合几何纹；下段为显著的塔尖形垂饰纹，其上配回纹与卷草纹边饰，具东南亚或西南少数民族织锦特征。",
+        "visible": [
+          "红色底裙身",
+          "中部横向几何纹带（锯齿与波浪线组合）",
+          "下部金色塔尖形垂饰纹样",
+          "塔尖纹上方有连续回纹与卷草纹装饰带"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 216146,
+        "candidate_ids": [
+          18,
+          16,
+          15,
+          6,
+          32
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 2047,
+        "request_ms": 2067,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [
+            "塔尖纹",
+            "回纹",
+            "几何纹",
+            "垂饰纹"
+          ],
+          "confidence": 0,
+          "description": "红色织物裙装局部，上下两段饰有不同风格的金色/米色传统纹样：中段为细密锯齿与波浪组合几何纹；下段为显著的塔尖形垂饰纹，其上配回纹与卷草纹边饰，具东南亚或西南少数民族织锦特征。",
+          "visible": [
+            "红色底裙身",
+            "中部横向几何纹带（锯齿与波浪线组合）",
+            "下部金色塔尖形垂饰纹样",
+            "塔尖纹上方有连续回纹与卷草纹装饰带"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "红底金线几何波浪形连续纹样",
+            "红底金线菱形网格嵌套纹样",
+            "红底金线梳子状放射纹（中心对称）",
+            "红底金线巴旦木形轮廓纹（尖椭圆内含点）"
+          ],
+          "previous": "柯尔克孜族白毡帽",
+          "current": "柯尔克孜族白毡帽"
+        }
+      }
+    },
+    {
+      "id": "yi-batik-pleated-skirt",
+      "condition": "occluded",
+      "garment_ids": [
+        7
+      ],
+      "image_bytes": 238880,
+      "candidate_ids": [
+        25,
+        32,
+        15,
+        9
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 3624,
+      "request_ms": 3635,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [
+          "流苏裙",
+          "对襟上衣",
+          "锯齿纹饰",
+          "立领"
+        ],
+        "confidence": 0,
+        "description": "上身为白色无袖对襟短衣，配黑色立领及两侧黑白锯齿状织带饰边；下摆为密集深蓝色流苏，整体呈现现代设计感，传统元素有限，无法明确对应具体民族或历史时期服饰。",
+        "visible": [
+          "白色无袖对襟上衣廓形",
+          "黑色立领与侧边饰边",
+          "深蓝色流苏下摆",
+          "侧边黑白锯齿状织带装饰"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 106347,
+        "candidate_ids": [
+          25,
+          32,
+          15,
+          9
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 1489,
+        "request_ms": 1495,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [
+            "流苏裙",
+            "对襟上衣",
+            "锯齿纹饰",
+            "立领"
+          ],
+          "confidence": 0,
+          "description": "上身为白色无袖对襟短衣，配黑色立领及两侧黑白锯齿状织带饰边；下摆为密集深蓝色流苏，整体呈现现代设计感，传统元素有限，无法明确对应具体民族或历史时期服饰。",
+          "visible": [
+            "白色无袖对襟上衣廓形",
+            "黑色立领与侧边饰边",
+            "深蓝色流苏下摆",
+            "侧边黑白锯齿状织带装饰"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "白色底布上边缘接深蓝流苏",
+            "两侧黑底白锯齿状窄边饰",
+            "锯齿纹由密集短斜线构成",
+            "白色区域无可见纹样"
+          ],
+          "previous": "苏绣旗袍",
+          "current": "苏绣旗袍"
+        }
+      }
+    },
+    {
+      "id": "bai-tie-dyed-jacket",
+      "condition": "occluded",
+      "garment_ids": [
+        8
+      ],
+      "image_bytes": 384291,
+      "candidate_ids": [
+        8,
+        5,
+        39,
+        38,
+        3
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 2183,
+      "request_ms": 2191,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [
+          "对襟外套",
+          "蝴蝶纹",
+          "几何边饰",
+          "蓝白渐变"
+        ],
+        "confidence": 0,
+        "description": "",
+        "visible": [
+          "立领对襟短外套廓形",
+          "蓝白渐变袖口与下摆",
+          "胸前对称蝴蝶纹样",
+          "领口与袖口饰锯齿状几何边饰"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 86745,
+        "candidate_ids": [
+          8,
+          5,
+          39,
+          38,
+          3
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 1195,
+        "request_ms": 1202,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [
+            "对襟外套",
+            "蝴蝶纹",
+            "几何边饰",
+            "蓝白渐变"
+          ],
+          "confidence": 0,
+          "description": "",
+          "visible": [
+            "立领对襟短外套廓形",
+            "蓝白渐变袖口与下摆",
+            "胸前对称蝴蝶纹样",
+            "领口与袖口饰锯齿状几何边饰"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "中央深蓝圆形晕染斑",
+            "右侧浅蓝圆形斑",
+            "左侧浅蓝圆形斑",
+            "垂直中缝线"
+          ],
+          "previous": "白族扎染上衣",
+          "current": "白族扎染上衣"
+        }
+      }
+    },
+    {
+      "id": "hani-barkcloth-shirt",
+      "condition": "occluded",
+      "garment_ids": [
+        9
+      ],
+      "image_bytes": 335888,
+      "candidate_ids": [
+        4,
+        25,
+        10,
+        32,
+        37
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 2861,
+      "request_ms": 2869,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [
+          "马甲",
+          "盘扣",
+          "流苏",
+          "龟裂纹"
+        ],
+        "confidence": 0,
+        "description": "一件米黄色无袖立领马甲，前襟以中式盘扣闭合，衣身及下摆边缘饰有尖齿状流苏；表面呈现仿旧效果，含不规则深褐色晕染斑块与龟裂纹理，整体风格具现代设计感，传统元素为装饰性运用。",
+        "visible": [
+          "立领无袖马甲廓形",
+          "边缘饰尖齿状流苏",
+          "前襟盘扣系结",
+          "表面有仿龟裂纹与晕染斑块"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 186143,
+        "candidate_ids": [
+          4,
+          25,
+          10,
+          32,
+          37
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 2301,
+        "request_ms": 2312,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [
+            "马甲",
+            "盘扣",
+            "流苏",
+            "龟裂纹"
+          ],
+          "confidence": 0,
+          "description": "一件米黄色无袖立领马甲，前襟以中式盘扣闭合，衣身及下摆边缘饰有尖齿状流苏；表面呈现仿旧效果，含不规则深褐色晕染斑块与龟裂纹理，整体风格具现代设计感，传统元素为装饰性运用。",
+          "visible": [
+            "立领无袖马甲廓形",
+            "边缘饰尖齿状流苏",
+            "前襟盘扣系结",
+            "表面有仿龟裂纹与晕染斑块"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "盘扣式纽结（四组，横向排列）",
+            "衣襟边缘锯齿状毛边装饰",
+            "浅黄褐色底料表面多处裂纹与污渍",
+            "右下角深色织物拼接边"
+          ],
+          "previous": "布依族蜡染裙",
+          "current": "布依族蜡染裙"
+        }
+      }
+    },
+    {
+      "id": "yi-felt-cape",
+      "condition": "occluded",
+      "garment_ids": [
+        10
+      ],
+      "image_bytes": 163235,
+      "candidate_ids": [
+        1,
+        7,
+        3,
+        6,
+        38
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 3487,
+      "request_ms": 3491,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [
+          "斗篷",
+          "百褶裙",
+          "几何纹",
+          "系带领"
+        ],
+        "confidence": 0,
+        "description": "白色斗篷式上衣，立领配同色系带，胸前及下摆饰有黑白对比的几何纹饰带，下摆为密集百褶设计。纹样具抽象对称结构，但无法确认具体民族或工艺来源。",
+        "visible": [
+          "斗篷式廓形",
+          "立领系带",
+          "黑白几何纹饰带（胸前与下摆）",
+          "下摆百褶"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 133010,
+        "candidate_ids": [
+          1,
+          7,
+          3,
+          6,
+          38
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 1678,
+        "request_ms": 1686,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [
+            "斗篷",
+            "百褶裙",
+            "几何纹",
+            "系带领"
+          ],
+          "confidence": 0,
+          "description": "白色斗篷式上衣，立领配同色系带，胸前及下摆饰有黑白对比的几何纹饰带，下摆为密集百褶设计。纹样具抽象对称结构，但无法确认具体民族或工艺来源。",
+          "visible": [
+            "斗篷式廓形",
+            "立领系带",
+            "黑白几何纹饰带（胸前与下摆）",
+            "下摆百褶"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "黑白相间V形几何纹带",
+            "两个黑色实心圆点对称排列",
+            "几何纹带边缘有细密锯齿状边线",
+            "纹带中央穿插白色环形装饰"
+          ],
+          "previous": "苗族百褶裙",
+          "current": "苗族百褶裙"
+        }
+      }
+    },
+    {
+      "id": "qiang-cloud-shoes",
+      "condition": "occluded",
+      "garment_ids": [
+        11
+      ],
+      "image_bytes": 253064,
+      "candidate_ids": [
+        11,
+        23,
+        37,
+        3,
+        18
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 3668,
+      "request_ms": 3672,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [
+          "翘头鞋",
+          "云纹",
+          "几何纹",
+          "羊角饰"
+        ],
+        "confidence": 0,
+        "description": "图中为两双具有传统风格的女式鞋履：上部一双为黑色尖翘头鞋，饰彩色云纹；下部左鞋内侧可见多色几何条纹，右鞋为浅色坡跟鞋，鞋面饰立体羊角与贝壳形装饰。整体具民俗工艺特征，但具体民族与年代依据不足。",
+        "visible": [
+          "尖翘鞋头",
+          "云纹刺绣（蓝、粉、黄）",
+          "几何彩条纹饰（鞋帮内侧）",
+          "羊角形立体装饰（鞋面前端）"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 216922,
+        "candidate_ids": [
+          11,
+          23,
+          37,
+          3,
+          18
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 1745,
+        "request_ms": 1751,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [
+            "翘头鞋",
+            "云纹",
+            "几何纹",
+            "羊角饰"
+          ],
+          "confidence": 0,
+          "description": "图中为两双具有传统风格的女式鞋履：上部一双为黑色尖翘头鞋，饰彩色云纹；下部左鞋内侧可见多色几何条纹，右鞋为浅色坡跟鞋，鞋面饰立体羊角与贝壳形装饰。整体具民俗工艺特征，但具体民族与年代依据不足。",
+          "visible": [
+            "尖翘鞋头",
+            "云纹刺绣（蓝、粉、黄）",
+            "几何彩条纹饰（鞋帮内侧）",
+            "羊角形立体装饰（鞋面前端）"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "衣襟边缘饰多色波浪形彩带",
+            "黑色底上绘彩色卷云纹与心形纹",
+            "内侧鞋帮绘白羊头像（带螺旋角）",
+            "接缝处有浅棕色明线缉边"
+          ],
+          "previous": "羌族云云鞋",
+          "current": "羌族云云鞋"
+        }
+      }
+    },
+    {
+      "id": "sichuan-shu-embroidered-bridal-robe",
+      "condition": "occluded",
+      "garment_ids": [
+        12
+      ],
+      "image_bytes": 437478,
+      "candidate_ids": [
+        2,
+        28,
+        18,
+        24,
+        11
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 3815,
+      "request_ms": 3833,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "刺绣",
+        "pattern": "龙凤纹、牡丹纹、孔雀羽纹",
+        "dynasty": "",
+        "keywords": [
+          "龙凤补子",
+          "云肩",
+          "牡丹刺绣",
+          "立领右衽"
+        ],
+        "confidence": 0,
+        "description": "红色缎面传统礼服，前片饰椭圆形龙凤纹补子，肩部有层叠云肩结构，下摆两侧缀粉色牡丹刺绣，右侧裙摆可见孔雀羽毛纹样；整体为典型中式婚庆或吉服风格，工艺以彩线刺绣为主。",
+        "visible": [
+          "立领右衽廓形",
+          "胸前椭圆形龙凤纹补子",
+          "肩部云肩式叠层装饰",
+          "裙摆两侧粉色牡丹刺绣"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 266510,
+        "candidate_ids": [
+          28,
+          2,
+          18,
+          24,
+          11
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 2179,
+        "request_ms": 2185,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "刺绣",
+          "pattern": "龙凤纹、牡丹纹、孔雀羽纹",
+          "dynasty": "",
+          "keywords": [
+            "龙凤补子",
+            "云肩",
+            "牡丹刺绣",
+            "立领右衽"
+          ],
+          "confidence": 0,
+          "description": "红色缎面传统礼服，前片饰椭圆形龙凤纹补子，肩部有层叠云肩结构，下摆两侧缀粉色牡丹刺绣，右侧裙摆可见孔雀羽毛纹样；整体为典型中式婚庆或吉服风格，工艺以彩线刺绣为主。",
+          "visible": [
+            "立领右衽廓形",
+            "胸前椭圆形龙凤纹补子",
+            "肩部云肩式叠层装饰",
+            "裙摆两侧粉色牡丹刺绣"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "右侧衣袖上完整凤凰纹，尾羽带眼状斑纹",
+            "左侧衣襟处圆形团窠内龙凤共舞纹样",
+            "衣襟下摆可见两朵粉白花卉（似牡丹）",
+            "团窠边缘饰金线卷草纹边框"
+          ],
+          "matches": [
+            "凤凰纹"
+          ],
+          "previous": "苗族银衣",
+          "current": "畲族凤凰装"
+        }
+      }
+    },
+    {
+      "id": "tibetan-pulu-robe",
+      "condition": "occluded",
+      "garment_ids": [
+        13
+      ],
+      "image_bytes": 325660,
+      "candidate_ids": [
+        15,
+        32,
+        1,
+        6,
+        18
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 2223,
+      "request_ms": 2228,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [
+          "立领右衽",
+          "盘金绣",
+          "十字纹",
+          "流苏穗"
+        ],
+        "confidence": 0,
+        "description": "",
+        "visible": [
+          "立领右衽廓形",
+          "金色盘金绣领襟装饰",
+          "下摆多色条纹织带镶边（含十字纹、菱形纹、几何回纹）",
+          "彩色流苏穗饰垂于前襟两侧"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 221418,
+        "candidate_ids": [
+          15,
+          32,
+          1,
+          6,
+          18
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 1840,
+        "request_ms": 1849,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [
+            "立领右衽",
+            "盘金绣",
+            "十字纹",
+            "流苏穗"
+          ],
+          "confidence": 0,
+          "description": "",
+          "visible": [
+            "立领右衽廓形",
+            "金色盘金绣领襟装饰",
+            "下摆多色条纹织带镶边（含十字纹、菱形纹、几何回纹）",
+            "彩色流苏穗饰垂于前襟两侧"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "彩色条纹织带打结处",
+            "深蓝底布上的白色十字纹（带红边）",
+            "袖口米白底黑线几何镂空纹样",
+            "领口弧形镶边内侧红底白花对称纹"
+          ],
+          "previous": "门巴族氆氇袍",
+          "current": "门巴族氆氇袍"
+        }
+      }
+    },
+    {
+      "id": "tibetan-pangden-apron",
+      "condition": "occluded",
+      "garment_ids": [
+        14
+      ],
+      "image_bytes": 201858,
+      "candidate_ids": [],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 1516,
+      "request_ms": 1520,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [],
+        "confidence": 0,
+        "description": "",
+        "visible": [
+          "彩虹条纹横向排列",
+          "深色包边饰于下摆与肩带",
+          "前片对称双贴袋",
+          "A字形短裙廓形"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 140156,
+        "candidate_ids": [],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 2012,
+        "request_ms": 2019,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [],
+          "confidence": 0,
+          "description": "",
+          "visible": [
+            "彩虹条纹横向排列",
+            "深色包边饰于下摆与肩带",
+            "前片对称双贴袋",
+            "A字形短裙廓形"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "彩虹条纹衣襟",
+            "深色腰带横贯中部",
+            "裙摆处多道垂直褶裥",
+            "条纹在褶裥处连续延伸"
+          ],
+          "previous": "",
+          "current": ""
+        }
+      }
+    },
+    {
+      "id": "monpa-pulu-robe",
+      "condition": "occluded",
+      "garment_ids": [
+        15
+      ],
+      "image_bytes": 190004,
+      "candidate_ids": [
+        15,
+        5,
+        10,
+        3,
+        28
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 2383,
+      "request_ms": 2387,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [
+          "交领袍",
+          "十字纹",
+          "镶边",
+          "右衽"
+        ],
+        "confidence": 0,
+        "description": "",
+        "visible": [
+          "交领右衽廓形",
+          "酒红色主色调",
+          "白色镶边饰十字形纹样",
+          "衣襟与下摆边缘饰连续十字纹"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 133266,
+        "candidate_ids": [
+          15,
+          10,
+          40,
+          13,
+          5
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 1766,
+        "request_ms": 1773,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [
+            "交领袍",
+            "十字纹",
+            "镶边",
+            "右衽"
+          ],
+          "confidence": 0,
+          "description": "",
+          "visible": [
+            "交领右衽廓形",
+            "酒红色主色调",
+            "白色镶边饰十字形纹样",
+            "衣襟与下摆边缘饰连续十字纹"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "袖口白底黑十字纹带",
+            "衣襟侧边白底黑十字纹带",
+            "袖口外侧灰白红三色横条纹",
+            "十字纹带边缘缝线清晰"
+          ],
+          "matches": [
+            "条纹"
+          ],
+          "previous": "门巴族氆氇袍",
+          "current": "门巴族氆氇袍"
+        }
+      }
+    },
+    {
+      "id": "uyghur-atlas-silk-dress",
+      "condition": "occluded",
+      "garment_ids": [
+        16
+      ],
+      "image_bytes": 506569,
+      "candidate_ids": [
+        16,
+        19,
+        22,
+        9
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 4176,
+      "request_ms": 4188,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "扎经染色（Ikat）",
+        "pattern": "菱形纹、波浪纹",
+        "dynasty": "",
+        "keywords": [
+          "艾德莱斯绸",
+          "对襟袍",
+          "扎经染",
+          "菱形纹"
+        ],
+        "confidence": 0,
+        "description": "该服饰为典型艾德莱斯绸制作的对襟长袍，采用扎经染色工艺形成鲜明的红、蓝、黄、绿、白竖向条纹与菱形波浪纹组合；领口、门襟及袖口饰有多层织锦窄边，整体呈现新疆维吾尔族传统服饰特征。",
+        "visible": [
+          "对襟直身廓形",
+          "红蓝黄绿白竖条纹主色块",
+          "Ikat（扎经染色）菱形与波浪形纹样",
+          "领口、门襟及袖口饰多层织锦窄边"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 239933,
+        "candidate_ids": [
+          16,
+          19,
+          22,
+          9
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 1926,
+        "request_ms": 1937,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "扎经染色（Ikat）",
+          "pattern": "菱形纹、波浪纹",
+          "dynasty": "",
+          "keywords": [
+            "艾德莱斯绸",
+            "对襟袍",
+            "扎经染",
+            "菱形纹"
+          ],
+          "confidence": 0,
+          "description": "该服饰为典型艾德莱斯绸制作的对襟长袍，采用扎经染色工艺形成鲜明的红、蓝、黄、绿、白竖向条纹与菱形波浪纹组合；领口、门襟及袖口饰有多层织锦窄边，整体呈现新疆维吾尔族传统服饰特征。",
+          "visible": [
+            "对襟直身廓形",
+            "红蓝黄绿白竖条纹主色块",
+            "Ikat（扎经染色）菱形与波浪形纹样",
+            "领口、门襟及袖口饰多层织锦窄边"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "红蓝黄绿白相间的 ikat 波浪状晕染纹样",
+            "中央纵向窄条带含密集细小几何重复纹",
+            "窄条带两侧为对称的梳子状垂直短线排列",
+            "波浪纹边缘呈锯齿状过渡"
+          ],
+          "matches": [
+            "波浪纹"
+          ],
+          "previous": "维吾尔艾德莱斯裙",
+          "current": "维吾尔艾德莱斯裙"
+        }
+      }
+    },
+    {
+      "id": "kazakh-embroidered-coat",
+      "condition": "occluded",
+      "garment_ids": [
+        17
+      ],
+      "image_bytes": 318386,
+      "candidate_ids": [
+        18,
+        8,
+        23,
+        9,
+        25
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 2798,
+      "request_ms": 2804,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [
+          "立领对襟袍",
+          "卷草纹",
+          "树形纹",
+          "星形纹"
+        ],
+        "confidence": 0,
+        "description": "",
+        "visible": [
+          "立领对襟长袍廓形",
+          "深绿色底色",
+          "领口与下摆饰多层彩色卷草纹与几何边饰",
+          "前襟两侧纵向饰带含树形纹、星形纹及涡旋纹"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 231851,
+        "candidate_ids": [
+          18,
+          8,
+          23,
+          9,
+          25
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 2288,
+        "request_ms": 2297,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [
+            "立领对襟袍",
+            "卷草纹",
+            "树形纹",
+            "星形纹"
+          ],
+          "confidence": 0,
+          "description": "",
+          "visible": [
+            "立领对襟长袍廓形",
+            "深绿色底色",
+            "领口与下摆饰多层彩色卷草纹与几何边饰",
+            "前襟两侧纵向饰带含树形纹、星形纹及涡旋纹"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "衣襟对称竖向绣带，含红圆纹、绿叶树形与金黄卷草",
+            "金色盘扣横向固定于绣带中央",
+            "袖口宽边饰带含红黄螺旋纹与几何边框",
+            "深绿底料为丝绒质感，反光均匀"
+          ],
+          "previous": "柯尔克孜族白毡帽",
+          "current": "柯尔克孜族白毡帽"
+        }
+      }
+    },
+    {
+      "id": "kyrgyz-white-felt-hat",
+      "condition": "occluded",
+      "garment_ids": [
+        18
+      ],
+      "image_bytes": 62289,
+      "candidate_ids": [],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 1501,
+      "request_ms": 1505,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [],
+        "confidence": 0,
+        "description": "",
+        "visible": [
+          "白色宽檐帽廓形",
+          "帽顶中央浮雕纹样",
+          "帽檐内侧几何压纹",
+          "整体素白无彩饰"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 76413,
+        "candidate_ids": [],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 1418,
+        "request_ms": 1422,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [],
+          "confidence": 0,
+          "description": "",
+          "visible": [
+            "白色宽檐帽廓形",
+            "帽顶中央浮雕纹样",
+            "帽檐内侧几何压纹",
+            "整体素白无彩饰"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "白色光滑主体面料",
+            "下缘饰带呈环状",
+            "饰带表面压印菱形网格纹",
+            "菱形网格由交叉斜线构成"
+          ],
+          "previous": "",
+          "current": ""
+        }
+      }
+    },
+    {
+      "id": "zhuang-brocade-quilt-cover",
+      "condition": "occluded",
+      "garment_ids": [
+        19
+      ],
+      "image_bytes": 784143,
+      "candidate_ids": [
+        1,
+        7,
+        10,
+        22,
+        19
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 2391,
+      "request_ms": 2410,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [
+          "交领上衣",
+          "百褶裙",
+          "菱形纹",
+          "几何纹饰带"
+        ],
+        "confidence": 0,
+        "description": "",
+        "visible": [
+          "交领右衽廓形",
+          "袖口及衣襟饰菱形套叠纹样",
+          "百褶裙摆",
+          "裙腰中央缀方形几何纹饰带"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 371732,
+        "candidate_ids": [
+          1,
+          7,
+          10,
+          22,
+          19
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 2178,
+        "request_ms": 2192,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [
+            "交领上衣",
+            "百褶裙",
+            "菱形纹",
+            "几何纹饰带"
+          ],
+          "confidence": 0,
+          "description": "",
+          "visible": [
+            "交领右衽廓形",
+            "袖口及衣襟饰菱形套叠纹样",
+            "百褶裙摆",
+            "裙腰中央缀方形几何纹饰带"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "中心菱形套菱形几何纹",
+            "红黄蓝黑四色条带横纹",
+            "竖向窄边饰含重复方框内十字纹",
+            "蓝色褶皱裙片与黑底红黄细线相间"
+          ],
+          "previous": "苗族百褶裙",
+          "current": "苗族百褶裙"
+        }
+      }
+    },
+    {
+      "id": "yao-embroidered-panwang-jacket",
+      "condition": "occluded",
+      "garment_ids": [
+        20
+      ],
+      "image_bytes": 262216,
+      "candidate_ids": [
+        32,
+        28,
+        25
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 2424,
+      "request_ms": 2429,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [
+          "立领右衽",
+          "白犬纹",
+          "三角帽",
+          "彩绣"
+        ],
+        "confidence": 0,
+        "description": "",
+        "visible": [
+          "立领右衽上衣",
+          "红色主调配多色刺绣",
+          "胸前对称动物纹样（白犬/鹿形）",
+          "三角形尖顶帽饰带流苏"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 260996,
+        "candidate_ids": [
+          32,
+          7,
+          19,
+          22,
+          28
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 4312,
+        "request_ms": 4319,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [
+            "立领右衽",
+            "白犬纹",
+            "三角帽",
+            "彩绣"
+          ],
+          "confidence": 0,
+          "description": "",
+          "visible": [
+            "立领右衽上衣",
+            "红色主调配多色刺绣",
+            "胸前对称动物纹样（白犬/鹿形）",
+            "三角形尖顶帽饰带流苏"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "八角形内绘坐像与火焰纹的中心徽章",
+            "腰带下方竖排几何回纹与卍字纹组合带",
+            "右侧垂挂小方袋上圆形团花纹",
+            "袖口多层彩边含锯齿纹与连续菱形纹"
+          ],
+          "previous": "裕固族红缨帽",
+          "current": "裕固族红缨帽"
+        }
+      }
+    },
+    {
+      "id": "tujia-brocade-outfit",
+      "condition": "occluded",
+      "garment_ids": [
+        21
+      ],
+      "image_bytes": 432969,
+      "candidate_ids": [
+        1,
+        32,
+        7,
+        22,
+        10
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 2974,
+      "request_ms": 2983,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [
+          "交领",
+          "菱形纹",
+          "百褶裙",
+          "流苏"
+        ],
+        "confidence": 0,
+        "description": "",
+        "visible": [
+          "V形交领",
+          "菱形几何纹样密集分布于衣身与裙摆",
+          "裙摆下缘饰多色流苏",
+          "袖口与衣襟边缘有红白相间锯齿状镶边"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 343816,
+        "candidate_ids": [
+          1,
+          32,
+          7,
+          22,
+          10
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 2508,
+        "request_ms": 2543,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [
+            "交领",
+            "菱形纹",
+            "百褶裙",
+            "流苏"
+          ],
+          "confidence": 0,
+          "description": "",
+          "visible": [
+            "V形交领",
+            "菱形几何纹样密集分布于衣身与裙摆",
+            "裙摆下缘饰多色流苏",
+            "袖口与衣襟边缘有红白相间锯齿状镶边"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "菱形格内填放射状几何纹",
+            "菱形格中心嵌对称花卉纹样（似莲瓣）",
+            "腰带饰连续Z字形几何边饰",
+            "袖口红底白线回纹窄边"
+          ],
+          "previous": "苗族百褶裙",
+          "current": "苗族百褶裙"
+        }
+      }
+    },
+    {
+      "id": "miao-ribbon-skirt",
+      "condition": "occluded",
+      "garment_ids": [
+        22
+      ],
+      "image_bytes": 531097,
+      "candidate_ids": [
+        1,
+        7,
+        18,
+        15,
+        19
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 2777,
+      "request_ms": 2812,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [
+          "百褶裙",
+          "银项圈",
+          "菱形纹",
+          "回纹"
+        ],
+        "confidence": 0,
+        "description": "",
+        "visible": [
+          "深蓝色上衣",
+          "白色银质项圈（带流苏与坠饰）",
+          "百褶裙廓形",
+          "多色横条纹装饰带（含菱形、回纹、卷草纹等几何纹样）"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 255668,
+        "candidate_ids": [
+          15,
+          1,
+          7,
+          18,
+          19
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 2018,
+        "request_ms": 2025,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [
+            "百褶裙",
+            "银项圈",
+            "菱形纹",
+            "回纹"
+          ],
+          "confidence": 0,
+          "description": "",
+          "visible": [
+            "深蓝色上衣",
+            "白色银质项圈（带流苏与坠饰）",
+            "百褶裙廓形",
+            "多色横条纹装饰带（含菱形、回纹、卷草纹等几何纹样）"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "腰带处红白几何菱形纹与粉色回纹组合",
+            "袖口棕底彩边几何锯齿纹与花卉小簇",
+            "裙摆上层红黑条带含重复矩形框内十字纹",
+            "裙摆下层多色横条含紫粉绿黄细线"
+          ],
+          "matches": [
+            "十字纹"
+          ],
+          "previous": "苗族百褶裙",
+          "current": "门巴族氆氇袍"
+        }
+      }
+    },
+    {
+      "id": "mongolian-long-robe",
+      "condition": "occluded",
+      "garment_ids": [
+        23
+      ],
+      "image_bytes": 243643,
+      "candidate_ids": [
+        38,
+        3,
+        25
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 2689,
+      "request_ms": 2696,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [
+          "立领右衽",
+          "回纹镶边",
+          "宝蓝色",
+          "缎面"
+        ],
+        "confidence": 0,
+        "description": "",
+        "visible": [
+          "立领右衽廓形",
+          "宝蓝色缎面主体",
+          "金色回纹镶边（领口、前襟、下摆）",
+          "黄色系带结于胸前"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 172484,
+        "candidate_ids": [
+          32,
+          38,
+          3,
+          25
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 2494,
+        "request_ms": 2504,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [
+            "立领右衽",
+            "回纹镶边",
+            "宝蓝色",
+            "缎面"
+          ],
+          "confidence": 0,
+          "description": "",
+          "visible": [
+            "立领右衽廓形",
+            "宝蓝色缎面主体",
+            "金色回纹镶边（领口、前襟、下摆）",
+            "黄色系带结于胸前"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "金色宽腰带系结于前",
+            "袖口饰金边回纹织带",
+            "银质方形带扣挂流苏",
+            "蓝色缎面衣身反光明显"
+          ],
+          "matches": [
+            "流苏"
+          ],
+          "previous": "朝鲜族短袄裙",
+          "current": "裕固族红缨帽"
+        }
+      }
+    },
+    {
+      "id": "mongolian-khalkha-robe",
+      "condition": "occluded",
+      "garment_ids": [
+        24
+      ],
+      "image_bytes": 239492,
+      "candidate_ids": [
+        18,
+        25,
+        24,
+        3,
+        19
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 2475,
+      "request_ms": 2479,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [
+          "立领右衽",
+          "盘扣",
+          "卷草纹",
+          "镶边"
+        ],
+        "confidence": 0,
+        "description": "",
+        "visible": [
+          "立领右衽廓形",
+          "深蓝色缎面底色",
+          "金色卷草纹镶边装饰（领口、前襟、下摆侧缝）",
+          "前襟斜向盘扣系带结构"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 220703,
+        "candidate_ids": [
+          18,
+          25,
+          24,
+          3,
+          19
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 1888,
+        "request_ms": 1895,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [
+            "立领右衽",
+            "盘扣",
+            "卷草纹",
+            "镶边"
+          ],
+          "confidence": 0,
+          "description": "",
+          "visible": [
+            "立领右衽廓形",
+            "深蓝色缎面底色",
+            "金色卷草纹镶边装饰（领口、前襟、下摆侧缝）",
+            "前襟斜向盘扣系带结构"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "袖口金线绣圆形团花纹",
+            "衣襟边缘金线回纹镶边",
+            "腰间多色丝带系结（红、黄、蓝、绿）",
+            "侧缝处金属扣环与织带固定结构"
+          ],
+          "previous": "柯尔克孜族白毡帽",
+          "current": "柯尔克孜族白毡帽"
+        }
+      }
+    },
+    {
+      "id": "suzhou-embroidered-qipao",
+      "condition": "occluded",
+      "garment_ids": [
+        25
+      ],
+      "image_bytes": 129438,
+      "candidate_ids": [
+        25
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 3055,
+      "request_ms": 3063,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [
+          "旗袍",
+          "立领",
+          "盘扣",
+          "花卉刺绣"
+        ],
+        "confidence": 0,
+        "description": "一件米白色无袖立领上衣，配右侧盘扣；下摆局部可见浅色牡丹、梅花等花卉枝蔓刺绣纹样，风格近现代改良旗袍。",
+        "visible": [
+          "立领无袖廓形",
+          "米白色底色",
+          "胸前与下摆饰浅色花卉枝蔓纹样",
+          "右侧盘扣装饰"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 65722,
+        "candidate_ids": [
+          25
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 3044,
+        "request_ms": 3049,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [
+            "旗袍",
+            "立领",
+            "盘扣",
+            "花卉刺绣"
+          ],
+          "confidence": 0,
+          "description": "一件米白色无袖立领上衣，配右侧盘扣；下摆局部可见浅色牡丹、梅花等花卉枝蔓刺绣纹样，风格近现代改良旗袍。",
+          "visible": [
+            "立领无袖廓形",
+            "米白色底色",
+            "胸前与下摆饰浅色花卉枝蔓纹样",
+            "右侧盘扣装饰"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "白色盘扣沿衣襟垂直排列",
+            "浅色花卉纹样含盛开玫瑰与细枝小鸟",
+            "花瓣边缘有淡黄晕染，叶脉以灰绿细线勾勒",
+            "纹样右侧可见部分接缝边缘"
+          ],
+          "previous": "苏绣旗袍",
+          "current": "苏绣旗袍"
+        }
+      }
+    },
+    {
+      "id": "han-kesi-ceremonial-robe",
+      "condition": "occluded",
+      "garment_ids": [
+        26
+      ],
+      "image_bytes": 371085,
+      "candidate_ids": [
+        1,
+        7,
+        8,
+        5,
+        9
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 2701,
+      "request_ms": 2710,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [
+          "立领对襟",
+          "百褶裙",
+          "团寿纹",
+          "回纹"
+        ],
+        "confidence": 0,
+        "description": "",
+        "visible": [
+          "立领对襟上衣",
+          "百褶裙",
+          "胸前圆形团寿纹饰",
+          "袖口与裙摆饰金线回纹及菱形连续纹样"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 310103,
+        "candidate_ids": [
+          1,
+          7,
+          8,
+          5,
+          9
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 1878,
+        "request_ms": 1891,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [
+            "立领对襟",
+            "百褶裙",
+            "团寿纹",
+            "回纹"
+          ],
+          "confidence": 0,
+          "description": "",
+          "visible": [
+            "立领对襟上衣",
+            "百褶裙",
+            "胸前圆形团寿纹饰",
+            "袖口与裙摆饰金线回纹及菱形连续纹样"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "中央对称几何回纹边框内嵌圆形花卉纹样",
+            "两侧白鹤展翅纹样，喙衔灵芝状物",
+            "袖口及下摆饰连续回纹带",
+            "胸前竖向矩形几何格纹结构"
+          ],
+          "previous": "苗族百褶裙",
+          "current": "苗族百褶裙"
+        }
+      }
+    },
+    {
+      "id": "han-hangzhou-embroidered-gown",
+      "condition": "occluded",
+      "garment_ids": [
+        27
+      ],
+      "image_bytes": 351000,
+      "candidate_ids": [
+        39,
+        7,
+        1,
+        26,
+        19
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 2199,
+      "request_ms": 2217,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [
+          "交领袍",
+          "百褶裙",
+          "龙纹",
+          "海水江崖纹"
+        ],
+        "confidence": 0,
+        "description": "",
+        "visible": [
+          "交领右衽廓形",
+          "红色底色配白/金龙纹与云纹",
+          "裙身百褶结构",
+          "下摆饰海水江崖纹"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 261268,
+        "candidate_ids": [
+          39,
+          7,
+          1,
+          26,
+          5
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 2019,
+        "request_ms": 2029,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [
+            "交领袍",
+            "百褶裙",
+            "龙纹",
+            "海水江崖纹"
+          ],
+          "confidence": 0,
+          "description": "",
+          "visible": [
+            "交领右衽廓形",
+            "红色底色配白/金龙纹与云纹",
+            "裙身百褶结构",
+            "下摆饰海水江崖纹"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "白色仙鹤立于波浪纹上",
+            "橙粉色花卉（似兰花）与蝴蝶同框出现",
+            "袖口及衣襟边缘饰连续海水江崖纹",
+            "腰带下方垂挂串珠式流苏装饰"
+          ],
+          "matches": [
+            "兰花",
+            "蝴蝶"
+          ],
+          "previous": "满族旗袍",
+          "current": "满族旗袍"
+        }
+      }
+    },
+    {
+      "id": "she-phoenix-costume",
+      "condition": "occluded",
+      "garment_ids": [
+        28
+      ],
+      "image_bytes": 262707,
+      "candidate_ids": [
+        28,
+        32,
+        8,
+        3,
+        18
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 2446,
+      "request_ms": 2451,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [
+          "凤凰纹",
+          "流苏帽",
+          "几何边饰",
+          "胸饰"
+        ],
+        "confidence": 0,
+        "description": "",
+        "visible": [
+          "锥形尖顶帽饰",
+          "黑底红白凤凰纹胸饰",
+          "衣襟与袖口红白几何边饰",
+          "帽檐垂挂红色流苏"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 230750,
+        "candidate_ids": [
+          28,
+          32,
+          8,
+          3,
+          18
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 2505,
+        "request_ms": 2512,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [
+            "凤凰纹",
+            "流苏帽",
+            "几何边饰",
+            "胸饰"
+          ],
+          "confidence": 0,
+          "description": "",
+          "visible": [
+            "锥形尖顶帽饰",
+            "黑底红白凤凰纹胸饰",
+            "衣襟与袖口红白几何边饰",
+            "帽檐垂挂红色流苏"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "交领右衽处红白相间带状纹样",
+            "袖口宽边饰带含对称红色团花与锯齿形边框",
+            "腰带结处可见连续回纹与菱形几何组合",
+            "衣襟斜向带饰中段有近似S形卷草轮廓"
+          ],
+          "previous": "畲族凤凰装",
+          "current": "畲族凤凰装"
+        }
+      }
+    },
+    {
+      "id": "guangdong-chao-embroidered-bridal-outfit",
+      "condition": "occluded",
+      "garment_ids": [
+        29
+      ],
+      "image_bytes": 345194,
+      "candidate_ids": [
+        38,
+        1,
+        7,
+        26,
+        24
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 4372,
+      "request_ms": 4404,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [
+          "立领短袄",
+          "龙纹",
+          "百褶裙",
+          "满绣"
+        ],
+        "confidence": 0,
+        "description": "红色立领右衽短袄配同色百褶裙，上衣以金线绣龙纹为主，辅以寿桃、如意、元宝等杂宝纹样，装饰密集；下裙为细密竖向百褶。整体风格近似清代至民国婚服或吉服特征，但缺乏明确时代与民族标识。",
+        "visible": [
+          "立领右衽短袄",
+          "红色底金色龙纹",
+          "肩部与前襟满绣吉祥杂宝纹",
+          "百褶裙下摆"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 443513,
+        "candidate_ids": [
+          38,
+          1,
+          7,
+          26,
+          24
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 2026,
+        "request_ms": 2037,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [
+            "立领短袄",
+            "龙纹",
+            "百褶裙",
+            "满绣"
+          ],
+          "confidence": 0,
+          "description": "红色立领右衽短袄配同色百褶裙，上衣以金线绣龙纹为主，辅以寿桃、如意、元宝等杂宝纹样，装饰密集；下裙为细密竖向百褶。整体风格近似清代至民国婚服或吉服特征，但缺乏明确时代与民族标识。",
+          "visible": [
+            "立领右衽短袄",
+            "红色底金色龙纹",
+            "肩部与前襟满绣吉祥杂宝纹",
+            "百褶裙下摆"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "红色底布上金线绣双龙戏珠纹",
+            "大朵粉红牡丹花配绿叶",
+            "袖口处圆形'囍'字纹样",
+            "下摆波浪形水纹与小鱼纹组合"
+          ],
+          "previous": "朝鲜族短袄裙",
+          "current": "朝鲜族短袄裙"
+        }
+      }
+    },
+    {
+      "id": "fujian-huian-womens-outfit",
+      "condition": "occluded",
+      "garment_ids": [
+        30
+      ],
+      "image_bytes": 234111,
+      "candidate_ids": [
+        30,
+        15,
+        25
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 3511,
+      "request_ms": 3517,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [
+          "立领上衣",
+          "散点花纹",
+          "宽腿裤",
+          "斗笠"
+        ],
+        "confidence": 0,
+        "description": "图中为一件浅青色立领短袖上衣，饰白色小花散点纹；下配黑色光泽感宽腿裤；右侧有一黄色斗笠状编织帽。整体组合非典型传统成套服饰，纹样与形制缺乏明确民族或时代指向。",
+        "visible": [
+          "立领短袖上衣廓形",
+          "浅青色底配白色小花散点纹样",
+          "黑色宽腿裤（光泽感面料）",
+          "右侧置黄色斗笠状编织帽"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 159592,
+        "candidate_ids": [
+          30,
+          15,
+          25
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 1888,
+        "request_ms": 1896,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [
+            "立领上衣",
+            "散点花纹",
+            "宽腿裤",
+            "斗笠"
+          ],
+          "confidence": 0,
+          "description": "图中为一件浅青色立领短袖上衣，饰白色小花散点纹；下配黑色光泽感宽腿裤；右侧有一黄色斗笠状编织帽。整体组合非典型传统成套服饰，纹样与形制缺乏明确民族或时代指向。",
+          "visible": [
+            "立领短袖上衣廓形",
+            "浅青色底配白色小花散点纹样",
+            "黑色宽腿裤（光泽感面料）",
+            "右侧置黄色斗笠状编织帽"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "黑色亮面裙摆",
+            "蓝色侧片接缝",
+            "黄色侧片接缝",
+            "红白细条纹腰带边缘"
+          ],
+          "previous": "福建惠安女服饰",
+          "current": "福建惠安女服饰"
+        }
+      }
+    },
+    {
+      "id": "tibetan-amdo-robe",
+      "condition": "occluded",
+      "garment_ids": [
+        31
+      ],
+      "image_bytes": 303358,
+      "candidate_ids": [
+        8,
+        10,
+        6
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 2481,
+      "request_ms": 2488,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [
+          "交领袍",
+          "团花纹",
+          "彩条织带",
+          "毛边装饰"
+        ],
+        "confidence": 0,
+        "description": "",
+        "visible": [
+          "交领右衽廓形",
+          "酒红色底布",
+          "暗纹团花图案",
+          "领口与袖口饰彩色条纹织带及白色毛边"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 159706,
+        "candidate_ids": [
+          8,
+          10,
+          6
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 2559,
+        "request_ms": 2566,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [
+            "交领袍",
+            "团花纹",
+            "彩条织带",
+            "毛边装饰"
+          ],
+          "confidence": 0,
+          "description": "",
+          "visible": [
+            "交领右衽廓形",
+            "酒红色底布",
+            "暗纹团花图案",
+            "领口与袖口饰彩色条纹织带及白色毛边"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "衣襟处多色竖条纹织带（红、黄、蓝、白、黑）",
+            "织带外缘包覆米白色毛边",
+            "深红色底料上压印圆形团花纹样",
+            "衣身接缝处有褶裥结构"
+          ],
+          "previous": "白族扎染上衣",
+          "current": "白族扎染上衣"
+        }
+      }
+    },
+    {
+      "id": "yugur-red-tasseled-hat",
+      "condition": "occluded",
+      "garment_ids": [
+        32
+      ],
+      "image_bytes": 265447,
+      "candidate_ids": [
+        32,
+        18,
+        15,
+        9,
+        10
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 3353,
+      "request_ms": 3359,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [
+          "圆顶帽",
+          "平檐帽",
+          "几何纹带",
+          "顶饰"
+        ],
+        "confidence": 0,
+        "description": "图中为一顶传统样式的帽子局部：深红色圆顶帽身，顶部有同色球形顶饰；帽檐平展宽大，呈深蓝色；帽身与帽檐交界处环绕一条红黄配色的几何纹饰带，纹样含回纹或连续菱形元素。因仅见局部且无明确民族标识，无法确证具体归属。",
+        "visible": [
+          "深红色圆顶帽身",
+          "顶部缀有同色球形顶饰",
+          "帽檐平展宽大，呈深蓝色",
+          "帽身与帽檐连接处饰有红黄相间几何纹带"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 309463,
+        "candidate_ids": [
+          32,
+          18,
+          15,
+          9,
+          10
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 1514,
+        "request_ms": 1549,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [
+            "圆顶帽",
+            "平檐帽",
+            "几何纹带",
+            "顶饰"
+          ],
+          "confidence": 0,
+          "description": "图中为一顶传统样式的帽子局部：深红色圆顶帽身，顶部有同色球形顶饰；帽檐平展宽大，呈深蓝色；帽身与帽檐交界处环绕一条红黄配色的几何纹饰带，纹样含回纹或连续菱形元素。因仅见局部且无明确民族标识，无法确证具体归属。",
+          "visible": [
+            "深红色圆顶帽身",
+            "顶部缀有同色球形顶饰",
+            "帽檐平展宽大，呈深蓝色",
+            "帽身与帽檐连接处饰有红黄相间几何纹带"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "深红色毛皮边缘",
+            "白色绒毛衬里",
+            "黑色细边饰带",
+            "红黄白黑几何纹样带"
+          ],
+          "previous": "裕固族红缨帽",
+          "current": "裕固族红缨帽"
+        }
+      }
+    },
+    {
+      "id": "hui-embroidered-veil",
+      "condition": "occluded",
+      "garment_ids": [
+        33
+      ],
+      "image_bytes": 317982,
+      "candidate_ids": [
+        18,
+        30
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 2675,
+      "request_ms": 2692,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [
+          "头巾",
+          "卷草纹",
+          "刺绣边饰"
+        ],
+        "confidence": 0,
+        "description": "一件粉红色半透明织物制成的头巾式服饰，边缘及顶部饰有浅色卷草与花卉纹样刺绣，整体呈对称垂坠形态。",
+        "visible": [
+          "头巾式廓形",
+          "粉红色渐变底色",
+          "边缘对称卷草纹刺绣",
+          "顶部中心花卉纹样"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 175583,
+        "candidate_ids": [
+          18,
+          30
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 2486,
+        "request_ms": 2493,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [
+            "头巾",
+            "卷草纹",
+            "刺绣边饰"
+          ],
+          "confidence": 0,
+          "description": "一件粉红色半透明织物制成的头巾式服饰，边缘及顶部饰有浅色卷草与花卉纹样刺绣，整体呈对称垂坠形态。",
+          "visible": [
+            "头巾式廓形",
+            "粉红色渐变底色",
+            "边缘对称卷草纹刺绣",
+            "顶部中心花卉纹样"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "粉色底料上绣有粉红色花卉纹样",
+            "衣襟边缘饰有连续卷草纹带",
+            "花卉旁可见细密针脚形成的叶脉线条",
+            "纹样外侧有一道锯齿状镶边"
+          ],
+          "previous": "柯尔克孜族白毡帽",
+          "current": "柯尔克孜族白毡帽"
+        }
+      }
+    },
+    {
+      "id": "shaanxi-dudou",
+      "condition": "occluded",
+      "garment_ids": [
+        34
+      ],
+      "image_bytes": 124756,
+      "candidate_ids": [
+        15,
+        37,
+        17,
+        25,
+        33
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 3265,
+      "request_ms": 3269,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [
+          "肚兜",
+          "刺绣",
+          "心形"
+        ],
+        "confidence": 0,
+        "description": "图中为一件红色心形传统贴身内衣（疑似肚兜），边缘饰黑色滚边，顶部有红色系带，胸前中央有彩色花卉刺绣纹样。因仅局部可见且无明确民族或时代特征标识，民族、工艺、纹样类别与年代暂无法判定。",
+        "visible": [
+          "心形廓形",
+          "红色底色",
+          "黑色滚边",
+          "胸前中心位置绣花装饰"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 265357,
+        "candidate_ids": [
+          34,
+          28,
+          29,
+          15,
+          37
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 2552,
+        "request_ms": 2560,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [
+            "肚兜",
+            "刺绣",
+            "心形"
+          ],
+          "confidence": 0,
+          "description": "图中为一件红色心形传统贴身内衣（疑似肚兜），边缘饰黑色滚边，顶部有红色系带，胸前中央有彩色花卉刺绣纹样。因仅局部可见且无明确民族或时代特征标识，民族、工艺、纹样类别与年代暂无法判定。",
+          "visible": [
+            "心形廓形",
+            "红色底色",
+            "黑色滚边",
+            "胸前中心位置绣花装饰"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "金色神兽（似麒麟）居中，鬃毛飞扬",
+            "绿色龙形纹样盘绕于上部边缘",
+            "粉色牡丹花与黄色莲花并置下部",
+            "蓝绿荷叶与水波状曲线环绕花间"
+          ],
+          "matches": [
+            "莲花"
+          ],
+          "previous": "门巴族氆氇袍",
+          "current": "陕西肚兜"
+        }
+      }
+    },
+    {
+      "id": "hubei-tujia-hand-swing-dance-jacket",
+      "condition": "occluded",
+      "garment_ids": [
+        35
+      ],
+      "image_bytes": 587317,
+      "candidate_ids": [
+        10,
+        1,
+        7,
+        32,
+        8
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 2675,
+      "request_ms": 2710,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [
+          "交领上衣",
+          "织锦镶边",
+          "扇形裙摆",
+          "流苏装饰"
+        ],
+        "confidence": 0,
+        "description": "",
+        "visible": [
+          "交领右衽廓形",
+          "袖口与下摆多层彩色织锦镶边",
+          "领缘饰宽幅几何与花卉纹样带",
+          "下摆边缘呈扇形展开并缀流苏"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 204802,
+        "candidate_ids": [
+          10,
+          1,
+          7,
+          32,
+          8
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 2781,
+        "request_ms": 2789,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [
+            "交领上衣",
+            "织锦镶边",
+            "扇形裙摆",
+            "流苏装饰"
+          ],
+          "confidence": 0,
+          "description": "",
+          "visible": [
+            "交领右衽廓形",
+            "袖口与下摆多层彩色织锦镶边",
+            "领缘饰宽幅几何与花卉纹样带",
+            "下摆边缘呈扇形展开并缀流苏"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "腰带下方垂挂的织带饰边",
+            "织带上重复的菱形格内填红黄几何块",
+            "菱形格外侧有橙红锯齿状边框",
+            "织带边缘为粉红细线滚边"
+          ],
+          "previous": "彝族擦尔瓦",
+          "current": "彝族擦尔瓦"
+        }
+      }
+    },
+    {
+      "id": "li-tube-skirt",
+      "condition": "occluded",
+      "garment_ids": [
+        36
+      ],
+      "image_bytes": 433880,
+      "candidate_ids": [
+        1,
+        7,
+        19,
+        22,
+        6
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 3421,
+      "request_ms": 3439,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [
+          "百褶裙",
+          "飞鸟纹",
+          "菱形纹",
+          "几何纹"
+        ],
+        "confidence": 0,
+        "description": "深蓝色短裙，下摆饰有多层彩色刺绣饰带，含对称飞鸟、菱形及几何纹样；腰头为宽幅同色系带结构。纹样风格近似西南少数民族传统服饰，但具体民族与工艺无法仅凭图像确认。",
+        "visible": [
+          "A字形裙摆",
+          "深蓝色底色",
+          "下摆多层横向饰带（含几何纹、飞鸟纹、菱形纹）",
+          "腰头宽幅系带结构"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 330144,
+        "candidate_ids": [
+          1,
+          7,
+          19,
+          22,
+          6
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 3220,
+        "request_ms": 3231,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [
+            "百褶裙",
+            "飞鸟纹",
+            "菱形纹",
+            "几何纹"
+          ],
+          "confidence": 0,
+          "description": "深蓝色短裙，下摆饰有多层彩色刺绣饰带，含对称飞鸟、菱形及几何纹样；腰头为宽幅同色系带结构。纹样风格近似西南少数民族传统服饰，但具体民族与工艺无法仅凭图像确认。",
+          "visible": [
+            "A字形裙摆",
+            "深蓝色底色",
+            "下摆多层横向饰带（含几何纹、飞鸟纹、菱形纹）",
+            "腰头宽幅系带结构"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "红绿黄三色蛙形纹样并列排列",
+            "蓝底白晕染扎染边缘",
+            "多层横向条带：上层为蛙纹，中层为几何十字纹，下层为菱形眼纹",
+            "接缝处可见垂直拼接线及对称纹样错位"
+          ],
+          "previous": "苗族百褶裙",
+          "current": "苗族百褶裙"
+        }
+      }
+    },
+    {
+      "id": "hezhen-fish-skin-coat",
+      "condition": "occluded",
+      "garment_ids": [
+        37
+      ],
+      "image_bytes": 328148,
+      "candidate_ids": [
+        25,
+        32,
+        8
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 2582,
+      "request_ms": 2589,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [
+          "立领右衽",
+          "云纹刺绣",
+          "流苏",
+          "铜铃"
+        ],
+        "confidence": 0,
+        "description": "",
+        "visible": [
+          "立领右衽廓形",
+          "橙色滚边与白色底布对比",
+          "云纹状刺绣沿领口与门襟分布",
+          "下摆缀流苏与铜铃装饰"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 257437,
+        "candidate_ids": [
+          25,
+          32,
+          8
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 2667,
+        "request_ms": 2675,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [
+            "立领右衽",
+            "云纹刺绣",
+            "流苏",
+            "铜铃"
+          ],
+          "confidence": 0,
+          "description": "",
+          "visible": [
+            "立领右衽廓形",
+            "橙色滚边与白色底布对比",
+            "云纹状刺绣沿领口与门襟分布",
+            "下摆缀流苏与铜铃装饰"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "袖口橙色鹿形纹样完整可见",
+            "鹿纹外侧为蓝白相间条带与卷云纹",
+            "衣襟边缘有橙黑双线勾边的涡旋纹",
+            "涡旋纹间嵌入小三角形几何纹"
+          ],
+          "previous": "苏绣旗袍",
+          "current": "苏绣旗袍"
+        }
+      }
+    },
+    {
+      "id": "korean-jeogori-and-chima",
+      "condition": "occluded",
+      "garment_ids": [
+        38
+      ],
+      "image_bytes": 130532,
+      "candidate_ids": [
+        38,
+        30,
+        35
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 4975,
+      "request_ms": 4978,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [
+          "交领上衣",
+          "高腰裙",
+          "蝴蝶结带"
+        ],
+        "confidence": 0,
+        "description": "图中为一套现代复原风格的传统服饰，上身为浅绿色交领右衽短袄，领口与襟缘饰米白色宽边，胸前系米黄色丝质蝴蝶结带；下身为高腰白色蓬松长裙，面料具光泽感。整体形制近似朝鲜族韩服或汉服宋制褙子配裙，但缺乏明确民族特征纹样与工艺细节，无法确证具体归属。",
+        "visible": [
+          "交领右衽短上衣",
+          "浅绿色衣身配米白镶边",
+          "胸前系米黄色蝴蝶结带",
+          "高腰蓬松白色长裙"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 114924,
+        "candidate_ids": [
+          38,
+          30,
+          35
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 1898,
+        "request_ms": 1904,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [
+            "交领上衣",
+            "高腰裙",
+            "蝴蝶结带"
+          ],
+          "confidence": 0,
+          "description": "图中为一套现代复原风格的传统服饰，上身为浅绿色交领右衽短袄，领口与襟缘饰米白色宽边，胸前系米黄色丝质蝴蝶结带；下身为高腰白色蓬松长裙，面料具光泽感。整体形制近似朝鲜族韩服或汉服宋制褙子配裙，但缺乏明确民族特征纹样与工艺细节，无法确证具体归属。",
+          "visible": [
+            "交领右衽短上衣",
+            "浅绿色衣身配米白镶边",
+            "胸前系米黄色蝴蝶结带",
+            "高腰蓬松白色长裙"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "浅青色袖口接米黄色宽边",
+            "米白色裙身多道竖向褶裥",
+            "米黄色系带垂于前襟",
+            "衣襟与袖口拼接处缝线清晰"
+          ],
+          "previous": "朝鲜族短袄裙",
+          "current": "朝鲜族短袄裙"
+        }
+      }
+    },
+    {
+      "id": "manchu-banner-robe",
+      "condition": "occluded",
+      "garment_ids": [
+        39
+      ],
+      "image_bytes": 502188,
+      "candidate_ids": [
+        39,
+        5,
+        4,
+        16,
+        38
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 2800,
+      "request_ms": 2817,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [
+          "立领斜襟",
+          "白绣花卉",
+          "蝴蝶纹",
+          "海水江崖纹"
+        ],
+        "confidence": 0,
+        "description": "",
+        "visible": [
+          "立领右衽斜襟廓形",
+          "深蓝底白绣花卉与蝴蝶纹样",
+          "袖口及下摆饰多层镶边（含波浪纹、小花连续纹）",
+          "下摆前片绣海水江崖纹"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 182913,
+        "candidate_ids": [
+          39,
+          5,
+          4,
+          16,
+          38
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 2345,
+        "request_ms": 2352,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [
+            "立领斜襟",
+            "白绣花卉",
+            "蝴蝶纹",
+            "海水江崖纹"
+          ],
+          "confidence": 0,
+          "description": "",
+          "visible": [
+            "立领右衽斜襟廓形",
+            "深蓝底白绣花卉与蝴蝶纹样",
+            "袖口及下摆饰多层镶边（含波浪纹、小花连续纹）",
+            "下摆前片绣海水江崖纹"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "左侧盘扣式系带结构",
+            "白色花卉与蝴蝶纹样刺绣",
+            "菱形眼状小纹样重复排列",
+            "右侧卷草纹边饰"
+          ],
+          "previous": "满族旗袍",
+          "current": "满族旗袍"
+        }
+      }
+    },
+    {
+      "id": "gaoshan-shell-bead-vest",
+      "condition": "occluded",
+      "garment_ids": [
+        40
+      ],
+      "image_bytes": 670191,
+      "candidate_ids": [
+        32,
+        40
+      ],
+      "status": 200,
+      "model": "qwen3-vl-plus",
+      "latency_ms": 2581,
+      "request_ms": 2592,
+      "error": null,
+      "attributes": {
+        "ethnic": "",
+        "craft": "",
+        "pattern": "",
+        "dynasty": "",
+        "keywords": [
+          "贝壳缀饰",
+          "流苏下摆",
+          "半圆领饰",
+          "条纹袖"
+        ],
+        "confidence": 0,
+        "description": "",
+        "visible": [
+          "对称半圆形领口装饰",
+          "垂直条纹袖部",
+          "贝壳状白色缀饰密集排列于前胸与下摆",
+          "下摆垂挂白色流苏状穗饰"
+        ]
+      },
+      "close_up": {
+        "image_bytes": 310168,
+        "candidate_ids": [
+          32,
+          40
+        ],
+        "status": 200,
+        "model": "qwen3-vl-plus",
+        "latency_ms": 2304,
+        "request_ms": 2323,
+        "error": null,
+        "attributes": {
+          "ethnic": "",
+          "craft": "",
+          "pattern": "",
+          "dynasty": "",
+          "keywords": [
+            "贝壳缀饰",
+            "流苏下摆",
+            "半圆领饰",
+            "条纹袖"
+          ],
+          "confidence": 0,
+          "description": "",
+          "visible": [
+            "对称半圆形领口装饰",
+            "垂直条纹袖部",
+            "贝壳状白色缀饰密集排列于前胸与下摆",
+            "下摆垂挂白色流苏状穗饰"
+          ]
+        },
+        "refinement": {
+          "observed": [
+            "横向排列的白色贝类状凸起纹样",
+            "细密平行白线构成的几何条带",
+            "上部垂坠式串珠状装饰",
+            "中央纵向接缝两侧对称纹样"
+          ],
+          "previous": "裕固族红缨帽",
+          "current": "裕固族红缨帽"
+        }
+      }
+    }
+  ],
+  "finished_at": "2026-12-26T04:31:05.768Z",
+  "summary": {
+    "total": 40,
+    "succeeded": 40,
+    "known_samples": 40,
+    "top1": 12,
+    "top3": 17,
+    "out_of_catalog_samples": 0,
+    "out_of_catalog_completed": 0,
+    "out_of_catalog_false_recommendations": 0,
+    "paired_samples": 40,
+    "paired_completed": 40,
+    "paired_initial_top3_misses": 23,
+    "paired_top3_recovered": 1,
+    "paired_out_of_catalog_completed": 0,
+    "paired_out_of_catalog_false_recommendations": 0,
+    "request_p95_ms": 4188
+  },
+  "by_condition": {
+    "clear": {
+      "total": 0,
+      "succeeded": 0,
+      "known_samples": 0,
+      "top1": 0,
+      "top3": 0,
+      "out_of_catalog_samples": 0,
+      "out_of_catalog_completed": 0,
+      "out_of_catalog_false_recommendations": 0,
+      "paired_samples": 0,
+      "paired_completed": 0,
+      "paired_initial_top3_misses": 0,
+      "paired_top3_recovered": 0,
+      "paired_out_of_catalog_completed": 0,
+      "paired_out_of_catalog_false_recommendations": 0,
+      "request_p95_ms": null
+    },
+    "occluded": {
+      "total": 40,
+      "succeeded": 40,
+      "known_samples": 40,
+      "top1": 12,
+      "top3": 17,
+      "out_of_catalog_samples": 0,
+      "out_of_catalog_completed": 0,
+      "out_of_catalog_false_recommendations": 0,
+      "paired_samples": 40,
+      "paired_completed": 40,
+      "paired_initial_top3_misses": 23,
+      "paired_top3_recovered": 1,
+      "paired_out_of_catalog_completed": 0,
+      "paired_out_of_catalog_false_recommendations": 0,
+      "request_p95_ms": 4188
+    },
+    "detail": {
+      "total": 0,
+      "succeeded": 0,
+      "known_samples": 0,
+      "top1": 0,
+      "top3": 0,
+      "out_of_catalog_samples": 0,
+      "out_of_catalog_completed": 0,
+      "out_of_catalog_false_recommendations": 0,
+      "paired_samples": 0,
+      "paired_completed": 0,
+      "paired_initial_top3_misses": 0,
+      "paired_top3_recovered": 0,
+      "paired_out_of_catalog_completed": 0,
+      "paired_out_of_catalog_false_recommendations": 0,
+      "request_p95_ms": null
+    },
+    "out_of_catalog": {
+      "total": 0,
+      "succeeded": 0,
+      "known_samples": 0,
+      "top1": 0,
+      "top3": 0,
+      "out_of_catalog_samples": 0,
+      "out_of_catalog_completed": 0,
+      "out_of_catalog_false_recommendations": 0,
+      "paired_samples": 0,
+      "paired_completed": 0,
+      "paired_initial_top3_misses": 0,
+      "paired_top3_recovered": 0,
+      "paired_out_of_catalog_completed": 0,
+      "paired_out_of_catalog_false_recommendations": 0,
+      "request_p95_ms": null
+    }
+  },
+  "experiment": {
+    "source": "docs/vision-clear-manifest.json",
+    "method": "馆藏渲染封面的确定性遮挡实验。原图高度中间三分之一置灰，保留上下区域。补图取未遮原图同一高度、居中一半宽度。两图均由 FFmpeg 解码并输出 PNG。以初次属性作为 original 供二次识别。",
+    "filters": [
+      "drawbox=x=0:y=ih/3:w=iw:h=ih/3:color=gray:t=fill",
+      "crop=iw/2:ih/3:iw/4:ih/3"
+    ],
+    "samples": [
+      {
+        "id": "miao-pleated-skirt",
+        "original": "4a5841211fe67bfb0694e8395f2604e6aabaa98a42615625f2ec868b0b0e071f",
+        "mask": "c04ae9f99971318ecd1666b482530cf20fcbbb186d14692fb638a9471ec0a434",
+        "detail": "da45a94ce5a6f83d9f690c7c6597a715a95bb9ec23ed44f080dc25f3c454619f"
+      },
+      {
+        "id": "miao-silver-garment",
+        "original": "f008b297e5f2c6c620002fc24e5ffb6c37f3ccfdbd2616aef6c47da40cd92e86",
+        "mask": "68ef4da5b2a6baa117c59868eee83cfc3ac2bf3899419bd8082dd80971998829",
+        "detail": "0115014e6ed4f976cdbb76682377747ad5e2f6be329ba0c0ab60cc53bf026266"
+      },
+      {
+        "id": "dong-glossy-cloth-jacket",
+        "original": "b25f09a8132bfc3a40932b9cb383d2f6e1a5eb12112f73d2fe00a38cea0f62a8",
+        "mask": "0845772f589940962248d1c8c7db649d6ca5d578aa05d07330b3a429777f089b",
+        "detail": "b28d0662c589ca40a1527535886c5040415fc7e432d2872651e6191c50003809"
+      },
+      {
+        "id": "buyi-batik-skirt",
+        "original": "836718e24c98ee862f9196304fbb3300a9e5283d5991b752f564ab8cbcf43d0c",
+        "mask": "d1b0b90ae646b255ec83284541880797166e64bd99e307aa8d31d7e863c03471",
+        "detail": "c98ba16cab312ac7c2012e92372dae97ce5d2efb4d561a5773951bdd07c712f2"
+      },
+      {
+        "id": "miao-counted-thread-headcloth",
+        "original": "1654d6c669aad8557cb9616c1b6c4737b5249555528af81d067e122570ece5b1",
+        "mask": "07a7029e77132bcb023acae834c3168a53dac723144484718c9f8d72e2ce45fb",
+        "detail": "485cb554a4b393e228f099a0b4ed97e3d2951ac4749b3e866931d6f07112186a"
+      },
+      {
+        "id": "dai-tube-skirt",
+        "original": "c4e886e7e1ab14b70f2a7c32180e4c2fd5a299d02e4a485da9fd608cdf0cdf38",
+        "mask": "2a766a1b9edf94bd03f177095162d8a8564ae694360c17e8f5059e837c0d9fd2",
+        "detail": "1ac217cfe2d9a141f8bc083a6ac0245eee7fcd571b61392617bfe60cb25b46ff"
+      },
+      {
+        "id": "yi-batik-pleated-skirt",
+        "original": "224fa3824399b5cc456f86d239d210b75d6e58130eae4d467f20b48bef60bfa6",
+        "mask": "cedd8b9e829ee1d83a83bc43154fe8e3533720368474f2fdf0edaae2d2afc6d7",
+        "detail": "972435a635b41c3e9eee6672a2a7f0814fd231effe277146def52df449e1b2e3"
+      },
+      {
+        "id": "bai-tie-dyed-jacket",
+        "original": "ff891e941597cc2c919df35f2ce9d77c33adafb8a46e37df3dc535d0f6302b28",
+        "mask": "b503db91fe7956f3ba4e1eb25a90314fc4201a6b3c8948c13d65a2d96efdad4b",
+        "detail": "7115e4a906e37f23ea70ca0c48bdcc92443f89f108c6710e3dc5f24c7f8a27e5"
+      },
+      {
+        "id": "hani-barkcloth-shirt",
+        "original": "4c1160664821cff9d8b65fafc35039738d3e8dd085d0815a5f9427a253ac3a29",
+        "mask": "fdf3d24dd5eed83e0b054c6ce90b8960be6dcfabb90b5aa841dbcafb1a1d1373",
+        "detail": "9d6c922fd0ef7c5576caf371babad62398de325b8874629b03cc8a4da0928809"
+      },
+      {
+        "id": "yi-felt-cape",
+        "original": "169a3ab52ebaacdb04de7e5ed8fef2e37f8877d9dd2bf653effb47c19b8696c4",
+        "mask": "852fe5a0e6eeda80b74482987c93b19a94ebf9ec3ad94df22f7d2acc14af8ff9",
+        "detail": "3d8c731a1ddc6ccac5800ff4cc4451b6fb75fa9f2576e24959ed6971ab33fe2e"
+      },
+      {
+        "id": "qiang-cloud-shoes",
+        "original": "a295063374fcae59ec1e76c182af00941eff55d4fc1c8cd206ef968e1912a896",
+        "mask": "ab9f51044c5eb51d4ebc9413ddfe9ff523b9d9508ebba5e53ec9d78e3e1b0d94",
+        "detail": "b51f6f233378130d7ee025115e88c7d1adb2f89a800e68a837f8ef143765e801"
+      },
+      {
+        "id": "sichuan-shu-embroidered-bridal-robe",
+        "original": "acade24914c40914b68a1e7e3da9f9b9386b369b905db85149f53a224ad120e1",
+        "mask": "dcdd8c66fb870827fd0295cf6384fa76df027a990f70a804fd78d4cd9ec7c854",
+        "detail": "48b4e34888b6460029b78760258cfef0d644fe66c9810f1e0cea1432d8ee818a"
+      },
+      {
+        "id": "tibetan-pulu-robe",
+        "original": "8c226221df7154e1ad5763479814553d11bebbf62e62de635dd9a9fd74a44258",
+        "mask": "512a7737e427a2e0bc1c304aa6586b1bd560630d0f8b51704f8282fa987ccc43",
+        "detail": "48dd4ae466eb71de73b47ff04135769220e64f5b00bb486c7311c36fe10bc25f"
+      },
+      {
+        "id": "tibetan-pangden-apron",
+        "original": "7dcb473777ff453679d0c19f2d391fb172c69e333ea8b0c1b5541d703cfa2227",
+        "mask": "5c56c8d783be7cb406f3ae23f28cceccb57779a155a09654f01ee864a4b01a89",
+        "detail": "31e5bccb96f3b2a0bc0191fcd66f7b2a634cdce19da26dca23d7cb097fb4f6e7"
+      },
+      {
+        "id": "monpa-pulu-robe",
+        "original": "6533f34028d4bbfde3db2005c9d82bdd0e8a226e74aa8bcc18fc66d150b7e44f",
+        "mask": "d8cceb5ff63740babed39184919fbd21d2724ddcf5217ac0dd942aa75443c588",
+        "detail": "02dec75de4bca238d45172ab80ae07b7a527302085b56be08ddc3097f7e7ae4d"
+      },
+      {
+        "id": "uyghur-atlas-silk-dress",
+        "original": "e635f8efdc7e19170fc7052499cad41d7cd196c098e1072fce6dc8ead9b96b5e",
+        "mask": "8deaca34f3ec7b617b6d4b94ad411bf49ed8fa865e43e9e1161a0bd26ea82213",
+        "detail": "5d486f98fa38c1e925275fbb493f255c4d62524fbabd797a923598fb87f2861d"
+      },
+      {
+        "id": "kazakh-embroidered-coat",
+        "original": "4222eb4558f738f3b0757715d30566fe61bfa75859da4fea455197ed03f03fb8",
+        "mask": "8c379c9c5916dea2df9fce175ee19f8e440af0f4861e822eef10103e6b829bf0",
+        "detail": "2a732caae02cdeba9c00d7889d513e377a393d3daadb15c70855e6d5ffb248d9"
+      },
+      {
+        "id": "kyrgyz-white-felt-hat",
+        "original": "8fd1d1db1bc17d5768524e64f05126c3e372e4aeb1a56ec2b6ee8227b9965ef3",
+        "mask": "2129b76d0f7b4f85ca200360f45f8b752459c3432b3c0d68d8408bca0b917f8b",
+        "detail": "1a1333f895cd7e2265b2b6975b5e308ce98ec229ba67b536b8f44e6d663ff9ed"
+      },
+      {
+        "id": "zhuang-brocade-quilt-cover",
+        "original": "2efb4c7cc929567edbfe0c2443f18514a206e6139ea28fe301078c524baa0195",
+        "mask": "f88f0e42f39fadfb9f07e9934bfb8a80ace43141875b0b86f152803afda6a6e7",
+        "detail": "d2b76b7e3f6191a363dc8d0a21d640bf08a581617bc6b1b5fec1815fafa8ba9c"
+      },
+      {
+        "id": "yao-embroidered-panwang-jacket",
+        "original": "e6125ea9c9a17afc09b3d62e240a6527c7ee134127e763d28b6d48ece54f26cc",
+        "mask": "787e709e3d81d6bbb9e200d1addabb957631387c0f2e62f111d7652b8b1a43a1",
+        "detail": "08038e5a2053423def60c11f07bd1b08e6c27cf4ad95bcce60a232c9dc4d7282"
+      },
+      {
+        "id": "tujia-brocade-outfit",
+        "original": "36223ddb23d9c4b08f0805adef2b2e39c6ca68ce0459b7c875da2b64c24564d7",
+        "mask": "4f8bd896b7d93c822717f481a1ddc13f3f18f2cd280728fc1765a58535496ff0",
+        "detail": "7bf96a61fec545d3e568264470a50edc70c0cae94ec9a54406bb9dc9723e7957"
+      },
+      {
+        "id": "miao-ribbon-skirt",
+        "original": "1b9b81ddc75edd26333add07ee1d0d8d7cdc5d3441aba70fb2ccf830917c6f92",
+        "mask": "f6787eb78d72b04c319441f3e9cd3220234e74ee82f22c25fefe82d42751f3c7",
+        "detail": "6de2e9dafb8b49c8073e2fba5aa961176bbfc856be7fccd1ddfe51378e186d88"
+      },
+      {
+        "id": "mongolian-long-robe",
+        "original": "281c5f1e719ba65aeb61ba583cb85d0392a666ff25d7e51936269e19dc6f21a3",
+        "mask": "92d7b6d3cff4dee3cfa11675750d1c8cee930ee8581aa19c4cbb24483772f074",
+        "detail": "23271e5cca2ca67d8a24f926697a602b28bfceaaa7361498df994f32916bceae"
+      },
+      {
+        "id": "mongolian-khalkha-robe",
+        "original": "23b8369d124e4ef0bab358a5abcec1d28e2fb226ac339f3f4cefdf8c2c1b187f",
+        "mask": "139addeda411d4beb0e9ed850ef74620d302ba7c8ae79cef8dc801e6ec29c817",
+        "detail": "7bdbe2b6543e3b82ed7e268a18e2fc3547ae1530b62bce4f234cab5809e2fcc4"
+      },
+      {
+        "id": "suzhou-embroidered-qipao",
+        "original": "af7f53ab97858b1e8957f367e4b69c56587af3e92309a001e655c5aea78fb5c9",
+        "mask": "f60374ba13cf24cd3292294cd18d06c5ad7caa72c300bd8fa7f36ec22cf37052",
+        "detail": "07ce85669e5cc8329571c4c126699f1c82433ffb4d2edb664b0bcc8859435c5e"
+      },
+      {
+        "id": "han-kesi-ceremonial-robe",
+        "original": "a566916c859d5f7560fd60d4d107828977af12e23bfcf487fd6adbff77f5c654",
+        "mask": "c2a5544dc8a6fd4cfa53d454c6238fa16e0312a1f506c261d5b6b37abfead504",
+        "detail": "3b17a69e26c8457897a3d9896486671971bec62ca4d14e64baf6bdde1c9288bb"
+      },
+      {
+        "id": "han-hangzhou-embroidered-gown",
+        "original": "2ec5bd0d62327bbc3d40e095f3db1d57c4f93d577aa34ca85e96fcdc16d42973",
+        "mask": "2b7077096148bd0388a4b26b84cc89b517a3850df0d32939bc1f286cd0a0f499",
+        "detail": "d625d0b5b60bb7fdb99a4a52d7f567a07d7085da93c5da78f6f10ea077c1cf30"
+      },
+      {
+        "id": "she-phoenix-costume",
+        "original": "5abe5ec65279ffc92abe6b93c8233ca40ece2228ceaa025ba4d2c8323a1ebc59",
+        "mask": "c056f15e882a2a4aff54ca34bf7bb0df9bcd8bcbacf0ae7706fbe1e056a1e2ec",
+        "detail": "17d64907c31be51128807cc3729db58c08d4b38c550ba2e62a6d5245537b7b5d"
+      },
+      {
+        "id": "guangdong-chao-embroidered-bridal-outfit",
+        "original": "0b5d24deda9364d711d561c51f03a93cec28711dfb841da9244bbf3e735b6d05",
+        "mask": "304e4e6ea616b9ceb4339ea5238376cfd804075f1c846e6070c042e829dbf5cf",
+        "detail": "387e9174fbc37c7e355480ebb2b06f2bc131bca0f8e33cd725824027293b35a9"
+      },
+      {
+        "id": "fujian-huian-womens-outfit",
+        "original": "9695ced168dc649dfea2936eadf9fdf7498e7e63bdb78dbdea5f2a335ae4f073",
+        "mask": "5473cace60fd1e57896d5a139074aa296a695fea69d0af9ac561ddcbb8b667da",
+        "detail": "fbac0591c93fe0fe37ed70d5b027016f4defc2ebbd64015012d037ae1fedb305"
+      },
+      {
+        "id": "tibetan-amdo-robe",
+        "original": "4809b481e84fa0723192e43fbbec2146f04d4401ccb1b3cdb76eb0cd03b6e968",
+        "mask": "d9831a71bbbb4039b47ecfdab424f9015027f9ff15802cdf37f1c53ab4cacc45",
+        "detail": "425c74f06488294c8e8e31d23002cd8d8f44eed6ee0e48ddaa1997fe61de11d7"
+      },
+      {
+        "id": "yugur-red-tasseled-hat",
+        "original": "91cf18a1ec335016e4e48312030abf20c002bdf5f4ce52b60b155eb37b87851b",
+        "mask": "3e86f53a3e2753895445ad883a202e0964a0dc73ad4cecee0311dbf9269bfd63",
+        "detail": "cab4f34f30998d60801111cd90d699fbda8e4674cbf8184461d518bf7c3d8fec"
+      },
+      {
+        "id": "hui-embroidered-veil",
+        "original": "52898defefc7141de64e3e638b687d660db0055a2642173d16b49d2dbdb114ef",
+        "mask": "843c8d54ad0d24da94635a6a6678ca837881e07986edb75b1b1c36aa63acaf44",
+        "detail": "8d3fa9a821cdf9cb6f66f6fb10c0d126b16cbb344a8e5c8235a4a4818b4e50df"
+      },
+      {
+        "id": "shaanxi-dudou",
+        "original": "8800e764f24ceb6f557dfbee1be334b6a1b22f49ff766f2ced78caf4950df3fb",
+        "mask": "ab9dfa6b4884e777208455fc70bd5e894ed4457d5c1295ff177c7d878fb09e53",
+        "detail": "e2db1787fe057263c2add2408839fad59e478ef048f20d1f6a9fc8cc974efab3"
+      },
+      {
+        "id": "hubei-tujia-hand-swing-dance-jacket",
+        "original": "2fb9574faf8f10555e2975b3cc5e0ae562f24e766b5ef5cbbacf2ac85bfee09a",
+        "mask": "6b82731ecaa53dcecf122d000a9c4d30f078b3c982974c843d57cc7fa2b1b44b",
+        "detail": "4f93d086e5a10a4c86fc3d48a8a422f6866b5dd9f69779a91f3dd8cf6002e09c"
+      },
+      {
+        "id": "li-tube-skirt",
+        "original": "3aa88c3f2a61a0dbc3b5485a3321ae408d8c7b7121bf748aaa32b1436f336364",
+        "mask": "d186f78f97007315af78de7bfaaceb7c917d51006a1eb2590c66e6a1faf68820",
+        "detail": "64987fcd73f8fa08be9b92ab6cb644edaf4914cd2a0fdd949fcb93ceb40a9c97"
+      },
+      {
+        "id": "hezhen-fish-skin-coat",
+        "original": "695513832209c1d117e5ffc739802e958d21f3c3df4a57fb319f1ddc211cc97f",
+        "mask": "f8513a790538a9d6c6c104663adf6eea5ba5e7df3896f696bc4696b0c64497fe",
+        "detail": "97be68923f0dea88aacd571d25eba10a70d46b3f39ca46fb153278888458a4e9"
+      },
+      {
+        "id": "korean-jeogori-and-chima",
+        "original": "c9280ab9d1311a18b0ef5b0704a99726b9a3f7f8f63e30f0d340fedca75f4d88",
+        "mask": "8b5a22d0108e10847b243be77536f9f7e6e3e0b7845b81918e2dd189ebdcea0a",
+        "detail": "a6f65d6ed1018375bf5b2361fda55fc4cd26ed4fc6f9a70bf7a6d782971a6b9c"
+      },
+      {
+        "id": "manchu-banner-robe",
+        "original": "d9d07b3d87b2170b47ec560b36e311d3dd0e2f383efb53d0133e22236bfc4bff",
+        "mask": "e4a301e08ba416f4751e5746d45376f813d9aba46e5097c3a51e012e5b66d551",
+        "detail": "93f9b9ea9c148570d7bec3393db2431da8c88e5d7c96b3484619118c9331c263"
+      },
+      {
+        "id": "gaoshan-shell-bead-vest",
+        "original": "075997fe4f8f10784fd7390fb080579b3d941fdc00823c98983313beb30e3a89",
+        "mask": "a87abe8e516b2e72eab1b5ff23abff2258da68813c984b2d6dd6d32fcc142dd8",
+        "detail": "ae84ce768f118a35f8da64b85cff71cabcfafacbb982e8c48f38ca5ae270e33e"
+      }
+    ],
+    "final_top1": 13,
+    "final_top3": 18,
+    "recovered_ids": [
+      "shaanxi-dudou"
+    ],
+    "lost_ids": []
+  }
+}
