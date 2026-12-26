@@ -9,7 +9,46 @@ function arg(name, fallback) {
   return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
 }
 
-function rescoreArchive(saved, datasetText, questions) {
+async function readSnapshot(file, saved) {
+  const { DatabaseSync } = await import("node:sqlite");
+  const db = new DatabaseSync(file, { readOnly: true });
+  try {
+    const rows = db.prepare(`
+      SELECT doc_key, source_type, title, source_url, publisher, content
+      FROM knowledge_documents ORDER BY doc_key
+    `).all();
+    const digest = createHash("sha256").update(JSON.stringify(rows)).digest("hex");
+    const expected = saved.source_snapshot?.sha256 ?? saved.method?.source_snapshot_sha256;
+    if (digest !== expected) throw new Error("本地知识文档与评测快照不一致，请使用对应的种子库");
+    return new Map(rows.map(doc => [doc.doc_key, doc]));
+  } finally {
+    db.close();
+  }
+}
+
+function verifyQuotes(response, documents, counts) {
+  const types = { "馆藏": "garment", "3D 讲解": "annotation", "项目整理": "article", "官方原文": "official_excerpt" };
+  const sources = new Map(response.citations.map(source => [source.id, source]));
+  const quotes = [...response.content.matchAll(/([\s\S]*?)\[(S\d+)\]/g)];
+  if (quotes.length !== response.citations.length) throw new Error(`归档引文数量不一致：${response.id}`);
+  for (const [, text, id] of quotes) {
+    const citation = sources.get(id);
+    if (!citation) throw new Error(`归档引文编号缺失或重复：${response.id} [${id}]`);
+    sources.delete(id);
+    if (citation.type === "统计" && citation.doc_key === null) {
+      counts.statistics++;
+      continue;
+    }
+    const doc = documents.get(citation.doc_key);
+    if (!doc || doc.title !== citation.title || doc.source_type !== types[citation.type]
+        || !text.trim() || !doc.content.includes(text.trim())) {
+      throw new Error(`引文与知识文档不符：${response.id} [${id}]`);
+    }
+    counts.verbatim++;
+  }
+}
+
+function rescoreArchive(saved, datasetText, questions, documents) {
   const digest = createHash("sha256").update(datasetText.replaceAll("\r\n", "\n")).digest("hex");
   const dataset = (saved.datasets ?? [saved.method]).find(entry => entry.sha256 === digest);
   if (!dataset) throw new Error("题集摘要与归档不一致，请使用归档对应的题集版本");
@@ -17,6 +56,7 @@ function rescoreArchive(saved, datasetText, questions) {
   if (!runs.length) throw new Error(`归档没有对应轮次：${dataset.path}`);
 
   return runs.map(run => {
+    const citations = documents ? { verbatim: 0, statistics: 0 } : undefined;
     const ids = new Set(run.items.map(item => item.id));
     if (ids.size !== questions.size || ids.size !== run.items.length) {
       throw new Error(`归档题号缺失或重复：${dataset.path} 第 ${run.round} 轮`);
@@ -27,6 +67,7 @@ function rescoreArchive(saved, datasetText, questions) {
       if (!question || response?.id !== item.id) throw new Error(`归档答复与题号不对应：${item.id}`);
       const key = createHash("sha256").update(JSON.stringify(response)).digest("hex").slice(0, 16);
       if (key !== item.response) throw new Error(`归档答复摘要不一致：${item.id}`);
+      if (documents) verifyQuotes(response, documents, citations);
       const checks = checkAnswer(question, {
         content: response.content, sources: response.citations, done: item.completed, errors: item.errors ?? [],
       }, item.http);
@@ -38,13 +79,16 @@ function rescoreArchive(saved, datasetText, questions) {
     const misses = results.filter(item => !item.current).map(item => item.id);
     const summary = {
       phase: run.phase, knowledge_model: run.knowledge_model, round: run.round,
-      total: results.length, passed: results.length - misses.length, misses,
+      total: results.length, passed: results.length - misses.length, misses, citations,
     };
     return { results, summary };
   });
 }
 
 const rescorePath = arg("rescore", null);
+const sourceDB = arg("source-db", null);
+if (args.includes("--source-db") && !sourceDB) throw new Error("--source-db 需要指定知识库路径");
+if (sourceDB && !rescorePath) throw new Error("--source-db 需与 --rescore 一起使用");
 if (rescorePath) {
   const datasetFile = arg("dataset", null);
   if (!datasetFile) throw new Error("离线重评需要 --dataset 指定评分题集");
@@ -52,7 +96,10 @@ if (rescorePath) {
   const datasetText = await readFile(datasetFile, "utf8");
   const rules = JSON.parse(datasetText);
   const questions = new Map(rules.questions.map(item => [item.id, item]));
-  const archive = saved.runs && saved.responses ? rescoreArchive(saved, datasetText, questions) : null;
+  const isArchive = saved.runs && saved.responses;
+  if (sourceDB && !isArchive) throw new Error("逐字核验需要含文档标识的多轮归档");
+  const documents = sourceDB ? await readSnapshot(sourceDB, saved) : null;
+  const archive = isArchive ? rescoreArchive(saved, datasetText, questions, documents) : null;
   const results = archive?.flatMap(run => run.results) ?? saved.items.map(item => {
     const question = questions.get(item.id);
     if (!question || question.question !== item.question) throw new Error(`题目与留存报告不一致：${item.id}`);
