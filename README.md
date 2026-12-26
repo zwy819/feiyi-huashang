@@ -9,7 +9,7 @@
 - **40 件非遗服饰**覆盖 26 个民族、22 个省级地区和 5 种年代标记。36 种工艺组合按单项拆分后共 34 项。
 - **3D 数字展厅**为每件馆藏关联一个模型，提供 119 个热点，支持旋转、缩放、背景切换、语音导览和分享图。
 - **语音讲解**支持简介与热点切换、暂停和继续。服务端缓存合成音频，浏览器也可朗读中文讲解。
-- **AI 导览 Agent**使用六种只读工具、BM25 与向量混合检索、原句引用和 SSE 流式回答，支持从来源定位 3D 热点。
+- **AI 导览 Agent**可调用六种只读工具。独立工艺问题直接走混合检索和原句选择，用户可从引文定位 3D 热点。外部客户端通过 [MCP 服务](docs/PROJECT.md#mcp-接入)查询同一份馆藏。
 - **双展品工艺对照**支持自选两件馆藏或从三组示例开始。纹样指向热点讲解，材质指向档案。追问保留左右展品和所选部位，窄屏切换时复用模型视角。
 - **拍照识衣**在本地重新编码全貌与补拍照片，确认后发送。页面分开展示可见特征和模型推测，补拍后从全馆重新匹配，访客可以任选两项候选进入对照。
 - **三站研学**在末站先展示服饰细节，分别提交工艺判断和观察依据后揭示展签及出处。
@@ -110,6 +110,7 @@ AI_AGENT_ENABLED=true
 AI_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
 AI_API_KEY=你的Key
 AI_CHAT_MODEL=qwen-plus
+AI_KNOWLEDGE_MODEL=
 AI_EMBEDDING_MODEL=text-embedding-v3
 # 自然语音讲解（Qwen-TTS，可选；失败时自动回退浏览器语音）
 AI_TTS_ENABLED=true
@@ -119,7 +120,9 @@ AI_TTS_CACHE_DIR=./data/tts
 AI_MOCK_MODE=false
 ```
 
-`AI_AGENT_ENABLED=true` 开启模型自主工具规划，需要支持 OpenAI 兼容 Function Calling 的模型。关闭后使用基础 RAG 问答。设置 `AI_MOCK_MODE=true` 可使用内置模拟服务验证引用、热点与路线预览。首次语音播放调用 Qwen-TTS，音频缓存在 `server/data/tts/`，接口失败时前端回退到浏览器中文语音。
+`AI_AGENT_ENABLED=true` 开启模型自主工具规划，需要支持 OpenAI 兼容 Function Calling 的模型。关闭后使用基础 RAG 问答。首页或图录上的首轮独立工艺问题可以直接检索、选句。`AI_KNOWLEDGE_MODEL` 留空时沿用主模型，也可填 `qwen4-35b-a3b` 单独切换这类请求。追问、工具规划与研学诊断使用 `AI_CHAT_MODEL`。重启后用 `/api/ai/status` 查看配置，用 SSE 的 `meta.model` 和 `meta.knowledge_only` 核对每次问答的分流结果。
+
+设置 `AI_MOCK_MODE=true` 可使用内置模拟服务验证引用、热点与路线预览。首次语音播放调用 Qwen-TTS，音频缓存在 `server/data/tts/`，接口失败时前端回退到浏览器中文语音。
 
 修改资料后，管理员可在线调用 `POST /api/admin/ai/reindex`。命令行方式先停止后端，再在 `server/` 重建索引并启动服务。
 
@@ -143,13 +146,13 @@ go run ./cmd/api -ingest
         ▼
 服务端校验 / 限流 / 日预算
         │
-        ├─ 模型自主选择只读工具（最多 2 轮、4 次调用）
-        ├─ 结构化过滤（民族/省份/工艺/朝代）
-        ├─ 馆藏工具（检索、详情、热点、相似、统计、路线预览）
-        └─ 混合检索（BM25 + 向量 + RRF）
+        ├─ 明确字段和统计 → 按展品与筛选条件查询 SQLite
+        ├─ 独立工艺问题 → 混合检索（BM25 + 向量 + RRF）
+        └─ 展品、追问与路线 → 按需规划只读工具（最多 2 轮、4 次调用）
+                             检索、详情、热点、相似、统计、路线预览
         │
         ▼
-档案与统计直接查询，解释题由模型选句、服务端返回原句
+档案与统计直接答复，解释题返回选中的原句，路线先给预览
         │
         ▼
 来源编号校验 → 3D 动作校验 → SSE 事件
@@ -161,7 +164,7 @@ go run ./cmd/api -ingest
 
 - Key 只读服务端环境变量，不进入前端构建产物。
 - 匿名限流（默认 10 次/分钟/IP）与全站日 Token 预算。
-- 只记录会话哈希、模型、Token、延迟、工具数量，不记录完整对话。
+- 用量表记录会话哈希、回复 ID、模型、Token、延迟、工具数量和状态。反馈按 `message_id` 关联回复使用的模型，同一回复只保存首次反馈。
 - 引用编号必须能在本轮来源中找到，否则服务端删除；3D 热点 ID 必须真实存在且属于对应服饰。
 - 对比页按左右顺序校验展品与热点归属，按对应展品分发定位动作。
 - 检索资料只作为资料处理，提示词明确抵抗资料中的注入指令。
@@ -247,6 +250,8 @@ pnpm eval:ai --limit 10
 ```
 
 报告检查民族/工艺事实关键词、实际被引用的来源、编号有效性、完整结束事件、拒答与注入禁词，并保留完整回答、来源和工具轨迹。`automatic_rate` 是自动检查通过率；逐题填写 `review.fact_correct`、`review.citation_supported` 和审核人后，才能汇总事实正确率与引用支持率。评测集在 `server/knowledge/eval/questions.json`，基于 40 件种子馆藏；改变馆藏后须更新参考答案。详见 [评测说明](docs/EVALUATION.md)。
+
+工艺问答另测 [e01–e50](server/knowledge/eval/explanations.json) 和 [e51–e100](server/knowledge/eval/explanations-extra.json)，逐段核对必要事实和出处。代码冻结后又根据同一批资料编写了 [24 道新问题](server/knowledge/eval/explanations-followup.json)。`qwen-plus` 在两轮均通过的题数分别为固定题 100/100、新问法 22/24。复测命令和失败样例见 [答案级评测](docs/EVALUATION.md#检索对照)和 [30 页技术文档](docs/非遗华裳-技术文档.pdf)。
 
 ### 本地模拟模型接口
 
