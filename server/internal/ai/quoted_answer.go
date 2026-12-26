@@ -64,9 +64,16 @@ func (q *quoteStream) write(delta string) error {
 }
 
 func (q *quoteStream) addLine(line string) error {
-	if strings.TrimSpace(line) == "[[PARTIAL]]" {
+	line = strings.TrimSpace(line)
+	if line == "[[PARTIAL]]" {
 		q.partial = true
 		return nil
+	}
+	// 部分模型把单独一行的原句编号简写成 [S1.2]。仍须命中本轮的完整编号。
+	if strings.HasPrefix(line, "[S") && strings.HasSuffix(line, "]") {
+		if _, ok := q.passages["["+line+"]"]; ok {
+			line = "[" + line + "]"
+		}
 	}
 	for _, ref := range passageReference.FindAllString(line, -1) {
 		item, ok := q.passages[ref]

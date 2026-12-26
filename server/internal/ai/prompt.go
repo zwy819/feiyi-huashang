@@ -108,6 +108,9 @@ func buildUserPrompt(
 	if asksMaterial(message) {
 		b.WriteString("问题涉及用料。按对象分别选出原材料和原文说明的材料特性。比较工艺的基材时，优先选同时说明原料、特性及用途的技艺原句；单件馆藏的材质字段只能说明该件用料。缺少一侧依据时标记部分回答，不能从工艺名推断基材。\n")
 	}
+	if containsAny(message, []string{"画法", "技法", "风格", "表现手法"}) {
+		b.WriteString("问题涉及技法与风格。先选明确写出技法名称的原句，再选与所问地区、题材和造型相符的原句。\n")
+	}
 	if ctx.Camera != nil {
 		fmt.Fprintf(&b, "当前相机：position=(%.2f, %.2f, %.2f)，target=(%.2f, %.2f, %.2f)，fov=%.0f\n",
 			ctx.Camera.Position[0], ctx.Camera.Position[1], ctx.Camera.Position[2],
