@@ -12,7 +12,10 @@ var (
 )
 
 func statsDimension(q string) string {
-	if !containsAny(q, []string{"统计", "分布", "最多", "最常见", "数量", "排名", "多少", "几种", "几件", "几个", "哪些", "哪几个", "哪个省", "哪个民族", "总数"}) {
+	// “哪些装饰工艺”是特征枚举。询问“哪些工艺”或明确查询馆藏时才按分类汇总。
+	listCategories := strings.Contains(q, "哪些") &&
+		(groupedStatistics.MatchString(q) || containsAny(q, []string{"本馆", "馆藏", "展品", "藏品"}))
+	if !listCategories && !containsAny(q, []string{"统计", "分布", "最多", "最常见", "数量", "排名", "多少", "几种", "几件", "几个", "哪几个", "哪个省", "哪个民族", "总数"}) {
 		return ""
 	}
 	if singleGarment.MatchString(q) {
