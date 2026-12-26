@@ -43,17 +43,14 @@ func (s *Service) answerFromSources(ctx context.Context, sources []Source, toolN
 		return err
 	}
 	latency := time.Since(start).Milliseconds()
-	if err := emit("done", map[string]any{
-		"conversation_id": conversationID, "message_id": messageID, "content": answer,
-		"usage": Usage{}, "latency_ms": latency, "sources_used": usedSources,
-	}); err != nil {
-		return err
-	}
 	_ = s.usage.Record(ctx, UsageRecord{
-		SessionHash: sessionHash, Endpoint: "chat", Model: s.cfg.AIChatModel,
+		SessionHash: sessionHash, MessageID: messageID, Endpoint: "chat", Model: s.cfg.AIChatModel,
 		LatencyMS: latency, ToolCalls: 1, Status: "ok",
 	})
-	return nil
+	return emit("done", map[string]any{
+		"conversation_id": conversationID, "message_id": messageID, "content": answer,
+		"usage": Usage{}, "latency_ms": latency, "sources_used": usedSources,
+	})
 }
 
 func statisticsError(ctx context.Context, err error) error {

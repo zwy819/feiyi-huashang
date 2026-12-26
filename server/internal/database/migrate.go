@@ -254,6 +254,7 @@ func RunMigrations(db *sql.DB) error {
 		`CREATE TABLE IF NOT EXISTS ai_usage (
 			id INTEGER PRIMARY KEY AUTOINCREMENT,
 			session_hash TEXT NOT NULL DEFAULT '',
+			message_id TEXT,
 			endpoint TEXT NOT NULL DEFAULT 'chat',
 			model TEXT NOT NULL DEFAULT '',
 			prompt_tokens INTEGER NOT NULL DEFAULT 0,
@@ -285,6 +286,20 @@ func RunMigrations(db *sql.DB) error {
 			return err
 		}
 		log.Printf("[Migrate] 迁移 %d/%d 完成", i+1, len(migrations))
+	}
+
+	// 旧库缺少回复编号。反馈按编号关联实际生成模型，历史用量允许为空。
+	var hasMessageID bool
+	if err := db.QueryRow("SELECT EXISTS(SELECT 1 FROM pragma_table_info('ai_usage') WHERE name='message_id')").Scan(&hasMessageID); err != nil {
+		return err
+	}
+	if !hasMessageID {
+		if _, err := db.Exec("ALTER TABLE ai_usage ADD COLUMN message_id TEXT"); err != nil {
+			return err
+		}
+	}
+	if _, err := db.Exec("CREATE UNIQUE INDEX IF NOT EXISTS idx_ai_usage_message_id ON ai_usage(message_id) WHERE message_id IS NOT NULL"); err != nil {
+		return err
 	}
 
 	if err := backfillGarmentCovers(db); err != nil {

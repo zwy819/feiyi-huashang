@@ -153,6 +153,7 @@ type ToolEvent struct {
 
 type UsageRecord struct {
 	SessionHash      string
+	MessageID        string
 	Endpoint         string
 	Model            string
 	PromptTokens     int

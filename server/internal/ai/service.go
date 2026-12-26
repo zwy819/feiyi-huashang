@@ -197,7 +197,7 @@ func (s *Service) Chat(ctx context.Context, req ChatRequest, clientKey string, e
 		}
 		latency := time.Since(start).Milliseconds()
 		_ = s.usage.Record(ctx, UsageRecord{
-			SessionHash: sessionHash, Endpoint: "chat", Model: s.cfg.AIChatModel,
+			SessionHash: sessionHash, MessageID: messageID, Endpoint: "chat", Model: s.cfg.AIChatModel,
 			PromptTokens: usage.PromptTokens, CompletionTokens: usage.CompletionTokens,
 			LatencyMS: latency, Status: statusForError(err),
 		})
@@ -224,14 +224,12 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 		if err := streamText(emit, answer); err != nil {
 			return err
 		}
-		if err := emit("done", map[string]any{
+		latency := time.Since(start).Milliseconds()
+		_ = s.usage.Record(ctx, UsageRecord{SessionHash: sessionHash, MessageID: messageID, Endpoint: "chat", Model: s.cfg.AIChatModel, LatencyMS: latency, Status: "refused"})
+		return emit("done", map[string]any{
 			"conversation_id": conversationID, "message_id": messageID, "content": answer,
-			"usage": Usage{}, "latency_ms": time.Since(start).Milliseconds(), "sources_used": []string{},
-		}); err != nil {
-			return err
-		}
-		_ = s.usage.Record(ctx, UsageRecord{SessionHash: sessionHash, Endpoint: "chat", Model: s.cfg.AIChatModel, LatencyMS: time.Since(start).Milliseconds(), Status: "refused"})
-		return nil
+			"usage": Usage{}, "latency_ms": latency, "sources_used": []string{},
+		})
 	}
 	toolCalls := 0
 	evidence := make([]evidenceItem, 0, 10)
@@ -461,18 +459,16 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 		if err := streamText(emit, routeReply); err != nil {
 			return err
 		}
-		if err := emit("done", map[string]any{
-			"conversation_id": conversationID, "message_id": messageID, "content": routeReply,
-			"usage": planningUsage, "latency_ms": time.Since(start).Milliseconds(), "sources_used": []string{"S1"},
-		}); err != nil {
-			return err
-		}
+		latency := time.Since(start).Milliseconds()
 		_ = s.usage.Record(context.Background(), UsageRecord{
-			SessionHash: sessionHash, Endpoint: "chat", Model: s.cfg.AIChatModel,
+			SessionHash: sessionHash, MessageID: messageID, Endpoint: "chat", Model: s.cfg.AIChatModel,
 			PromptTokens: planningUsage.PromptTokens, CompletionTokens: planningUsage.CompletionTokens,
-			LatencyMS: time.Since(start).Milliseconds(), ToolCalls: toolCalls, Status: "ok",
+			LatencyMS: latency, ToolCalls: toolCalls, Status: "ok",
 		})
-		return nil
+		return emit("done", map[string]any{
+			"conversation_id": conversationID, "message_id": messageID, "content": routeReply,
+			"usage": planningUsage, "latency_ms": latency, "sources_used": []string{"S1"},
+		})
 	}
 
 	// Include the aggregate as evidence when the question asks for more than a count or ranking.
@@ -654,11 +650,16 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 		if err := streamText(emit, answer); err != nil {
 			return err
 		}
-		_ = emit("done", map[string]any{
-			"conversation_id": conversationID, "message_id": messageID, "content": answer,
-			"usage": Usage{}, "latency_ms": time.Since(start).Milliseconds(), "sources_used": []string{},
+		latency := time.Since(start).Milliseconds()
+		_ = s.usage.Record(ctx, UsageRecord{
+			SessionHash: sessionHash, MessageID: messageID, Endpoint: "chat", Model: s.cfg.AIChatModel,
+			PromptTokens: planningUsage.PromptTokens, CompletionTokens: planningUsage.CompletionTokens,
+			LatencyMS: latency, ToolCalls: toolCalls, Status: "no_evidence",
 		})
-		return nil
+		return emit("done", map[string]any{
+			"conversation_id": conversationID, "message_id": messageID, "content": answer,
+			"usage": planningUsage, "latency_ms": latency, "sources_used": []string{},
+		})
 	}
 
 	annotationForPrompt := ""
@@ -743,20 +744,17 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 			return err
 		}
 	}
-	if err := emit("done", map[string]any{
-		"conversation_id": conversationID, "message_id": messageID, "content": finalText,
-		"usage": usage, "latency_ms": time.Since(start).Milliseconds(),
-		"sources_used": usedSources,
-	}); err != nil {
-		return err
-	}
-
+	latency := time.Since(start).Milliseconds()
 	_ = s.usage.Record(context.Background(), UsageRecord{
-		SessionHash: sessionHash, Endpoint: "chat", Model: s.cfg.AIChatModel,
+		SessionHash: sessionHash, MessageID: messageID, Endpoint: "chat", Model: s.cfg.AIChatModel,
 		PromptTokens: usage.PromptTokens, CompletionTokens: usage.CompletionTokens,
-		LatencyMS: time.Since(start).Milliseconds(), ToolCalls: toolCalls, Status: "ok",
+		LatencyMS: latency, ToolCalls: toolCalls, Status: "ok",
 	})
-	return nil
+	return emit("done", map[string]any{
+		"conversation_id": conversationID, "message_id": messageID, "content": finalText,
+		"usage": usage, "latency_ms": latency,
+		"sources_used": usedSources,
+	})
 }
 
 func (s *Service) emitTool(emit EmitFunc, name, summary string, start time.Time) error {

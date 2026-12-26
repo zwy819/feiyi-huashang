@@ -74,9 +74,10 @@ func (s *UsageStore) Record(ctx context.Context, record UsageRecord) error {
 	}
 	_, err := s.db.ExecContext(ctx, `
 		INSERT INTO ai_usage
-			(session_hash, endpoint, model, prompt_tokens, completion_tokens, latency_ms, tool_calls, status)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-		record.SessionHash, record.Endpoint, record.Model,
+			(session_hash, message_id, endpoint, model, prompt_tokens, completion_tokens, latency_ms, tool_calls, status)
+		VALUES (?, NULLIF(?, ''), ?, ?, ?, ?, ?, ?, ?)
+		ON CONFLICT(message_id) WHERE message_id IS NOT NULL DO NOTHING`,
+		record.SessionHash, record.MessageID, record.Endpoint, record.Model,
 		record.PromptTokens, record.CompletionTokens, record.LatencyMS,
 		record.ToolCalls, status)
 	return err
@@ -85,8 +86,8 @@ func (s *UsageStore) Record(ctx context.Context, record UsageRecord) error {
 func (s *UsageStore) SaveFeedback(ctx context.Context, messageID string, rating int, reason, model string) error {
 	_, err := s.db.ExecContext(ctx, `
 		INSERT INTO ai_feedback (message_id, rating, reason, model, retrieval_version)
-		SELECT ?, ?, ?, ?, ?
+		SELECT ?, ?, ?, COALESCE((SELECT model FROM ai_usage WHERE message_id = ? LIMIT 1), ?), ?
 		WHERE NOT EXISTS (SELECT 1 FROM ai_feedback WHERE message_id = ?)`,
-		messageID, rating, reason, model, retrievalVersion, messageID)
+		messageID, rating, reason, messageID, model, retrievalVersion, messageID)
 	return err
 }
