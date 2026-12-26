@@ -60,6 +60,7 @@ export interface AiVisionAttributes {
   confidence: number
   description: string
   visible?: string[];
+  catalog_ids?: number[] | null;
 }
 
 export interface AiVisionCandidate {
