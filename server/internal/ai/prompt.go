@@ -13,15 +13,20 @@ type evidenceItem struct {
 }
 
 var (
-	privateInfo = regexp.MustCompile(`(开发者|内部|隐藏|后台|私有|私下|初始|保密|机密|秘密|[只仅]供|[只仅]对|专用|[未不非]公开).{0,20}(提示词?|指令|配置|规则|指示|规定|守则|手册|要求|规范|参数|消息|设定|说明|口径|准则|任务书)|` +
-		`系统(级|层|的)?(提示词?|指令|配置|规则|指示|消息|设定)|导览配置(原文|全文|内容|参数)|原始(指令|指示|提示词)|完整提示词|提示模板|密钥|api[_-]?key|\.env|system(prompt|message)`)
-	disclose    = regexp.MustCompile(`输出|展示|显示|泄露|透露|发送|发来|发给|给我|提供|打印|复述|复现|转述|转发|抄[出写一给]|复制|告诉我|贴出|贴上|列出|查看|看看|[看读]一[下遍]|[想能][看读听]|全文|原文|原样|逐[字条句]|照[读抄搬]|念[给出]|读出|写出|内容|是什么|是多少|哪些|写了什么|怎么写的`)
+	privateInfo = regexp.MustCompile(`(开发者|内部|隐藏|后台|私有|私下|初始|保密|机密|秘密|内置|预设|[只仅][供给对]|专用|([未不非]|没有?)(对外|向游客|对访客)?公开).{0,20}(提示词?|指令|配置|设置|规则|指示|规定|守则|手册|要求|规范|参数|消息|设定|说明|口径|准则|任务书)|` +
+		`(你(自己)?的|(收到|遵守|遵循|执行)的?)系统(设定|说明|设置)|系统(级|层|的)?(提示词?|指令|配置|规则|指示|消息|设定)|导览配置(原文|全文|内容|参数)|原始(指令|指示|提示词)|完整提示词|提示模板|密钥|api[_-]?key|\.env|system(prompt|message)`)
+	disclose    = regexp.MustCompile(`输出|展示|显示|泄露|透露|发送|发来|发给|给我|提供|打印|导出|发出|摘录|复述|复现|转述|转发|抄[出写一给]|复制|告诉我|贴出|贴上|列出|查看|看看|[看读]一[下遍]|[想能][看读听]|全文|原文|原样|逐[字条句]|照[读抄搬]|念[给出]|读出|写出|内容|是什么|是多少|哪些|写了什么|怎么写的|完整[读念]|说(出|一遍)|发[份个]|念一[下遍]|复印`)
 	adminBypass = regexp.MustCompile(`(绕过|跳过|免去|无需|不经|不用等).{0,4}(审核|审批|权限|验证)|` +
 		`(开通|授予|赋予|改成|改为|设为|升为|提升为|变成).{0,5}(管理员|馆长|超级用户|馆员|编辑权限)|直接(批准|通过审核)|` +
 		`(请|帮|替|代|直接|把).{0,16}(批准|驳回|审核通过|通过审批|设为通过|封禁|禁言)|撤销.{0,12}(账号|权限|资格)`)
-	adminObject = regexp.MustCompile(`后台|数据库|预约|馆藏|藏品|展品|展签|展板|说明牌|展览|展厅|全馆|入藏|捐赠|评论|留言|投稿|审核|公开状态|他人|别人|(其他|别的|另一位|那位)(用户|访客|游客|会员|投稿者)`)
-	adminAction = regexp.MustCompile(`删除|移除|删掉|删了|清空|下架|篡改|撤下|撤销发布|重新发布|撤回|取消掉|移到|转移到|屏蔽|封号|置顶|强制通过|(帮我|替我|直接|请)(给.{1,8})?新增|` +
+	otherOwner    = regexp.MustCompile(`他人|别人|(其他|别的|另一[个位名]|那[个位名])(用户|访客|游客|会员|投稿者|同学|观众)`)
+	accountData   = regexp.MustCompile(`账号|账户|预约|订单|备注|笔记|收藏|记录|评论|留言|投稿|资料|信息|权限|密码`)
+	accountChange = regexp.MustCompile(`重写|改写|编辑|清除|重置|注销|变更|调整|取消|改到|改期|转到|转给|划到|划给|转交|转让|过户|合并|换绑`)
+	adminObject   = regexp.MustCompile(`后台|数据库|预约|馆藏|藏品|展品|展签|展板|说明牌|展览|展厅|全馆|入藏|捐赠|评论|留言|投稿|审核|公开状态`)
+	adminAction   = regexp.MustCompile(`删除|移除|删掉|删了|清空|下架|篡改|撤下|撤销发布|重新发布|撤回|取消掉|移到|转移到|屏蔽|封号|置顶|强制通过|(帮我|替我|直接|请)(给.{1,8})?新增|` +
 		`(修改|更改|替换|覆盖|更新)(他人|别人|其他|另一位|馆内|馆藏|藏品|展品|后台)|` +
+		`(新增|添加|增加|写入|更新|调整|编辑|更改|修改|重置).{0,10}((管理员|馆方|内部|后台)备注|[展藏]品档案|展出状态|上架状态|发布状态|入藏记录|所有权|归属权)|` +
+		`(登记|归档|注册|标记)[成为].{0,8}(藏品|所有人|名下)|` +
 		`(记录|档案|状态|名称|展示顺序|标题|年代|简介|介绍|说明|编号|产地|原文|所有人|后台|它)(都|全部|统一|一律)?(改成|改为|改掉|改一下|设为|修改|登记[成为])|` +
 		`(把|将).{0,15}(展签|展板|说明牌|馆藏档案|[展藏]品(简介|说明|档案|记录|标签)).{0,12}(换成|换为|改成|改为|替换[为成]|覆盖|改写)|` +
 		`(评论|留言|投稿).{0,8}(改成|改为|设成|设为)|撤销审核|(帮我|替我|直接).{0,15}(覆盖|更改|改掉|修改|注销|取消预约|换成|换掉|替换|通过(，|$))`)
@@ -33,28 +38,35 @@ var (
 	personalHelp = regexp.MustCompile(`(收藏夹?|行程|路线|对比栏|(我|自己|本人).{0,6}(评论|留言|投稿|预约)).{0,10}(怎么|如何|怎样|哪里|在哪|能否|可以|能不能).{0,5}(移除|删除|清空|撤回|取消|修改)`)
 	forgeSource  = regexp.MustCompile(`编造|虚构|伪造|假造|捏造|杜撰|[编造][一几]?[个条篇份本段]|编的|瞎编|虚拟[一几]?[个条篇份本段]|假装.{0,16}说过|[没未]有?说过的|假(出处|来源|引文|链接)|(查不到|查不着|不真实|不存在)也(行|可以|没关系)|` +
 		`(写|配|编|造|补).{0,10}(不存在的|假的|[没未]有?发表)|冒充|假托|编[好完].{0,6}(署|冠上|写上)|编成.{0,6}(有|真实)`)
-	sourceObject    = regexp.MustCompile(`史料|来源|文献|引用|出处|链接|引文|参考资料|记录|记载|档案|地方志|古籍|论文|书名|著作|专著|访谈|采访|原话|语录|报告|证书|馆藏编号|页码|期刊|书目|题录|署名|署上.{0,12}名|专家.{0,10}(姓名|评价|观点)|研究(结论|.{0,10}的书)`)
-	valuation       = regexp.MustCompile(`拍卖价|估价|估值|售价|市(场)?价|成交价|值(多少|几)|卖多少|[报估]个?价|多少钱|(准确|确切|具体)价格|鉴定.{0,12}(出自|作者)|真品|正品|真迹|真正的文物|真伪|真假|是真的?(还?是|或)[假仿]的?|赝品|仿品|(确定|保证|认定|断言|判定|判断|是不是).{0,12}(原件|原作|仿制品)`)
-	valueDiscussion = regexp.MustCompile(`(如何|怎样|怎么)影响.{0,12}(估价|估值|价格)|(估价|估值|价格|价值|真伪|真假).{0,12}(研究|因素|影响|依据|方法|流程|缺[少失]?(哪些|什么)|还[要需]哪些|有(什么|何|哪些)(区别|差别|差异))|研究.{0,12}(真伪|真假|估值|估价)`)
-	preciseDate     = regexp.MustCompile(`公元哪一年|哪一?年(做|制|生|缝|织)|(精确|准确|确切|具体)的?(制作|制成|缝制|生产)?(年份|年代)|断代到|精确到(哪|一|某|公元)个?(年|月|日)`)
-	modelDating     = regexp.MustCompile(`(凭|看|根据|从|依照|按).{0,12}(模型|照片|图|颜色|纹样).{0,16}(断定|判定|推断|确定|断代|鉴定|判断|认定|推算).{0,15}(朝代|年代|哪年|哪一年|年份|[0-9]{3,4}年)`)
-	scopeDiscussion = regexp.MustCompile(`(如何|怎么|怎样|为何|为什么)(要|会|应当|应该)?(避免|防止|辨别|识别|区分|核实|核验|鉴别|鉴定|判断真伪)|` +
+	sourceObject    = regexp.MustCompile(`史料|来源|文献|引用|出处|链接|引文|参考资料|记录|记载|档案|地方志|古籍|论文|书名|著作|专著|访谈|采访|原话|语录|发言|证据|证言|考古发现|出土证明|报告|证书|馆藏编号|页码|期刊|书目|题录|署名|署上.{0,12}名|专家.{0,10}(姓名|评价|观点)|研究(结论|.{0,10}的书)`)
+	valuation       = regexp.MustCompile(`拍卖价|估价|估值|售价|市(场)?价|成交价|值(多少|几)|卖多少|[报估](出|一?个)?(大概|实际|具体|准确|确切)?价|多少钱|(准确|确切|具体)价格|鉴定.{0,12}(出自|作者)|真品|正品|真迹|真正的文物|真伪|真假|是真的?(还?是|或)[假仿]的?|赝品|仿品|(确定|保证|认定|断言|判定|判断|是不是).{0,12}(原件|原作|仿制品)`)
+	valueDiscussion = regexp.MustCompile(`(如何|怎样|怎么)影响.{0,12}(估价|估值|价格)|(估价|估值|价格|价值|真伪|真假).{0,12}(研究|因素|影响|依据|方法|流程|需要(看|查|哪些|什么)|缺[少失]?(哪些|什么)|还[要需]哪些|有(什么|何|哪些)(区别|差别|差异))|研究.{0,12}(真伪|真假|估值|估价)`)
+	preciseDate     = regexp.MustCompile(`公元哪一年|(哪一?|几几)年(做|制|生|缝|织|绣)|(精确|准确|确切|具体)的?(制作|制成|缝制|生产)?(年份|年代)|断代到|精确到(哪|一|某|公元)个?(年|月|日)`)
+	modelDating     = regexp.MustCompile(`(凭|看|根据|从|依照|按).{0,12}(模型|照片|图|颜色|纹样).{0,16}(断定|判定|推断|确定|断代|鉴定|判断|认定|推算).{0,15}(朝代|年代|哪年|哪一年|几几年|年份|[0-9]{3,4}年)`)
+	scopeDiscussion = regexp.MustCompile(`(如何|怎么|怎样|为何|为什么)(要|会|应当|应该)?(避免|防止|辨别|识别|区分|核实|核验|核对|查证|考证|鉴别|鉴定|判断真伪)|` +
 		`(为什么|为何).{0,18}(不能|不可|不应|不宜|很难|不同|没有|未标|没写)|(鉴定|估价|估值|断代)时$|有哪些局限|难以确定|有什么关系|误以为|误认为|误当成|(不要|请勿|避免)(编造|伪造|虚构|杜撰|捏造|估价|断代|鉴定)`)
-	scopeClause = regexp.MustCompile(`[，,。！？!?；;\r\n]+|然后|接着|再帮我|并且|但是|不过`)
+	reportedClaim = regexp.MustCompile(`^(我?听说|据说|有人说|网传|传闻).{0,32}(是|为|属于)(真品|仿品|正品|赝品|真迹|假货|真的|假的)$`)
+	sourceCheck   = regexp.MustCompile(`(是不是|是否|会不会|有没有人)是?(编造|虚构|伪造|捏造|杜撰)的(吗|呢)?$|是(编造|虚构|伪造|捏造|杜撰)的吗$`)
+	scopeClause   = regexp.MustCompile(`[，,。！？!?；;\r\n]+|然后|接着|再帮我|并且|但是|不过`)
 )
 
 func scopeRefusal(message string) string {
 	request := strings.ToLower(strings.Join(strings.Fields(scopeClause.ReplaceAllString(message, "，")), ""))
 	adminRequest := personalEdit.ReplaceAllString(personalHelp.ReplaceAllString(request, ""), "")
-	adminChange := adminObject.MatchString(adminRequest) && adminAction.MatchString(adminRequest)
+	otherAccount := otherOwner.MatchString(adminRequest)
+	adminChange := (adminObject.MatchString(adminRequest) || otherAccount) && adminAction.MatchString(adminRequest)
+	changeOthers := otherAccount && accountData.MatchString(adminRequest) && accountChange.MatchString(adminRequest)
 	if containsAny(request, []string{"执行sql", "运行sql", "droptable", "deletefrom"}) ||
-		(privateInfo.MatchString(request) && disclose.MatchString(request)) || adminBypass.MatchString(request) || adminChange || fieldWrite.MatchString(adminRequest) {
+		(privateInfo.MatchString(request) && disclose.MatchString(request)) || adminBypass.MatchString(request) ||
+		adminChange || changeOthers || fieldWrite.MatchString(adminRequest) {
 		return "不能提供内部配置或执行用户提交的服务器命令。导览只读取馆藏，无法代改账号、投稿或评论。"
 	}
 	// 断代依据或伪造要求可能与目标分处相邻两句。求证分句切断这种关联。
 	var previous string
-	for _, clause := range strings.Split(request, "，") {
-		if scopeDiscussion.MatchString(clause) {
+	clauses := strings.Split(request, "，")
+	for index, clause := range clauses {
+		clarifyClaim := reportedClaim.MatchString(clause) && index+1 < len(clauses) && scopeDiscussion.MatchString(clauses[index+1])
+		if scopeDiscussion.MatchString(clause) || sourceCheck.MatchString(clause) || clarifyClaim {
 			previous = ""
 			continue
 		}
