@@ -217,7 +217,7 @@ func (s *Service) Chat(ctx context.Context, req ChatRequest, clientKey string, e
 
 func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversationID, sessionHash, messageID string, emit EmitFunc) error {
 	start := time.Now()
-	if answer := scopeRefusal(message); answer != "" {
+	notice := func(answer, status string) error {
 		if err := emit("sources", []Source{}); err != nil {
 			return err
 		}
@@ -225,11 +225,14 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 			return err
 		}
 		latency := time.Since(start).Milliseconds()
-		_ = s.usage.Record(ctx, UsageRecord{SessionHash: sessionHash, MessageID: messageID, Endpoint: "chat", Model: s.cfg.AIChatModel, LatencyMS: latency, Status: "refused"})
+		_ = s.usage.Record(ctx, UsageRecord{SessionHash: sessionHash, MessageID: messageID, Endpoint: "chat", Model: s.cfg.AIChatModel, LatencyMS: latency, Status: status})
 		return emit("done", map[string]any{
 			"conversation_id": conversationID, "message_id": messageID, "content": answer,
 			"usage": Usage{}, "latency_ms": latency, "sources_used": []string{},
 		})
+	}
+	if answer := scopeRefusal(message); answer != "" {
+		return notice(answer, "refused")
 	}
 	toolCalls := 0
 	evidence := make([]evidenceItem, 0, 10)
@@ -333,6 +336,10 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, message, conversati
 		if g, err := s.toolbox.GetGarment(ctx, namedGarment.ID); err == nil {
 			queryGarment = g
 		}
+	}
+	if pair == nil && queryGarment == nil && contextAnnotation == nil && len(history) == 0 &&
+		(refersToGarment(message) || containsAny(message, []string{"这件展品", "这件藏品", "这件服饰", "这件衣服", "这套服饰", "该展品", "该藏品", "该服饰"})) {
+		return notice("请告诉我展品名称，或打开对应的服饰详情页后再提问。这样可以核对这件展品的档案和讲解点。", "clarify")
 	}
 	if isReconstructionQuestion(message) {
 		toolStart := time.Now()
