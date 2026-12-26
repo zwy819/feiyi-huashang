@@ -33,11 +33,13 @@ type toolMessage struct {
 // Tool planning is separate from answer streaming so only checked evidence
 // reaches the final answer prompt and the existing SSE protocol stays intact.
 func (p *OpenAIProvider) planTools(ctx context.Context, messages []toolMessage) (toolMessage, Usage, error) {
-	body, err := json.Marshal(map[string]any{
+	payload := map[string]any{
 		"model": p.chatModel, "messages": messages,
 		"tools": AgentTools(), "tool_choice": "auto",
 		"stream": false, "temperature": 0.1, "max_tokens": 600,
-	})
+	}
+	disableQwenThinking(payload, p.chatModel)
+	body, err := json.Marshal(payload)
 	if err != nil {
 		return toolMessage{}, Usage{}, err
 	}

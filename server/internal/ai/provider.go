@@ -55,6 +55,13 @@ func NewOpenAIProvider(baseURL, apiKey, chatModel, embeddingModel string, timeou
 func (p *OpenAIProvider) ChatModel() string      { return p.chatModel }
 func (p *OpenAIProvider) EmbeddingModel() string { return p.embeddingModel }
 
+// 短输出任务只消费正文。混合思考模型的推理过程也会占用输出预算。
+func disableQwenThinking(payload map[string]any, model string) {
+	if model == "qwen-plus" || model == "qwen3-vl-plus" || strings.HasPrefix(model, "qwen3.") || strings.HasPrefix(model, "qwen4-") {
+		payload["enable_thinking"] = false
+	}
+}
+
 func (p *OpenAIProvider) ChatStream(
 	ctx context.Context,
 	messages []Message,
@@ -68,6 +75,7 @@ func (p *OpenAIProvider) ChatStream(
 		"temperature":    0.3,
 		"max_tokens":     900,
 	}
+	disableQwenThinking(payload, p.chatModel)
 	body, err := json.Marshal(payload)
 	if err != nil {
 		return "", Usage{}, err
@@ -235,6 +243,7 @@ func (p *OpenAIProvider) VisionJSON(
 		"temperature": 0.1,
 		"max_tokens":  500,
 	}
+	disableQwenThinking(payload, modelName)
 	body, err := json.Marshal(payload)
 	if err != nil {
 		return "", Usage{}, err
