@@ -730,6 +730,9 @@ func (s *Service) chat(ctx context.Context, req ChatRequest, route chatRoute, me
 	system := systemPrompt()
 	if route.knowledgeOnly && queryGarment == nil {
 		system += "\n请优先引用项目整理或官方原文。逐项核对提问中的特征、工具、用途和原因，比较时为每一方选出直接说明该特征的句子。单件展品的讲解只适用于该件。"
+		if containsAny(message, []string{"分别", "各自", "各引", "共同", "比较", "异同", "区别", "对比"}) {
+			userPrompt += comparisonHints(message, passages)
+		}
 	}
 	messages := buildMessages(system, userPrompt, history)
 

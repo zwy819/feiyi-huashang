@@ -3,6 +3,7 @@ package ai
 import (
 	"fmt"
 	"regexp"
+	"sort"
 	"strings"
 )
 
@@ -155,6 +156,38 @@ func buildUserPrompt(
 	b.WriteString(message)
 	b.WriteString("\n")
 	return b.String(), passages
+}
+
+// 比较题只标出多篇资料共有的低频用词，避免把单篇的相似表述套给另一个对象。
+func comparisonHints(message string, passages map[string]evidenceItem) string {
+	var hints []string
+	for _, term := range uniqueTerms(message) {
+		if len([]rune(term)) != 2 || term == "分别" || strings.ContainsAny(term, "的了和与及是有在为以由或能各请") {
+			continue
+		}
+		var refs []string
+		titles := make(map[string]bool)
+		for ref, item := range passages {
+			if item.Source.Type != "项目整理" && item.Source.Type != "官方原文" {
+				continue
+			}
+			if !strings.Contains(item.Source.Title, term) && strings.Contains(item.Source.Snippet, term) {
+				refs = append(refs, ref)
+				titles[item.Source.Title] = true
+			}
+		}
+		if len(titles) >= 2 && len(refs) <= 3 {
+			sort.Strings(refs)
+			hints = append(hints, term+" "+strings.Join(refs, " "))
+			if len(hints) == 8 {
+				break
+			}
+		}
+	}
+	if len(hints) == 0 {
+		return ""
+	}
+	return "【问题用词定位】按提问对象逐项核对。若同一对象有多个要点分散在不同句中，应各选一句。只选直接回答问题的原句。\n" + strings.Join(hints, "\n") + "\n"
 }
 
 func buildMessages(system, user string, history []ChatTurn) []Message {
